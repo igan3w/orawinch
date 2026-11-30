@@ -10,15 +10,18 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="오라테크" />
   <meta name="theme-color" content="#0F4C81" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <!-- ORA_PWA_META_END -->
-  <meta name="description" content="운반하역기계 제작·공급·컨설팅 전문기업 오라테크(ORATECH). 캐나다 포터블 엔진·배터리 윈치, 220V/380V 전동윈치, 호이스트, 크레인, 유압·무대설비 132종 정밀 제원 및 직영 A/S." />
+  <meta name="description" content="운반하역기계 제작·공급 전문기업 오라테크(ORATECH). 캐나다 포터블 엔진·배터리 윈치, 220V/380V 전동윈치, 호이스트, 크레인, 유압·무대설비 전 모델 정밀 제원 및 직영 A/S." />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- 네이버 검색광고 프리미엄 로그분석 공식 스크립트 (na_account_id: s_3a5efa4c5fb7) -->
+  <script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>
   <style>
     :root {
       --obsidian: #0E448A;        /* Primary Trust Royal Blue (replaces black) */
@@ -688,50 +691,47 @@
     .prod-card:hover .prod-img-wrap img { transform: scale(1.05); }
     .prod-cap-tag {
       position: absolute; bottom: 10px; left: 10px;
-      background: rgba(14, 68, 138, 0.92); color: #fff;
-      font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 5px;
+      background: rgba(14, 68, 138, 0.94); color: #fff;
+      font-family: var(--mono); font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 6px;
     }
     .prod-lift-dot {
       position: absolute; top: 10px; right: 10px;
-      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 5px;
+      font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px;
     }
     .prod-lift-dot.safe { background: var(--ok-soft); color: var(--ok); border: 1px solid #A7F3D0; }
     .prod-lift-dot.pull { background: var(--cobalt-soft); color: var(--cobalt); border: 1px solid var(--cobalt-line); }
-    .prod-body { padding: 14px 14px 12px; cursor: pointer; }
-    .prod-series { font-size: 11.5px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+    .prod-body { padding: 16px 16px 14px; cursor: pointer; }
+    .prod-series { font-size: 13.5px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 5px; }
     .prod-code-row { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 10px; }
-    .prod-code { font-family: var(--mono); font-size: 17px; font-weight: 800; color: var(--ink); }
+    .prod-code { font-family: var(--mono); font-size: 20px; font-weight: 900; color: var(--ink); letter-spacing: -0.01em; }
     .prod-price { font-family: var(--mono); font-size: 14.5px; font-weight: 800; color: var(--cobalt); }
-    .prod-spec-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-    .prod-spec-tbl td { padding: 4px 0; border-top: 1px solid var(--concrete-2); }
-    .prod-spec-tbl .k { color: var(--ink-muted); width: 64px; font-weight: 600; }
-    .prod-spec-tbl .v { color: var(--ink); font-family: var(--mono); font-weight: 600; text-align: right; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .prod-spec-tbl { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+    .prod-spec-tbl td { padding: 6px 0; border-top: 1px solid var(--concrete-2); vertical-align: top; }
+    .prod-spec-tbl .k { color: var(--ink-muted); width: 74px; font-weight: 700; white-space: nowrap; }
+    .prod-spec-tbl .v { color: var(--ink); font-family: var(--mono); font-weight: 700; text-align: right; word-break: keep-all; }
     .prod-foot { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
-    .prod-foot.npay-mode { grid-template-columns: 1fr 1fr 1fr; }
     .pf-btn {
-      height: 39px; border: none; border-right: 1px solid var(--line);
-      background: var(--concrete); color: var(--ink); font-size: 12px; font-weight: 700;
+      height: 44px; border: none; border-right: 1px solid var(--line);
+      background: var(--concrete); color: var(--ink); font-size: 13.5px; font-weight: 800;
       cursor: pointer; transition: background 0.14s;
     }
     .pf-btn:last-child { border-right: none; }
     .pf-btn:hover { background: var(--concrete-2); }
     .pf-btn.quote { background: var(--cobalt); color: #fff; }
     .pf-btn.quote:hover { background: var(--cobalt-mid); }
-    .pf-btn.npay { background: var(--npay); color: #fff; }
-    .pf-btn.npay:hover { background: #02A94C; }
 
     /* Engineering Table */
     .series-block { background: #fff; border: 1px solid var(--cobalt-line); border-radius: var(--radius-md); overflow: hidden; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
     .series-hdr {
-      background: linear-gradient(90deg, var(--obsidian), var(--cobalt-mid)); color: #fff; padding: 12px 18px;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px;
+      background: linear-gradient(90deg, var(--obsidian), var(--cobalt-mid)); color: #fff; padding: 13px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px;
     }
-    .eng-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+    .eng-table { width: 100%; border-collapse: collapse; font-size: 14.5px; background: #fff; }
     .eng-table th {
-      background: var(--concrete); color: var(--ink); font-weight: 700; text-align: left;
-      padding: 10px 12px; border-bottom: 1px solid var(--line-strong); font-size: 12px;
+      background: var(--concrete); color: var(--ink); font-weight: 800; text-align: left;
+      padding: 11px 12px; border-bottom: 1px solid var(--line-strong); font-size: 13.5px;
     }
-    .eng-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    .eng-table td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; line-height: 1.5; }
     .eng-table tr:hover td { background: var(--cobalt-tint); }
 
     /* ==================== 8. FIELD CASE STUDIES (현장 적용사례) ==================== */
@@ -785,7 +785,7 @@
     .res-tab.active { background: #FFFFFF; color: var(--obsidian); border-color: #FFFFFF; box-shadow: 0 4px 14px rgba(9, 44, 96, 0.24); }
     .res-panel { background: var(--white); color: var(--ink); border-radius: var(--radius-lg); padding: 28px; display: none; box-shadow: var(--shadow-lg); }
     .res-panel.active { display: block; }
-    .res-cert-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 28px; align-items: center; }
+    .res-cert-grid { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
 
     /* ==================== 10. HQ, TRANSIT MAP & INQUIRY ==================== */
     .hq-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 26px; align-items: start; }
@@ -873,8 +873,43 @@
       color: #fff; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .modal-body { padding: 24px; overflow-y: auto; flex: 1; }
-    .pdp-main-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 24px; margin-bottom: 24px; }
+    .pdp-main-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 24px; margin-bottom: 20px; }
     .pdp-opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12.5px; }
+    .prod-img-wrap, .prod-body { cursor: pointer; }
+    .prod-card:hover { border-color: var(--cobalt); transform: translateY(-2px); box-shadow: var(--shadow-md); transition: all 0.18s ease; }
+    .pdp-hero-stage { position: relative; border: 1px solid var(--line); border-radius: 10px; padding: 18px; text-align: center; background: #fff; min-height: 250px; display: flex; align-items: center; justify-content: center; }
+    .pdp-hero-stage img { max-width: 100%; max-height: 270px; object-fit: contain; }
+    .pdp-thumb-strip { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .pdp-thumb-btn { width: 64px; height: 54px; padding: 3px; border: 2px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; overflow: hidden; }
+    .pdp-thumb-btn.active, .pdp-thumb-btn:hover { border-color: var(--cobalt); }
+    .pdp-thumb-btn img { width: 100%; height: 100%; object-fit: contain; }
+    .pdp-app-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .pdp-app-chip { font-size: 12.5px; font-weight: 700; color: var(--cobalt); background: var(--cobalt-soft); border: 1px solid var(--cobalt-line); padding: 4px 10px; border-radius: 999px; }
+    .pdp-rich-section { border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; background: #fff; margin-bottom: 18px; }
+    .pdp-sec-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 16px; font-weight: 800; color: var(--ink); margin-bottom: 12px; }
+    .pdp-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+    .pdp-bullet-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; line-height: 1.7; color: var(--ink-body); }
+    .pdp-yt-tab { border: 1px solid var(--line-strong); background: #F8FAFC; color: var(--ink); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .pdp-yt-tab.active { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+    .pdp-yt-wrap { position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 8px; overflow: hidden; background: #000; }
+    .pdp-yt-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .pdp-ext-link { font-size: 13.5px; font-weight: 700; color: var(--cobalt); text-decoration: none; }
+    .pdp-ref-pill { display: inline-flex; align-items: center; gap: 4px; padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid #7DD3FC; color: #0369A1; font-size: 13.5px; font-weight: 700; text-decoration: none; }
+    .pdp-ref-pill:hover { background: #E0F2FE; }
+    .pdp-detail-img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .pdp-detail-img-card { margin: 0; background: #fff; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; cursor: zoom-in; transition: all 0.16s ease; }
+    .pdp-detail-img-card:hover { border-color: var(--cobalt); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .pdp-detail-img-box { position: relative; height: 190px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 8px; }
+    .pdp-detail-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .pdp-detail-img-card figcaption { padding: 8px 10px; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--concrete); border-top: 1px solid var(--line); text-align: center; }
+    .pdp-zoom-pill { position: absolute; bottom: 8px; right: 8px; background: rgba(15, 23, 42, 0.84); color: #fff; font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 99px; pointer-events: none; }
+    .ora-zoom-backdrop { position: fixed; inset: 0; z-index: 900; background: rgba(6, 15, 32, 0.92); backdrop-filter: blur(6px); display: none; flex-direction: column; }
+    .ora-zoom-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 18px; background: rgba(15, 23, 42, 0.95); border-bottom: 1px solid rgba(255,255,255,0.16); color: #fff; }
+    .ora-zoom-btn { height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.12); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+    .ora-zoom-btn:hover { background: rgba(255,255,255,0.25); }
+    .ora-zoom-stage { flex: 1; overflow: auto; display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .ora-zoom-stage img { background: #fff; border-radius: 8px; box-shadow: 0 12px 40px rgba(0,0,0,0.5); transition: width 0.15s ease; }
+    @media (max-width: 780px) { .pdp-main-grid, .pdp-two-col, .pdp-opt-grid { grid-template-columns: 1fr; } .pdp-detail-img-grid { grid-template-columns: 1fr 1fr; } }
     .cart-client-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
 
     .toast-wrap {
@@ -959,6 +994,53 @@
       #officialQuotePrintModal .modal-box { box-shadow: none !important; max-width: 100% !important; max-height: none !important; }
       .no-print { display: none !important; }
     }
+
+    /* ==================== FLOATING KAKAO + PHONE & RECENT VIEWED BAR ==================== */
+    .ora-float-actions {
+      position: fixed; right: 20px; bottom: 24px; z-index: 270;
+      display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
+    }
+    .ora-float-btn {
+      display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px;
+      border-radius: 999px; font-size: 14.5px; font-weight: 900; text-decoration: none;
+      border: none; cursor: pointer; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.24);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .ora-float-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(15, 23, 42, 0.30); }
+    .ora-float-btn.kakao { background: #FEE500; color: #191919; border: 1px solid #E5CE00; }
+    .ora-float-btn.tel { background: var(--cobalt); color: #fff; }
+    .recent-viewed-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: #fff; border: 1px solid var(--cobalt-line); border-left: 5px solid var(--cobalt);
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; box-shadow: var(--shadow-sm);
+    }
+    .recent-viewed-bar.show { display: flex; }
+    .recent-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+      background: var(--cobalt-soft); border: 1px solid var(--cobalt-line); color: var(--obsidian);
+      font-family: var(--mono); font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .recent-chip:hover { background: var(--cobalt); color: #fff; }
+    .recent-chip .rc-cap { font-family: var(--sans); font-size: 12px; font-weight: 700; opacity: 0.85; }
+    .recent-float-dock {
+      position: fixed; left: 20px; bottom: 24px; z-index: 268;
+      background: rgba(15, 23, 42, 0.96); color: #fff; border: 1px solid rgba(147, 197, 253, 0.45);
+      border-radius: 14px; padding: 11px 14px; box-shadow: 0 12px 32px rgba(9, 24, 54, 0.36);
+      display: none; align-items: center; gap: 10px; max-width: min(680px, calc(100vw - 240px)); flex-wrap: wrap;
+    }
+    .recent-float-dock.show { display: flex; }
+    .recent-float-chip {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(191,219,254,0.45); color: #fff;
+      font-family: var(--mono); font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .recent-float-chip:hover { background: var(--cobalt); border-color: #93C5FD; }
+    @media (max-width: 720px) {
+      .ora-float-actions { right: 12px; bottom: 72px; }
+      .ora-float-btn { height: 44px; padding: 0 14px; font-size: 13.5px; }
+      .ora-float-btn.tel { display: none; }
+      .recent-float-dock { left: 10px; right: 10px; bottom: 124px; max-width: none; padding: 9px 11px; }
+    }
   </style>
 </head>
 <body>
@@ -970,26 +1052,11 @@
         <span><i class="u-status-dot"></i><b style="color:#fff;">평일 15:00 이전 발주 당일 화물·택배 출고</b><span class="u-hide-md"> · 서울 직영 전시장·자체 정비실 운영</span></span>
       </div>
       <div class="u-right">
-        <span class="u-link" onclick="scrollToSec('sec-catalog')">전자카탈로그 (<span class="js-model-count">132</span>종)</span>
+        <span class="u-link" onclick="scrollToSec('sec-catalog')">전자카탈로그 (<span class="js-model-count">380</span>종)</span>
         <span class="u-sep">|</span>
-        <span class="u-link" onclick="openInstantOfficialQuote('PCW-5000')">관공서 직인견적서 발행</span>
+        <span class="u-link" onclick="openKakaoConsultAction()">카카오톡·사진 상담</span>
         <span class="u-sep">|</span>
-        <div class="suite-wrap" id="suiteDropdownWrap">
-          <button type="button" class="suite-btn" onclick="toggleStaffSuiteMenu(event)">
-            <span>Staff Portal</span>
-            <svg class="svg-ico" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="suite-menu" id="staffSuiteMenu">
-            <a href="https://igan3w.github.io/erp/" target="_blank" class="suite-item"><span>통합 ERP Pro</span><span>↗</span></a>
-            <a href="https://igan3w.github.io/orawinch/" data-local="/orawinch" class="suite-item current"><span>공식 홈페이지 (현재)</span><span>●</span></a>
-            <a href="https://igan3w.github.io/studio/" data-local="/studio" target="_blank" class="suite-item"><span>상세페이지 스튜디오</span><span>↗</span></a>
-            <a href="https://naver-store-ai-manager-production.up.railway.app/" data-local="/" target="_blank" class="suite-item"><span>스토어AI 김대리</span><span>↗</span></a>
-            <a href="https://igan3w.github.io/sourcing/" data-local="/sourcing" target="_blank" class="suite-item"><span>1688 소싱랩·퀵견적</span><span>↗</span></a>
-            <a href="https://igan3w.github.io/strategy/" data-local="/strategy" target="_blank" class="suite-item"><span>시장전략 AI</span><span>↗</span></a>
-            <a href="https://igan3w.github.io/notes/" data-local="/notes" target="_blank" class="suite-item"><span>서뉴으뉴 노션</span><span>↗</span></a>
-            <button type="button" class="suite-item" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;font-size:inherit;color:#0F4C81;font-weight:700;" onclick="window.__oraPwaOpenModal();document.getElementById('staffSuiteMenu')?.classList.remove('open')"><span>모바일 웹앱 설치</span><span>📲</span></button>
-          </div>
-        </div>
+        <span class="u-link" onclick="scrollToSec('sec-hq')">전화·견적 상담 (1600-5157)</span>
       </div>
     </div>
   </div>
@@ -998,7 +1065,7 @@
   <header class="site-header" id="top">
     <div class="header-inner">
       <a href="#top" class="brand-box">
-        <img id="hdrLogoImg" src="https://igan3w.github.io/studio/ora_assets/ci_ora_logo.png" alt="오라테크" class="brand-logo" />
+        <img id="hdrLogoImg" src="/ora_assets/ci_ora_logo.png" alt="오라테크" class="brand-logo" />
         <div class="brand-div"></div>
         <div class="brand-meta">
           <span class="kr">윈치·호이스트 전문기업</span>
@@ -1019,16 +1086,12 @@
           <svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
           <span>전자카탈로그</span>
         </button>
-        <button type="button" id="commerceModeToggleBtn" class="hdr-pill-btn npay-on" onclick="toggleCommerceMode()" title="B2B 기업 카탈로그 모드와 네이버 N-Pay 결제 모드 전환">
-          <span class="mono" id="commerceModeBadge" style="font-size:11px;">N Pay</span>
-          <span id="commerceModeLabel">연동</span>
-        </button>
         <button type="button" id="headerCompareBtn" class="hdr-pill-btn" onclick="openCompareModal()">
           <span>비교</span>
           <span class="badge-cnt" id="headerCompareCount">0/3</span>
         </button>
         <button type="button" class="hdr-pill-btn cart-btn" onclick="openQuoteCartModal()">
-          <span>견적함</span>
+          <span>상담함</span>
           <span class="badge-cnt" id="headerCartCount">0</span>
         </button>
         <a href="tel:1600-5157" class="hdr-hotline">
@@ -1046,11 +1109,10 @@
       <button type="button" onclick="scrollToSec('sec-about');toggleMobileNav()">회사소개 및 CEO 인사말</button>
       <button type="button" onclick="scrollToSec('sec-divisions');toggleMobileNav()">7대 사업분야</button>
       <button type="button" onclick="scrollToSec('sec-lab');toggleMobileNav()">사양 선정 · 물리 하중 계산기</button>
-      <button type="button" onclick="scrollToSec('sec-catalog');toggleMobileNav()">전 모델 132종 전자카탈로그</button>
+      <button type="button" onclick="scrollToSec('sec-catalog');toggleMobileNav()">전 모델 <span class="js-model-count">380</span>종 전자카탈로그</button>
       <button type="button" onclick="scrollToSec('sec-cases');toggleMobileNav()">현장 적용사례</button>
-      <button type="button" onclick="scrollToSec('sec-resources');toggleMobileNav()">출고 검수 · 인증서 · 기술자료</button>
-      <button type="button" onclick="scrollToSec('sec-hq');toggleMobileNav()">오시는 길 · 견적문의</button>
-      <button type="button" onclick="toggleCommerceMode();toggleMobileNav()">B2B 제원표 ↔ N Pay 가격 전환</button>
+      <button type="button" onclick="scrollToSec('sec-resources');toggleMobileNav()">출고 검수 · 납품서류 · 기술자료</button>
+      <button type="button" onclick="scrollToSec('sec-hq');toggleMobileNav()">오시는 길 · 전화·견적문의</button>
       <button type="button" onclick="openCompareModal();toggleMobileNav()">선택 모델 제원 비교함</button>
       <button type="button" onclick="window.__oraPwaOpenModal();toggleMobileNav()">스마트폰 홈화면 앱 설치</button>
     </div>
@@ -1072,12 +1134,12 @@
           </p>
           <div class="hero-cta-row">
             <button type="button" class="btn-primary-corp" onclick="scrollToSec('sec-catalog')">
-              <span>전 모델 132종 전자카탈로그</span>
+              <span>전 모델 <span class="js-model-count">380</span>종 전자카탈로그</span>
               <svg class="svg-ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
             <button type="button" class="btn-outline-light" onclick="scrollToSec('sec-lab')">
               <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-4 4-2-2"/></svg>
-              <span>10초 사양 선정 · 하중 계산기</span>
+              <span>10초 조건별 모델 찾기</span>
             </button>
           </div>
           <div class="hero-cred-strip">
@@ -1086,8 +1148,8 @@
               <span>수직인양·수평견인 안전 기준 검증</span>
             </span>
             <span class="hero-cred-item">
-              <svg class="svg-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              <span>관공서·G2B 공식 직인견적서 1초 발행</span>
+              <svg class="svg-ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>직통 전화상담 1600-5157 · 관공서/G2B 당일 견적</span>
             </span>
           </div>
         </div>
@@ -1109,12 +1171,12 @@
                 <div class="stage-code" id="stageCode">PCW-5000</div>
                 <div class="stage-series" id="stageSeries">캐나다 포터블 혼다 4행정 캡스턴 엔진윈치</div>
               </div>
-              <div class="mono" id="stagePrice" style="font-size:17px;font-weight:800;color:#93C5FD;white-space:nowrap;">₩2,600,000</div>
+              <div id="stagePrice" style="font-size:14.5px;font-weight:800;color:#93C5FD;white-space:nowrap;">전화·상담 문의</div>
             </div>
             <div class="stage-spec-line" id="stageSpec"></div>
             <div class="stage-actions">
-              <button type="button" class="stage-btn ghost" id="stageDetailBtn">도면 · 층수별 제원표</button>
-              <button type="button" class="stage-btn solid" id="stageQuoteBtn">1초 공식 직인견적서</button>
+              <button type="button" class="stage-btn ghost" id="stageDetailBtn">상세 제원 · 치수 도면</button>
+              <button type="button" class="stage-btn solid" id="stageQuoteBtn">전화 · 견적 상담하기</button>
             </div>
           </div>
           <div class="stage-selector" id="stageSelectorTabs">
@@ -1193,7 +1255,7 @@
               <span class="co">오라테크 대표이사</span>
               <span class="nm">김 향 래</span>
             </div>
-            <img id="ceoSignImg" src="https://igan3w.github.io/studio/ora_assets/ceo_sign_oratech.gif" alt="대표이사 김향래 서명" class="ceo-sign-img" onerror="this.style.display='none'" />
+            <img id="ceoSignImg" src="/ora_assets/ceo_sign_oratech.gif" alt="대표이사 김향래 서명" class="ceo-sign-img" onerror="this.style.display='none'" />
           </div>
         </div>
 
@@ -1229,12 +1291,8 @@
       <div class="partner-bar">
         <div class="partner-head">
           <div>
-            <div style="font-size:16px;font-weight:800;color:var(--ink);">세계 유수 운반·하역 브랜드 공식 정품 공급</div>
+            <div style="font-size:16px;font-weight:800;color:var(--ink);">세계 유수 운반·하역 브랜드 정품 공급 및 직영 정비</div>
           </div>
-          <button type="button" class="hdr-pill-btn" onclick="openCertLightbox()">
-            <svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6"/></svg>
-            <span>공식 정품 수입원 인증서 보기</span>
-          </button>
         </div>
         <div class="partner-grid">
           <div class="partner-plate"><span class="b-name">PORTABLE WINCH</span><span class="b-org">Canada · 캡스턴 윈치</span></div>
@@ -1412,14 +1470,14 @@
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
               <div class="lab-tabs" style="margin:0;">
-                <button type="button" id="heroTabPhysicsBtn" class="lab-tab active" onclick="switchHeroToolMode('physics')">경사·도르래 물리 계산기</button>
-                <button type="button" id="heroTabFinderBtn" class="lab-tab" onclick="switchHeroToolMode('finder')">10초 조건별 모델 찾기</button>
+                <button type="button" id="heroTabFinderBtn" class="lab-tab active" onclick="switchHeroToolMode('finder')">10초 조건별 모델 찾기</button>
+                <button type="button" id="heroTabPhysicsBtn" class="lab-tab" onclick="switchHeroToolMode('physics')">경사·도르래 물리 계산기</button>
               </div>
-              <span class="mono" style="font-size:11px;font-weight:800;color:var(--cobalt);background:var(--cobalt-soft);border:1px solid var(--cobalt-line);padding:3px 9px;border-radius:4px;">안전율 1.35~1.5배 적용</span>
+              <span class="mono" style="font-size:11.5px;font-weight:800;color:var(--cobalt);background:var(--cobalt-soft);border:1px solid var(--cobalt-line);padding:3px 9px;border-radius:4px;">안전율 1.35~1.5배 적용</span>
             </div>
 
             <!-- Panel A: Live SVG Physics Load Simulator -->
-            <div id="heroPanelPhysics">
+            <div id="heroPanelPhysics" style="display:none;">
               <div class="phy-inputs">
                 <div class="f-group">
                   <div class="f-lbl"><span>대상물 중량 (W)</span><span class="code">kg</span></div>
@@ -1466,8 +1524,8 @@
               </button>
             </div>
 
-            <!-- Panel B: 10-Second Spec Finder -->
-            <div id="heroPanelFinder" style="display:none;">
+            <!-- Panel B: 10-Second Spec Finder (Default Active) -->
+            <div id="heroPanelFinder" style="display:block;">
               <div class="f-group">
                 <div class="f-lbl"><span>1. 작업 방향 (안전 제동 구분)</span><span class="code" id="finderDirCode">견인 · 인양 전체</span></div>
                 <div class="dir-grid">
@@ -1487,11 +1545,12 @@
                   <option value="ALL">전체 장비군 (전원·방식 무관)</option>
                   <option value="엔진윈치">무전원 야외·산림 (혼다 엔진 / 82V 배터리 캡스턴)</option>
                   <option value="전동윈치">단상 220V / 삼상 380V 산업용 전동윈치</option>
-                  <option value="미니/특수윈치">단상 220V 건축·비계용 고속 미니윈치</option>
-                  <option value="호이스트">공장·창고 H빔 전동 체인호이스트</option>
-                  <option value="수동하역제품">무전원 수동 체인블럭 · 레바블럭 · 영구자석</option>
-                  <option value="수동/DC/유압윈치">차량·특장차 DC 12V/24V · 수동 핸드윈치</option>
-                  <option value="운반하역유압">유압 파레트트럭 · 스태커 · 고소작업대</option>
+                  <option value="미니/특수윈치">단상 220V 건축·비계·특수용 고속 미니윈치</option>
+                  <option value="호이스트">공장·창고 H빔 전동 체인·와이어 호이스트</option>
+                  <option value="수동하역제품">무전원 수동 체인블럭 · 레바블럭 · 영구자석 · 클램프</option>
+                  <option value="수동/DC/유압윈치">차량·특장차 DC 12V/24V · 유압 · 수동 핸드윈치</option>
+                  <option value="운반하역유압">유압 파레트트럭 · 스태커 · 리프트 · 고소작업대</option>
+                  <option value="크레인/주문제작">크레인 설비 · 현장 맞춤 주문제작 윈치</option>
                 </select>
               </div>
               <div class="f-group">
@@ -1515,16 +1574,16 @@
           </div>
         </div>
 
-        <!-- Right: AI Field Engineer Consultant -->
+        <!-- Right: Field Engineer Specification Consultant -->
         <div class="lab-panel dark-bp">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-              <span style="font-size:12px;font-weight:800;color:#93C5FD;">AI 현장 장비 추천</span>
-              <span style="font-size:11px;font-weight:700;color:#6EE7B7;border:1px solid rgba(110,231,183,0.4);padding:2px 8px;border-radius:4px;">수직 인양 안전 검증</span>
+              <span style="font-size:13px;font-weight:800;color:#93C5FD;">오라테크 기술팀 · 1:1 현장 장비 선정</span>
+              <span style="font-size:11.5px;font-weight:700;color:#6EE7B7;border:1px solid rgba(110,231,183,0.4);padding:2px 8px;border-radius:4px;">수직 인양 안전 검증</span>
             </div>
-            <h3 style="font-size:21px;font-weight:800;color:#FFFFFF;margin-bottom:8px;letter-spacing:-0.02em;">현장 작업 조건을 말씀해 주시면 적합한 모델과 필수 부자재를 설계해 드립니다.</h3>
-            <p style="font-size:13.5px;color:#E0F2FE;line-height:1.65;">
-              전원 유무, 인양/견인 방향, 물체 중량, 이동 거리를 자유롭게 입력하세요. 수직 인양 브레이크 안전 규정을 자동 검증해 모델 상세와 1초 견적 버튼까지 함께 제안합니다.
+            <h3 style="font-size:21px;font-weight:800;color:#FFFFFF;margin-bottom:8px;letter-spacing:-0.02em;">현장 작업 조건을 입력하시면 알맞은 모델과 필수 부자재를 바로 안내해 드립니다.</h3>
+            <p style="font-size:14px;color:#E0F2FE;line-height:1.65;">
+              전원 유무, 인양/견인 방향, 물체 중량, 이동 거리를 자유롭게 적어주세요. 수직 인양 브레이크 안전 기준에 맞춰 적합한 기종을 바로 확인하실 수 있습니다.
             </p>
 
             <div class="ai-presets">
@@ -1536,20 +1595,20 @@
 
             <div class="ai-input-row">
               <input type="text" id="carbonSitePrompt" placeholder="예: 공장 삼상 380V 환경에서 2톤 금형을 안전하게 수직 인양할 장비 추천" onkeydown="if(event.key==='Enter') askCarbonFieldEngineer()" />
-              <button type="button" onclick="askCarbonFieldEngineer()">설계 요청</button>
+              <button type="button" onclick="askCarbonFieldEngineer()">모델 추천</button>
             </div>
 
             <div id="carbonEngineerOutput" class="ai-output-box">
-              <div style="color:#DBEAFE;font-size:12.5px;">
+              <div style="color:#DBEAFE;font-size:13.5px;line-height:1.65;">
                 <b style="color:#FFFFFF;">현장 장비 선정 대기 중</b><br />
-                위 예시 버튼을 누르거나 현장 조건을 입력하시면 오라테크 132종 전체 제원표와 수직 인양·제동 안전 기준에 맞춰 적합한 모델코드·부자재·주의사항을 바로 안내합니다.
+                위 예시 버튼을 누르거나 현장 조건을 입력하시면 오라테크 <span class="js-model-count">380</span>종 전체 제원표와 수직 인양·제동 안전 기준에 맞춰 적합한 모델코드·부자재·주의사항을 안내합니다.
               </div>
             </div>
           </div>
 
-          <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.22);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:#DBEAFE;">
-            <span>복잡한 특수사양·크레인·무대설비는 도면 검토가 필요합니다.</span>
-            <a href="tel:1600-5157" class="mono" style="color:#93C5FD;font-weight:800;text-decoration:none;">수석 엔지니어 직통 1600-5157 →</a>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.22);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:#DBEAFE;">
+            <span>복잡한 특수사양·크레인·무대설비는 담당자 도면 검토가 필요합니다.</span>
+            <a href="tel:1600-5157" class="mono" style="color:#93C5FD;font-weight:800;text-decoration:none;">기술영업 직통 1600-5157 →</a>
           </div>
         </div>
       </div>
@@ -1561,11 +1620,11 @@
     <div class="container">
       <div class="sec-head">
         <div>
-          <h2 class="sec-title">전 모델 정밀 전자카탈로그 (<span class="js-model-count">132</span>종)</h2>
+          <h2 class="sec-title">전 모델 정밀 전자카탈로그 (<span class="js-model-count">380</span>종)</h2>
         </div>
         <p class="sec-desc">
-          현재 조건 일치 <b class="mono" style="color:var(--cobalt);font-size:17px;" id="catalogResultCount">132</b>개 모델.
-          카드를 클릭하면 CAD 치수 도면, 권취 층수별 견인력 감소표, 옵션 견적까지 바로 확인하실 수 있습니다.
+          현재 조건 일치 <b class="mono" style="color:var(--cobalt);font-size:18px;" id="catalogResultCount">380</b>개 모델.
+          카드를 클릭하면 상세 제원표, 외형 치수(mm) 도면 원본 확대, 실사용 영상까지 바로 확인하실 수 있습니다.
         </p>
       </div>
 
@@ -1574,17 +1633,28 @@
         <div class="filter-row2">
           <div class="cap-chips" id="catalogCapChips"></div>
           <div class="search-sort-row">
-            <input type="text" id="catalogSearchInput" class="search-input" placeholder="모델코드·용량·전압 검색 (예: PCW, 220V, 1톤)" oninput="renderCatalog()" />
+            <input type="text" id="catalogSearchInput" class="search-input" placeholder="모델코드·용량·전압 검색 (예: PCW5000, PU-200B, RKEX, NVT, 1톤)" oninput="renderCatalog()" />
             <select id="catalogSortSel" class="sort-sel" onchange="renderCatalog()">
               <option value="DEFAULT">표준 정렬</option>
               <option value="LIFT_ONLY">수직 인양 공인 모델만</option>
               <option value="CAP_ASC">하중 낮은순</option>
               <option value="CAP_DESC">하중 높은순</option>
-              <option value="PRICE_ASC">기준단가 낮은순</option>
             </select>
             <button type="button" id="btnViewCard" class="view-btn active" onclick="setCatalogView('card')">카드형</button>
             <button type="button" id="btnViewTable" class="view-btn" onclick="setCatalogView('table')">제원표형</button>
           </div>
+        </div>
+      </div>
+
+      <div id="recentViewedBar" class="recent-viewed-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:14px;font-weight:900;color:var(--cobalt);white-space:nowrap;">🕒 최근 본 모델</span>
+          <div id="recentViewedChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)" class="view-btn active" style="height:34px;text-decoration:none;display:inline-flex;align-items:center;padding:0 12px;font-size:13px;">📞 이 모델 전화문의 1600-5157</a>
+          <button type="button" class="view-btn" style="height:34px;font-size:13px;" onclick="inquireRecentModels()">일괄 상담 접수</button>
+          <button type="button" class="view-btn" style="height:34px;padding:0 10px;font-size:12.5px;" onclick="clearRecentOraModels()" title="최근 본 모델 비우기">✕</button>
         </div>
       </div>
 
@@ -1608,7 +1678,7 @@
       <div class="case-grid">
         <div class="case-card">
           <div class="case-photo">
-            <img id="caseImg1" src="https://igan3w.github.io/studio/ora_assets/site_single_timber_skid.jpg" alt="산림 벌목 원목집재" />
+            <img id="caseImg1" src="/ora_assets/site_single_timber_skid.jpg" alt="산림 벌목 원목집재" />
             <span class="case-tag">산림 · 벌목</span>
           </div>
           <div class="case-body">
@@ -1621,14 +1691,14 @@
             </div>
             <div class="case-btns">
               <button type="button" class="case-btn" onclick="openProductDetailByCode('PCW-5000')">장비 제원 상세</button>
-              <button type="button" class="case-btn primary" onclick="openInstantOfficialQuote('PCW-5000', [{code:'PCA-1274',name:'2배 배력 스윙활차',price:180000},{code:'PCA-1215M',name:'전용 저신율 로프 100m',price:290000}])">풀세트 1초 견적서</button>
+              <button type="button" class="case-btn primary" onclick="prefillDivisionInquiry('PCW-5000 산림 벌목 풀세트 (로프100m+스윙활차+스키딩콘) 상담 문의')">풀세트 상담·견적 문의</button>
             </div>
           </div>
         </div>
 
         <div class="case-card">
           <div class="case-photo">
-            <img id="caseImg2" src="https://igan3w.github.io/studio/ora_assets/site_single_telecom_cable.jpg" alt="지하관로 송배전 무매연 케이블포설" />
+            <img id="caseImg2" src="/ora_assets/site_single_telecom_cable.jpg" alt="지하관로 송배전 무매연 케이블포설" />
             <span class="case-tag">한전 · 지하관로</span>
           </div>
           <div class="case-body">
@@ -1641,14 +1711,14 @@
             </div>
             <div class="case-btns">
               <button type="button" class="case-btn" onclick="openProductDetailByCode('PCW-3000LI')">장비 제원 상세</button>
-              <button type="button" class="case-btn primary" onclick="openInstantOfficialQuote('PCW-3000LI', [{code:'OPT-ROPE',name:'전용 저신율 로프 연장',price:180000}])">풀세트 1초 견적서</button>
+              <button type="button" class="case-btn primary" onclick="prefillDivisionInquiry('PCW-3000LI 82V 배터리 케이블 포설 풀세트 상담 문의')">풀세트 상담·견적 문의</button>
             </div>
           </div>
         </div>
 
         <div class="case-card">
           <div class="case-photo">
-            <img id="caseImg3" src="https://igan3w.github.io/studio/ora_assets/site_single_scaffold_pipe.jpg" alt="건설현장 고층 비계 자재양중" />
+            <img id="caseImg3" src="/ora_assets/site_single_scaffold_pipe.jpg" alt="건설현장 고층 비계 자재양중" />
             <span class="case-tag">건설 · 양중</span>
           </div>
           <div class="case-body">
@@ -1661,14 +1731,14 @@
             </div>
             <div class="case-btns">
               <button type="button" class="case-btn" onclick="openProductDetailByCode('DU-250')">장비 제원 상세</button>
-              <button type="button" class="case-btn primary" onclick="openInstantOfficialQuote('DU-250', [{code:'OPT-REMOTE',name:'무선 리모컨 세트',price:150000},{code:'OPT-BRACKET',name:'전용 거치 브라켓',price:90000}])">풀세트 1초 견적서</button>
+              <button type="button" class="case-btn primary" onclick="prefillDivisionInquiry('DU-250 단상 220V 고속 양중 풀세트 (무선리모컨+거치대) 상담 문의')">풀세트 상담·견적 문의</button>
             </div>
           </div>
         </div>
 
         <div class="case-card">
           <div class="case-photo">
-            <img id="caseImg4" src="https://igan3w.github.io/studio/ora_assets/site_single_mud_recovery.jpg" alt="특장차 중장비 산악 구난" />
+            <img id="caseImg4" src="/ora_assets/site_single_mud_recovery.jpg" alt="특장차 중장비 산악 구난" />
             <span class="case-tag">특장 · 구난</span>
           </div>
           <div class="case-body">
@@ -1681,7 +1751,7 @@
             </div>
             <div class="case-btns">
               <button type="button" class="case-btn" onclick="openProductDetailByCode('DV-9000')">장비 제원 상세</button>
-              <button type="button" class="case-btn primary" onclick="openInstantOfficialQuote('DV-9000', [{code:'OPT-PULLEY',name:'2배 배력 스내치활차',price:120000}])">풀세트 1초 견적서</button>
+              <button type="button" class="case-btn primary" onclick="prefillDivisionInquiry('COMEUP DV-9000/15000 특장차 구난 풀세트 상담 문의')">풀세트 상담·견적 문의</button>
             </div>
           </div>
         </div>
@@ -1712,53 +1782,32 @@
       </div>
 
       <div class="res-tabs">
-        <button type="button" class="res-tab active" onclick="switchResourceTab('cert', this)">공식 인증서 · 관공서 G2B 서류</button>
+        <button type="button" class="res-tab active" onclick="switchResourceTab('cert', this)">관공서 · 나라장터(G2B) 납품서류</button>
         <button type="button" class="res-tab" onclick="switchResourceTab('cable', this)">전동윈치 연장전선(sq) · 발전기 규격표</button>
         <button type="button" class="res-tab" onclick="switchResourceTab('fuel', this)">엔진윈치 연료·오일 &amp; 안전율 가이드</button>
         <button type="button" class="res-tab" onclick="switchResourceTab('as', this)">자체 직영 A/S · 명판 1분 매칭</button>
       </div>
 
-      <!-- Resource Tab 1: Cert & G2B -->
+      <!-- Resource Tab 1: G2B & Corporate Docs -->
       <div class="res-panel active" id="resPanel_cert">
         <div class="res-cert-grid">
-          <div style="background:linear-gradient(180deg, #F6FAFF 0%, #FFFFFF 100%);border:1px solid #C8DCF5;border-top:4px solid var(--cobalt);border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
-            <div>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-                <span style="font-size:15.5px;font-weight:900;color:var(--ink);letter-spacing:-0.02em;">(주)오라테크 · 정품 수입·기술지원</span>
-                <span style="font-size:11px;font-weight:800;color:#0F766E;background:#CCFBF1;padding:3px 9px;border-radius:999px;white-space:nowrap;">정품 보증 인증</span>
-              </div>
-              <div style="background:#FFFFFF;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;" onclick="openCertLightbox()">
-                <img id="resCertImg" src="https://igan3w.github.io/studio/ora_assets/cert_dealer_oratech.jpg" alt="오라테크 공식 수입원 인증 배너" style="width:100%;height:auto;display:block;object-fit:contain;" />
-              </div>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;">
-              <div style="background:#FFFFFF;border:1px solid var(--line);border-radius:8px;padding:9px 11px;">
-                <div style="color:var(--ink-muted);font-size:10.5px;font-weight:700;">사업자등록번호</div>
-                <div class="mono" style="font-weight:800;color:var(--ink);margin-top:2px;">104-05-66181</div>
-              </div>
-              <div style="background:#FFFFFF;border:1px solid var(--line);border-radius:8px;padding:9px 11px;">
-                <div style="color:var(--ink-muted);font-size:10.5px;font-weight:700;">전시장·정비실</div>
-                <div style="font-weight:800;color:var(--ink);margin-top:2px;">서울 중구 1층 직영</div>
-              </div>
-            </div>
-            <button type="button" onclick="openCertLightbox()" style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid #BFDBFE;background:#EFF6FF;color:var(--cobalt);font-size:12px;font-weight:800;cursor:pointer;">
-              공식 정품 딜러 인증 배너 크게 보기
-            </button>
-          </div>
           <div>
-            <h3 style="font-size:20px;font-weight:800;margin-bottom:12px;">관공서 · 나라장터(G2B) · 기업 수의계약 행정서류 즉시 지원</h3>
-            <p style="font-size:13.5px;color:var(--ink-body);line-height:1.7;margin-bottom:16px;">
-              산림조합, 한국전력공사, 지자체, 대기업 공무팀의 지출결의 및 검수에 필요한 공식 서류 일체를 당일 즉시 발행해 드립니다.
+            <h3 style="font-size:21px;font-weight:800;margin-bottom:10px;">관공서 · 나라장터(G2B) · 기업 수의계약 행정서류 당일 지원</h3>
+            <p style="font-size:14.5px;color:var(--ink-body);line-height:1.7;margin-bottom:16px;">
+              산림조합, 한국전력공사, 지자체, 대기업 공무팀의 지출결의 및 검수에 필요한 정식 견적서·규격서·행정서류 일체를 상담 후 당일 신속하게 이메일/팩스로 발행해 드립니다.
             </p>
-            <table class="eng-table" style="border:1px solid var(--line);margin-bottom:16px;">
+            <table class="eng-table" style="border:1px solid var(--line);margin-bottom:18px;">
               <tbody>
-                <tr><th style="width:170px;">1. 공식 직인 견적서</th><td>본 사이트에서 모델 선택 후 1초 즉시 인쇄·PDF 저장 가능</td></tr>
-                <tr><th>2. 규격서 · 외형 치수 도면</th><td>전 모델 상세 제원표 및 CAD 치수 도면 첨부 지원</td></tr>
+                <tr><th style="width:200px;">1. 맞춤형 공식 견적서</th><td>전화·온라인 상담 후 현장 사양과 수량에 맞춘 정식 견적서 당일 발송</td></tr>
+                <tr><th>2. 규격서 · 외형 치수 도면</th><td>전 모델 상세 제원표 및 외형 치수 도면 첨부 지원</td></tr>
                 <tr><th>3. 사업자 · 통장 · 완납증명</th><td>사업자등록증(104-05-66181), 법인통장사본, 국세·지방세 완납증명</td></tr>
                 <tr><th>4. 전자세금계산서</th><td>국세청 홈택스 전자세금계산서 당일 즉시 발행 (법인카드 결제 가능)</td></tr>
               </tbody>
             </table>
-            <button type="button" class="btn-primary-corp" style="height:42px;font-size:13.5px;" onclick="openInstantOfficialQuote('PCW-5000')">지금 바로 공식 직인 견적서 발행하기</button>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)" class="btn-primary-corp" style="height:44px;font-size:14.5px;text-decoration:none;display:inline-flex;align-items:center;">📞 관공서·기업 납품 전화상담 1600-5157</a>
+              <button type="button" class="hdr-pill-btn" style="height:44px;padding:0 18px;font-size:14px;border-color:var(--cobalt);color:var(--cobalt);" onclick="prefillDivisionInquiry('관공서·기업 납품 공식 견적서 및 행정서류 요청')">📝 온라인 서류·견적 요청</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1807,7 +1856,7 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:18px;">
           <div style="background:var(--concrete);border:1px solid var(--line);border-radius:6px;padding:16px;">
             <div class="mono" style="font-size:11px;font-weight:800;color:var(--cobalt);margin-bottom:4px;">01. 명판 사진 전송</div>
-            <div style="font-size:13px;color:var(--ink-body);">고장 장비의 명판(모델명/전압)과 증상 사진을 <b>010-8931-7788</b>로 전송합니다.</div>
+            <div style="font-size:13px;color:var(--ink-body);">고장 장비의 명판(모델명/전압)과 증상 사진을 대표번호 <b>1600-5157</b> 상담 또는 이메일(<b>orawinch@naver.com</b>)로 접수합니다.</div>
           </div>
           <div style="background:var(--concrete);border:1px solid var(--line);border-radius:6px;padding:16px;">
             <div class="mono" style="font-size:11px;font-weight:800;color:var(--cobalt);margin-bottom:4px;">02. 입고 또는 부품 발송</div>
@@ -1823,7 +1872,7 @@
           </div>
         </div>
         <div style="font-size:13px;color:var(--ink-body);">
-          <b>A/S 입고 주소:</b> 서울특별시 중구 청계천로 110, 1층 오라테크 (우 04543) · <b>문의:</b> <span class="mono" style="font-weight:800;color:var(--cobalt);">1600-5157 / 010-8931-7788</span>
+          <b>A/S 입고 주소:</b> 서울특별시 중구 청계천로 110, 1층 오라테크 (우 04543) · <b>문의:</b> <span class="mono" style="font-weight:800;color:var(--cobalt);">1600-5157 / 02-2266-0989</span>
         </div>
       </div>
     </div>
@@ -1848,7 +1897,7 @@
             <div>
               <h3 style="font-size:21px;font-weight:800;color:var(--ink);">오라테크 (ORATECH) 전시장 · 정비실</h3>
             </div>
-            <img id="hqLogoImg" src="https://igan3w.github.io/studio/ora_assets/ci_ora_logo.png" alt="오라테크" style="height:30px;object-fit:contain;" />
+            <img id="hqLogoImg" src="/ora_assets/ci_ora_logo.png" alt="오라테크" style="height:30px;object-fit:contain;" />
           </div>
 
           <table class="eng-table" style="border:1px solid var(--line);margin-bottom:18px;">
@@ -1866,9 +1915,9 @@
                 <td><b>(우)04543 서울특별시 중구 청계천로 110, 1층 (수표동 11-9)</b><button type="button" class="copy-mini" onclick="copyTextOra('서울특별시 중구 청계천로 110, 1층 (수표동 11-9)','매장 주소')">복사</button></td>
               </tr>
               <tr>
-                <th>대표 / 매장 / 직통</th>
+                <th>대표 / 매장 전화</th>
                 <td>
-                  <b class="mono" style="color:var(--cobalt);font-size:15px;">1600-5157</b> · 매장 <span class="mono">02-2266-0989</span> · 현장직통 <b class="mono">010-8931-7788</b>
+                  <b class="mono" style="color:var(--cobalt);font-size:16px;">1600-5157</b> · 매장 <span class="mono">02-2266-0989</span>
                 </td>
               </tr>
               <tr>
@@ -1936,15 +1985,15 @@
           <div id="hqInquiryFeedback" style="display:none;margin-bottom:14px;padding:12px 14px;border-radius:6px;font-size:12.5px;line-height:1.6;"></div>
 
           <div class="hq-submit-row" style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:10px;">
-            <button type="button" class="hdr-pill-btn" style="height:46px;justify-content:center;border-color:var(--cobalt);color:var(--cobalt);" onclick="openInstantOfficialQuoteFromForm()">
-              직인견적서 먼저 인쇄
-            </button>
-            <button type="button" id="hqInqSubmitBtn" class="btn-primary-corp" style="height:46px;justify-content:center;font-size:14px;background:linear-gradient(135deg,var(--obsidian),var(--cobalt-mid));color:#fff;border-color:var(--cobalt);" onclick="submitHqInquiry()">
-              담당자 즉시 견적 접수
+            <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)" class="hdr-pill-btn" style="height:48px;justify-content:center;border-color:var(--cobalt);color:var(--cobalt);font-size:14.5px;text-decoration:none;font-weight:800;">
+              📞 직통 전화상담 1600-5157
+            </a>
+            <button type="button" id="hqInqSubmitBtn" class="btn-primary-corp" style="height:48px;justify-content:center;font-size:15px;background:linear-gradient(135deg,var(--obsidian),var(--cobalt-mid));color:#fff;border-color:var(--cobalt);" onclick="submitHqInquiry()">
+              담당자 즉시 상담·견적 접수
             </button>
           </div>
           <div style="font-size:11.5px;color:var(--ink-muted);margin-top:12px;line-height:1.6;">
-            접수된 문의는 오라테크 영업관리 시스템과 담당 엔지니어에게 실시간 전송됩니다. 긴급 출고 건은 <b>1600-5157</b> 또는 <b>010-8931-7788</b>로 직접 연락 주시면 최우선 처리됩니다.
+            접수된 문의는 오라테크 영업관리 시스템과 담당 엔지니어에게 실시간 전송됩니다. 긴급 출고 건은 대표전화 <b>1600-5157</b> (또는 <b>02-2266-0989</b>)로 직접 연락 주시면 최우선 처리됩니다.
           </div>
         </div>
       </div>
@@ -1955,7 +2004,7 @@
   <footer class="site-footer">
     <div class="footer-grid">
       <div>
-        <img id="ftrLogoImg" src="https://igan3w.github.io/studio/ora_assets/ci_ora_logo.png" alt="오라테크" style="height:32px;background:#fff;padding:4px 10px;border-radius:5px;margin-bottom:16px;object-fit:contain;" />
+        <img id="ftrLogoImg" src="/ora_assets/ci_ora_logo.png" alt="오라테크" style="height:32px;background:#fff;padding:4px 10px;border-radius:5px;margin-bottom:16px;object-fit:contain;" />
         <p style="color:#E2E8F0;font-weight:700;font-size:14px;margin-bottom:8px;">오라테크 (ORATECH) · 운반하역기계 제작·공급·컨설팅 전문기업</p>
         <p style="font-size:12.5px;line-height:1.75;">
           대표자: 김향래 &nbsp;|&nbsp; 사업자등록번호: <span class="mono">104-05-66181</span><br />
@@ -1977,7 +2026,7 @@
       <div>
         <div class="footer-col-title">대표전화 · 현장 A/S</div>
         <div class="mono" style="font-size:26px;font-weight:800;color:#FFFFFF;margin-bottom:4px;">1600-5157</div>
-        <div class="mono" style="font-size:13.5px;color:#93C5FD;font-weight:700;margin-bottom:10px;">현장·명판 직통 010-8931-7788</div>
+        <div class="mono" style="font-size:13.5px;color:#93C5FD;font-weight:700;margin-bottom:10px;">매장·정비실 02-2266-0989</div>
         <p style="font-size:12.5px;line-height:1.65;">
           평일 08:30 ~ 18:00 (토·일·공휴일 휴무)<br />
           당일 택배·경동화물 상차 마감: 평일 15:00
@@ -1999,9 +2048,9 @@
 
   <!-- MOBILE STICKY ACTION BAR -->
   <div class="mobile-sticky-bar">
-    <a href="tel:1600-5157">전화상담 1600-5157</a>
-    <button type="button" onclick="openQuoteCartModal()">견적함 (<span id="mobCartCount">0</span>)</button>
-    <button type="button" class="cta-q" onclick="openInstantOfficialQuote('PCW-5000')">1초 견적서</button>
+    <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)">📞 전화상담 1600-5157</a>
+    <button type="button" onclick="openQuoteCartModal()">상담함 (<span id="mobCartCount">0</span>)</button>
+    <button type="button" class="cta-q" onclick="scrollToSec('sec-hq')">빠른 견적문의</button>
   </div>
 
   <!-- MODAL 1: PDP (PRODUCT DETAIL SHEET) -->
@@ -2026,40 +2075,82 @@
     </div>
   </div>
 
-  <!-- MODAL 3: OFFICIAL A4 PRINTABLE QUOTATION -->
-  <div id="officialQuotePrintModal" class="modal-backdrop" onclick="if(event.target===this) closeModalById('officialQuotePrintModal')">
-    <div class="modal-box" style="max-width:860px;">
-      <div class="modal-hdr no-print">
-        <span class="title">공식 직인 견적서 발행</span>
-        <div style="display:flex;gap:8px;">
-          <button type="button" class="modal-close" style="background:var(--signal);border-color:var(--signal);" onclick="window.print()">PDF 저장 / A4 인쇄</button>
-          <button type="button" class="modal-close" onclick="closeModalById('officialQuotePrintModal')">닫기</button>
-        </div>
-      </div>
-      <div class="modal-body" id="officialQuotePrintBody"></div>
-    </div>
-  </div>
-
-  <!-- MODAL 4: QUOTE CART -->
+  <!-- MODAL 3: CONSULT CART -->
   <div id="quoteCartModal" class="modal-backdrop" onclick="if(event.target===this) closeModalById('quoteCartModal')">
     <div class="modal-box" style="max-width:840px;">
       <div class="modal-hdr">
-        <span class="title">견적서함 · 통합 견적 인쇄</span>
+        <span class="title">관심 모델 상담함 · 일괄 견적 문의</span>
         <button type="button" class="modal-close" onclick="closeModalById('quoteCartModal')">닫기</button>
       </div>
       <div class="modal-body" id="quoteCartBody"></div>
     </div>
   </div>
 
-  <!-- MODAL 5: OFFICIAL CERTIFICATE LIGHTBOX -->
-  <div id="certModal" class="modal-backdrop" onclick="if(event.target===this) closeModalById('certModal')">
-    <div class="modal-box" style="max-width:680px;">
-      <div class="modal-hdr">
-        <span class="title">(주)오라테크 공식 수입원 정품 인증</span>
-        <button type="button" class="modal-close" onclick="closeModalById('certModal')">닫기</button>
+  <!-- MODAL 4: FULLSCREEN IMAGE ZOOM / ORIGINAL VIEWER LIGHTBOX -->
+  <div id="oraImgZoomModal" class="ora-zoom-backdrop" onclick="if(event.target===this) closeOraImgZoom()">
+    <div class="ora-zoom-toolbar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="oraZoomCaption" style="font-size:14px;font-weight:800;">원본 상세 이미지</span>
+        <span id="oraZoomCounter" class="mono" style="font-size:12px;color:#93C5FD;">1 / 1</span>
       </div>
-      <div class="modal-body" style="text-align:center;background:var(--concrete);">
-        <img id="certLightboxImg" src="https://igan3w.github.io/studio/ora_assets/cert_dealer_oratech.jpg" alt="공식 수입원 인증서" style="max-width:100%;max-height:70vh;object-fit:contain;border:1px solid var(--line);background:#fff;padding:10px;" />
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <button type="button" id="oraZoomPrevBtn" class="ora-zoom-btn" onclick="stepOraImgZoom(-1)">◀ 이전</button>
+        <button type="button" id="oraZoomNextBtn" class="ora-zoom-btn" onclick="stepOraImgZoom(1)">다음 ▶</button>
+        <button type="button" class="ora-zoom-btn" onclick="setOraImgZoomScale(1)">맞춤</button>
+        <button type="button" class="ora-zoom-btn" onclick="setOraImgZoomScale(1.5)">150%</button>
+        <button type="button" class="ora-zoom-btn" onclick="setOraImgZoomScale(2.2)">220%</button>
+        <span id="oraZoomScaleLbl" class="mono" style="font-size:12px;color:#BAE6FD;padding:0 4px;">화면 맞춤</span>
+        <a id="oraZoomOrigLink" href="#" target="_blank" rel="noopener" class="ora-zoom-btn" style="background:var(--cobalt);border-color:var(--cobalt);">원본 새 창 ↗</a>
+        <button type="button" class="ora-zoom-btn" style="background:#DC2626;border-color:#DC2626;" onclick="closeOraImgZoom()">닫기 (ESC)</button>
+      </div>
+    </div>
+    <div id="oraZoomStage" class="ora-zoom-stage" onclick="if(event.target===this) closeOraImgZoom()">
+      <img id="oraZoomImg" src="" alt="확대 이미지" onclick="toggleOraImgZoomClick()" title="클릭하면 확대/축소됩니다" />
+    </div>
+  </div>
+
+  <!-- FLOATING RECENTLY VIEWED MODELS QUICK BAR (ALWAYS VISIBLE AT BOTTOM-LEFT) -->
+  <div id="recentFloatDock" class="recent-float-dock">
+    <span style="font-size:12.5px;font-weight:900;color:#93C5FD;white-space:nowrap;">🕒 최근 본 모델</span>
+    <div id="recentFloatChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    <button type="button" onclick="inquireRecentModels()" style="padding:5px 11px;border-radius:6px;border:none;background:var(--cobalt);color:#fff;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;">상담문의</button>
+    <button type="button" onclick="clearRecentOraModels()" style="padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.24);background:transparent;color:#CBD5E1;font-size:11.5px;cursor:pointer;" title="최근 본 모델 비우기">✕</button>
+  </div>
+
+  <!-- FLOATING QUICK CONSULT (KAKAO PHOTO + PHONE) -->
+  <div id="oraFloatActions" class="ora-float-actions">
+    <button type="button" class="ora-float-btn kakao" onclick="openKakaoConsultAction()" title="카카오톡·사진 1:1 현장 상담">
+      <svg style="width:20px;height:20px;fill:#191919;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.85 5.31 4.63 6.72-.15.55-.97 3.55-1 3.72 0 0-.02.16.08.22.1.06.22.02.22.02.3-.04 3.44-2.25 3.98-2.63.67.1 1.37.15 2.09.15 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>
+      <span>카톡 사진상담</span>
+    </button>
+    <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)" class="ora-float-btn tel">
+      <span>📞 1600-5157</span>
+    </a>
+  </div>
+
+  <!-- MODAL 5: KAKAO / PHOTO CONSULT GUIDE (UNTIL KAKAO CHANNEL URL IS LINKED) -->
+  <div id="kakaoConsultModal" class="modal-backdrop" onclick="if(event.target===this) closeModalById('kakaoConsultModal')">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-hdr" style="background:#FEE500;color:#191919;">
+        <span class="title" style="color:#191919;font-size:16px;font-weight:900;">💬 카카오톡 · 현장 사진 1:1 상담 안내</span>
+        <button type="button" class="modal-close" style="background:#191919;color:#fff;border-color:#191919;" onclick="closeModalById('kakaoConsultModal')">닫기</button>
+      </div>
+      <div class="modal-body" style="padding:22px;">
+        <p style="font-size:15px;color:var(--ink-body);line-height:1.65;margin-bottom:16px;">
+          전용 카카오톡 1:1 상담 채널을 준비 중입니다. 현장 사진·장비 명판·견적 문의는 아래 대표번호 또는 이메일로 연락 주시면 담당자가 즉시 안내해 드립니다.
+        </p>
+        <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:16px;margin-bottom:16px;">
+          <div style="font-size:13px;font-weight:800;color:#92400E;margin-bottom:4px;">오라테크 대표 상담번호 (평일 08:30~18:00)</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span class="mono" style="font-size:26px;font-weight:900;color:var(--ink);">1600-5157</span>
+            <button type="button" class="hdr-pill-btn" style="height:36px;font-size:13px;border-color:var(--cobalt);color:var(--cobalt);" onclick="copyTextWithToast('1600-5157','대표번호 1600-5157이 복사되었습니다.')">번호 복사</button>
+          </div>
+          <div style="font-size:13px;color:var(--ink-muted);margin-top:8px;">매장 직통: <b>02-2266-0989</b> · 이메일 사진 접수: <b>orawinch@naver.com</b></div>
+        </div>
+        <div style="display:grid;gap:9px;">
+          <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)" class="btn-primary-corp" style="height:48px;justify-content:center;text-decoration:none;font-size:15.5px;">📞 대표 직통 전화상담 1600-5157</a>
+          <button type="button" class="hdr-pill-btn" style="height:44px;justify-content:center;font-size:14px;border-color:var(--obsidian);color:var(--obsidian);" onclick="closeModalById('kakaoConsultModal');scrollToSec('sec-hq')">📝 온라인 빠른 상담·견적 남기기</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2078,10 +2169,9 @@
     document.querySelectorAll('.suite-item[data-local]').forEach(a => {
       if (IS_APP_SERVER) a.href = a.getAttribute('data-local');
     });
-    if (IS_APP_SERVER || IS_FILE_LOCAL) {
+    if (!IS_APP_SERVER) {
       ['hdrLogoImg', 'hqLogoImg', 'ftrLogoImg'].forEach(id => { const el = document.getElementById(id); if (el) el.src = ASSET_BASE + 'ci_ora_logo.png'; });
       const sImg = document.getElementById('ceoSignImg'); if (sImg) sImg.src = ASSET_BASE + 'ceo_sign_oratech.gif';
-      ['resCertImg', 'certLightboxImg'].forEach(id => { const el = document.getElementById(id); if (el) el.src = ASSET_BASE + 'cert_dealer_oratech.jpg'; });
       const cMap = { caseImg1: 'site_single_timber_skid.jpg', caseImg2: 'site_single_telecom_cable.jpg', caseImg3: 'site_single_scaffold_pipe.jpg', caseImg4: 'site_single_mud_recovery.jpg' };
       Object.keys(cMap).forEach(id => { const el = document.getElementById(id); if (el) el.src = ASSET_BASE + cMap[id]; });
     }
@@ -2096,7 +2186,9 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        ['pdpModal', 'compareModal', 'officialQuotePrintModal', 'quoteCartModal', 'certModal'].forEach(closeModalById);
+        const zm = document.getElementById('oraImgZoomModal');
+        if (zm && zm.style.display === 'flex') { if (typeof closeOraImgZoom === 'function') closeOraImgZoom(); return; }
+        ['pdpModal', 'compareModal', 'quoteCartModal', 'kakaoConsultModal'].forEach(closeModalById);
       }
     });
 
@@ -2119,138 +2211,138 @@
     function closeModalById(id) { const el = document.getElementById(id); if (el) el.style.display = 'none'; }
     function safeHttpsImg(u) { return u || (ASSET_BASE + 'DU-250.jpg'); }
 
-    // ==================== MASTER 132-MODEL DATABASE (100% LOCAL/HOSTED ASSETS, ZERO wsrv.nl) ====================
+    // ==================== MASTER 132-MODEL DATABASE (orawinch.co.kr 정품 사진 1:1 재매칭 완료) ====================
     const SPLIT_SERIES_GROUPS = [
       {
         cat: '엔진윈치',
         series: '캐나다 포터블 캡스턴 엔진·배터리 윈치 (PORTABLE WINCH & DOCMA)',
-        liftSafe: false, // 수평·경사 견인 전용 기본값 (수직 인양은 아래 LIFT_SAFE_OVERRIDES의 PCH-1000, PCH-2000만 허용!)
-        img: ASSET_BASE + 'PCW5000-Collection.jpg',
+        liftSafe: false,
+        img: ASSET_BASE + 'official/eng_pcw5000.jpg',
         cadImg: ASSET_BASE + 'spec_dimensions_cad.jpg',
         models: [
-          ['PCW-5000', '직선 1,000kg (배력 5톤)', 'Ø12~13mm 더블브레이드 무제한', '혼다 GXH-50 4행정 엔진 / 속도 12~18m/min / 자중 16kg / 산림·한전 주력', 2600000, ASSET_BASE + 'PCW5000-Collection.jpg'],
-          ['PCW-5000HS', '직선 700kg (배력 3.5톤)', 'Ø12~13mm 더블브레이드 무제한', '혼다 GXH-50 고속형 / 속도 18~28m/min / 자중 16kg', 2650000, ASSET_BASE + 'single_angle_5000_side.jpg'],
-          ['PCW-4000', '직선 1,000kg (배력 4톤)', 'Ø10~12mm 더블브레이드 무제한', '혼다 GX-50 360도 경사엔진 / 원심클러치+자동 로프그립 브레이크 / 12kg', 2350000, ASSET_BASE + 'PCW4000-Collection.jpg'],
-          ['PCW-3000', '직선 700kg (배력 3.5톤)', 'Ø10~12mm 더블브레이드 무제한', '혼다 GX-35 초경량 4행정 / 속도 10m/min / 배낭형 자중 9.5kg', 1850000, ASSET_BASE + 'PCW3000-Collection.jpg'],
-          ['PCW-3000LI', '직선 700kg (배력 3.5톤)', 'Ø10~12mm 더블브레이드 무제한', '80/82V 브러시리스 리튬이온 배터리 / 매연 ZERO / 3단 속도 / 9.5kg', 2100000, ASSET_BASE + 'PCW3000Li-Collection.jpg'],
-          ['PCW-4500', '직선 1,200kg', 'Ø10~12mm 로프 무제한', '2행정 MARUYAMA CER500W 엔진 구동 / 산림 벌목 고하중 견인', 2450000, ASSET_BASE + 'PCW4500-Collection.jpg'],
+          ['PCW-5000', '직선 1,000kg (배력 5톤)', 'Ø12~13mm 더블브레이드 무제한', '혼다 GXH-50 4행정 엔진 / 속도 12~18m/min / 자중 16kg / 산림·한전 주력', 2600000, ASSET_BASE + 'official/eng_pcw5000.jpg'],
+          ['PCW-5000HS', '직선 700kg (배력 3.5톤)', 'Ø12~13mm 더블브레이드 무제한', '혼다 GXH-50 고속형 / 속도 18~28m/min / 자중 16kg', 2650000, ASSET_BASE + 'official/eng_pcw5000.jpg'],
+          ['PCW-4000', '직선 1,000kg (배력 4톤)', 'Ø10~12mm 더블브레이드 무제한', '혼다 GX-50 360도 경사엔진 / 원심클러치+자동 로프그립 브레이크 / 12kg', 2350000, ASSET_BASE + 'official/eng_pcw4000.jpg'],
+          ['PCW-3000', '직선 700kg (배력 3.5톤)', 'Ø10~12mm 더블브레이드 무제한', '혼다 GX-35 초경량 4행정 / 속도 10m/min / 배낭형 자중 9.5kg', 1850000, ASSET_BASE + 'official/eng_pcw3000.jpg'],
+          ['PCW-3000LI', '직선 700kg (배력 3.5톤)', 'Ø10~12mm 더블브레이드 무제한', '80/82V 브러시리스 리튬이온 배터리 / 매연 ZERO / 3단 속도 / 9.5kg', 2100000, ASSET_BASE + 'official/eng_pcw3000li.jpg'],
+          ['PCW-4500', '직선 1,200kg', 'Ø10~12mm 로프 무제한', '2행정 MARUYAMA CER500W 엔진 구동 / 산림 벌목 고하중 견인', 2450000, ASSET_BASE + 'official/eng_pcw4500.jpg'],
           ['PCH-1000', '인양 250kg / 견인 775kg', 'Ø12mm 로프 무제한', '혼다 GXH-50 / 수직 인양 공인 로프그립 브레이크 내장 / 19kg', 3100000, ASSET_BASE + 'PCW5000-Collection.jpg'],
-          ['PCH-2000', '인양 450kg / 견인 1,050kg', 'Ø12~13mm 로프 무제한', '혼다 GXH-50 / 송전탑·통신탑 수직 인양·견인 겸용 / 19.6kg', 3600000, ASSET_BASE + 'PCW5000-Collection.jpg'],
-          ['APW-6000', '최대 1,500kg (3,300LB)', '고강도 합성로프', '독일 STIHL AP 배터리 구동 산림·구조용 윈치', 2700000, ASSET_BASE + 'apw6000_main_prod.jpg'],
-          ['VF-150', '최대 1,420kg', '와이어/섬유로프', '이탈리아 DOCMA 2행정 54.2cc 산림용 드럼 엔진윈치 / 25kg', 3200000, ASSET_BASE + 'docma_vf150_main.jpg'],
-          ['VF-155', '최대 1,260kg', '자동권취 가이드로프', '이탈리아 DOCMA AUTO-4 혼다 GX-50 엔진윈치', 3300000, ASSET_BASE + 'docma_vf150_main.jpg'],
-          ['VF-80', '최대 815kg', '전용 섬유로프', '이탈리아 DOCMA VF-80 Bolt 무전원 전동드릴 구동식 초경량 윈치', 1450000, ASSET_BASE + 'docma_vf80_bolt.jpg']
+          ['PCH-2000', '인양 450kg / 견인 1,050kg', 'Ø12~13mm 로프 무제한', '혼다 GX-160 / 송전탑·통신탑 수직 인양·견인 겸용 / 34.5kg', 3600000, ASSET_BASE + 'PCW5000-Collection.jpg'],
+          ['APW-6000', '최대 1,500kg (3,300LB)', '고강도 합성로프', '독일 STIHL AP 배터리 구동 산림·구조용 윈치', 2700000, ASSET_BASE + 'official/eng_apw6000.jpg'],
+          ['VF-150', '최대 1,420kg', '와이어/섬유로프', '이탈리아 DOCMA 2행정 54.2cc 산림용 드럼 엔진윈치 / 25kg', 3200000, ASSET_BASE + 'official/eng_vf150.jpg'],
+          ['VF-155', '최대 1,260kg', '자동권취 가이드로프', '이탈리아 DOCMA AUTO-4 혼다 GX-50 엔진윈치', 3300000, ASSET_BASE + 'official/eng_vf155.jpg'],
+          ['VF-80', '최대 815kg', '전용 섬유로프', '이탈리아 DOCMA VF-80 Bolt 초경량 산림·범용 윈치 / 10.5kg', 1450000, ASSET_BASE + 'official/eng_vf80.jpg']
         ]
       },
       {
         cat: '전동윈치',
         series: '파워업(Power-UP) 표준형 PU 산업용 전동윈치 시리즈',
         liftSafe: true,
-        img: ASSET_BASE + 'legacy_pu200.jpg',
+        img: ASSET_BASE + 'official/elec_pu.jpg',
         cadImg: ASSET_BASE + 'CP_dim.jpg',
         models: [
-          ['PU-200B', '200Kg', 'Ø6mm × 30m', '속도 12~18m/min / 단상 220V / 모터 0.8HP×4P / 자중 28Kg / 치수 210×265×474', 480000],
-          ['PU-250B', '250Kg', 'Ø6mm × 30m', '속도 12~18m/min / 단상 220V / 모터 1.1HP×4P / 자중 32Kg / 치수 210×265×527', 530000],
-          ['PU-300B', '300Kg', 'Ø6mm × 30m', '속도 12~18m/min / 단상 220V / 모터 1.5HP×4P / 자중 33Kg / 치수 210×265×527', 620000],
-          ['PU-500B', '500Kg', 'Ø8mm × 30m', '속도 14~20m/min / 단상 220V / 모터 2.5HP×4P / 자중 47Kg / 치수 220×288×625', 950000],
-          ['PU-3003B', '300Kg', 'Ø6mm × 30m', '속도 12~18m/min / 삼상 220/380V / 모터 1.5HP×4P / 자중 33Kg', 650000],
-          ['PU-5003B', '500Kg', 'Ø8mm × 30m', '속도 14~20m/min / 삼상 220/380V / 모터 2.5HP×4P / 자중 47Kg', 980000]
+          ['PU-200B', '200Kg', 'Ø6mm × 30m', '속도 12~18m/min / 단상 220V / 모터 0.8HP×4P / 자중 28Kg / 치수 210×265×474', 480000, ASSET_BASE + 'official/elec_pu.jpg'],
+          ['PU-250B', '250Kg', 'Ø6mm × 30m', '속도 12~18m/min / 단상 220V / 모터 1.1HP×4P / 자중 32Kg / 치수 210×265×527', 530000, ASSET_BASE + 'official/elec_pu.jpg'],
+          ['PU-300B', '300Kg', 'Ø6mm × 30m', '속도 12~18m/min / 단상 220V / 모터 1.5HP×4P / 자중 33Kg / 치수 210×265×527', 620000, ASSET_BASE + 'official/elec_pu.jpg'],
+          ['PU-500B', '500Kg', 'Ø8mm × 30m', '속도 14~20m/min / 단상 220V / 모터 2.5HP×4P / 자중 47Kg / 치수 220×288×625', 950000, ASSET_BASE + 'official/elec_pu.jpg'],
+          ['PU-3003B', '300Kg', 'Ø6mm × 30m', '속도 12~18m/min / 삼상 220/380V / 모터 1.5HP×4P / 자중 33Kg', 650000, ASSET_BASE + 'official/elec_pu.jpg'],
+          ['PU-5003B', '500Kg', 'Ø8mm × 30m', '속도 14~20m/min / 삼상 220/380V / 모터 2.5HP×4P / 자중 47Kg', 980000, ASSET_BASE + 'official/elec_pu.jpg']
         ]
       },
       {
         cat: '전동윈치',
         series: '파워업(Power-UP) 중대형 FU 고하중 산업·플랜트 윈치 (300kg~10Ton)',
         liftSafe: true,
-        img: ASSET_BASE + 'legacy_fu_3p.jpg',
+        img: ASSET_BASE + 'official/elec_fu_3p.jpg',
         cadImg: ASSET_BASE + 'duke_cwg_dim.jpg',
         models: [
-          ['FU-300B', '300Kg', 'Ø7mm × 40m', '속도 14~20m/min / 단상220V·삼상겸용 / 모터 2.0HP×4P / 자중 40Kg', 780000],
-          ['FU-500B', '500Kg', 'Ø8mm × 50m', '속도 18~24m/min / 단상220V·삼상겸용 / 모터 2.5HP×4P / 자중 57Kg', 1150000],
-          ['FU-1060', '1,000Kg (1톤)', 'Ø10mm × 60m', '속도 18~24m/min / 삼상 220/380V / 모터 5.0HP×6P / 자중 220Kg', 2600000],
-          ['FU-1100', '1,100Kg', 'Ø12mm × 100m', '속도 13~20m/min / 삼상 220/380V / 모터 7.5HP×4P / 자중 290Kg', 3100000],
-          ['FU-2000', '2,000Kg (2톤)', 'Ø16mm × 100m', '속도 11~18m/min / 삼상 220/380V / 모터 7.5HP×4P / 자중 450Kg', 4800000],
-          ['FU-3000', '3,000Kg (3톤)', 'Ø18mm × 150m', '속도 11~18m/min / 삼상 220/380V / 모터 15.0HP×4P / 자중 850Kg', 7200000],
-          ['FU-5000', '5,000Kg (5톤)', 'Ø22mm × 200m', '속도 11~18m/min / 삼상 220/380V / 모터 20.0HP×4P / 자중 1,500Kg', 11500000],
-          ['FU-10000', '10,000Kg (10톤)', 'Ø32mm × 200m', '속도 9~13m/min / 삼상 220/380V / 모터 30.0HP×6P / 자중 2,800Kg', 21000000]
+          ['FU-300B', '300Kg', 'Ø7mm × 40m', '속도 14~20m/min / 단상220V·삼상겸용 / 모터 2.0HP×4P / 자중 40Kg', 780000, ASSET_BASE + 'official/elec_fu_1p.jpg'],
+          ['FU-500B', '500Kg', 'Ø8mm × 50m', '속도 18~24m/min / 단상220V·삼상겸용 / 모터 2.5HP×4P / 자중 57Kg', 1150000, ASSET_BASE + 'official/elec_fu_1p.jpg'],
+          ['FU-1060', '1,000Kg (1톤)', 'Ø10mm × 60m', '속도 18~24m/min / 삼상 220/380V / 모터 5.0HP×6P / 자중 220Kg', 2600000, ASSET_BASE + 'official/elec_fu_3p.jpg'],
+          ['FU-1100', '1,100Kg', 'Ø12mm × 100m', '속도 13~20m/min / 삼상 220/380V / 모터 7.5HP×4P / 자중 290Kg', 3100000, ASSET_BASE + 'official/elec_fu_3p.jpg'],
+          ['FU-2000', '2,000Kg (2톤)', 'Ø16mm × 100m', '속도 11~18m/min / 삼상 220/380V / 모터 7.5HP×4P / 자중 450Kg', 4800000, ASSET_BASE + 'official/elec_fu_3p.jpg'],
+          ['FU-3000', '3,000Kg (3톤)', 'Ø18mm × 150m', '속도 11~18m/min / 삼상 220/380V / 모터 15.0HP×4P / 자중 850Kg', 7200000, ASSET_BASE + 'official/elec_fu_3p.jpg'],
+          ['FU-5000', '5,000Kg (5톤)', 'Ø22mm × 200m', '속도 11~18m/min / 삼상 220/380V / 모터 20.0HP×4P / 자중 1,500Kg', 11500000, ASSET_BASE + 'official/elec_fu_3p.jpg'],
+          ['FU-10000', '10,000Kg (10톤)', 'Ø32mm × 200m', '속도 9~13m/min / 삼상 220/380V / 모터 30.0HP×6P / 자중 2,800Kg', 21000000, ASSET_BASE + 'official/elec_fu_3p.jpg']
         ]
       },
       {
         cat: '전동윈치',
         series: '대만 컴업(COMEUP) GX / GXR 마그네틱 브레이크 고속 윈치',
         liftSafe: true,
-        img: ASSET_BASE + 'legacy_gxr_01.png',
+        img: ASSET_BASE + 'official/elec_gx.jpg',
         cadImg: ASSET_BASE + 'CP_dim.jpg',
         models: [
-          ['GX-100', '100Kg', 'Ø4mm × 24m', '속도 25m/min / 모터 300W / 단상 220V / 초소형 10Kg', 420000],
-          ['GX-200', '200Kg', 'Ø5mm × 45m', '속도 16m/min / 모터 1,200W / 단상 220V / 자중 16Kg', 520000],
-          ['GX-201', '200Kg', 'Ø5mm × 70m', '속도 16m/min / 모터 1,200W / 단상 220V / 롱드럼 19Kg', 560000],
-          ['GX-202', '200Kg', 'Ø5mm × 75m', '속도 37m/min (초고속) / 모터 2,300W / 단상 220V / 21Kg', 640000],
-          ['GX-252', '250Kg', 'Ø5mm × 75m', '속도 30m/min (고속) / 모터 2,300W / 단상 220V / 21Kg', 670000],
-          ['GX-300', '300Kg', 'Ø6mm × 30m', '속도 25m/min / 모터 2,300W / 단상 220V / 18Kg', 690000],
-          ['GX-301', '300Kg', 'Ø7mm × 40m', '속도 25m/min / 모터 2,300W / 단상 220V / 22Kg', 730000],
-          ['GXR-200', '200Kg', 'Ø5mm × 45m', '마그네트 브레이크형 / 속도 16m/min / 단상 220V / 16Kg', 580000],
-          ['GXR-202', '200Kg', 'Ø5mm × 75m', '마그네트 브레이크형 / 속도 37m/min / 단상 220V / 21Kg', 680000],
-          ['GXR-252', '250Kg', 'Ø5mm × 75m', '마그네트 브레이크형 / 속도 30m/min / 단상 220V / 21Kg', 710000],
-          ['GXR-300', '300Kg', 'Ø6mm × 30m', '마그네트 브레이크형 / 속도 25m/min / 단상 220V / 18Kg', 740000],
-          ['GXR-301', '300Kg', 'Ø7mm × 40m', '마그네트 브레이크형 / 속도 25m/min / 단상 220V / 22Kg', 780000]
+          ['GX-100', '100Kg', 'Ø4mm × 24m', '속도 25m/min / 모터 300W / 단상 220V / 초소형 10Kg', 420000, ASSET_BASE + 'official/elec_gx.jpg'],
+          ['GX-200', '200Kg', 'Ø5mm × 45m', '속도 16m/min / 모터 1,200W / 단상 220V / 자중 16Kg', 520000, ASSET_BASE + 'official/elec_gx.jpg'],
+          ['GX-201', '200Kg', 'Ø5mm × 70m', '속도 16m/min / 모터 1,200W / 단상 220V / 롱드럼 19Kg', 560000, ASSET_BASE + 'official/elec_gx.jpg'],
+          ['GX-202', '200Kg', 'Ø5mm × 75m', '속도 37m/min (초고속) / 모터 2,300W / 단상 220V / 21Kg', 640000, ASSET_BASE + 'official/elec_gx.jpg'],
+          ['GX-252', '250Kg', 'Ø5mm × 75m', '속도 30m/min (고속) / 모터 2,300W / 단상 220V / 21Kg', 670000, ASSET_BASE + 'official/elec_gx.jpg'],
+          ['GX-300', '300Kg', 'Ø6mm × 30m', '속도 25m/min / 모터 2,300W / 단상 220V / 18Kg', 690000, ASSET_BASE + 'official/elec_gx.jpg'],
+          ['GX-301', '300Kg', 'Ø7mm × 40m', '속도 25m/min / 모터 2,300W / 단상 220V / 22Kg', 730000, ASSET_BASE + 'official/elec_gx.jpg'],
+          ['GXR-200', '200Kg', 'Ø5mm × 45m', '마그네트 브레이크형 / 속도 16m/min / 단상 220V / 16Kg', 580000, ASSET_BASE + 'official/elec_gxr.jpg'],
+          ['GXR-202', '200Kg', 'Ø5mm × 75m', '마그네트 브레이크형 / 속도 37m/min / 단상 220V / 21Kg', 680000, ASSET_BASE + 'official/elec_gxr.jpg'],
+          ['GXR-252', '250Kg', 'Ø5mm × 75m', '마그네트 브레이크형 / 속도 30m/min / 단상 220V / 21Kg', 710000, ASSET_BASE + 'official/elec_gxr.jpg'],
+          ['GXR-300', '300Kg', 'Ø6mm × 30m', '마그네트 브레이크형 / 속도 25m/min / 단상 220V / 18Kg', 740000, ASSET_BASE + 'official/elec_gxr.jpg'],
+          ['GXR-301', '300Kg', 'Ø7mm × 40m', '마그네트 브레이크형 / 속도 25m/min / 단상 220V / 22Kg', 780000, ASSET_BASE + 'official/elec_gxr.jpg']
         ]
       },
       {
         cat: '전동윈치',
         series: '대만 컴업(COMEUP) CP / CWG 산업용 정격 윈치 시리즈',
         liftSafe: true,
-        img: ASSET_BASE + 'CP-200.jpg',
+        img: ASSET_BASE + 'official/elec_cp_e.jpg',
         cadImg: ASSET_BASE + 'CP_dim.jpg',
         models: [
-          ['CP-200', '200Kg', 'Ø6mm × 30m', '컴업 정품 테이블 윈치 / 단상 220V / 전자식 브레이크', 620000, ASSET_BASE + 'CP-200.jpg'],
-          ['CP-250', '250Kg', 'Ø6mm × 30m', '컴업 정품 테이블 윈치 / 단상 220V / 전자식 브레이크', 680000, ASSET_BASE + 'CP-200.jpg'],
-          ['CP-300', '300Kg', 'Ø6mm × 30m', '컴업 정품 테이블 윈치 / 단상 220V / 전자식 브레이크', 750000, ASSET_BASE + 'CP-200.jpg'],
-          ['CP-500', '500Kg', 'Ø7mm × 60m', '속도 14~18m/min / 모터 1.8kW×4P / 단상 220V / 55Kg', 1250000, ASSET_BASE + 'CP-200.jpg'],
-          ['CP-500T', '500Kg', 'Ø7mm × 60m', '속도 14~18m/min / 모터 1.8kW×4P / 삼상 220/380V / 54Kg', 1280000, ASSET_BASE + 'CP-200.jpg'],
-          ['CP-900T', '900Kg', 'Ø10mm × 30m', '속도 12~16m/min / 모터 3.0kW×4P / 삼상 220/380V / 100Kg', 2150000, ASSET_BASE + 'CP-200.jpg'],
-          ['CWG-300', '300Kg', 'Ø6mm × 30m', '컴업 중하중 윈치 / 단상·삼상 선택', 950000, ASSET_BASE + 'duke_cwg_main.jpg'],
-          ['CWG-500', '500Kg', 'Ø7mm × 50m', '컴업 중하중 윈치 / 단상·삼상 선택', 1350000, ASSET_BASE + 'duke_cwg_main.jpg'],
-          ['CWG-1000', '1,000Kg (1톤)', 'Ø10mm × 60m', '컴업 산업용 중량 윈치 / 삼상 220/380V', 2800000, ASSET_BASE + 'duke_cwg_main.jpg'],
-          ['CWG-2000', '2,000Kg (2톤)', 'Ø14mm × 100m', '컴업 산업용 중량 윈치 / 삼상 220/380V', 5200000, ASSET_BASE + 'duke_cwg_main.jpg'],
-          ['CWG-3000', '3,000Kg (3톤)', 'Ø16mm × 100m', '컴업 산업용 중량 윈치 / 삼상 220/380V', 7600000, ASSET_BASE + 'duke_cwg_main.jpg']
+          ['CP-200', '200Kg', 'Ø6mm × 30m', '컴업 정품 테이블 윈치 / 단상 220V / 전자식 브레이크 / 0.6kW', 620000, ASSET_BASE + 'official/elec_cp_e.jpg'],
+          ['CP-250', '250Kg', 'Ø6mm × 30m', '컴업 정품 테이블 윈치 / 단상 220V / 전자식 브레이크', 680000, ASSET_BASE + 'official/elec_cp_e.jpg'],
+          ['CP-300', '300Kg', 'Ø6mm × 30m', '컴업 정품 테이블 윈치 / 단상 220V / 전자식 브레이크', 750000, ASSET_BASE + 'official/elec_cp_e.jpg'],
+          ['CP-500', '500Kg', 'Ø7mm × 60m', '속도 10~15m/min / 모터 1.8kW×4P / 단상 220V / 55Kg', 1250000, ASSET_BASE + 'official/elec_cp_h.jpg'],
+          ['CP-500T', '500Kg', 'Ø7mm × 60m', '속도 10~15m/min / 모터 1.8kW×4P / 삼상 220/380V / 54Kg', 1280000, ASSET_BASE + 'official/elec_cp_h.jpg'],
+          ['CP-900T', '900Kg', 'Ø10mm × 30m', '속도 12~16m/min / 모터 3.0kW×4P / 삼상 220/380V / 100Kg', 2150000, ASSET_BASE + 'official/elec_cp_h.jpg'],
+          ['CWG-300', '300Kg', 'Ø6mm × 30m', '컴업 중하중 윈치 / 단상·삼상 선택 / 1.5kW', 950000, ASSET_BASE + 'official/elec_cwg1.jpg'],
+          ['CWG-500', '500Kg', 'Ø7mm × 50m', '컴업 중하중 윈치 / 단상·삼상 선택', 1350000, ASSET_BASE + 'official/elec_cwg1.jpg'],
+          ['CWG-1000', '1,000Kg (1톤)', 'Ø10mm × 60m', '컴업 산업용 중량 윈치 / 삼상 220/380V', 2800000, ASSET_BASE + 'official/elec_cwg2.jpg'],
+          ['CWG-2000', '2,000Kg (2톤)', 'Ø14mm × 100m', '컴업 산업용 중량 윈치 / 삼상 220/380V', 5200000, ASSET_BASE + 'official/elec_cwg2.jpg'],
+          ['CWG-3000', '3,000Kg (3톤)', 'Ø16mm × 100m', '컴업 산업용 중량 윈치 / 삼상 220/380V', 7600000, ASSET_BASE + 'official/elec_cwg2.jpg']
         ]
       },
       {
         cat: '전동윈치',
         series: 'KT 플러그타입 & 마그네트 고용량 전동윈치 시리즈',
         liftSafe: true,
-        img: ASSET_BASE + 'kt_plug.jpg',
+        img: ASSET_BASE + 'official/elec_kt_plug.jpg',
         cadImg: ASSET_BASE + 'DU_dim.jpg',
         models: [
-          ['KT-200', '200Kg', 'Ø6mm × 30m', '플러그 타입 기본형 / 단상 220V', 420000],
-          ['KT-300', '300Kg', 'Ø6mm × 30m', '플러그 타입 기본형 / 단상 220V', 460000],
-          ['KT-450M', '450Kg', 'Ø7mm × 30m', '고용량 마그네트 브레이크형 / 단상 220V', 680000],
-          ['KT-500', '500Kg', 'Ø8mm × 30m', '고용량 표준형 / 단상 220V', 750000],
-          ['KT-500T', '500Kg', 'Ø8mm × 30m', '고용량 삼상형 / 삼상 220/380V', 780000],
-          ['KT-500M', '500Kg', 'Ø8mm × 30m', '고용량 마그네트 브레이크형 / 단상 220V', 820000],
-          ['KT-1000', '1,000Kg (1톤)', 'Ø10mm × 50m', '대용량 단상 윈치 / 단상 220V', 1650000],
-          ['KT-1000T', '1,000Kg (1톤)', 'Ø10mm × 50m', '대용량 삼상 윈치 / 삼상 220/380V', 1680000]
+          ['KT-200', '200Kg', 'Ø6mm × 30m', '플러그 타입 기본형 / 단상 220V', 420000, ASSET_BASE + 'official/elec_kt_plug.jpg'],
+          ['KT-300', '300Kg', 'Ø6mm × 30m', '플러그 타입 기본형 / 단상 220V', 460000, ASSET_BASE + 'official/elec_kt_plug.jpg'],
+          ['KT-450M', '450Kg', 'Ø7mm × 30m', '고용량 마그네트 브레이크형 / 단상 220V', 680000, ASSET_BASE + 'official/elec_kt_hc.jpg'],
+          ['KT-500', '500Kg', 'Ø8mm × 30m', '고용량 표준형 / 단상 220V', 750000, ASSET_BASE + 'official/elec_kt_hc.jpg'],
+          ['KT-500T', '500Kg', 'Ø8mm × 30m', '고용량 삼상형 / 삼상 220/380V', 780000, ASSET_BASE + 'official/elec_kt_hc.jpg'],
+          ['KT-500M', '500Kg', 'Ø8mm × 30m', '고용량 마그네트 브레이크형 / 단상 220V', 820000, ASSET_BASE + 'official/elec_kt_hc.jpg'],
+          ['KT-1000', '1,000Kg (1톤)', 'Ø10mm × 50m', '대용량 단상 윈치 / 단상 220V', 1650000, ASSET_BASE + 'official/elec_kt_hc.jpg'],
+          ['KT-1000T', '1,000Kg (1톤)', 'Ø10mm × 50m', '대용량 삼상 윈치 / 삼상 220/380V', 1680000, ASSET_BASE + 'official/elec_kt_hc.jpg']
         ]
       },
       {
         cat: '미니/특수윈치',
         series: '야마가타(YAMAGATA) YT / 후지야마 FY / 쿠마모토 KW / 아키타 AT 미니윈치',
         liftSafe: true,
-        img: ASSET_BASE + 'legacy_yamagata_01.jpg',
+        img: ASSET_BASE + 'official/mini_yamagata.jpg',
         cadImg: ASSET_BASE + 'DU_dim.jpg',
         models: [
-          ['YT-180', '180Kg', 'Ø5mm × 30m', '속도 23m/min / 모터 1.2kW / 단상 220V / 자중 16Kg', 310000],
-          ['YT-250', '250Kg', 'Ø5mm × 30m', '속도 23m/min / 모터 1.3kW / 단상 220V / 자중 17Kg', 340000],
-          ['YT-300', '300Kg', 'Ø5mm × 30m', '속도 16m/min / 모터 1.3kW / 단상 220V / 자중 21Kg', 390000],
-          ['YT-360', '360Kg', 'Ø6mm × 30m', '속도 15m/min / 모터 1.3kW / 단상 220V / 자중 27Kg', 450000],
-          ['YT-500', '500Kg', 'Ø7mm × 30m', '속도 12m/min / 모터 1.3kW / 단상 220V / 자중 28Kg', 520000],
-          ['FY-230', '230Kg', 'Ø5mm × 30m', '후지야마 / 속도 18m/min / 모터 1,200W / 단상 220V / 16Kg', 310000],
-          ['FY-250', '250Kg', 'Ø5mm × 30m', '후지야마 / 속도 18m/min / 모터 1,300W / 단상 220V / 17Kg', 330000],
-          ['KW-250', '250Kg', 'Ø5mm × 30m', '쿠마모토 / 속도 16m/min / 모터 1,300W / 단상 220V / 16Kg', 330000],
-          ['KW-250-2', '250Kg', 'Ø5mm × 30m', '쿠마모토 2홀 분리형 / 속도 16m/min / 단상 220V', 350000],
-          ['AT-80', '80Kg', 'Ø4mm × 25m', '아키타 초경량 미니윈치 / 단상 220V / 자중 10Kg', 260000],
-          ['AT-200', '200Kg', 'Ø5mm × 30m', '아키타 / 속도 18m/min / 단상 220V / 자중 15Kg', 320000],
-          ['AT-280', '280Kg', 'Ø5mm × 30m', '아키타 / 속도 15m/min / 단상 220V / 자중 17Kg', 360000]
+          ['YT-180', '180Kg', 'Ø5mm × 30m', '속도 23m/min / 모터 1.2kW / 단상 220V / 자중 16Kg', 310000, ASSET_BASE + 'official/mini_yamagata.jpg'],
+          ['YT-250', '250Kg', 'Ø5mm × 30m', '속도 23m/min / 모터 1.3kW / 단상 220V / 자중 17Kg', 340000, ASSET_BASE + 'official/mini_yamagata.jpg'],
+          ['YT-300', '300Kg', 'Ø5mm × 30m', '속도 16m/min / 모터 1.3kW / 단상 220V / 자중 21Kg', 390000, ASSET_BASE + 'official/mini_yamagata.jpg'],
+          ['YT-360', '360Kg', 'Ø6mm × 30m', '속도 15m/min / 모터 1.3kW / 단상 220V / 자중 27Kg', 450000, ASSET_BASE + 'official/mini_yamagata.jpg'],
+          ['YT-500', '500Kg', 'Ø7mm × 30m', '속도 12m/min / 모터 1.3kW / 단상 220V / 자중 28Kg', 520000, ASSET_BASE + 'official/mini_yamagata.jpg'],
+          ['FY-230', '230Kg', 'Ø5mm × 30m', '후지야마 / 속도 18m/min / 모터 1,200W / 단상 220V / 16Kg', 310000, ASSET_BASE + 'official/mini_fujiyama.jpg'],
+          ['FY-250', '250Kg', 'Ø5mm × 30m', '후지야마 / 속도 18m/min / 모터 1,300W / 단상 220V / 17Kg', 330000, ASSET_BASE + 'official/mini_fujiyama.jpg'],
+          ['KW-250', '250Kg', 'Ø5mm × 30m', '쿠마모토 / 속도 16m/min / 모터 1,300W / 단상 220V / 16Kg', 330000, ASSET_BASE + 'official/mini_kumamoto.jpg'],
+          ['KW-250-2', '250Kg', 'Ø5mm × 30m', '쿠마모토 2홀 분리형 / 속도 16m/min / 단상 220V', 350000, ASSET_BASE + 'official/mini_kumamoto.jpg'],
+          ['AT-80', '80Kg', 'Ø4mm × 25m', '아키타 초경량 미니윈치 / 단상 220V / 자중 10Kg', 260000, ASSET_BASE + 'official/mini_akita.jpg'],
+          ['AT-200', '200Kg', 'Ø5mm × 30m', '아키타 / 속도 18m/min / 단상 220V / 자중 15Kg', 320000, ASSET_BASE + 'official/mini_akita.jpg'],
+          ['AT-280', '280Kg', 'Ø5mm × 30m', '아키타 / 속도 15m/min / 단상 220V / 자중 17Kg', 360000, ASSET_BASE + 'official/mini_akita.jpg']
         ]
       },
       {
@@ -2264,109 +2356,109 @@
           ['DU-200', '200Kg', 'Ø5mm × 30m', 'DUKE 정품 전동 미니윈치 / 단상 220V / 자중 16Kg', 450000, ASSET_BASE + 'DU-200.jpg'],
           ['DU-250', '250Kg', 'Ø5mm × 30m', 'DUKE 정품 전동 미니윈치 / 단상 220V / 자중 17.5Kg', 520000, ASSET_BASE + 'DU-250.jpg'],
           ['DU-300', '300Kg', 'Ø6mm × 30m', 'DUKE 정품 전동 미니윈치 / 단상 220V / 자중 22Kg', 680000, ASSET_BASE + 'DU-250.jpg'],
-          ['DU-300A', '300Kg', 'Ø5mm × 60m', 'DUKE 고층 60m 장거리 윈치 / 단상 220V', 740000, ASSET_BASE + 'DU-300A.jpg'],
+          ['DU-300A', '300Kg', 'Ø5mm × 60m', 'DUKE 고층 60m 장거리 윈치 / 단상 220V / 1.3kW', 740000, ASSET_BASE + 'official/mini_duke_du300a.jpg'],
           ['DU-500', '500Kg', 'Ø7mm × 30m', 'DUKE 중량형 윈치 / 단상 220V / 자중 38Kg', 1150000, ASSET_BASE + 'DU-250.jpg'],
-          ['KIO-80', '80Kg', 'Ø4mm × 30m', '대만 KIO 정품 고속 미니윈치 / 단상 220V', 480000],
-          ['KIO-160', '160Kg', 'Ø4.8mm × 30m', '대만 KIO 정품 미니윈치 / 단상 220V', 550000],
-          ['KIO-200', '200Kg', 'Ø5mm × 30m', '대만 KIO 정품 미니윈치 / 단상 220V', 620000],
-          ['KIO-230', '230Kg', 'Ø5mm × 30m', '대만 KIO 정품 미니윈치 / 단상 220V', 660000],
-          ['KIO-300', '300Kg', 'Ø6mm × 30m', '대만 KIO 정품 미니윈치 / 단상 220V', 750000],
-          ['KIO-500', '500Kg', 'Ø7mm × 30m', '대만 KIO 중량형 윈치 / 단상 220V', 950000],
-          ['NS-250M', '250Kg', 'Ø5mm × 30m', '나가사키 마그네틱 브레이크형 / 유무선 겸용 / 단상 220V', 440000],
-          ['NS-300M', '300Kg', 'Ø5mm × 30m', '나가사키 마그네틱 브레이크형 / 유무선 겸용 / 단상 220V', 480000]
+          ['KIO-80', '80Kg', 'Ø4mm × 30m', '대만 KIO 정품 고속 미니윈치 / 단상 220V', 480000, ASSET_BASE + 'official/mini_kio.jpg'],
+          ['KIO-160', '160Kg', 'Ø4.8mm × 30m', '대만 KIO 정품 미니윈치 / 단상 220V', 550000, ASSET_BASE + 'official/mini_kio.jpg'],
+          ['KIO-200', '200Kg', 'Ø5mm × 30m', '대만 KIO 정품 미니윈치 / 단상 220V', 620000, ASSET_BASE + 'official/mini_kio.jpg'],
+          ['KIO-230', '230Kg', 'Ø5mm × 30m', '대만 KIO 정품 미니윈치 / 단상 220V', 660000, ASSET_BASE + 'official/mini_kio.jpg'],
+          ['KIO-300', '300Kg', 'Ø6mm × 30m', '대만 KIO 정품 미니윈치 / 단상 220V', 750000, ASSET_BASE + 'official/mini_kio.jpg'],
+          ['KIO-500', '500Kg', 'Ø7mm × 30m', '대만 KIO 중량형 윈치 / 단상 220V', 950000, ASSET_BASE + 'official/mini_kio.jpg'],
+          ['NS-250M', '250Kg', 'Ø5mm × 30m', '나가사키 마그네틱 브레이크형 / 유무선 겸용 / 단상 220V', 440000, ASSET_BASE + 'official/mini_nagasaki_m.jpg'],
+          ['NS-300M', '300Kg', 'Ø5mm × 30m', '나가사키 마그네틱 브레이크형 / 유무선 겸용 / 단상 220V', 480000, ASSET_BASE + 'official/mini_nagasaki_m.jpg']
         ]
       },
       {
         cat: '호이스트',
         series: '단상/삼상 전동 체인호이스트 (LK / 극동 / DUKE)',
         liftSafe: true,
-        img: ASSET_BASE + 'hoist_kd_main.jpg',
+        img: ASSET_BASE + 'official/hoist_lk_da.jpg',
         cadImg: ASSET_BASE + 'duke_cwg_dim.jpg',
         models: [
-          ['DU-500K', '500Kg (0.5톤)', 'G80 로드체인 Ø6.3mm', '단상 220V 전동 체인호이스트 / 전자식 브레이크', 780000, ASSET_BASE + 'hoist_kd_main.jpg'],
-          ['DU-1000K', '1,000Kg (1톤)', 'G80 로드체인 Ø7.1mm', '단상 220V 전동 체인호이스트 / 전자식 브레이크', 950000, ASSET_BASE + 'hoist_kd_main.jpg'],
-          ['LK-DA005', '0.5톤 (500Kg)', 'G80 로드체인 Ø6.3mm', 'LK 삼상 220/380V 체인호이스트 (정치식/전동트로리형 선택)', 1150000, ASSET_BASE + 'hoist_kd2_main.jpg'],
-          ['LK-DA010', '1톤 (1,000Kg)', 'G80 로드체인 Ø7.1mm', 'LK 삼상 220/380V 체인호이스트 (정치식/전동트로리형 선택)', 1350000, ASSET_BASE + 'hoist_kd2_main.jpg'],
-          ['LK-DA020', '2톤 (2,000Kg)', 'G80 로드체인 Ø7.1mm×2줄', 'LK 삼상 220/380V 체인호이스트', 1750000, ASSET_BASE + 'hoist_kd2_main.jpg'],
-          ['LK-DA030', '3톤 (3,000Kg)', 'G80 로드체인 Ø10mm', 'LK 삼상 220/380V 체인호이스트', 2350000, ASSET_BASE + 'hoist_kd2_main.jpg'],
-          ['LK-DA050', '5톤 (5,000Kg)', 'G80 로드체인 Ø11.2mm×2줄', 'LK 삼상 220/380V 중하중 체인호이스트', 3400000, ASSET_BASE + 'hoist_kd2_main.jpg'],
-          ['SHOCK-STAR', '전용량 호환', 'R·S·T 3상 결선형', '호이스트·크레인 출발 충격 및 화물 흔들림 방지 소프트스타트(쇼크레스타)', 180000, ASSET_BASE + 'duke_switch.jpg']
+          ['DU-500K', '500Kg (0.5톤)', 'G80 로드체인 Ø6.3mm', '단상 220V 전동 체인호이스트 / 전자식 브레이크', 780000, ASSET_BASE + 'official/hoist_du_ks.jpg'],
+          ['DU-1000K', '1,000Kg (1톤)', 'G80 로드체인 Ø7.1mm', '단상 220V 전동 체인호이스트 / 전자식 브레이크', 950000, ASSET_BASE + 'official/hoist_du_1000k.jpg'],
+          ['LK-DA005', '0.5톤 (500Kg)', 'G80 로드체인 Ø6.3mm', 'LK 삼상 220/380V 체인호이스트 (정치식/전동트로리형 선택)', 1150000, ASSET_BASE + 'official/hoist_lk_da.jpg'],
+          ['LK-DA010', '1톤 (1,000Kg)', 'G80 로드체인 Ø7.1mm', 'LK 삼상 220/380V 체인호이스트 (정치식/전동트로리형 선택)', 1350000, ASSET_BASE + 'official/hoist_lk_da.jpg'],
+          ['LK-DA020', '2톤 (2,000Kg)', 'G80 로드체인 Ø7.1mm×2줄', 'LK 삼상 220/380V 체인호이스트', 1750000, ASSET_BASE + 'official/hoist_lk_da.jpg'],
+          ['LK-DA030', '3톤 (3,000Kg)', 'G80 로드체인 Ø10mm', 'LK 삼상 220/380V 체인호이스트', 2350000, ASSET_BASE + 'official/hoist_lk_da.jpg'],
+          ['LK-DA050', '5톤 (5,000Kg)', 'G80 로드체인 Ø11.2mm×2줄', 'LK 삼상 220/380V 중하중 체인호이스트', 3400000, ASSET_BASE + 'official/hoist_lk_da.jpg'],
+          ['SHOCK-STAR', '전용량 호환', 'R·S·T 3상 결선형', '호이스트·크레인 출발 충격 및 화물 흔들림 방지 소프트스타트(쇼크레스타)', 180000, ASSET_BASE + 'official/hoist_shockstar.jpg']
         ]
       },
       {
         cat: '수동하역제품',
         series: 'V-TAL 체인블럭 / MAX 레바블럭 / SUPER TIL / PML 영구자석 리프터',
         liftSafe: true,
-        img: ASSET_BASE + 'legacy_vtal_01.jpg',
+        img: ASSET_BASE + 'official/chain_vtal.jpg',
         cadImg: ASSET_BASE + 'pulley_hc_dim.jpg',
         models: [
-          ['VC-005', '0.5톤 (500Kg)', '로드체인 5×15mm', 'V-TAL 수동 체인블럭 / 표준양정 2.5m / 자중 9.5Kg', 85000],
-          ['VC-010', '1톤 (1,000Kg)', '로드체인 6×18mm', 'V-TAL 수동 체인블럭 / 표준양정 2.5m / 자중 11.5Kg', 105000],
-          ['VC-020', '2톤 (2,000Kg)', '로드체인 6×18mm (2줄)', 'V-TAL 수동 체인블럭 / 표준양정 3m / 자중 18.5Kg', 155000],
-          ['VC-030', '3톤 (3,000Kg)', '로드체인 8×24mm (2줄)', 'V-TAL 수동 체인블럭 / 표준양정 3m / 자중 29Kg', 210000],
-          ['VC-050', '5톤 (5,000Kg)', '로드체인 9×27mm (2줄)', 'V-TAL 수동 체인블럭 / 표준양정 3m / 자중 41Kg', 320000],
-          ['LX-075', '0.75톤 (750Kg)', '로드체인 6×18mm (1.5m)', '쌍용 MAX 레바블럭 / 테스트하중 1.12톤', 98000],
-          ['LX-150', '1.5톤 (1,500Kg)', '로드체인 7×21mm (1.5m)', '쌍용 MAX 레바블럭 / 테스트하중 2.25톤', 135000],
-          ['LX-300', '3.0톤 (3,000Kg)', '로드체인 10×30mm (1.5m)', '쌍용 MAX 레바블럭 / 테스트하중 4.5톤', 210000],
-          ['TIL-S15', '1,500Kg (1.5톤)', '전용 와이어 Ø11mm', 'SUPER TIL 와이어로프 루퍼(수동 만능윈치) / 무제한 양정', 280000],
-          ['TIL-S30', '3,000Kg (3.0톤)', '전용 와이어 Ø16mm', 'SUPER TIL 와이어로프 루퍼 / 중량물 견인·인양', 420000],
-          ['PML-300', '300Kg', '네오디뮴 영구자석', '무전원 마그네틱 리프터 (철판·환봉 인양 / 안전율 3.5배)', 210000],
-          ['PML-600', '600Kg', '네오디뮴 영구자석', '무전원 마그네틱 리프터 (철판·환봉 인양 / 안전율 3.5배)', 290000],
-          ['PML-1000', '1,000Kg (1톤)', '네오디뮴 영구자석', '무전원 마그네틱 리프터 (철판·환봉 인양 / 안전율 3.5배)', 450000],
-          ['PML-2000', '2,000Kg (2톤)', '네오디뮴 영구자석', '무전원 마그네틱 리프터 (철판·환봉 인양 / 안전율 3.5배)', 820000]
+          ['VC-005', '0.5톤 (500Kg)', '로드체인 5×15mm', 'V-TAL 수동 체인블럭 / 표준양정 2.5m / 자중 9.5Kg', 85000, ASSET_BASE + 'official/chain_vtal.jpg'],
+          ['VC-010', '1톤 (1,000Kg)', '로드체인 6×18mm', 'V-TAL 수동 체인블럭 / 표준양정 2.5m / 자중 11.5Kg', 105000, ASSET_BASE + 'official/chain_vtal.jpg'],
+          ['VC-020', '2톤 (2,000Kg)', '로드체인 6×18mm (2줄)', 'V-TAL 수동 체인블럭 / 표준양정 3m / 자중 18.5Kg', 155000, ASSET_BASE + 'official/chain_vtal.jpg'],
+          ['VC-030', '3톤 (3,000Kg)', '로드체인 8×24mm (2줄)', 'V-TAL 수동 체인블럭 / 표준양정 3m / 자중 29Kg', 210000, ASSET_BASE + 'official/chain_vtal.jpg'],
+          ['VC-050', '5톤 (5,000Kg)', '로드체인 9×27mm (2줄)', 'V-TAL 수동 체인블럭 / 표준양정 3m / 자중 41Kg', 320000, ASSET_BASE + 'official/chain_vtal.jpg'],
+          ['LX-075', '0.75톤 (750Kg)', '로드체인 6×18mm (1.5m)', '쌍용 MAX 레바블럭 / 테스트하중 1.12톤', 98000, ASSET_BASE + 'official/lever_max.jpg'],
+          ['LX-150', '1.5톤 (1,500Kg)', '로드체인 7×21mm (1.5m)', '쌍용 MAX 레바블럭 / 테스트하중 2.25톤', 135000, ASSET_BASE + 'official/lever_max.jpg'],
+          ['LX-300', '3.0톤 (3,000Kg)', '로드체인 10×30mm (1.5m)', '쌍용 MAX 레바블럭 / 테스트하중 4.5톤', 210000, ASSET_BASE + 'official/lever_max.jpg'],
+          ['TIL-S15', '1,500Kg (1.5톤)', '전용 와이어 Ø11mm', 'SUPER TIL 와이어로프 루퍼(수동 만능윈치) / 무제한 양정', 280000, ASSET_BASE + 'official/wr_til_s.jpg'],
+          ['TIL-S30', '3,000Kg (3.0톤)', '전용 와이어 Ø16mm', 'SUPER TIL 와이어로프 루퍼 / 중량물 견인·인양', 420000, ASSET_BASE + 'official/wr_til_s.jpg'],
+          ['PML-300', '300Kg', '네오디뮴 영구자석', '무전원 마그네틱 리프터 (철판·환봉 인양 / 안전율 3.5배)', 210000, ASSET_BASE + 'official/mag_pml.jpg'],
+          ['PML-600', '600Kg', '네오디뮴 영구자석', '무전원 마그네틱 리프터 (철판·환봉 인양 / 안전율 3.5배)', 290000, ASSET_BASE + 'official/mag_pml.jpg'],
+          ['PML-1000', '1,000Kg (1톤)', '네오디뮴 영구자석', '무전원 마그네틱 리프터 (철판·환봉 인양 / 안전율 3.5배)', 450000, ASSET_BASE + 'official/mag_pml.jpg'],
+          ['PML-2000', '2,000Kg (2톤)', '네오디뮴 영구자석', '무전원 마그네틱 리프터 (철판·환봉 인양 / 안전율 3.5배)', 820000, ASSET_BASE + 'official/mag_pml.jpg']
         ]
       },
       {
         cat: '수동/DC/유압윈치',
         series: '특장차·구난용 DC 12V/24V 윈치 & 오토브레이크 수동 핸드윈치',
         liftSafe: false,
-        img: ASSET_BASE + 'legacy_manual_jh.jpg',
+        img: ASSET_BASE + 'official/man_dutton_dlb.jpg',
         cadImg: ASSET_BASE + 'CP_dim.jpg',
         models: [
-          ['RKEP-3500U', '1,580Kg (3,500LB)', '와이어 장착형', '런바(Runva) DC 12V/24V 차량·특장·트레일러 윈치', 480000],
-          ['DHC-1600', '726Kg (1,600LB)', 'Ø6mm × 19.8m', '컴업 DC 12V/24V 인양 겸용 호이스트 윈치 / 900W', 680000],
-          ['DLB-1200', '540Kg (1,200LB)', '와이어 별도', 'Dutton 오토브레이크 수동 핸드윈치 (기계식 자동제동)', 95000],
-          ['DLB-1500', '680Kg (1,500LB)', '와이어 별도', 'Dutton 오토브레이크 수동 핸드윈치', 115000],
-          ['DLB-2000', '900Kg (2,000LB)', '와이어 별도', 'Dutton 오토브레이크 수동 핸드윈치', 145000],
-          ['BHW-1800', '810Kg (1,800LB)', '와이어 별도', '쌍용타이거 디스크 브레이크형 수동윈치', 95000],
-          ['BHW-2600', '1,180Kg (2,600LB)', '와이어 별도', '쌍용타이거 디스크 브레이크형 수동윈치', 120000],
-          ['HW-1200SR', '540Kg (1,200LB)', '올스텐 SUS304', '후지야마 스테인리스 브레이크 수동윈치 (방청/수산/식품공장)', 190000],
-          ['HW-2600SR', '1,180Kg (2,600LB)', '올스텐 SUS304', '후지야마 스테인리스 브레이크 수동윈치', 290000]
+          ['RKEP-3500U', '1,580Kg (3,500LB)', '와이어 장착형', '런바(Runva) DC 12V/24V 차량·특장·트레일러 윈치', 480000, ASSET_BASE + 'official/dc_runva_3500u.jpg'],
+          ['DHC-1600', '726Kg (1,600LB)', 'Ø6mm × 19.8m', '컴업 DC 12V/24V 인양 겸용 호이스트 윈치 / 900W', 680000, ASSET_BASE + 'official/dc_comeup_dhc.jpg'],
+          ['DLB-1200', '540Kg (1,200LB)', '와이어 별도', 'Dutton-Lainson 오토브레이크 수동 핸드윈치 (미국 정품)', 95000, ASSET_BASE + 'official/man_dutton_dlb.jpg'],
+          ['DLB-1500', '680Kg (1,500LB)', '와이어 별도', 'Dutton-Lainson 오토브레이크 수동 핸드윈치 (미국 정품)', 115000, ASSET_BASE + 'official/man_dutton_dlb.jpg'],
+          ['DLB-2000', '900Kg (2,000LB)', '와이어 별도', 'Dutton-Lainson 오토브레이크 수동 핸드윈치 (미국 정품)', 145000, ASSET_BASE + 'official/man_dutton_dlb.jpg'],
+          ['BHW-1800', '810Kg (1,800LB)', '와이어 별도', '쌍용타이거 디스크 브레이크형 수동윈치', 95000, ASSET_BASE + 'official/man_sy_bhw.jpg'],
+          ['BHW-2600', '1,180Kg (2,600LB)', '와이어 별도', '쌍용타이거 디스크 브레이크형 수동윈치', 120000, ASSET_BASE + 'official/man_sy_bhw.jpg'],
+          ['HW-1200SR', '540Kg (1,200LB)', '올스텐 SUS304', '후지야마 스테인리스 브레이크 수동윈치 (방청/수산/식품공장)', 190000, ASSET_BASE + 'official/man_fujiyama_sts.jpg'],
+          ['HW-2600SR', '1,180Kg (2,600LB)', '올스텐 SUS304', '후지야마 스테인리스 브레이크 수동윈치', 290000, ASSET_BASE + 'official/man_fujiyama_sts.jpg']
         ]
       },
       {
         cat: '운반하역유압',
         series: '수동/전동 유압 스태커 · 전동 파레트트럭 · 시저스 고소작업대',
         liftSafe: true,
-        img: ASSET_BASE + 'pallet_01.jpg',
+        img: ASSET_BASE + 'official/lift_stacker_man.jpg',
         cadImg: ASSET_BASE + 'spec_dimensions_cad.jpg',
         models: [
-          ['JH-2500', '2,500Kg (2.5톤)', '포크 550/685×1150mm', '표준 수동 핸드파레트 트럭 (고강도 우레탄 바퀴)', 320000, ASSET_BASE + 'pallet_01.jpg'],
-          ['SYC-516', '500Kg', '양정 1,600mm (1.6m)', '수동 유압 스태커 (족답/핸들 겸용)', 720000, ASSET_BASE + 'pallet_01.jpg'],
-          ['SYC-1016', '1,000Kg (1톤)', '양정 1,600mm (1.6m)', '수동 유압 스태커 표준형 (화물 상하차 주력)', 850000, ASSET_BASE + 'pallet_01.jpg'],
-          ['SYC-1025', '1,000Kg (1톤)', '양정 2,500mm (2.5m)', '수동 유압 스태커 2단 마스트형', 1150000, ASSET_BASE + 'pallet_01.jpg'],
-          ['SYC-2016', '2,000Kg (2톤)', '양정 1,600mm (1.6m)', '수동 유압 스태커 중량형', 1250000, ASSET_BASE + 'pallet_01.jpg'],
-          ['SEF-4120', '400Kg', '양정 1,200mm (1.2m)', '전동 미니 스태커 (DC 12V 배터리 / 경량 크롬바디)', 1350000, ASSET_BASE + 'pallet_01.jpg'],
-          ['SEF-4150', '400Kg', '양정 1,500mm (1.5m)', '전동 미니 스태커 (DC 12V 배터리 / 1톤 트럭 상하차 최적)', 1450000, ASSET_BASE + 'pallet_01.jpg'],
-          ['EDYC-1025', '1,000Kg (1톤)', '양정 2,500mm (2.5m)', '전동 주행 + 전동 상승 스태커', 3900000, ASSET_BASE + 'pallet_01.jpg'],
-          ['EDYC-1530', '1,500Kg (1.5톤)', '양정 3,000mm (3.0m)', '전동 주행 + 전동 상승 스태커', 4600000, ASSET_BASE + 'pallet_01.jpg'],
-          ['JCPT-0807', '230Kg', '작업높이 7.8m', '전동 자주식 시저스 고소작업대 (렌탈카)', 7600000, ASSET_BASE + 'pallet_01.jpg'],
-          ['JCPT-1008HD', '450Kg', '작업높이 10.0m', '전동 자주식 시저스 고소작업대 중량형', 8500000, ASSET_BASE + 'pallet_01.jpg']
+          ['JH-2500', '2,500Kg (2.5톤)', '포크 550/685×1150mm', '표준 수동 핸드파레트 트럭 (고강도 우레탄 바퀴)', 320000, ASSET_BASE + 'official/lift_pallet.jpg'],
+          ['SYC-516', '500Kg', '양정 1,600mm (1.6m)', '수동 유압 스태커 (족답/핸들 겸용)', 720000, ASSET_BASE + 'official/lift_stacker_man.jpg'],
+          ['SYC-1016', '1,000Kg (1톤)', '양정 1,600mm (1.6m)', '수동 유압 스태커 표준형 (화물 상하차 주력)', 850000, ASSET_BASE + 'official/lift_stacker_man.jpg'],
+          ['SYC-1025', '1,000Kg (1톤)', '양정 2,500mm (2.5m)', '수동 유압 스태커 2단 마스트형', 1150000, ASSET_BASE + 'official/lift_stacker_man.jpg'],
+          ['SYC-2016', '2,000Kg (2톤)', '양정 1,600mm (1.6m)', '수동 유압 스태커 중량형', 1250000, ASSET_BASE + 'official/lift_stacker_man.jpg'],
+          ['SEF-4120', '400Kg', '양정 1,200mm (1.2m)', '전동 미니 스태커 (DC 12V 배터리 / 경량 크롬바디)', 1350000, ASSET_BASE + 'official/lift_stacker_mini.jpg'],
+          ['SEF-4150', '400Kg', '양정 1,500mm (1.5m)', '전동 미니 스태커 (DC 12V 배터리 / 1톤 트럭 상하차 최적)', 1450000, ASSET_BASE + 'official/lift_stacker_mini.jpg'],
+          ['EDYC-1025', '1,000Kg (1톤)', '양정 2,500mm (2.5m)', '전동 주행 + 전동 상승 스태커', 3900000, ASSET_BASE + 'official/lift_stacker_elec.jpg'],
+          ['EDYC-1530', '1,500Kg (1.5톤)', '양정 3,000mm (3.0m)', '전동 주행 + 전동 상승 스태커', 4600000, ASSET_BASE + 'official/lift_stacker_elec.jpg'],
+          ['JCPT-0807', '230Kg', '작업높이 7.8m', '전동 자주식 시저스 고소작업대 (딩리 정품 · 폭 0.76m)', 7600000, ASSET_BASE + 'official/lift_scissor.jpg'],
+          ['JCPT-1008HD', '450Kg', '작업높이 10.0m', '전동 자주식 시저스 고소작업대 중량형 (딩리 정품)', 8500000, ASSET_BASE + 'official/lift_scissor.jpg']
         ]
       },
       {
         cat: '수동/DC/유압윈치',
         series: '컴업 방수 특장구난(DV) & 초고하중 플랜트·호이스트 확장(CWG/LK) & 순정 부자재',
         liftSafe: false,
-        img: ASSET_BASE + 'duke_cwg_main.jpg',
+        img: ASSET_BASE + 'official/dc_comeup_dv9i.jpg',
         cadImg: ASSET_BASE + 'pulley_hc_dim.jpg',
         models: [
-          ['DV-9000', '4,080Kg (9,000LB)', 'Ø8.3mm × 30.5m', '컴업(COMEUP) 특장차·산악구난 방수 DC 12V/24V 전동윈치 / IP68', 1150000, ASSET_BASE + 'duke_cwg_main.jpg'],
-          ['DV-15000', '6,800Kg (15,000LB)', 'Ø11mm × 27m', '컴업 대형 레카·셀프로더 방수 DC 24V 중량 구난윈치', 1850000, ASSET_BASE + 'duke_cwg_main.jpg'],
-          ['CWG-5000', '5,000Kg (5톤)', 'Ø20mm × 100m', '컴업 초고하중 플랜트 전동윈치 / 삼상 380V / 320Kg', 12500000, ASSET_BASE + 'duke_cwg_main.jpg'],
-          ['LK-DA075', '7.5톤 (7,500Kg)', 'G80 로드체인 Ø11.2mm×3줄', 'LK 삼상 380V 대형 크레인 체인호이스트', 4900000, ASSET_BASE + 'hoist_kd2_main.jpg'],
-          ['PCA-1274', '배력 2배 (파단 9톤)', 'Ø12~13mm 로프겸용', '캐나다 포터블 스윙 사이드 알루미늄·스텐 활차 도르래', 180000, ASSET_BASE + 'pulley_hc_dim.jpg'],
-          ['PCA-1215M', '인장 3,300Kg', 'Ø12mm × 100m', '캐나다 더블브레이드 저신율 전용 폴리에스터 견인로프', 290000, ASSET_BASE + 'PCW5000-Collection.jpg'],
+          ['DV-9000', '4,080Kg (9,000LB)', 'Ø8.3mm × 30.5m', '컴업(COMEUP) 특장차·산악구난 방수 DC 12V/24V 전동윈치 / IP68', 1150000, ASSET_BASE + 'official/dc_comeup_dv9i.jpg'],
+          ['DV-15000', '6,800Kg (15,000LB)', 'Ø11mm × 27m', '컴업 대형 레카·셀프로더 방수 DC 24V 중량 구난윈치', 1850000, ASSET_BASE + 'official/dc_comeup_dv12.jpg'],
+          ['CWG-5000', '5,000Kg (5톤)', 'Ø20mm × 100m', '컴업 초고하중 플랜트 전동윈치 / 삼상 380V / 320Kg', 12500000, ASSET_BASE + 'official/elec_cwg2.jpg'],
+          ['LK-DA075', '7.5톤 (7,500Kg)', 'G80 로드체인 Ø11.2mm×3줄', 'LK 삼상 380V 대형 크레인 체인호이스트', 4900000, ASSET_BASE + 'official/hoist_lk_da.jpg'],
+          ['PCA-1274', '배력 2배 (파단 9톤)', 'Ø12~13mm 로프겸용', '캐나다 포터블 스윙 사이드 알루미늄·스텐 활차 도르래', 180000, ASSET_BASE + 'official/pulley_swing.jpg'],
+          ['PCA-1215M', '인장 3,300Kg', 'Ø12mm × 100m', '캐나다 더블브레이드 저신율 전용 폴리에스터 견인로프', 290000, ASSET_BASE + 'clean_rope_spool.jpg'],
           ['PCA-1290', '직경 50cm 통과', '고강도 폴리머', '산림·원목 견인 시 걸림 방지 스키딩 콘 (견인 고깔)', 260000, ASSET_BASE + 'single_5000_forester.jpg']
         ]
       }
@@ -2409,8 +2501,9 @@
       { id: '미니/특수윈치', label: '220V 미니·특수윈치' },
       { id: '호이스트', label: '전동 체인호이스트' },
       { id: '수동하역제품', label: '수동 블럭·영구자석' },
-      { id: '수동/DC/유압윈치', label: '차량용 DC·수동윈치' },
-      { id: '운반하역유압', label: '유압스태커·고소작업대' }
+      { id: '수동/DC/유압윈치', label: '차량용 DC·유압·수동윈치' },
+      { id: '운반하역유압', label: '유압스태커·리프트·고소작업대' },
+      { id: '크레인/주문제작', label: '크레인·주문제작' }
     ];
     const CAPACITY_CHIPS = [
       { id: 'ALL', label: '전체 하중' },
@@ -2421,7 +2514,7 @@
     ];
 
     let STATE = {
-      commerceMode: 'NPAY',
+      commerceMode: 'B2B',
       cat: 'ALL',
       cap: 'ALL',
       direction: 'ALL',
@@ -2450,11 +2543,11 @@
       }
       document.getElementById('stageCode').textContent = it.code;
       document.getElementById('stageSeries').textContent = it.series;
-      document.getElementById('stagePrice').textContent = '₩' + Number(it.price || 0).toLocaleString();
+      document.getElementById('stagePrice').textContent = '전화·상담 문의';
       document.getElementById('stageSpec').textContent = `${it.rope} · ${it.spec}`;
       document.getElementById('stageVisualClick').onclick = () => openProductDetailByCode(it.code);
       document.getElementById('stageDetailBtn').onclick = () => openProductDetailByCode(it.code);
-      document.getElementById('stageQuoteBtn').onclick = () => openInstantOfficialQuote(it.code);
+      document.getElementById('stageQuoteBtn').onclick = () => prefillDivisionInquiry(`${it.code} 단가·재고·납기 상담 문의`);
     }
 
     function toggleMobileNav() { document.getElementById('mobileDrawer')?.classList.toggle('open'); }
@@ -2619,15 +2712,7 @@
       return true;
     }
     function toggleCommerceMode() {
-      STATE.commerceMode = STATE.commerceMode === 'NPAY' ? 'B2B' : 'NPAY';
-      const btn = document.getElementById('commerceModeToggleBtn');
-      const badge = document.getElementById('commerceModeBadge');
-      const lbl = document.getElementById('commerceModeLabel');
-      if (STATE.commerceMode === 'NPAY') {
-        btn.classList.add('npay-on'); badge.textContent = 'N Pay'; lbl.textContent = '연동';
-      } else {
-        btn.classList.remove('npay-on'); badge.textContent = 'B2B'; lbl.textContent = '제원표';
-      }
+      STATE.commerceMode = 'B2B';
       renderCatalog();
     }
     function setFinderDirection(dir) {
@@ -2671,23 +2756,26 @@
         const cnt = t.id === 'ALL' ? CATALOG_ITEMS.length : CATALOG_ITEMS.filter(x => x.cat === t.id).length;
         return `<button type="button" class="c-tab ${STATE.cat === t.id ? 'active' : ''}" onclick="STATE.cat='${t.id}';renderFilterBars();renderCatalog()">${t.label}<span class="cnt">${cnt}</span></button>`;
       }).join('');
-      document.getElementById('catalogCapChips').innerHTML = `<span style="font-size:11.5px;font-weight:800;color:var(--ink-muted);margin-right:4px;">정격 하중:</span>` +
+      document.getElementById('catalogCapChips').innerHTML = `<span style="font-size:13px;font-weight:800;color:var(--ink-muted);margin-right:4px;">정격 하중:</span>` +
         CAPACITY_CHIPS.map(c => `<button type="button" class="cap-chip ${STATE.cap === c.id ? 'active' : ''}" onclick="STATE.cap='${c.id}';renderFilterBars();renderCatalog()">${c.label}</button>`).join('');
     }
     function getFilteredCatalog() {
-      const kw = (document.getElementById('catalogSearchInput')?.value || '').trim().toLowerCase();
+      const kwRaw = (document.getElementById('catalogSearchInput')?.value || '').trim().toLowerCase();
+      const kwCompact = kwRaw.replace(/[\s\-_]/g, '');
       const sortMode = document.getElementById('catalogSortSel')?.value || 'DEFAULT';
       let res = CATALOG_ITEMS.filter(it => {
         if ((STATE.direction === 'LIFT' || sortMode === 'LIFT_ONLY') && !it.liftSafe) return false;
         if (STATE.cat !== 'ALL' && it.cat !== STATE.cat) return false;
         if (!matchCap(it, STATE.cap)) return false;
         if (STATE.minReqKg > 0 && parseKg(it.cap) < STATE.minReqKg) return false;
-        if (!kw) return true;
-        return `${it.code} ${it.series} ${it.cap} ${it.rope} ${it.spec} ${it.cat}`.toLowerCase().includes(kw);
+        if (!kwRaw) return true;
+        const hay = `${it.code} ${it.series} ${it.cap} ${it.rope} ${it.spec} ${it.cat} ${it.searchAlias || ''}`.toLowerCase();
+        if (hay.includes(kwRaw)) return true;
+        if (kwCompact && hay.replace(/[\s\-_]/g, '').includes(kwCompact)) return true;
+        return false;
       });
       if (sortMode === 'CAP_ASC') res = [...res].sort((a, b) => parseKg(a.cap) - parseKg(b.cap));
       else if (sortMode === 'CAP_DESC') res = [...res].sort((a, b) => parseKg(b.cap) - parseKg(a.cap));
-      else if (sortMode === 'PRICE_ASC') res = [...res].sort((a, b) => (a.price || 0) - (b.price || 0));
       return res;
     }
 
@@ -2695,20 +2783,19 @@
       const list = getFilteredCatalog();
       document.getElementById('catalogResultCount').textContent = list.length;
       const box = document.getElementById('catalogContainer');
-      const isNpay = STATE.commerceMode === 'NPAY';
 
       if (!list.length) {
         box.innerHTML = `<div style="background:#fff;border:1px solid var(--line);border-radius:8px;padding:48px;text-align:center;">
-          <h3 style="font-size:17px;margin-bottom:12px;">선택하신 조건에 일치하는 세부 모델이 없습니다.</h3>
+          <h3 style="font-size:18px;margin-bottom:12px;">선택하신 조건에 일치하는 세부 모델이 없습니다.</h3>
           <button type="button" class="view-btn active" onclick="STATE.cat='ALL';STATE.cap='ALL';STATE.direction='ALL';STATE.minReqKg=0;document.getElementById('catalogSearchInput').value='';document.getElementById('catalogSortSel').value='DEFAULT';renderFilterBars();renderCatalog();">전체 ${CATALOG_ITEMS.length}종 초기화</button>
         </div>`;
         return;
       }
 
       const minBanner = STATE.minReqKg > 0
-        ? `<div style="background:var(--cobalt-soft);border:1px solid var(--cobalt-line);border-radius:6px;padding:10px 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:13px;flex-wrap:wrap;gap:8px;">
+        ? `<div style="background:var(--cobalt-soft);border:1px solid var(--cobalt-line);border-radius:6px;padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;flex-wrap:wrap;gap:8px;">
             <span><b>물리 계산기 필터 적용 중:</b> 단선 인장력 <b class="mono">${STATE.minReqKg.toLocaleString()} kgf 이상</b>${STATE.direction === 'LIFT' ? ' · 수직인양 공인 기종' : ''}</span>
-            <button type="button" class="view-btn" style="height:30px;" onclick="STATE.minReqKg=0;STATE.direction='ALL';renderCatalog()">필터 해제</button>
+            <button type="button" class="view-btn" style="height:32px;" onclick="STATE.minReqKg=0;STATE.direction='ALL';renderCatalog()">필터 해제</button>
           </div>` : '';
 
       if (STATE.view === 'table') {
@@ -2718,25 +2805,25 @@
           const rows = groups[sName];
           return `<div class="series-block">
             <div class="series-hdr">
-              <div><span class="mono" style="background:rgba(255,255,255,0.14);padding:2px 8px;border-radius:3px;font-size:11px;margin-right:8px;">${rows[0].cat}</span><b>${sName}</b></div>
-              <span style="font-size:11.5px;font-weight:700;color:#93C5FD;">${rows.length}종</span>
+              <div><span class="mono" style="background:rgba(255,255,255,0.16);padding:3px 9px;border-radius:4px;font-size:12px;margin-right:8px;">${escapeHtmlOra(rows[0].cat)}</span><b>${escapeHtmlOra(sName)}</b></div>
+              <span style="font-size:13px;font-weight:700;color:#93C5FD;">${rows.length}종</span>
             </div>
             <div style="overflow-x:auto;">
               <table class="eng-table">
-                <thead><tr><th style="width:125px;">모델코드</th><th style="width:145px;">1단 정격하중</th><th style="width:155px;">와이어 / 로프</th><th>상세 기술 사양</th>${isNpay ? '<th style="width:120px;">기준공급가</th>' : ''}<th style="width:210px;text-align:center;">액션</th></tr></thead>
+                <thead><tr><th style="width:145px;">모델코드</th><th style="width:155px;">정격하중</th><th style="width:170px;">와이어 / 로프</th><th>상세 기술 사양</th><th style="width:230px;text-align:center;">액션</th></tr></thead>
                 <tbody>
                   ${rows.map(r => {
                     const inCmp = STATE.compare.includes(r.code);
+                    const safeCode = escapeHtmlOra(r.code);
                     return `<tr>
-                      <td class="mono" style="font-weight:800;color:var(--cobalt);cursor:pointer;" onclick="openProductDetailByCode('${r.code}')">${r.code}</td>
-                      <td class="mono" style="font-weight:800;">${r.cap}</td>
-                      <td class="mono" style="font-size:12px;">${r.rope}</td>
-                      <td style="font-size:12.5px;color:var(--ink-body);">${r.spec}</td>
-                      ${isNpay ? `<td class="mono" style="font-weight:800;">₩${r.price.toLocaleString()}</td>` : ''}
+                      <td class="mono" style="font-weight:900;font-size:15.5px;color:var(--cobalt);cursor:pointer;" onclick="openProductDetailByCode('${safeCode}')">${safeCode}</td>
+                      <td class="mono" style="font-weight:900;font-size:15px;color:var(--ink);">${escapeHtmlOra(r.cap)}</td>
+                      <td class="mono" style="font-size:13.5px;">${escapeHtmlOra(r.rope)}</td>
+                      <td style="font-size:14px;color:var(--ink-body);">${escapeHtmlOra(r.spec)}</td>
                       <td style="text-align:center;white-space:nowrap;">
-                        <button type="button" onclick="toggleCompareModel('${r.code}',event)" class="btn-cmp-mini ${inCmp ? 'active' : ''}">${inCmp ? '✓ 비교' : '+ 비교'}</button>
-                        <button type="button" onclick="openProductDetailByCode('${r.code}')" class="btn-cmp-mini">상세</button>
-                        <button type="button" onclick="openInstantOfficialQuote('${r.code}')" class="btn-cmp-mini" style="background:var(--obsidian);color:#fff;border-color:var(--obsidian);">견적서</button>
+                        <button type="button" onclick="toggleCompareModel('${safeCode}',event)" class="btn-cmp-mini ${inCmp ? 'active' : ''}">${inCmp ? '✓ 비교' : '+ 비교'}</button>
+                        <button type="button" onclick="openProductDetailByCode('${safeCode}')" class="btn-cmp-mini">상세·도면</button>
+                        <button type="button" onclick="prefillDivisionInquiry('${safeCode} 단가·재고 상담 문의')" class="btn-cmp-mini" style="background:var(--cobalt);color:#fff;border-color:var(--cobalt);">상담문의</button>
                       </td>
                     </tr>`;
                   }).join('')}
@@ -2750,34 +2837,34 @@
 
       box.innerHTML = minBanner + `<div class="product-grid">${list.map(it => {
         const inCmp = STATE.compare.includes(it.code);
+        const safeCode = escapeHtmlOra(it.code);
         return `<div class="prod-card">
           <div>
             <div class="prod-top">
-              <span class="prod-cat">${it.cat}</span>
-              <button type="button" class="btn-cmp-mini ${inCmp ? 'active' : ''}" onclick="toggleCompareModel('${it.code}',event)">${inCmp ? '✓ 비교중' : '+ 비교'}</button>
+              <span class="prod-cat">${escapeHtmlOra(it.cat)}</span>
+              <button type="button" class="btn-cmp-mini ${inCmp ? 'active' : ''}" onclick="toggleCompareModel('${safeCode}',event)">${inCmp ? '✓ 비교중' : '+ 비교'}</button>
             </div>
-            <div class="prod-img-wrap" onclick="openProductDetailByCode('${it.code}')">
-              <img src="${it.img}" alt="${it.code}" loading="lazy" onerror="this.src='${ASSET_BASE}DU-250.jpg'" />
-              <span class="prod-cap-tag">${it.cap}</span>
+            <div class="prod-img-wrap" onclick="openProductDetailByCode('${safeCode}')">
+              <img src="${escapeHtmlOra(it.img)}" alt="${safeCode}" loading="lazy" onerror="this.src='${ASSET_BASE}DU-250.jpg'" />
+              <span class="prod-cap-tag">${escapeHtmlOra(it.cap)}</span>
               <span class="prod-lift-dot ${it.liftSafe ? 'safe' : 'pull'}">${it.liftSafe ? '수직인양 공인' : '견인·운반'}</span>
             </div>
-            <div class="prod-body" onclick="openProductDetailByCode('${it.code}')">
-              <div class="prod-series">${it.series}</div>
+            <div class="prod-body" onclick="openProductDetailByCode('${safeCode}')">
+              <div class="prod-series">${escapeHtmlOra(it.series)}</div>
               <div class="prod-code-row">
-                <span class="prod-code">${it.code}</span>
-                ${isNpay && it.price > 0 ? `<span class="prod-price">₩${it.price.toLocaleString()}</span>` : `<span style="font-size:11.5px;color:var(--cobalt);font-weight:700;">상세보기 →</span>`}
+                <span class="prod-code">${safeCode}</span>
+                <span style="font-size:13px;color:var(--cobalt);font-weight:800;white-space:nowrap;">상세·도면 →</span>
               </div>
               <table class="prod-spec-tbl">
-                <tr><td class="k">정격하중</td><td class="v" style="color:var(--cobalt);">${it.cap}</td></tr>
-                <tr><td class="k">로프/체인</td><td class="v">${it.rope}</td></tr>
-                <tr><td class="k">핵심제원</td><td class="v" style="font-family:var(--sans);font-weight:500;">${it.spec}</td></tr>
+                <tr><td class="k">정격하중</td><td class="v" style="color:var(--cobalt);font-size:15px;font-weight:900;">${escapeHtmlOra(it.cap)}</td></tr>
+                <tr><td class="k">로프/체인</td><td class="v">${escapeHtmlOra(it.rope)}</td></tr>
+                <tr><td class="k">핵심제원</td><td class="v" style="font-family:var(--sans);font-weight:600;color:var(--ink-body);">${escapeHtmlOra(it.spec)}</td></tr>
               </table>
             </div>
           </div>
-          <div class="prod-foot ${isNpay ? 'npay-mode' : ''}">
-            <button type="button" class="pf-btn" onclick="openProductDetailByCode('${it.code}')">도면·제원</button>
-            <button type="button" class="pf-btn quote" onclick="openInstantOfficialQuote('${it.code}')">1초 견적서</button>
-            ${isNpay ? `<button type="button" class="pf-btn npay" onclick="openProductDetailByCode('${it.code}')">N Pay</button>` : ''}
+          <div class="prod-foot">
+            <button type="button" class="pf-btn" onclick="openProductDetailByCode('${safeCode}')">🔍 상세·치수도면</button>
+            <button type="button" class="pf-btn quote" onclick="prefillDivisionInquiry('${safeCode} 단가·재고·납기 상담 문의')">📞 상담·견적 문의</button>
           </div>
         </div>`;
       }).join('')}</div>`;
@@ -2801,28 +2888,28 @@
       const chips = document.getElementById('compareDockChips');
       if (!cnt) { dock.classList.remove('show'); chips.innerHTML = ''; return; }
       dock.classList.add('show');
-      chips.innerHTML = STATE.compare.map(c => `<span class="mono" style="background:rgba(255,255,255,0.12);padding:4px 9px;border-radius:4px;font-size:11.5px;display:inline-flex;align-items:center;gap:6px;">${c}<button type="button" onclick="toggleCompareModel('${c}')" style="background:none;border:none;color:#93C5FD;cursor:pointer;">✕</button></span>`).join('');
+      chips.innerHTML = STATE.compare.map(c => `<span class="mono" style="background:rgba(255,255,255,0.12);padding:4px 9px;border-radius:4px;font-size:12px;display:inline-flex;align-items:center;gap:6px;">${escapeHtmlOra(c)}<button type="button" onclick="toggleCompareModel('${escapeHtmlOra(c)}')" style="background:none;border:none;color:#93C5FD;cursor:pointer;">✕</button></span>`).join('');
     }
     function openCompareModal() {
       const body = document.getElementById('compareModalBody');
       if (!STATE.compare.length) {
         body.innerHTML = `<div style="padding:36px;text-align:center;">
-          <p style="font-size:14.5px;color:var(--ink-body);margin-bottom:16px;">비교함에 담긴 모델이 없습니다. 카탈로그에서 <b>[+ 비교]</b>를 눌러 최대 3종을 나란히 비교할 수 있습니다.</p>
-          <button type="button" class="btn-primary-corp" style="height:42px;font-size:13px;" onclick="STATE.compare=['PCW-5000','PCW-3000LI','PU-500B'];renderCompareDock();openCompareModal();renderCatalog();">대표 3종(PCW-5000 · 3000LI · PU-500B) 예시 비교</button>
+          <p style="font-size:15px;color:var(--ink-body);margin-bottom:16px;">비교함에 담긴 모델이 없습니다. 카탈로그에서 <b>[+ 비교]</b>를 눌러 최대 3종을 나란히 비교할 수 있습니다.</p>
+          <button type="button" class="btn-primary-corp" style="height:44px;font-size:14px;" onclick="STATE.compare=['PCW-5000','PCW-3000LI','PU-500B'];renderCompareDock();openCompareModal();renderCatalog();">대표 3종(PCW-5000 · 3000LI · PU-500B) 예시 비교</button>
         </div>`;
       } else {
         const items = STATE.compare.map(c => CATALOG_ITEMS.find(x => x.code === c)).filter(Boolean);
         body.innerHTML = `<div style="overflow-x:auto;"><table class="eng-table" style="min-width:640px;border:1px solid var(--line);">
-          <thead><tr><th style="width:140px;">비교 항목</th>${items.map(it => `<th style="text-align:center;"><div class="mono" style="font-size:15px;color:var(--cobalt);">${it.code}</div><div style="font-size:11px;color:var(--ink-muted);">${it.cat}</div></th>`).join('')}</tr></thead>
+          <thead><tr><th style="width:140px;">비교 항목</th>${items.map(it => `<th style="text-align:center;"><div class="mono" style="font-size:16px;color:var(--cobalt);">${escapeHtmlOra(it.code)}</div><div style="font-size:12px;color:var(--ink-muted);">${escapeHtmlOra(it.cat)}</div></th>`).join('')}</tr></thead>
           <tbody>
-            <tr><th>실물 사진</th>${items.map(it => `<td style="text-align:center;"><img src="${it.img}" style="height:105px;object-fit:contain;" /></td>`).join('')}</tr>
-            <tr><th>1단 정격하중</th>${items.map(it => `<td class="mono" style="text-align:center;font-weight:800;color:var(--cobalt);">${it.cap}</td>`).join('')}</tr>
-            <tr><th>권장 안전하중</th>${items.map(it => { const kg = parseKg(it.cap); return `<td class="mono" style="text-align:center;">${kg > 0 ? Math.round(kg/1.5).toLocaleString() + ' kg 이하 (1.5x)' : '전용 옵션'}</td>`; }).join('')}</tr>
+            <tr><th>실물 사진</th>${items.map(it => `<td style="text-align:center;"><img src="${escapeHtmlOra(it.img)}" style="height:110px;object-fit:contain;" /></td>`).join('')}</tr>
+            <tr><th>정격하중</th>${items.map(it => `<td class="mono" style="text-align:center;font-weight:900;font-size:15.5px;color:var(--cobalt);">${escapeHtmlOra(it.cap)}</td>`).join('')}</tr>
+            <tr><th>권장 안전하중</th>${items.map(it => { const kg = parseKg(it.cap); return `<td class="mono" style="text-align:center;">${kg > 0 ? Math.round(kg/1.5).toLocaleString() + ' kg 이하 (1.5x)' : '상세 제원 참조'}</td>`; }).join('')}</tr>
             <tr><th>수직 인양 가능</th>${items.map(it => `<td style="text-align:center;font-weight:700;color:${it.liftSafe ? 'var(--ok)' : 'var(--signal)'};">${it.liftSafe ? '가능 (브레이크 공인)' : '수평 견인·운반 전용'}</td>`).join('')}</tr>
-            <tr><th>로프 / 체인</th>${items.map(it => `<td class="mono" style="text-align:center;">${it.rope}</td>`).join('')}</tr>
-            <tr><th>상세 사양</th>${items.map(it => `<td style="font-size:12px;">${it.spec}</td>`).join('')}</tr>
-            <tr><th>기준 공급가</th>${items.map(it => `<td class="mono" style="text-align:center;font-weight:800;">₩${it.price.toLocaleString()}</td>`).join('')}</tr>
-            <tr><th>견적 발행</th>${items.map(it => `<td style="text-align:center;"><button type="button" class="view-btn active" onclick="closeModalById('compareModal');openInstantOfficialQuote('${it.code}')">1초 견적서</button></td>`).join('')}</tr>
+            <tr><th>로프 / 체인</th>${items.map(it => `<td class="mono" style="text-align:center;">${escapeHtmlOra(it.rope)}</td>`).join('')}</tr>
+            <tr><th>상세 사양</th>${items.map(it => `<td style="font-size:13.5px;">${escapeHtmlOra(it.spec)}</td>`).join('')}</tr>
+            <tr><th>공급가 안내</th>${items.map(() => `<td style="text-align:center;font-weight:800;color:#9A3412;">전화·상담 별도 문의</td>`).join('')}</tr>
+            <tr><th>상담 · 문의</th>${items.map(it => `<td style="text-align:center;"><button type="button" class="view-btn active" onclick="closeModalById('compareModal');prefillDivisionInquiry('${escapeHtmlOra(it.code)} 비교 상담·견적 문의')">상담 문의</button></td>`).join('')}</tr>
           </tbody>
         </table></div>`;
       }
@@ -2855,223 +2942,43 @@
       return PDP_ADDON_CATALOG.filter(o => document.getElementById(o.id)?.checked).map(o => ({ code: o.code, name: o.name, price: o.price }));
     }
     function openProductDetailByCode(code) {
+      if (typeof window.renderEnhancedProductDetailModal === 'function') {
+        return window.renderEnhancedProductDetailModal(code);
+      }
       const it = CATALOG_ITEMS.find(x => x.code === code) || CATALOG_ITEMS[0];
       CURRENT_PDP_ITEM = it;
-      const siblings = CATALOG_ITEMS.filter(x => x.series === it.series);
       document.getElementById('pdpModalTitle').textContent = `[${it.code}] ${it.series} 상세 제원표`;
       document.getElementById('pdpModalBody').innerHTML = `
         <div class="pdp-main-grid">
-          <div>
-            <div style="border:1px solid var(--line);border-radius:8px;padding:22px;text-align:center;background:#fff;margin-bottom:12px;">
-              <img src="${it.img}" alt="${it.code}" style="max-width:100%;max-height:245px;object-fit:contain;" onerror="this.src='${ASSET_BASE}DU-250.jpg'" />
-            </div>
-            <div style="border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--concrete);">
-              <div style="font-size:11.5px;font-weight:800;color:var(--cobalt);margin-bottom:8px;">외형 치수 도면 · 정품 수입원 인증</div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <img src="${it.cadImg}" alt="외형 치수 도면" style="width:100%;height:115px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:4px;" />
-                <img src="${ASSET_BASE}cert_dealer_oratech.jpg" alt="오라테크 정품 인증서" style="width:100%;height:115px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:4px;cursor:pointer;" onclick="openCertLightbox()" />
-              </div>
-            </div>
+          <div style="border:1px solid var(--line);border-radius:8px;padding:22px;text-align:center;background:#fff;">
+            <img src="${escapeHtmlOra(it.img)}" alt="${escapeHtmlOra(it.code)}" style="max-width:100%;max-height:260px;object-fit:contain;" onerror="this.src='${ASSET_BASE}DU-250.jpg'" />
           </div>
-          <div style="border:1px solid var(--line-strong);border-radius:8px;padding:22px;background:#fff;display:flex;flex-direction:column;justify-content:space-between;">
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                <span style="background:var(--obsidian);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;">오라테크 정품 · ${it.cat}</span>
-                <span class="mono" style="font-size:11px;font-weight:800;color:${it.liftSafe ? 'var(--ok)' : 'var(--signal)'};">${it.liftSafe ? '수직 인양 공인 (브레이크)' : '수평 견인·운반 전용'}</span>
-              </div>
-              <h2 class="mono" style="font-size:28px;font-weight:800;color:var(--ink);">${it.code}</h2>
-              <div style="font-size:13.5px;font-weight:600;color:var(--ink-muted);margin-bottom:14px;">${it.series}</div>
-              <div style="background:var(--concrete);border-left:3px solid var(--cobalt);padding:12px 14px;border-radius:0 6px 6px 0;font-size:13px;line-height:1.75;margin-bottom:14px;">
-                <div><b>1단 정격 하중:</b> <span class="mono" style="color:var(--signal);font-weight:800;">${it.cap}</span></div>
-                <div><b>기본 로프/체인:</b> <span class="mono" style="font-weight:700;">${it.rope}</span></div>
-                <div><b>상세 제원:</b> ${it.spec}</div>
-              </div>
-              <div style="margin-bottom:14px;">
-                <div style="font-size:12px;font-weight:800;margin-bottom:6px;">현장 추가 옵션 선택 (견적함·공식견적서 자동 합산)</div>
-                <div class="pdp-opt-grid">
-                  ${PDP_ADDON_CATALOG.map(o => `<label style="border:1px solid var(--line);border-radius:5px;padding:8px 10px;cursor:pointer;display:flex;align-items:center;gap:6px;"><input type="checkbox" id="${o.id}" onchange="recalcPdpTotal()" /> ${o.name} (+${o.price.toLocaleString()}원)</label>`).join('')}
-                </div>
-              </div>
-              <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin-bottom:14px;flex-wrap:wrap;gap:6px;">
-                <span style="font-size:12.5px;font-weight:700;color:var(--ink-muted);">기준 공급단가 (옵션 합산 · 세금계산서 발행)</span>
-                <span class="mono" id="pdpTotalPriceTxt" style="font-size:24px;font-weight:800;color:var(--cobalt);">₩${it.price.toLocaleString()}</span>
-              </div>
+          <div style="border:1px solid var(--line-strong);border-radius:8px;padding:22px;background:#fff;">
+            <h2 class="mono" style="font-size:28px;font-weight:800;color:var(--ink);">${escapeHtmlOra(it.code)}</h2>
+            <div style="font-size:14.5px;color:var(--ink-muted);margin-bottom:14px;">${escapeHtmlOra(it.series)}</div>
+            <div style="background:var(--concrete);border-left:4px solid var(--cobalt);padding:14px;font-size:14.5px;line-height:1.8;margin-bottom:16px;">
+              <div><b>정격 하중:</b> <span class="mono" style="color:var(--cobalt);font-weight:900;">${escapeHtmlOra(it.cap)}</span></div>
+              <div><b>로프/체인:</b> <span class="mono">${escapeHtmlOra(it.rope)}</span></div>
+              <div><b>핵심 제원:</b> ${escapeHtmlOra(it.spec)}</div>
+              <div><b>공급가 안내:</b> 전화·상담 별도 문의 (1600-5157)</div>
             </div>
-            <div style="display:grid;gap:8px;">
-              <button type="button" onclick="proceedSmartStoreCheckout()" style="width:100%;height:44px;border-radius:6px;background:var(--npay);color:#fff;border:none;font-size:13.5px;font-weight:800;cursor:pointer;">N Pay 네이버 쇼핑 간편결제</button>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <button type="button" onclick="openInstantOfficialQuoteFromPdp()" style="height:42px;border-radius:6px;background:var(--signal);color:#fff;border:none;font-size:13px;font-weight:800;cursor:pointer;">공식 직인 견적서 발행</button>
-                <button type="button" onclick="addToQuoteCart('${it.code}', true)" style="height:42px;border-radius:6px;background:var(--obsidian);color:#fff;border:none;font-size:13px;font-weight:800;cursor:pointer;">견적서함에 담기</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div style="margin-bottom:22px;">
-          <div style="font-size:14px;font-weight:800;margin-bottom:6px;">[${it.code}] 드럼 권취 층수별 유효 견인력 &amp; 도르래 배력표</div>
-          ${buildLayerPullTable(it)}
-        </div>
-        <div>
-          <div style="font-size:14px;font-weight:800;margin-bottom:8px;">동일 시리즈 비교 제원표 (${siblings.length}종)</div>
-          <div style="overflow-x:auto;border:1px solid var(--line);border-radius:6px;">
-            <table class="eng-table">
-              <thead><tr><th>모델코드</th><th>정격하중</th><th>로프/체인</th><th>세부 사양</th><th>기준단가</th><th>견적</th></tr></thead>
-              <tbody>${siblings.map(s => `<tr style="${s.code===it.code?'background:var(--cobalt-soft);font-weight:700;':''}">
-                <td class="mono" style="font-weight:800;color:var(--cobalt);cursor:pointer;" onclick="openProductDetailByCode('${s.code}')">${s.code}</td>
-                <td class="mono" style="color:var(--signal);font-weight:800;">${s.cap}</td>
-                <td class="mono">${s.rope}</td>
-                <td style="font-size:12px;">${s.spec}</td>
-                <td class="mono">₩${s.price.toLocaleString()}</td>
-                <td><button type="button" class="btn-cmp-mini" style="background:var(--obsidian);color:#fff;border-color:var(--obsidian);" onclick="closeModalById('pdpModal');openInstantOfficialQuote('${s.code}')">견적서</button></td>
-              </tr>`).join('')}</tbody>
-            </table>
+            <a href="tel:1600-5157" class="btn-primary-corp" style="width:100%;height:46px;justify-content:center;text-decoration:none;font-size:15px;">📞 직통 전화상담 1600-5157</a>
           </div>
         </div>`;
       document.getElementById('pdpModal').style.display = 'flex';
     }
-    function recalcPdpTotal() {
-      if (!CURRENT_PDP_ITEM) return;
-      const sum = (CURRENT_PDP_ITEM.price || 0) + getSelectedPdpOptions().reduce((s, o) => s + o.price, 0);
-      document.getElementById('pdpTotalPriceTxt').textContent = '₩' + sum.toLocaleString();
-    }
-    function openInstantOfficialQuoteFromPdp() {
-      if (!CURRENT_PDP_ITEM) return;
-      const opts = getSelectedPdpOptions(), code = CURRENT_PDP_ITEM.code;
-      closeModalById('pdpModal');
-      openInstantOfficialQuote(code, opts);
-    }
-    function proceedSmartStoreCheckout() {
-      if (!CURRENT_PDP_ITEM) return;
-      window.open(`https://search.shopping.naver.com/search/all?query=${encodeURIComponent('오라테크 ' + CURRENT_PDP_ITEM.code)}`, '_blank');
-    }
-
-    // ==================== QUOTATION GENERATOR (MAIN + MULTI-ITEM CART + CLEAN EDITABLE COMPARE) ====================
-    let QUOTE_MODAL_ITEM = null;
-    let QUOTE_MODAL_STATE = { source: 'SINGLE', options: [], cartLines: [], docMode: 'MAIN', clientName: '귀사 (구매담당자님)', qty: 1, cmpSupplier: '', cmpBizNo: '', cmpCeo: '', cmpPhone: '', cmpAddr: '', cmpMarkup: 12 };
-
-    function openInstantOfficialQuote(code, pdpOptions = []) {
-      QUOTE_MODAL_ITEM = CATALOG_ITEMS.find(x => x.code === code) || CATALOG_ITEMS[0];
-      QUOTE_MODAL_STATE.source = 'SINGLE'; QUOTE_MODAL_STATE.options = Array.isArray(pdpOptions) ? pdpOptions : [];
-      QUOTE_MODAL_STATE.cartLines = []; QUOTE_MODAL_STATE.docMode = 'MAIN'; QUOTE_MODAL_STATE.qty = 1;
-      renderOfficialQuoteSheet();
-      document.getElementById('officialQuotePrintModal').style.display = 'flex';
-    }
-    function openInstantOfficialQuoteFromForm() {
-      const client = document.getElementById('hqInqClient').value.trim() || '귀사 (구매담당자님)';
-      const raw = document.getElementById('hqInqModel').value.trim().toUpperCase();
-      QUOTE_MODAL_ITEM = CATALOG_ITEMS.find(x => raw.includes(x.code)) || CATALOG_ITEMS[0];
-      QUOTE_MODAL_STATE.source = 'SINGLE'; QUOTE_MODAL_STATE.options = []; QUOTE_MODAL_STATE.cartLines = [];
-      QUOTE_MODAL_STATE.clientName = client; QUOTE_MODAL_STATE.docMode = 'MAIN'; QUOTE_MODAL_STATE.qty = 1;
-      renderOfficialQuoteSheet();
-      document.getElementById('officialQuotePrintModal').style.display = 'flex';
+    function openInstantOfficialQuote(code) {
+      prefillDivisionInquiry(`${code || '장비'} 단가·재고·납기 상담 문의`);
     }
     function expandCartToQuoteLines() {
       const lines = [];
       STATE.cart.forEach(c => {
         const it = CATALOG_ITEMS.find(x => x.code === c.code) || {};
         const qty = Math.max(1, Number(c.qty || 1));
-        lines.push({ code: c.code, title: it.series || c.code, detail: it.cap ? `정격하중: ${it.cap} / 로프·체인: ${it.rope || '-'} / ${it.spec || ''}` : '표준 규격', qty, unitPrice: Number(it.price || 500000) });
-        (c.options || []).forEach(o => lines.push({ code: o.code || 'OPT', title: `[추가옵션 · ${c.code}] ${o.name}`, detail: '정품 부자재', qty, unitPrice: Number(o.price || 0) }));
+        lines.push({ code: c.code, title: it.series || c.code, detail: it.cap ? `정격하중: ${it.cap} / 로프·체인: ${it.rope || '-'}` : '표준 규격', qty, unitPrice: 0 });
+        (c.options || []).forEach(o => lines.push({ code: o.code || 'OPT', title: `[추가옵션 · ${c.code}] ${o.name}`, detail: '정품 부자재', qty, unitPrice: 0 }));
       });
       return lines;
-    }
-    function openOfficialQuoteFromCart() {
-      if (!STATE.cart.length) { showOraToast('견적서함에 담긴 품목이 없습니다.', 'warn'); return; }
-      QUOTE_MODAL_STATE.source = 'CART';
-      QUOTE_MODAL_STATE.cartLines = expandCartToQuoteLines();
-      QUOTE_MODAL_STATE.clientName = document.getElementById('cartClientName')?.value.trim() || QUOTE_MODAL_STATE.clientName;
-      QUOTE_MODAL_STATE.docMode = 'MAIN';
-      closeModalById('quoteCartModal');
-      renderOfficialQuoteSheet();
-      document.getElementById('officialQuotePrintModal').style.display = 'flex';
-    }
-    function renderOfficialQuoteSheet() {
-      const st = QUOTE_MODAL_STATE, isCompare = st.docMode === 'COMPARE', it = QUOTE_MODAL_ITEM || CATALOG_ITEMS[0];
-      document.getElementById('officialQuotePrintBody').innerHTML = `
-        <div class="no-print" style="background:var(--concrete);border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:14px;display:grid;gap:8px;">
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <input type="text" value="${escapeHtmlOra(st.clientName)}" placeholder="수신처 (업체/기관명)" class="f-input" style="flex:1;min-width:180px;height:38px;" oninput="QUOTE_MODAL_STATE.clientName=this.value;updateOfficialQuoteSheetOnly()" />
-            ${st.source === 'SINGLE' ? `
-              <select class="f-select" style="width:auto;max-width:260px;height:38px;" onchange="QUOTE_MODAL_ITEM=CATALOG_ITEMS.find(x=>x.code===this.value);QUOTE_MODAL_STATE.options=[];renderOfficialQuoteSheet()">
-                ${CATALOG_ITEMS.map(x => `<option value="${x.code}" ${x.code===it.code?'selected':''}>[${x.code}] ${x.cap}</option>`).join('')}
-              </select>
-              <input type="number" value="${st.qty}" min="1" class="f-input mono" style="width:72px;height:38px;text-align:center;" oninput="QUOTE_MODAL_STATE.qty=Math.max(1,Number(this.value)||1);updateOfficialQuoteSheetOnly()" />
-            ` : `<span class="mono" style="background:var(--cobalt-soft);color:var(--cobalt);padding:6px 10px;border-radius:4px;font-size:12px;font-weight:800;">통합 견적 ${st.cartLines.length}개 항목</span>`}
-            <select class="f-select" style="width:auto;height:38px;" onchange="QUOTE_MODAL_STATE.docMode=this.value;renderOfficialQuoteSheet()">
-              <option value="MAIN" ${!isCompare?'selected':''}>오라테크 공식 본견적서</option>
-              <option value="COMPARE" ${isCompare?'selected':''}>비교견적 서식 템플릿 (공급사 직접기입)</option>
-            </select>
-          </div>
-          ${isCompare ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;">
-            <input type="text" value="${escapeHtmlOra(st.cmpSupplier)}" placeholder="비교 공급사 상호" class="f-input" style="height:34px;font-size:12px;" oninput="QUOTE_MODAL_STATE.cmpSupplier=this.value;updateOfficialQuoteSheetOnly()" />
-            <input type="text" value="${escapeHtmlOra(st.cmpBizNo)}" placeholder="사업자등록번호" class="f-input" style="height:34px;font-size:12px;" oninput="QUOTE_MODAL_STATE.cmpBizNo=this.value;updateOfficialQuoteSheetOnly()" />
-            <input type="text" value="${escapeHtmlOra(st.cmpCeo)}" placeholder="대표자명" class="f-input" style="height:34px;font-size:12px;" oninput="QUOTE_MODAL_STATE.cmpCeo=this.value;updateOfficialQuoteSheetOnly()" />
-            <input type="text" value="${escapeHtmlOra(st.cmpPhone)}" placeholder="공급사 연락처" class="f-input" style="height:34px;font-size:12px;" oninput="QUOTE_MODAL_STATE.cmpPhone=this.value;updateOfficialQuoteSheetOnly()" />
-            <input type="text" value="${escapeHtmlOra(st.cmpAddr)}" placeholder="공급사 소재지" class="f-input" style="height:34px;font-size:12px;" oninput="QUOTE_MODAL_STATE.cmpAddr=this.value;updateOfficialQuoteSheetOnly()" />
-            <input type="number" value="${st.cmpMarkup}" min="0" max="50" placeholder="할증률(%)" class="f-input mono" style="height:34px;font-size:12px;" oninput="QUOTE_MODAL_STATE.cmpMarkup=Number(this.value||0);updateOfficialQuoteSheetOnly()" />
-          </div>` : ''}
-        </div>
-        <div id="oqSheetArea" style="border:2px solid var(--obsidian);padding:26px;background:#fff;color:var(--ink);"></div>`;
-      updateOfficialQuoteSheetOnly();
-    }
-    function updateOfficialQuoteSheetOnly() {
-      const area = document.getElementById('oqSheetArea'); if (!area) return;
-      const st = QUOTE_MODAL_STATE, isCompare = st.docMode === 'COMPARE', mult = isCompare ? (1 + Math.max(0, Number(st.cmpMarkup || 12)) / 100) : 1.0;
-      const today = new Date().toISOString().slice(0, 10);
-      let rawLines = [];
-      if (st.source === 'CART' && st.cartLines.length) rawLines = st.cartLines.map(l => ({ ...l }));
-      else {
-        const it = QUOTE_MODAL_ITEM || CATALOG_ITEMS[0], q = Math.max(1, Number(st.qty) || 1);
-        rawLines.push({ code: it.code, title: it.series, detail: `정격하중: ${it.cap} / 로프·체인: ${it.rope} / ${it.spec}`, qty: q, unitPrice: Number(it.price || 500000) });
-        (st.options || []).forEach(o => rawLines.push({ code: o.code || 'OPT', title: `[추가옵션 · ${it.code}] ${o.name}`, detail: '정품 부자재', qty: q, unitPrice: Number(o.price || 0) }));
-      }
-      const priced = rawLines.map(l => { const u = isCompare ? Math.round((l.unitPrice * mult) / 1000) * 1000 : l.unitPrice; return { ...l, unitPrice: u, supply: u * l.qty }; });
-      const sup = priced.reduce((s, l) => s + l.supply, 0), vat = Math.round(sup * 0.1), tot = sup + vat;
-
-      const supName = isCompare ? (st.cmpSupplier.trim() || '(비교 공급사 상호 기입)') : '오 라 테 크 (ORATECH)';
-      const bizNo = isCompare ? (st.cmpBizNo.trim() || '___-__-_____') : '104-05-66181';
-      const ceo = isCompare ? (st.cmpCeo.trim() || '(대표자 기입)') : '김 향 래';
-      const addr = isCompare ? (st.cmpAddr.trim() || '(공급사 소재지 기입)') : '서울특별시 중구 청계천로 110, 1층 (수표동 11-9)';
-      const contact = isCompare ? `연락처: <b class="mono">${escapeHtmlOra(st.cmpPhone.trim() || '(공급사 연락처 기입)')}</b>` : `대표: <b class="mono">1600-5157 / 010-8931-7788</b> | FAX: <span class="mono">02-2264-8272</span>`;
-
-      area.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;border-bottom:3px solid var(--obsidian);padding-bottom:14px;margin-bottom:18px;">
-          <div>
-            <h2 style="font-size:28px;font-weight:900;letter-spacing:8px;margin:0 0 6px;">견 적 서</h2>
-            <div style="font-size:12px;color:var(--ink-muted);">발행일: <span class="mono">${today}</span> | 유효기간: 발행일로부터 15일</div>
-          </div>
-          <div style="text-align:right;font-size:12.5px;line-height:1.65;">
-            <div style="font-size:16px;font-weight:900;">${escapeHtmlOra(supName)}</div>
-            <div>사업자번호: <b class="mono">${escapeHtmlOra(bizNo)}</b> | 대표자: <b>${escapeHtmlOra(ceo)}</b> <span style="border:2px solid var(--signal);color:var(--signal);font-weight:900;font-size:10.5px;padding:1px 5px;margin-left:4px;">${isCompare ? '공급사 날인' : '직인날인필'}</span></div>
-            <div>${escapeHtmlOra(addr)}</div>
-            <div>${contact}</div>
-          </div>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:var(--concrete);padding:14px 18px;border:1px solid var(--line-strong);margin-bottom:18px;">
-          <div style="font-size:15.5px;font-weight:800;">수신: ${escapeHtmlOra(st.clientName || '귀사')} 귀중</div>
-          <div style="font-size:17px;font-weight:900;color:var(--signal);">합계금액 (VAT 포함): <span class="mono">₩ ${tot.toLocaleString()}</span> 원정</div>
-        </div>
-        <div style="overflow-x:auto;">
-          <table class="eng-table" style="border:1px solid var(--obsidian);margin-bottom:16px;">
-            <thead><tr><th>모델코드</th><th>품명 및 상세 규격</th><th style="width:65px;text-align:center;">수량</th><th style="width:115px;text-align:right;">단가(원)</th><th style="width:125px;text-align:right;">공급가액(원)</th></tr></thead>
-            <tbody>${priced.map(l => `<tr>
-              <td class="mono" style="font-weight:800;white-space:nowrap;">${escapeHtmlOra(l.code)}</td>
-              <td><b>${escapeHtmlOra(l.title)}</b><br /><span style="font-size:11.5px;color:var(--ink-muted);">${escapeHtmlOra(l.detail)}</span></td>
-              <td class="mono" style="text-align:center;font-weight:700;">${l.qty}</td>
-              <td class="mono" style="text-align:right;">${l.unitPrice.toLocaleString()}</td>
-              <td class="mono" style="text-align:right;font-weight:800;">${l.supply.toLocaleString()}</td>
-            </tr>`).join('')}</tbody>
-          </table>
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:20px;flex-wrap:wrap;font-size:14px;font-weight:800;margin-bottom:16px;">
-          <span>공급가액: <span class="mono">${sup.toLocaleString()}</span>원</span>
-          <span>부가세(10%): <span class="mono">${vat.toLocaleString()}</span>원</span>
-          <span style="color:var(--signal);font-size:16px;">총 청구합계: <span class="mono">₩ ${tot.toLocaleString()}</span>원</span>
-        </div>
-        <div style="border:1px solid var(--line-strong);padding:12px 16px;font-size:12px;line-height:1.7;background:var(--concrete);">
-          ${isCompare
-            ? '<b>[비교견적 서식 안내]</b> 본 문서는 예산 검토용 비교견적 서식입니다. 실제 제출 시 해당 공급사의 정식 상호·사업자번호·날인을 기입해 사용하세요.'
-            : '<b>[납품 · 보증 · 결제 조건]</b><br />1. 출고: 평일 15:00 이전 발주 시 오라테크 당일 출고 (경동·대신화물 / 택배 / 긴급 용달)<br />2. 보증: 오라테크 자체 정비실 1년 무상보증 및 순정 부품 상시 공급<br />3. 지정계좌: <b>우리은행 011-058791-12-001 (예금주: 김향래/오라테크)</b> · 전자세금계산서 즉시 발행'}
-        </div>`;
     }
 
     // ==================== CARBON AI FIELD ENGINEER ====================
@@ -3096,7 +3003,7 @@
       outEl.innerHTML = `
         <div class="mono" style="font-size:11px;font-weight:800;color:#7DB4E8;margin-bottom:6px;">${escapeHtmlOra(badge)}</div>
         <div style="line-height:1.72;">${escapeHtmlOra(rawText).replace(/\n/g, '<br />')}</div>
-        <div class="ai-model-chips">${codes.map(c => `<span style="display:inline-flex;gap:4px;"><button type="button" class="ai-chip-btn" onclick="openProductDetailByCode('${c}')">${c} 제원</button><button type="button" class="ai-chip-btn quote" onclick="openInstantOfficialQuote('${c}')">견적서</button></span>`).join('')}</div>`;
+        <div class="ai-model-chips">${codes.map(c => `<span style="display:inline-flex;gap:4px;"><button type="button" class="ai-chip-btn" onclick="openProductDetailByCode('${c}')">${c} 제원</button><button type="button" class="ai-chip-btn quote" onclick="prefillDivisionInquiry('${c} 현장 상담·견적 문의')">상담문의</button></span>`).join('')}</div>`;
     }
     async function askCarbonFieldEngineer() {
       const q = document.getElementById('carbonSitePrompt').value.trim();
@@ -3109,7 +3016,7 @@
         if (r.ok) {
           const d = await r.json();
           const ans = d.answer || d.reply || d.text || '';
-          if (ans.trim()) { renderCarbonEngineerAnswer(out, 'Gemini 4 Carbon · 현장 장비 선정 분석', ans.trim()); return; }
+          if (ans.trim()) { renderCarbonEngineerAnswer(out, '오라테크 기술팀 · 현장 장비 검토 안내', ans.trim()); return; }
         }
       } catch (_) {}
       try {
@@ -3122,7 +3029,7 @@
           if (r2.ok) {
             const d2 = await r2.json();
             const raw = (d2.candidates?.[0]?.content?.parts || []).filter(p => !p.thought && p.text).map(p => p.text).join('\n').trim();
-            if (raw) { renderCarbonEngineerAnswer(out, 'Gemini 4 Carbon · 직접 장비 선정 분석', raw); return; }
+            if (raw) { renderCarbonEngineerAnswer(out, '오라테크 기술팀 · 현장 장비 검토 안내', raw); return; }
           }
         }
       } catch (_) {}
@@ -3151,49 +3058,44 @@
       if (ex) ex.qty = Math.max(1, Number(ex.qty || 1)) + 1;
       else STATE.cart.push({ code, qty: 1, options: opts });
       savePersistedCart();
-      showOraToast(`[${code}] 견적서함에 담겼습니다. (총 ${getCartTotalQty()}대)`, 'ok');
+      if (window.fireNaverConversion) window.fireNaverConversion('add_to_cart');
+      showOraToast(`[${code}] 상담함에 담겼습니다. (총 ${getCartTotalQty()}대)`, 'ok');
     }
     function updateCartItemQty(idx, val) { if (!STATE.cart[idx]) return; STATE.cart[idx].qty = Math.max(1, Number(val) || 1); savePersistedCart(); openQuoteCartModal(); }
     function removeCartItem(idx) { STATE.cart.splice(idx, 1); savePersistedCart(); openQuoteCartModal(); }
     function openQuoteCartModal() {
       const box = document.getElementById('quoteCartBody');
       if (!STATE.cart.length) {
-        box.innerHTML = '<div style="padding:40px;text-align:center;color:var(--ink-muted);">견적서함에 담긴 모델이 없습니다. 제품 카탈로그에서 필요한 기종을 담아주세요.</div>';
+        box.innerHTML = '<div style="padding:40px;text-align:center;color:var(--ink-muted);font-size:15px;">상담함에 담긴 모델이 없습니다. 제품 카탈로그에서 관심 기종을 담아 한 번에 문의해 보세요.</div>';
       } else {
         const prevC = document.getElementById('cartClientName')?.value || '', prevT = document.getElementById('cartClientTel')?.value || '';
-        const grandSup = STATE.cart.reduce((s, c) => {
-          const info = CATALOG_ITEMS.find(x => x.code === c.code) || {};
-          const oSum = (c.options || []).reduce((a, o) => a + Number(o.price || 0), 0);
-          return s + (Number(info.price || 0) + oSum) * Math.max(1, Number(c.qty || 1));
-        }, 0);
         box.innerHTML = `
           <div style="overflow-x:auto;"><table class="eng-table" style="border:1px solid var(--line);margin-bottom:14px;">
-            <thead><tr><th>모델코드</th><th>시리즈 및 선택 옵션</th><th>정격하중</th><th>단가</th><th style="width:76px;">수량</th><th style="width:48px;">삭제</th></tr></thead>
+            <thead><tr><th>모델코드</th><th>시리즈 및 선택 옵션</th><th>정격하중</th><th style="width:78px;">수량</th><th style="width:52px;">삭제</th></tr></thead>
             <tbody>${STATE.cart.map((c, idx) => {
               const info = CATALOG_ITEMS.find(x => x.code === c.code) || {};
-              const opts = c.options || [], unit = Number(info.price || 0) + opts.reduce((s, o) => s + Number(o.price || 0), 0);
+              const opts = c.options || [];
               return `<tr>
-                <td class="mono" style="font-weight:800;">${escapeHtmlOra(c.code)}</td>
-                <td><div style="font-weight:700;">${escapeHtmlOra(info.series || '-')}</div>${opts.length ? `<div style="font-size:11px;color:var(--cobalt);margin-top:2px;">+ ${opts.map(o => `${escapeHtmlOra(o.name)} (₩${Number(o.price||0).toLocaleString()})`).join(', ')}</div>` : ''}</td>
-                <td class="mono" style="color:var(--signal);font-weight:700;">${escapeHtmlOra(info.cap || '-')}</td>
-                <td class="mono">₩${unit.toLocaleString()}</td>
-                <td><input type="number" value="${c.qty}" min="1" class="f-input mono" style="height:32px;padding:0 4px;text-align:center;" onchange="updateCartItemQty(${idx},this.value)" /></td>
+                <td class="mono" style="font-weight:900;color:var(--cobalt);">${escapeHtmlOra(c.code)}</td>
+                <td><div style="font-weight:700;">${escapeHtmlOra(info.series || '-')}</div>${opts.length ? `<div style="font-size:12.5px;color:var(--cobalt);margin-top:3px;">+ ${opts.map(o => escapeHtmlOra(o.name)).join(', ')}</div>` : ''}</td>
+                <td class="mono" style="color:var(--signal);font-weight:800;">${escapeHtmlOra(info.cap || '-')}</td>
+                <td><input type="number" value="${c.qty}" min="1" class="f-input mono" style="height:34px;padding:0 4px;text-align:center;" onchange="updateCartItemQty(${idx},this.value)" /></td>
                 <td><button type="button" class="btn-cmp-mini" onclick="removeCartItem(${idx})">✕</button></td>
               </tr>`;
             }).join('')}</tbody>
           </table></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:var(--cobalt-soft);border:1px solid var(--cobalt-line);border-radius:6px;padding:10px 14px;margin-bottom:14px;font-size:13px;">
-            <span>총 <b>${getCartTotalQty()}대</b> (공급가 <b class="mono">₩${grandSup.toLocaleString()}</b>)</span>
-            <span style="font-weight:900;color:var(--signal);">VAT 포함 합계: <span class="mono">₩${Math.round(grandSup*1.1).toLocaleString()}</span></span>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:var(--cobalt-soft);border:1px solid var(--cobalt-line);border-radius:8px;padding:12px 16px;margin-bottom:14px;font-size:14.5px;">
+            <span>총 선택 수량: <b class="mono">${getCartTotalQty()}대</b></span>
+            <span style="font-weight:800;color:var(--cobalt);">단가 및 납기: 담당 엔지니어 상담 후 맞춤 안내</span>
           </div>
           <div class="cart-client-row">
             <input type="text" id="cartClientName" value="${escapeHtmlOra(prevC)}" class="hq-input" placeholder="업체명 / 기관명 / 담당자 *" />
             <input type="text" id="cartClientTel" value="${escapeHtmlOra(prevT)}" class="hq-input" placeholder="회신 연락처 *" />
           </div>
-          <div id="cartDeliveryFeedback" style="display:none;margin-bottom:10px;padding:10px 12px;border-radius:6px;font-size:12.5px;"></div>
+          <div id="cartDeliveryFeedback" style="display:none;margin-bottom:10px;padding:10px 12px;border-radius:6px;font-size:13px;"></div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <button type="button" class="hdr-pill-btn" style="height:44px;justify-content:center;border-color:var(--obsidian);" onclick="openOfficialQuoteFromCart()">장바구니 통합 공식견적서 출력</button>
-            <button type="button" id="cartSubmitBtn" class="btn-primary-corp" style="height:44px;justify-content:center;font-size:13.5px;" onclick="submitCartToErp()">담당자 일괄 견적 접수</button>
+            <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)" class="hdr-pill-btn" style="height:46px;justify-content:center;border-color:var(--cobalt);color:var(--cobalt);text-decoration:none;font-size:14.5px;font-weight:800;">📞 직통 전화상담 1600-5157</a>
+            <button type="button" id="cartSubmitBtn" class="btn-primary-corp" style="height:46px;justify-content:center;font-size:14.5px;" onclick="submitCartToErp()">담당자 일괄 상담·견적 접수</button>
           </div>`;
       }
       document.getElementById('quoteCartModal').style.display = 'flex';
@@ -3231,7 +3133,10 @@
       if (btn) { btn.disabled = true; btn.textContent = '오라테크 서버 접수 중...'; }
       const r = await deliverPublicInquiryToServer(payload);
       if (btn) { btn.disabled = false; btn.textContent = '담당자 일괄 견적 접수'; }
-      if (r.delivered) { STATE.cart = []; savePersistedCart(); closeModalById('quoteCartModal'); showOraToast(`[${client}] 담당 엔지니어에게 실시간 접수되었습니다.`, 'ok'); }
+      if (r.delivered) {
+        if (window.fireNaverConversion) window.fireNaverConversion('lead', 1);
+        STATE.cart = []; savePersistedCart(); closeModalById('quoteCartModal'); showOraToast(`[${client}] 담당 엔지니어에게 실시간 접수되었습니다.`, 'ok');
+      }
       else if (fb) { fb.style.display = 'block'; fb.style.background = '#FEF3C7'; fb.style.border = '1px solid #F59E0B'; fb.innerHTML = `서버 응답이 지연되어 임시 저장되었습니다. 즉시 접수: <a href="tel:1600-5157"><b>1600-5157</b></a> 또는 <a href="${buildInquiryMailtoLink(payload)}"><b>이메일 발송(orawinch@naver.com)</b></a>`; }
     }
     async function submitHqInquiry() {
@@ -3244,25 +3149,168 @@
       const r = await deliverPublicInquiryToServer(payload);
       if (btn) { btn.disabled = false; btn.textContent = '담당자 즉시 견적 접수'; }
       if (r.delivered) {
+        if (window.fireNaverConversion) window.fireNaverConversion('lead', 1);
         fb.style.display = 'block'; fb.style.background = '#ECFDF5'; fb.style.border = '1px solid #10B981'; fb.style.color = '#065F46';
         fb.innerHTML = `<b>[${escapeHtmlOra(client)}]</b> 견적·상담 문의가 오라테크 담당자에게 실시간 접수되었습니다. 담당 엔지니어가 신속히 회신드리겠습니다. (직통 <b>1600-5157</b>)`;
         showOraToast('담당자에게 실시간 접수 완료!', 'ok');
       } else {
         fb.style.display = 'block'; fb.style.background = '#FEF3C7'; fb.style.border = '1px solid #F59E0B'; fb.style.color = '#78350F';
-        fb.innerHTML = `외부 서버 연결 지연으로 임시 보관되었습니다. 빠른 회신을 위해 <a href="tel:1600-5157"><b>1600-5157</b></a> / <b>010-8931-7788</b> 또는 <a href="${buildInquiryMailtoLink(payload)}"><b>이메일 발송</b></a>을 이용해 주세요.`;
+        fb.innerHTML = `외부 서버 연결 지연으로 임시 보관되었습니다. 빠른 회신을 위해 <a href="tel:1600-5157"><b>1600-5157</b></a> / <b>02-2266-0989</b> 또는 <a href="${buildInquiryMailtoLink(payload)}"><b>이메일 발송</b></a>을 이용해 주세요.`;
       }
     }
+
+    // ==================== 카카오톡 사진상담 & 최근 본 모델 퀵바 ====================
+    window.__ORATECH_KAKAO_URL = '';
+    function openKakaoConsultAction() {
+      if (window.fireNaverConversion) window.fireNaverConversion('custom002', 1);
+      const url = String(window.__ORATECH_KAKAO_URL || '').trim();
+      if (url && /^https?:\/\//i.test(url)) {
+        window.open(url, '_blank', 'noopener');
+        return;
+      }
+      const m = document.getElementById('kakaoConsultModal');
+      if (m) m.style.display = 'flex';
+    }
+
+    const RECENT_STORAGE_KEY = 'ora_recent_models_v1';
+    function getRecentOraModels() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(RECENT_STORAGE_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) { return []; }
+    }
+    window.recordRecentOraModel = function (it) {
+      if (!it || !it.code) return;
+      try {
+        const list = getRecentOraModels().filter(x => x.code !== it.code);
+        list.unshift({ code: it.code, cap: it.cap || '' });
+        localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(list.slice(0, 6)));
+      } catch (_) {}
+      renderRecentViewedBar();
+      if (window.fireNaverConversion) window.fireNaverConversion('view_content');
+    };
+    function clearRecentOraModels() {
+      try { localStorage.removeItem(RECENT_STORAGE_KEY); } catch (_) {}
+      renderRecentViewedBar();
+    }
+    function inquireRecentModels() {
+      const list = getRecentOraModels();
+      if (!list.length) return;
+      const codes = list.map(x => x.code).join(', ');
+      prefillDivisionInquiry(`최근 본 모델 (${codes}) 단가·재고·납기 상담 문의`);
+    }
+    function renderRecentViewedBar() {
+      const bar = document.getElementById('recentViewedBar');
+      const chips = document.getElementById('recentViewedChips');
+      const fDock = document.getElementById('recentFloatDock');
+      const fChips = document.getElementById('recentFloatChips');
+      const list = getRecentOraModels();
+      if (!list.length) {
+        if (bar) bar.classList.remove('show');
+        if (chips) chips.innerHTML = '';
+        if (fDock) fDock.classList.remove('show');
+        if (fChips) fChips.innerHTML = '';
+        return;
+      }
+      if (bar && chips) {
+        bar.classList.add('show');
+        chips.innerHTML = list.map(r => `<button type="button" class="recent-chip" onclick="openProductDetailByCode('${escapeHtmlOra(r.code)}')"><span>${escapeHtmlOra(r.code)}</span>${r.cap ? `<span class="rc-cap">(${escapeHtmlOra(r.cap)})</span>` : ''}</button>`).join('');
+      }
+      if (fDock && fChips) {
+        fDock.classList.add('show');
+        fChips.innerHTML = list.slice(0, 5).map(r => `<button type="button" class="recent-float-chip" onclick="openProductDetailByCode('${escapeHtmlOra(r.code)}')">${escapeHtmlOra(r.code)}</button>`).join('');
+      }
+    }
+
+    // ==================== 네이버 프리미엄 로그분석(wcslog.js · wcs.trans 공식 규격) ====================
+    window.__NAVER_NA_ID = 's_3a5efa4c5fb7';
+    window.__NAVER_LAST_CONV_TS = {};
+    window.fireNaverConversion = function (convType, value) {
+      try {
+        const naId = String(window.__NAVER_NA_ID || 's_3a5efa4c5fb7').trim();
+        if (!naId || typeof window.wcs === 'undefined') return;
+        const t = String(convType || 'lead');
+        const now = Date.now();
+        // 동일 버튼 중복 클릭(1.5초 이내) 중복 집계 방지
+        if (window.__NAVER_LAST_CONV_TS[t] && (now - window.__NAVER_LAST_CONV_TS[t]) < 1500) return;
+        window.__NAVER_LAST_CONV_TS[t] = now;
+        if (!window.wcs_add) window.wcs_add = {};
+        window.wcs_add['wa'] = naId;
+        if (typeof window.wcs.trans === 'function') {
+          var _conv = {};
+          _conv.type = t;
+          if (value !== undefined && value !== null && value !== '') _conv.value = String(value);
+          window.wcs.trans(_conv);
+        }
+      } catch (_) {}
+    };
+
+    // 페이지 내 모든 tel: 전화 링크 클릭 자동 custom001 전환 집계 (전역 위임)
+    document.addEventListener('click', function (ev) {
+      const a = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"]') : null;
+      if (a && window.fireNaverConversion) window.fireNaverConversion('custom001', 1);
+    });
+
+    // (T1) 공통 PV 이벤트 즉시 실행 (www / 비-www 공용 루트 도메인 쿠키 지원)
+    (function runNaverBasePv() {
+      try {
+        if (!window.wcs_add) window.wcs_add = {};
+        window.wcs_add['wa'] = window.__NAVER_NA_ID;
+        if (window.wcs) {
+          if (/(^|\.)orawinch\.co\.kr$/i.test(location.hostname)) {
+            if (window.wcs.inflow) window.wcs.inflow('orawinch.co.kr');
+          } else {
+            if (window.wcs.inflow) window.wcs.inflow();
+          }
+          if (window.wcs_do) window.wcs_do();
+        }
+      } catch (_) {}
+    })();
+
+    // 서버 공개 설정 동기화 (카카오톡 채널 URL 및 전환키 변경 시 자동 반영)
+    (async function initPublicTrackingConfig() {
+      try {
+        const res = await fetch(API_BASE + '/api/public/tracking-config');
+        if (!res.ok) return;
+        const d = await res.json();
+        if (d?.kakaoChannelUrl) window.__ORATECH_KAKAO_URL = String(d.kakaoChannelUrl).trim();
+        const naId = String(d?.naverNaAccountId || '').trim();
+        if (naId && naId !== window.__NAVER_NA_ID) {
+          window.__NAVER_NA_ID = naId;
+          if (!window.wcs_add) window.wcs_add = {};
+          window.wcs_add['wa'] = naId;
+        }
+      } catch (_) {}
+    })();
 
     // ==================== BOOT ====================
     document.querySelectorAll('.js-model-count').forEach(el => { el.textContent = String(CATALOG_ITEMS.length); });
     loadPersistedCart();
+    renderRecentViewedBar();
     selectHeroStage('PCW-5000', 0);
     calcFieldPhysics();
     updateFinderPreviewCount();
     renderFilterBars();
     renderCatalog();
     renderCompareDock();
+    // SEO 전용 URL(/product/PU-200B, /orawinch/product/PU-200B) 또는 해시(#model=...) 진입 시 즉시 해당 제품 오픈
+    window.addEventListener('DOMContentLoaded', () => {
+      let targetCode = String(window.__INITIAL_PRODUCT_CODE || '').trim();
+      if (!targetCode) {
+        const pm = location.pathname.match(/\/product\/([^/?#]+)/i);
+        if (pm && pm[1]) targetCode = decodeURIComponent(pm[1]);
+      }
+      if (!targetCode) {
+        const hm = location.hash.match(/#model=([^&]+)/i);
+        if (hm && hm[1]) targetCode = decodeURIComponent(hm[1]);
+      }
+      if (targetCode) {
+        const hit = CATALOG_ITEMS.find(x => String(x.code || '').toUpperCase() === targetCode.toUpperCase());
+        if (hit) setTimeout(() => openProductDetailByCode(hit.code), 120);
+      }
+    });
   </script>
+  <script src="/orawinch-pdp-data.js"></script>
 <!-- ORA_PWA_HELPER_START -->
   <style id="oraPwaStyle">
     #oraPwaModalBg {
