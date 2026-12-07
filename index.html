@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>오라테크 — 윈치·호이스트·크레인 공식 수입·공급·정비 전문기업 (www.orawinch.co.kr)</title>
+  <title>오라테크 — 윈치·호이스트·크레인 수입·공급·정비 전문기업 (www.orawinch.co.kr)</title>
   <!-- ORA_PWA_META_START -->
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -864,52 +864,84 @@
       box-shadow: var(--shadow-lg);
     }
     .modal-hdr {
-      background: linear-gradient(90deg, var(--obsidian), var(--cobalt-mid)); color: #fff; padding: 15px 22px;
+      background: #141414; color: #fff; padding: 14px 22px;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      border-bottom: 1px solid #27272A;
     }
-    .modal-hdr .title { font-family: var(--mono); font-size: 13.5px; font-weight: 700; }
+    .modal-hdr .title { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.01em; color: #F4F4F5; }
     .modal-close {
-      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
-      color: #fff; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+      background: transparent; border: 1px solid rgba(255,255,255,0.28);
+      color: #fff; padding: 5px 12px; border-radius: 4px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .modal-body { padding: 24px; overflow-y: auto; flex: 1; }
+    .modal-close:hover { background: rgba(255,255,255,0.12); }
+    .modal-body { padding: 0; overflow-y: auto; flex: 1; background: #FFFFFF; }
+    .pdp-ed-wrap { padding: 32px 32px 36px; background: #FFFFFF; color: #141414; }
+    .pdp-ed-eyebrow {
+      font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      color: #71717A; text-transform: uppercase; margin-bottom: 6px;
+    }
+    .pdp-ed-top { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid #E4E4E0; }
     .pdp-main-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 24px; margin-bottom: 20px; }
-    .pdp-opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12.5px; }
+    .pdp-opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12.5px; }
     .prod-img-wrap, .prod-body { cursor: pointer; }
     .prod-card:hover { border-color: var(--cobalt); transform: translateY(-2px); box-shadow: var(--shadow-md); transition: all 0.18s ease; }
-    .pdp-hero-stage { position: relative; border: 1px solid var(--line); border-radius: 10px; padding: 18px; text-align: center; background: #fff; min-height: 250px; display: flex; align-items: center; justify-content: center; }
-    .pdp-hero-stage img { max-width: 100%; max-height: 270px; object-fit: contain; }
-    .pdp-thumb-strip { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-    .pdp-thumb-btn { width: 64px; height: 54px; padding: 3px; border: 2px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; overflow: hidden; }
-    .pdp-thumb-btn.active, .pdp-thumb-btn:hover { border-color: var(--cobalt); }
+    .pdp-hero-stage { position: relative; border: 1px solid #E4E4E0; border-radius: 4px; padding: 24px; text-align: center; background: #FAFAF8; min-height: 290px; display: flex; align-items: center; justify-content: center; }
+    .pdp-hero-stage img { max-width: 100%; max-height: 280px; object-fit: contain; }
+    .pdp-thumb-strip { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .pdp-thumb-btn { width: 62px; height: 52px; padding: 3px; border: 1px solid #E4E4E0; border-radius: 3px; background: #FAFAF8; cursor: pointer; overflow: hidden; }
+    .pdp-thumb-btn.active, .pdp-thumb-btn:hover { border-color: #141414; }
     .pdp-thumb-btn img { width: 100%; height: 100%; object-fit: contain; }
-    .pdp-app-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .pdp-app-chip { font-size: 12.5px; font-weight: 700; color: var(--cobalt); background: var(--cobalt-soft); border: 1px solid var(--cobalt-line); padding: 4px 10px; border-radius: 999px; }
-    .pdp-rich-section { border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; background: #fff; margin-bottom: 18px; }
-    .pdp-sec-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 16px; font-weight: 800; color: var(--ink); margin-bottom: 12px; }
-    .pdp-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
-    .pdp-bullet-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; line-height: 1.7; color: var(--ink-body); }
-    .pdp-yt-tab { border: 1px solid var(--line-strong); background: #F8FAFC; color: var(--ink); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .pdp-yt-tab.active { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
-    .pdp-yt-wrap { position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 8px; overflow: hidden; background: #000; }
+    .pdp-ed-kpi-strip {
+      display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1.5px solid #141414; border-bottom: 1px solid #E4E4E0;
+      margin: 16px 0 18px;
+    }
+    .pdp-ed-kpi-cell { padding: 11px 12px; border-bottom: 1px solid #ECECE8; }
+    .pdp-ed-kpi-cell:nth-child(odd) { border-right: 1px solid #ECECE8; padding-left: 0; }
+    .pdp-ed-kpi-cell:nth-child(even) { padding-right: 0; }
+    .pdp-ed-kpi-cell:nth-last-child(-n+2) { border-bottom: none; }
+    .pdp-ed-kpi-lbl { font-size: 11px; font-weight: 700; color: #71717A; margin-bottom: 3px; }
+    .pdp-ed-kpi-val { font-size: 14px; font-weight: 800; color: #141414; line-height: 1.35; }
+    .pdp-app-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .pdp-app-chip { font-size: 12px; font-weight: 600; color: #3F3F46; background: #F7F7F5; border: 1px solid #E4E4E0; padding: 4px 10px; border-radius: 2px; }
+    .pdp-rich-section { padding: 28px 0; border-bottom: 1px solid #E4E4E0; background: #FFFFFF; margin-bottom: 0; border-radius: 0; border-left: none; border-right: none; border-top: none; }
+    .pdp-rich-section:last-child { border-bottom: none; padding-bottom: 0; }
+    .pdp-sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 17px; font-weight: 800; color: #141414; margin-bottom: 16px; letter-spacing: -0.02em; }
+    .pdp-sec-num { font-family: var(--mono); font-size: 11px; font-weight: 700; color: #1B365D; margin-right: 8px; letter-spacing: 0.06em; }
+    .pdp-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .pdp-ed-col-box { border-top: 1.5px solid #141414; padding-top: 16px; }
+    .pdp-ed-col-box.muted { border-top-color: #A1A1AA; }
+    .pdp-bullet-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; line-height: 1.7; color: #3F3F46; }
+    .pdp-bullet-list li { display: flex; gap: 10px; align-items: flex-start; padding-bottom: 10px; border-bottom: 1px solid #F0F0EC; }
+    .pdp-bullet-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .pdp-bullet-num { font-family: var(--mono); font-size: 11px; font-weight: 700; color: #1B365D; flex-shrink: 0; padding-top: 3px; }
+    .pdp-ed-table { width: 100%; border-collapse: collapse; border-top: 1.5px solid #141414; font-size: 13px; }
+    .pdp-ed-table th { background: #F7F7F5; color: #141414; font-weight: 700; padding: 11px 14px; border-bottom: 1px solid #E4E4E0; text-align: left; }
+    .pdp-ed-table td { background: #FFFFFF; color: #27272A; padding: 11px 14px; border-bottom: 1px solid #ECECE8; }
+    .pdp-yt-tab { border: 1px solid #D4D4D8; background: #FFFFFF; color: #3F3F46; padding: 6px 12px; border-radius: 3px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .pdp-yt-tab.active { background: #141414; color: #fff; border-color: #141414; }
+    .pdp-yt-wrap { position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 4px; overflow: hidden; background: #141414; }
     .pdp-yt-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .pdp-ext-link { font-size: 13.5px; font-weight: 700; color: var(--cobalt); text-decoration: none; }
-    .pdp-ref-pill { display: inline-flex; align-items: center; gap: 4px; padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid #7DD3FC; color: #0369A1; font-size: 13.5px; font-weight: 700; text-decoration: none; }
-    .pdp-ref-pill:hover { background: #E0F2FE; }
-    .pdp-detail-img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-    .pdp-detail-img-card { margin: 0; background: #fff; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; cursor: zoom-in; transition: all 0.16s ease; }
-    .pdp-detail-img-card:hover { border-color: var(--cobalt); box-shadow: var(--shadow-md); transform: translateY(-2px); }
-    .pdp-detail-img-box { position: relative; height: 190px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 8px; }
+    .pdp-ext-link { font-size: 12.5px; font-weight: 700; color: #1B365D; text-decoration: none; border-bottom: 1px solid #CBD5E1; padding-bottom: 1px; }
+    .pdp-ref-pill { display: inline-flex; align-items: center; gap: 4px; padding: 7px 13px; border-radius: 3px; background: #F7F7F5; border: 1px solid #E4E4E0; color: #141414; font-size: 12.5px; font-weight: 700; text-decoration: none; }
+    .pdp-ref-pill:hover { border-color: #141414; background: #FFFFFF; }
+    .pdp-detail-img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .pdp-detail-img-card { margin: 0; background: #fff; border: 1px solid #E4E4E0; border-radius: 4px; overflow: hidden; cursor: zoom-in; transition: border-color 0.16s ease; }
+    .pdp-detail-img-card:hover { border-color: #141414; }
+    .pdp-detail-img-box { position: relative; height: 190px; background: #FAFAF8; display: flex; align-items: center; justify-content: center; padding: 10px; }
     .pdp-detail-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .pdp-detail-img-card figcaption { padding: 8px 10px; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--concrete); border-top: 1px solid var(--line); text-align: center; }
-    .pdp-zoom-pill { position: absolute; bottom: 8px; right: 8px; background: rgba(15, 23, 42, 0.84); color: #fff; font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 99px; pointer-events: none; }
-    .ora-zoom-backdrop { position: fixed; inset: 0; z-index: 900; background: rgba(6, 15, 32, 0.92); backdrop-filter: blur(6px); display: none; flex-direction: column; }
-    .ora-zoom-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 18px; background: rgba(15, 23, 42, 0.95); border-bottom: 1px solid rgba(255,255,255,0.16); color: #fff; }
-    .ora-zoom-btn { height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.12); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
-    .ora-zoom-btn:hover { background: rgba(255,255,255,0.25); }
+    .pdp-detail-img-card figcaption { padding: 8px 10px; font-size: 12px; font-weight: 600; color: #52525B; background: #FFFFFF; border-top: 1px solid #ECECE8; text-align: center; }
+    .pdp-zoom-pill { position: absolute; bottom: 8px; right: 8px; background: rgba(20, 20, 20, 0.78); color: #fff; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 2px; pointer-events: none; }
+    .pdp-ed-footer { margin-top: 28px; background: #F7F7F5; border: 1px solid #E4E4E0; border-top: 2px solid #141414; padding: 20px 22px; }
+    .pdp-ed-footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+    .pdp-ed-footer-item b { display: block; font-size: 13px; color: #141414; margin-bottom: 4px; }
+    .pdp-ed-footer-item span { font-size: 12px; color: #52525B; line-height: 1.55; display: block; }
+    .ora-zoom-backdrop { position: fixed; inset: 0; z-index: 900; background: rgba(14, 14, 16, 0.92); backdrop-filter: blur(6px); display: none; flex-direction: column; }
+    .ora-zoom-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 18px; background: rgba(20, 20, 20, 0.96); border-bottom: 1px solid rgba(255,255,255,0.14); color: #fff; }
+    .ora-zoom-btn { height: 34px; padding: 0 12px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.1); color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+    .ora-zoom-btn:hover { background: rgba(255,255,255,0.2); }
     .ora-zoom-stage { flex: 1; overflow: auto; display: flex; align-items: center; justify-content: center; padding: 18px; }
-    .ora-zoom-stage img { background: #fff; border-radius: 8px; box-shadow: 0 12px 40px rgba(0,0,0,0.5); transition: width 0.15s ease; }
-    @media (max-width: 780px) { .pdp-main-grid, .pdp-two-col, .pdp-opt-grid { grid-template-columns: 1fr; } .pdp-detail-img-grid { grid-template-columns: 1fr 1fr; } }
+    .ora-zoom-stage img { background: #fff; border-radius: 4px; box-shadow: 0 12px 40px rgba(0,0,0,0.5); transition: width 0.15s ease; }
+    @media (max-width: 780px) { .pdp-ed-wrap { padding: 20px 18px 24px; } .pdp-ed-top, .pdp-main-grid, .pdp-two-col, .pdp-opt-grid, .pdp-ed-footer-grid { grid-template-columns: 1fr; } .pdp-detail-img-grid { grid-template-columns: 1fr 1fr; } }
     .cart-client-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
 
     .toast-wrap {
@@ -1077,7 +1109,7 @@
         <button type="button" class="gnb-link" onclick="scrollToSec('sec-divisions')">7대 사업분야</button>
         <button type="button" class="gnb-link" onclick="scrollToSec('sec-lab')">사양·하중계산</button>
         <button type="button" class="gnb-link" onclick="scrollToSec('sec-cases')">현장 적용사례</button>
-        <button type="button" class="gnb-link" onclick="scrollToSec('sec-resources')">인증·기술자료</button>
+        <button type="button" class="gnb-link" onclick="scrollToSec('sec-resources')">검수·기술자료</button>
         <button type="button" class="gnb-link" onclick="scrollToSec('sec-hq')">위치·문의</button>
       </nav>
 
@@ -1535,7 +1567,7 @@
                   </button>
                   <button type="button" class="dir-btn" id="dirBtnLift" onclick="setFinderDirection('LIFT')">
                     <span class="t">수직 공중 인양 전용</span>
-                    <span class="s">브레이크 공인 안전 모델만 필터</span>
+                    <span class="s">브레이크 내장 수직 인양 모델만 필터</span>
                   </button>
                 </div>
               </div>
@@ -1564,7 +1596,7 @@
                 </select>
               </div>
               <div class="safety-note">
-                <b>안전 기준 안내:</b> 엔진 견인 윈치(PCW-5000 등)는 수평·경사 견인 전용입니다. 무전원 수직 인양이 필요한 경우 공인 로프그립 브레이크가 내장된 <b>PCH-1000 / PCH-2000</b> 또는 마그네틱 브레이크 전동윈치·호이스트를 선정합니다.
+                <b>안전 기준 안내:</b> 엔진 견인 윈치(PCW-5000 등)는 수평·경사 견인 전용입니다. 무전원 수직 인양이 필요한 경우 로프그립 브레이크가 내장된 <b>PCH-1000 / PCH-2000</b> 또는 마그네틱 브레이크 전동윈치·호이스트를 선정합니다.
               </div>
               <button type="button" class="lab-submit-btn" onclick="executeQuickFinder()">
                 <span>조건에 맞는 검증 모델 즉시 조회</span>
@@ -1636,7 +1668,7 @@
             <input type="text" id="catalogSearchInput" class="search-input" placeholder="모델코드·용량·전압 검색 (예: PCW5000, PU-200B, RKEX, NVT, 1톤)" oninput="renderCatalog()" />
             <select id="catalogSortSel" class="sort-sel" onchange="renderCatalog()">
               <option value="DEFAULT">표준 정렬</option>
-              <option value="LIFT_ONLY">수직 인양 공인 모델만</option>
+              <option value="LIFT_ONLY">수직 인양 가능 모델만</option>
               <option value="CAP_ASC">하중 낮은순</option>
               <option value="CAP_DESC">하중 높은순</option>
             </select>
@@ -1798,7 +1830,7 @@
             </p>
             <table class="eng-table" style="border:1px solid var(--line);margin-bottom:18px;">
               <tbody>
-                <tr><th style="width:200px;">1. 맞춤형 공식 견적서</th><td>전화·온라인 상담 후 현장 사양과 수량에 맞춘 정식 견적서 당일 발송</td></tr>
+                <tr><th style="width:200px;">1. 맞춤형 정식 견적서</th><td>전화·온라인 상담 후 현장 사양과 수량에 맞춘 정식 견적서 당일 발송</td></tr>
                 <tr><th>2. 규격서 · 외형 치수 도면</th><td>전 모델 상세 제원표 및 외형 치수 도면 첨부 지원</td></tr>
                 <tr><th>3. 사업자 · 통장 · 완납증명</th><td>사업자등록증(104-05-66181), 법인통장사본, 국세·지방세 완납증명</td></tr>
                 <tr><th>4. 전자세금계산서</th><td>국세청 홈택스 전자세금계산서 당일 즉시 발행 (법인카드 결제 가능)</td></tr>
@@ -1806,7 +1838,7 @@
             </table>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
               <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)" class="btn-primary-corp" style="height:44px;font-size:14.5px;text-decoration:none;display:inline-flex;align-items:center;">📞 관공서·기업 납품 전화상담 1600-5157</a>
-              <button type="button" class="hdr-pill-btn" style="height:44px;padding:0 18px;font-size:14px;border-color:var(--cobalt);color:var(--cobalt);" onclick="prefillDivisionInquiry('관공서·기업 납품 공식 견적서 및 행정서류 요청')">📝 온라인 서류·견적 요청</button>
+              <button type="button" class="hdr-pill-btn" style="height:44px;padding:0 18px;font-size:14px;border-color:var(--cobalt);color:var(--cobalt);" onclick="prefillDivisionInquiry('관공서·기업 납품 정식 견적서 및 행정서류 요청')">📝 온라인 서류·견적 요청</button>
             </div>
           </div>
         </div>
@@ -1883,7 +1915,7 @@
     <div class="container">
       <div class="sec-head">
         <div>
-          <h2 class="sec-title">오시는 길 &amp; B2B 공식 견적 문의</h2>
+          <h2 class="sec-title">오시는 길 &amp; B2B 견적·상담 문의</h2>
         </div>
         <p class="sec-desc">
           방문 시연, 긴급 화물 출고, 관공서 비교견적, 크레인·무대설비 맞춤 제작까지 담당 엔지니어가 직접 응대합니다.
@@ -1958,7 +1990,7 @@
         <!-- Right: Live B2B Inquiry Form -->
         <div class="hq-card">
           <div style="border-bottom:2px solid var(--obsidian);padding-bottom:16px;margin-bottom:18px;">
-            <h3 style="font-size:21px;font-weight:800;color:var(--ink);">B2B 공식 견적 · 대량발주 · 특주 상담 접수</h3>
+            <h3 style="font-size:21px;font-weight:800;color:var(--ink);">B2B 견적 · 대량발주 · 특주 상담 접수</h3>
           </div>
 
           <div class="hq-form-row">
@@ -2160,8 +2192,8 @@
   <script>
     const IS_FILE_LOCAL = (location.protocol === 'file:');
     const IS_LAN_HOST = /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
-    const IS_APP_SERVER = (!IS_FILE_LOCAL && (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || IS_LAN_HOST || location.hostname.endsWith('.up.railway.app')));
-    const API_BASE = IS_APP_SERVER ? '' : 'https://naver-store-ai-manager-production.up.railway.app';
+    const IS_APP_SERVER = (!IS_FILE_LOCAL && (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || IS_LAN_HOST || (location.hostname.endsWith('.up.railway.app') || location.hostname.endsWith('.onrender.com'))));
+    const API_BASE = IS_APP_SERVER ? '' : 'https://oratech-manager.onrender.com';
     const ASSET_BASE = IS_FILE_LOCAL ? './ora_assets/' : (IS_APP_SERVER ? '/ora_assets/' : 'https://igan3w.github.io/studio/ora_assets/');
     const CART_STORAGE_KEY = 'ora_orawinch_cart_v1';
 
@@ -2226,7 +2258,7 @@
           ['PCW-3000', '직선 700kg (배력 3.5톤)', 'Ø10~12mm 더블브레이드 무제한', '혼다 GX-35 초경량 4행정 / 속도 10m/min / 배낭형 자중 9.5kg', 1850000, ASSET_BASE + 'official/eng_pcw3000.jpg'],
           ['PCW-3000LI', '직선 700kg (배력 3.5톤)', 'Ø10~12mm 더블브레이드 무제한', '80/82V 브러시리스 리튬이온 배터리 / 매연 ZERO / 3단 속도 / 9.5kg', 2100000, ASSET_BASE + 'official/eng_pcw3000li.jpg'],
           ['PCW-4500', '직선 1,200kg', 'Ø10~12mm 로프 무제한', '2행정 MARUYAMA CER500W 엔진 구동 / 산림 벌목 고하중 견인', 2450000, ASSET_BASE + 'official/eng_pcw4500.jpg'],
-          ['PCH-1000', '인양 250kg / 견인 775kg', 'Ø12mm 로프 무제한', '혼다 GXH-50 / 수직 인양 공인 로프그립 브레이크 내장 / 19kg', 3100000, ASSET_BASE + 'PCW5000-Collection.jpg'],
+          ['PCH-1000', '인양 250kg / 견인 775kg', 'Ø12mm 로프 무제한', '혼다 GXH-50 / 수직 인양용 로프그립 브레이크 내장 / 19kg', 3100000, ASSET_BASE + 'PCW5000-Collection.jpg'],
           ['PCH-2000', '인양 450kg / 견인 1,050kg', 'Ø12~13mm 로프 무제한', '혼다 GX-160 / 송전탑·통신탑 수직 인양·견인 겸용 / 34.5kg', 3600000, ASSET_BASE + 'PCW5000-Collection.jpg'],
           ['APW-6000', '최대 1,500kg (3,300LB)', '고강도 합성로프', '독일 STIHL AP 배터리 구동 산림·구조용 윈치', 2700000, ASSET_BASE + 'official/eng_apw6000.jpg'],
           ['VF-150', '최대 1,420kg', '와이어/섬유로프', '이탈리아 DOCMA 2행정 54.2cc 산림용 드럼 엔진윈치 / 25kg', 3200000, ASSET_BASE + 'official/eng_vf150.jpg'],
@@ -2536,7 +2568,7 @@
       const capEl = document.getElementById('stageCapTag'); if (capEl) capEl.textContent = it.cap;
       const safeEl = document.getElementById('stageSafetyTag');
       if (safeEl) {
-        safeEl.textContent = it.liftSafe ? '수직 인양 공인' : '수평 견인 전용';
+        safeEl.textContent = it.liftSafe ? '수직 인양 가능' : '수평 견인 전용';
         safeEl.style.color = it.liftSafe ? '#0E7A55' : '#475569';
         safeEl.style.background = it.liftSafe ? '#ECFDF5' : '#F1F5F9';
         safeEl.style.borderColor = it.liftSafe ? '#A7F3D0' : '#CBD5E1';
@@ -2671,7 +2703,7 @@
             <span class="mono" style="font-size:18px;font-weight:800;color:var(--cobalt);">${safeReqSingle.toLocaleString()} kgf</span>
           </div>
           <div style="font-size:12px;color:var(--ink-body);">
-            판정: <b style="color:${isVertical ? 'var(--signal)' : 'var(--cobalt)'};">${isVertical ? '수직 공중 인양 (브레이크 공인 기종 필수)' : '경사·수평 견인'}</b> · 추천 모델: <b>${rec}</b>
+            판정: <b style="color:${isVertical ? 'var(--signal)' : 'var(--cobalt)'};">${isVertical ? '수직 공중 인양 (브레이크 내장 기종 필수)' : '경사·수평 견인'}</b> · 추천 모델: <b>${rec}</b>
           </div>`;
       }
       const badge = document.getElementById('phyMatchBtnTag');
@@ -2794,7 +2826,7 @@
 
       const minBanner = STATE.minReqKg > 0
         ? `<div style="background:var(--cobalt-soft);border:1px solid var(--cobalt-line);border-radius:6px;padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;flex-wrap:wrap;gap:8px;">
-            <span><b>물리 계산기 필터 적용 중:</b> 단선 인장력 <b class="mono">${STATE.minReqKg.toLocaleString()} kgf 이상</b>${STATE.direction === 'LIFT' ? ' · 수직인양 공인 기종' : ''}</span>
+            <span><b>물리 계산기 필터 적용 중:</b> 단선 인장력 <b class="mono">${STATE.minReqKg.toLocaleString()} kgf 이상</b>${STATE.direction === 'LIFT' ? ' · 수직인양 가능 기종' : ''}</span>
             <button type="button" class="view-btn" style="height:32px;" onclick="STATE.minReqKg=0;STATE.direction='ALL';renderCatalog()">필터 해제</button>
           </div>` : '';
 
@@ -2847,7 +2879,7 @@
             <div class="prod-img-wrap" onclick="openProductDetailByCode('${safeCode}')">
               <img src="${escapeHtmlOra(it.img)}" alt="${safeCode}" loading="lazy" onerror="this.src='${ASSET_BASE}DU-250.jpg'" />
               <span class="prod-cap-tag">${escapeHtmlOra(it.cap)}</span>
-              <span class="prod-lift-dot ${it.liftSafe ? 'safe' : 'pull'}">${it.liftSafe ? '수직인양 공인' : '견인·운반'}</span>
+              <span class="prod-lift-dot ${it.liftSafe ? 'safe' : 'pull'}">${it.liftSafe ? '수직인양 가능' : '견인·운반'}</span>
             </div>
             <div class="prod-body" onclick="openProductDetailByCode('${safeCode}')">
               <div class="prod-series">${escapeHtmlOra(it.series)}</div>
@@ -2905,7 +2937,7 @@
             <tr><th>실물 사진</th>${items.map(it => `<td style="text-align:center;"><img src="${escapeHtmlOra(it.img)}" style="height:110px;object-fit:contain;" /></td>`).join('')}</tr>
             <tr><th>정격하중</th>${items.map(it => `<td class="mono" style="text-align:center;font-weight:900;font-size:15.5px;color:var(--cobalt);">${escapeHtmlOra(it.cap)}</td>`).join('')}</tr>
             <tr><th>권장 안전하중</th>${items.map(it => { const kg = parseKg(it.cap); return `<td class="mono" style="text-align:center;">${kg > 0 ? Math.round(kg/1.5).toLocaleString() + ' kg 이하 (1.5x)' : '상세 제원 참조'}</td>`; }).join('')}</tr>
-            <tr><th>수직 인양 가능</th>${items.map(it => `<td style="text-align:center;font-weight:700;color:${it.liftSafe ? 'var(--ok)' : 'var(--signal)'};">${it.liftSafe ? '가능 (브레이크 공인)' : '수평 견인·운반 전용'}</td>`).join('')}</tr>
+            <tr><th>수직 인양 가능</th>${items.map(it => `<td style="text-align:center;font-weight:700;color:${it.liftSafe ? 'var(--ok)' : 'var(--signal)'};">${it.liftSafe ? '가능 (브레이크 내장)' : '수평 견인·운반 전용'}</td>`).join('')}</tr>
             <tr><th>로프 / 체인</th>${items.map(it => `<td class="mono" style="text-align:center;">${escapeHtmlOra(it.rope)}</td>`).join('')}</tr>
             <tr><th>상세 사양</th>${items.map(it => `<td style="font-size:13.5px;">${escapeHtmlOra(it.spec)}</td>`).join('')}</tr>
             <tr><th>공급가 안내</th>${items.map(() => `<td style="text-align:center;font-weight:800;color:#9A3412;">전화·상담 별도 문의</td>`).join('')}</tr>
@@ -2985,7 +3017,7 @@
     function presetCarbonPrompt(txt) { document.getElementById('carbonSitePrompt').value = txt; askCarbonFieldEngineer(); }
     function buildSmartFieldEngineerFallback(q) {
       const s = String(q || '');
-      if (/무전원|야외|산악|산림|철탑/.test(s) && /수직|양중|인양/.test(s)) return '• [수직 인양 안전 기준 적용] 무전원 수직 인양에는 견인 전용 PCW-5000을 사용할 수 없습니다. 공인 로프그립 브레이크 내장 PCH-1000(인양 250kg) 또는 PCH-2000(인양 450kg)을 선정하세요.\n• 필수 부자재: 전용 저신율 로프(PCA-1215M) + 스윙 활차(PCA-1274) 구성 권장.\n• 기술영업 직통: 1600-5157';
+      if (/무전원|야외|산악|산림|철탑/.test(s) && /수직|양중|인양/.test(s)) return '• [수직 인양 안전 기준 적용] 무전원 수직 인양에는 견인 전용 PCW-5000을 사용할 수 없습니다. 로프그립 브레이크 내장 PCH-1000(인양 250kg) 또는 PCH-2000(인양 450kg)을 선정하세요.\n• 필수 부자재: 전용 저신율 로프(PCA-1215M) + 스윙 활차(PCA-1274) 구성 권장.\n• 기술영업 직통: 1600-5157';
       if (/터널|지하|밀폐|배터리|무소음|매연/.test(s)) return '• 지하·터널 무매연 작업에는 82V 브러시리스 PCW-3000LI(9.5kg) 또는 APW-6000을 추천합니다.\n• 수직 인양이 필요한 경우 단상 220V 마그네틱 브레이크형 DU-250 / CP-500을 적용하세요.';
       if (/380|삼상|공장|플랜트|금형|2톤|3톤|5톤/.test(s)) return '• 공장 삼상 380V 수직 인양에는 LK-DA020(2톤) / LK-DA030(3톤) 체인호이스트, 와이어 권상에는 CWG-2000 / FU-2000을 권장합니다.\n• 출발 충격 완화를 위해 소프트스타트 SHOCK-STAR 병행 설치를 추천합니다.';
       if (/수직|양중|인양|옥상|비계|5층/.test(s)) return '• 단상 220V 건축·비계 수직 양중에는 0.05초 마그네틱 브레이크가 탑재된 DU-250(250kg) · DU-300A(60m) · CP-500(500kg)이 표준입니다.\n• 30m 이상 연장 시 3.5sq 이상 전선과 무선 리모컨 구성을 권장합니다.';
@@ -3376,14 +3408,14 @@
       }
 
       // Keep server-hosted 7-app launcher links pointed cleanly when opened on Railway/localhost
-      const isSrv = (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname.endsWith('.up.railway.app'));
+      const isSrv = (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || (location.hostname.endsWith('.up.railway.app') || location.hostname.endsWith('.onrender.com')));
       const hubEl = document.getElementById('oraPwaHubLink');
       if (hubEl && isSrv) hubEl.href = '/apps/';
       const iconEl = document.getElementById('oraPwaModalIcon');
       if (iconEl) {
         iconEl.onerror = function() {
           this.onerror = null;
-          this.src = isSrv ? '/pwa/' + APP_KEY + '/icon-192.png' : ('https://naver-store-ai-manager-production.up.railway.app/pwa/' + APP_KEY + '/icon-192.png');
+          this.src = isSrv ? '/pwa/' + APP_KEY + '/icon-192.png' : ('https://oratech-manager.onrender.com/pwa/' + APP_KEY + '/icon-192.png');
         };
       }
 

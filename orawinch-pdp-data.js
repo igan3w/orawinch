@@ -1,0 +1,1591 @@
+/* ==================== (주)오라테크 전 제품 상세페이지(PDP) & 카탈로그 로더 ==================== */
+/* orawinch.co.kr 100% 전수 데이터 · HTML 제원표/치수표(mm) · 원본 치수도면 확대 뷰어 · 제조사 공식 스펙 통합 */
+/* 정책: 가격 전면 미공개(전화·상담 중심) · 큰 글씨 가독성 적용 */
+
+(function () {
+  const CAT_MAP_FROM_FULL = {
+    '산업용 전동윈치': '전동윈치',
+    '미니·특수윈치': '미니/특수윈치',
+    '엔진·배터리윈치': '엔진윈치',
+    'DC·유압·수동윈치': '수동/DC/유압윈치',
+    '전동 호이스트': '호이스트',
+    '수동하역·도르래': '수동하역제품',
+    '운반·유압·리프트': '운반하역유압',
+    '크레인 설비': '크레인/주문제작',
+    '주문제작·특수납품': '크레인/주문제작'
+  };
+
+  function getApiBase() {
+    return typeof API_BASE !== 'undefined' ? API_BASE : '';
+  }
+  function getAssetBase() {
+    return typeof ASSET_BASE !== 'undefined' ? ASSET_BASE : '/ora_assets/';
+  }
+
+  // orawinch.co.kr 원본 HTTP 이미지를 안전 HTTPS 프록시로 변환
+  window.proxyOraImg = function (url) {
+    if (!url) return '';
+    const s = String(url).trim();
+    if (/^https?:\/\/(www\.)?orawinch\.co\.kr\//i.test(s)) {
+      return `${getApiBase()}/api/orawinch-img?u=${encodeURIComponent(s)}`;
+    }
+    return s;
+  };
+
+  // ==================== 풀스크린 이미지 확대 / 원본 보기 라이트박스 ====================
+  let ZOOM_STATE = { gallery: [], index: 0, scale: 1 };
+
+  function applyZoomTransform() {
+    const img = document.getElementById('oraZoomImg');
+    const lbl = document.getElementById('oraZoomScaleLbl');
+    if (img) {
+      if (ZOOM_STATE.scale === 1) {
+        img.style.width = 'auto';
+        img.style.maxWidth = '100%';
+        img.style.maxHeight = '76vh';
+        img.style.cursor = 'zoom-in';
+      } else {
+        img.style.maxWidth = 'none';
+        img.style.maxHeight = 'none';
+        img.style.width = Math.round(ZOOM_STATE.scale * 100) + '%';
+        img.style.cursor = 'zoom-out';
+      }
+    }
+    if (lbl) lbl.textContent = ZOOM_STATE.scale === 1 ? '화면 맞춤' : Math.round(ZOOM_STATE.scale * 100) + '%';
+  }
+
+  function renderZoomSlide() {
+    const item = ZOOM_STATE.gallery[ZOOM_STATE.index];
+    if (!item) return;
+    const img = document.getElementById('oraZoomImg');
+    const cap = document.getElementById('oraZoomCaption');
+    const cnt = document.getElementById('oraZoomCounter');
+    const openOrig = document.getElementById('oraZoomOrigLink');
+    const prevBtn = document.getElementById('oraZoomPrevBtn');
+    const nextBtn = document.getElementById('oraZoomNextBtn');
+    if (img) {
+      img.src = item.src;
+      img.alt = item.caption || '원본 이미지';
+    }
+    if (cap) cap.textContent = item.caption || '제품 상세 · 제원 도면 원본';
+    if (cnt) cnt.textContent = ZOOM_STATE.gallery.length > 1 ? `${ZOOM_STATE.index + 1} / ${ZOOM_STATE.gallery.length}` : '1 / 1';
+    if (openOrig) openOrig.href = item.src;
+    if (prevBtn) prevBtn.style.display = ZOOM_STATE.gallery.length > 1 ? 'inline-flex' : 'none';
+    if (nextBtn) nextBtn.style.display = ZOOM_STATE.gallery.length > 1 ? 'inline-flex' : 'none';
+    ZOOM_STATE.scale = 1;
+    applyZoomTransform();
+    const stage = document.getElementById('oraZoomStage');
+    if (stage) { stage.scrollTop = 0; stage.scrollLeft = 0; }
+  }
+
+  function normImgUrl(u) {
+    try { return new URL(String(u || ''), location.href).href; } catch (_) { return String(u || ''); }
+  }
+
+  window.openOraImgZoom = function (src, caption, galleryList, forcedIdx) {
+    const modal = document.getElementById('oraImgZoomModal');
+    if (!modal) return;
+    if (Array.isArray(galleryList) && galleryList.length) {
+      ZOOM_STATE.gallery = galleryList.map(g => (typeof g === 'string' ? { src: g, caption: caption || '' } : g));
+      if (typeof forcedIdx === 'number' && forcedIdx >= 0 && forcedIdx < ZOOM_STATE.gallery.length) {
+        ZOOM_STATE.index = forcedIdx;
+      } else if (src) {
+        const targetNorm = normImgUrl(src);
+        const foundIdx = ZOOM_STATE.gallery.findIndex(g => normImgUrl(g.src) === targetNorm || g.src === src);
+        if (foundIdx >= 0) {
+          ZOOM_STATE.index = foundIdx;
+        } else {
+          ZOOM_STATE.gallery.unshift({ src, caption: caption || '선택한 상세 이미지' });
+          ZOOM_STATE.index = 0;
+        }
+      } else {
+        ZOOM_STATE.index = 0;
+      }
+    } else if (src) {
+      ZOOM_STATE.gallery = [{ src, caption: caption || '' }];
+      ZOOM_STATE.index = 0;
+    } else {
+      return;
+    }
+    renderZoomSlide();
+    modal.style.display = 'flex';
+  };
+
+  window.stepOraImgZoom = function (delta) {
+    if (!ZOOM_STATE.gallery.length) return;
+    ZOOM_STATE.index = (ZOOM_STATE.index + delta + ZOOM_STATE.gallery.length) % ZOOM_STATE.gallery.length;
+    renderZoomSlide();
+  };
+
+  window.setOraImgZoomScale = function (scale) {
+    ZOOM_STATE.scale = Math.max(1, Math.min(2.6, Number(scale) || 1));
+    applyZoomTransform();
+  };
+
+  window.toggleOraImgZoomClick = function () {
+    ZOOM_STATE.scale = ZOOM_STATE.scale === 1 ? 1.65 : (ZOOM_STATE.scale < 2.1 ? 2.2 : 1);
+    applyZoomTransform();
+  };
+
+  window.closeOraImgZoom = function () {
+    const modal = document.getElementById('oraImgZoomModal');
+    if (modal) modal.style.display = 'none';
+  };
+
+  document.addEventListener('keydown', (e) => {
+    const zm = document.getElementById('oraImgZoomModal');
+    if (!zm || zm.style.display !== 'flex') return;
+    if (e.key === 'Escape') { e.stopPropagation(); closeOraImgZoom(); }
+    else if (e.key === 'ArrowLeft') stepOraImgZoom(-1);
+    else if (e.key === 'ArrowRight') stepOraImgZoom(1);
+  });
+
+  // ==================== 제조사 공식 스펙 오버라이드 (핵심 주력 모델) ====================
+  const PDP_MODEL_OVERRIDES = {
+    'PCW-5000': {
+      maker: 'Portable Winch Co. (캐나다)',
+      origin: '캐나다 (엔진: 일본 Honda)',
+      tagline: '로프 길이 제한 없이 끝까지 같은 힘으로 당기는 1톤 캡스턴 엔진윈치',
+      specs: [
+        ['구동 엔진', 'Honda GXH-50 4행정 공랭식 (49.4cc · 무연휘발유)'],
+        ['최대 직선 견인력', '1,000 kgf (2,200 lb) / 57mm 표준 드럼 기준'],
+        ['도르래 배력 견인력', '2:1 활차 2,000 kgf / 4:1 복활차 최대 4,000~5,000 kgf'],
+        ['견인 속도', '12 m/min (57mm 드럼) / 18 m/min (85mm 옵션 드럼)'],
+        ['기어박스 / 감속비', '알루미늄 합금 오일배스 3단 기어 · 110:1 (반영구 윤활)'],
+        ['적용 로프 규격', 'Ø10~13mm 더블브레이드 저신율 폴리에스터 로프 (길이 무제한)'],
+        ['제품 자중 / 외형 치수', '16.0 kg / 371 × 366 × 366 mm'],
+        ['작업 용도', '수평·경사 견인 전용 (연속 작업 가능 · 수직 인양 불가)']
+      ],
+      highlights: [
+        '캡스턴 마찰 드럼 방식: 와이어가 드럼에 쌓이지 않아 100m·300m 장거리 작업에서도 첫 구간과 끝 구간의 견인력(1,000kg)이 줄어들지 않습니다.',
+        '혼다 GXH-50 4행정 엔진: 오일 혼합 없이 자동차용 무연휘발유만 주유하며 겨울철에도 시동이 수월합니다.',
+        '현장 단독 설치: 기본 포함 폴리에스터 슬링으로 나무·전신주·차량 견인볼에 걸어 협소한 산악지형에서도 바로 작업합니다.',
+        '자체 정비실 부품 수급 및 수리: 캡스턴 드럼, 기어박스 씰, 혼다 엔진 부품 및 저신율 로프·스윙도르래 부자재를 상시 공급합니다.'
+      ],
+      applications: ['산림 벌목 원목집재', '한전·통신 지중 케이블 포설', '험지 차량·장비 구난', '임업·수해 복구 현장', '관공서·소방 재난 구조'],
+      safetyTips: [
+        '반드시 저신율(Low-Stretch) 더블브레이드 폴리에스터 로프를 사용하세요. 3가닥 꼬임 로프나 일반 PP로프는 열융착·미끄럼 위험이 있습니다.',
+        '본 모델(PCW-5000)은 수평·경사 견인 전용입니다. 수직 인양이 필요하면 로프그립 브레이크가 내장된 PCH-1000 / PCH-2000을 선택하세요.',
+        '첫 사용 전 반드시 4행정 엔진오일(SAE 10W-30, 약 250ml)을 주입하고 작업 중 20도 이상 과도한 기울임을 피하세요.'
+      ],
+      accessories: ['PCA-1215M (Ø12mm×100m 저신율 로프)', 'PCA-1274 (스윙사이드 스내치 도르래)', 'PCA-1290 (원목 스키딩 콘)', 'PCA-1261 (차량 견인볼 마운트 플레이트)', 'PCA-1255 (로프 보관 백팩)'],
+      youtube: [
+        { id: 'CaUqnMWspI0', title: 'PCW-5000 현장 시연 및 원목 견인' },
+        { id: 'Q0wqSxXSERo', title: 'PCW-5000 현장 케이블·벌목 작업' },
+        { id: 'oPxkCsV3Mbg', title: '도르래 배력 시스템 적용 가이드' },
+        { id: 'G11G6L1B_o4', title: 'PCW-5000 상세 구조 리뷰' }
+      ],
+      gallery: ['official/eng_pcw5000.jpg', 'PCW5000-Collection.jpg', 'pcw5000_all_angles.jpg', 'spec_table_pcw5000.jpg', 'work_site_pcw5000.jpg'],
+      links: [
+        { label: 'Portable Winch 제조사 페이지', url: 'https://www.portablewinch.com/products/pcw5000-gas-powered-pulling-winch' },
+        { label: '오라테크 기존 카탈로그', url: 'http://www.orawinch.co.kr/products/winch/engine/portable/PCW5000/r01.htm' }
+      ]
+    },
+    'PCW-5000HS': {
+      maker: 'Portable Winch Co. (캐나다)',
+      origin: '캐나다 (엔진: 일본 Honda)',
+      tagline: '장거리 케이블 포설 · 빠른 로프 회수 전용 고속(최대 28m/min) 캡스턴 윈치',
+      specs: [
+        ['구동 엔진', 'Honda GXH-50 4행정 공랭식 (49.4cc)'],
+        ['최대 직선 견인력', '350~700 kgf (고속 기어비 53:1 / 57mm·85mm 드럼)'],
+        ['견인 속도', '18 ~ 28 m/min (표준형 대비 1.5~2배 고속)'],
+        ['기어박스', '알루미늄 합금 오일배스 고속 기어비 (53:1)'],
+        ['적용 로프 규격', 'Ø10~13mm 더블브레이드 폴리에스터 로프 (길이 무제한)'],
+        ['제품 자중 / 외형 치수', '16.0 kg / 371 × 366 × 366 mm']
+      ],
+      highlights: [
+        '표준 PCW-5000 대비 1.5배~2배 빠른 견인 속도로, 수백 미터 관로 케이블 포설·통신선 포설 작업 시간을 줄여줍니다.',
+        '경량~중하중 장거리 연속 작업에서 작업자 피로도를 줄여주며, 배력 도르래 결합 시 힘과 속도를 현장 상황에 맞게 조절할 수 있습니다.'
+      ],
+      applications: ['통신·광케이블 장거리 포설', '지중 관로 견인 작업', '빠른 반복 회수 현장'],
+      safetyTips: [
+        '고속 권취 모델이므로 로프 진입부 손 끼임에 주의하고 반드시 전용 저신율 더블브레이드 로프를 사용하세요.',
+        '본 모델은 수평·경사 견인 전용입니다.'
+      ],
+      accessories: ['PCA-1215M (Ø12mm×100m 로프)', 'PCA-1274 (스윙도르래)', 'PCA-1100 (85mm 고속 옵션 드럼)'],
+      youtube: [{ id: 'CaUqnMWspI0', title: 'PCW-5000 시리즈 현장 시연' }],
+      gallery: ['official/eng_pcw5000.jpg', 'single_angle_5000_side.jpg', 'spec_table_pcw5000.jpg'],
+      links: [{ label: 'Portable Winch 제조사 사이트', url: 'https://www.portablewinch.com/' }]
+    },
+    'PCW-4000': {
+      maker: 'Portable Winch Co. (캐나다)',
+      origin: '캐나다 (엔진: 일본 Honda)',
+      tagline: '360° 혼다 GX-50 + 원심클러치 + 자동 로프그립 브레이크 내장 1톤 포터블 윈치',
+      specs: [
+        ['구동 엔진', 'Honda GX-50 4행정 360° 전방위 경사엔진 (47.9cc)'],
+        ['최대 직선 견인력', '1,000 kgf (2,200 lb) / 배력 시 최대 4,000 kgf'],
+        ['견인 속도', '13.4 m/min (44 ft/min)'],
+        ['기어박스 / 감속비', '고토크 200:1 알루미늄 합금 기어박스'],
+        ['핵심 안전장치', '원심 클러치(무부하 시 드럼 정지) + 자동 로프그립(역주행 방지)'],
+        ['적용 로프 규격', 'Ø10~12mm 더블브레이드 저신율 폴리에스터 로프'],
+        ['제품 자중 / 외형 치수', '12.0 kg / 420 × 300 × 285 mm (PCW-5000 대비 4kg 경량)']
+      ],
+      highlights: [
+        '원심 클러치(Centrifugal Clutch) 탑재: 로프를 당기지 않을 때는 드럼이 회전하지 않아 로프 마모와 안전사고 위험을 줄입니다.',
+        '자동 로프그립 브레이크(Quick-Release Rope Grab): 경사지 원목 견인이나 방향성 벌목 중 손을 놓아도 하중이 뒤로 밀리지 않고 붙잡아 줍니다.',
+        '혼다 GX-50 360° 엔진: 어떤 각도로 기울이거나 세워 두어도 오일 순환이 유지되어 험한 산악 경사면 작업에 알맞습니다.',
+        '12kg대 경량 바디로 1인 이동 및 협소 현장 투입이 수월합니다.'
+      ],
+      applications: ['경사지 방향성 벌목', '원목 견인 (역주행 방지 필수 현장)', '단독 1인 산림 관리', '수렵·험지 차량 구난'],
+      safetyTips: [
+        '자동 로프그립 해제 시 장력이 걸린 로프 반동에 주의하며 천천히 제어 해제하세요.',
+        '최적 로프 직경은 Ø10mm 또는 Ø12mm 더블브레이드 폴리에스터입니다.'
+      ],
+      accessories: ['PCA-1205M (Ø10mm×50m 로프)', 'PCA-1274 (스윙도르래)', 'PCA-1290 (스키딩 콘)', 'PCA-0104 (전용 하드 운반케이스)'],
+      youtube: [
+        { id: 'Ga3i_zCDUcs', title: 'PCW-4000 소개 및 로프그립 시연' },
+        { id: '12hSnHHZwBE', title: 'PCW-4000 산림 벌목 현장 테스트' },
+        { id: 'w5pyUcJUp38', title: 'PCW-4000 원심클러치 작동 원리' }
+      ],
+      gallery: ['official/eng_pcw4000.jpg', 'PCW4000-Collection.jpg', 'feature_pcw4000_brake.jpg', 'spec_table_pcw4000.jpg', 'work_site_pcw4000.jpg'],
+      links: [
+        { label: 'Portable Winch PCW4000 제조사 페이지', url: 'https://www.portablewinch.com/products/pcw4000-gas-powered-pulling-winch' },
+        { label: '오라테크 기존 카탈로그', url: 'http://www.orawinch.co.kr/products/winch/engine/portable/PCW4000/r01.htm' }
+      ]
+    },
+    'PCW-3000': {
+      maker: 'Portable Winch Co. (캐나다)',
+      origin: '캐나다 (엔진: 일본 Honda)',
+      tagline: '9.5kg 배낭 휴대형 · 혼다 GX-35 360° 엔진 캡스턴 윈치',
+      specs: [
+        ['구동 엔진', 'Honda GX-35 4행정 360° 전방위 엔진 (35.8cc)'],
+        ['최대 직선 견인력', '700 kgf (1,550 lb) / 배력 시 최대 3,500 kgf'],
+        ['견인 속도', '10 m/min (33 ft/min)'],
+        ['기어박스 / 감속비', '200:1 알루미늄 합금 기어박스 (원심클러치 내장)'],
+        ['적용 로프 규격', 'Ø10~12mm 더블브레이드 폴리에스터 로프'],
+        ['제품 자중 / 외형 치수', '9.5 kg / 350 × 289 × 261 mm (배낭 수납 가능)']
+      ],
+      highlights: [
+        '9.5kg 경량 설계로 전용 배낭 프레임에 메고 차량이 못 들어가는 깊은 산속·계곡·송전탑 진입로까지 혼자 운반할 수 있습니다.',
+        '작은 체구에도 700kg 직선 견인(도르래 2배 시 1.4톤)을 발휘하며, 혼다 GX-35 360도 엔진이라 경사 상태에서도 시동 꺼짐이 없습니다.'
+      ],
+      applications: ['차량 진입 불가 산악 작업', 'ATV·보트·소형 장비 견인', '경량 벌목·조경 작업', '산악 구조대 백팩 장비'],
+      safetyTips: ['전용 배낭 캐리어(PCA-0104/0106)와 함께 사용하면 산악 이동 시 안전합니다.'],
+      accessories: ['PCA-1205M (Ø10mm×50m 로프)', 'PCA-1274 (스윙도르래)', 'PCA-0104 (운반 케이스)'],
+      youtube: [
+        { id: 'xdWxAJzQAzk', title: 'PCW-3000 현장 시연' },
+        { id: 'WWln_Z0RFj4', title: 'PCW-3000 9.5kg 배낭 휴대 및 작업' }
+      ],
+      gallery: ['official/eng_pcw3000.jpg', 'PCW3000-Collection.jpg', 'spec_table_pcw3000.jpg', 'work_site_pcw3000.jpg'],
+      links: [
+        { label: 'Portable Winch PCW3000 제조사 페이지', url: 'https://www.portablewinch.com/products/pcw3000-gas-powered-pulling-winch' },
+        { label: '오라테크 기존 카탈로그', url: 'http://www.orawinch.co.kr/products/winch/engine/portable/PCW3000/r01.htm' }
+      ]
+    },
+    'PCW-3000LI': {
+      maker: 'Portable Winch Co. (캐나다)',
+      origin: '캐나다',
+      tagline: '무매연 · 저소음 · 80/82V 브러시리스 리튬이온 무선 배터리 캡스턴 윈치',
+      specs: [
+        ['구동 모터', '1.0 kW 고효율 브러시리스(BLDC) 전기 모터'],
+        ['배터리 시스템', '80V / 82V 리튬이온 배터리 (Greenworks / Cramer 호환 2.5Ah~8Ah)'],
+        ['최대 직선 견인력', '700~1,000 kgf (배력 시 최대 3,500 kgf)'],
+        ['속도 제어 (3단)', '1단 8.1 m/min · 2단 10.0 m/min · 3단 11.6 m/min'],
+        ['기어박스 / 감속비', '200:1 알루미늄 합금 기어박스'],
+        ['적용 로프 규격', 'Ø10~12mm 더블브레이드 저신율 폴리에스터 로프 (길이 무제한)'],
+        ['제품 자중 / 외형 치수', '9.5 kg (배터리 제외) / 316 × 304 × 300 mm · 배기가스 없음'],
+        ['배터리 런타임', '부하 조건별 1회 충전 약 20~45분 연속 작업 (예비 배터리 교체 시 연속 운용)']
+      ],
+      highlights: [
+        '배기가스·연료 냄새 없음: 지하 전력구·통신 맨홀·실내 플랜트·터널·도심 옥상 등 엔진 시동이 제한되는 현장에 알맞습니다.',
+        '엔진 오일·점화플러그·기화기 정비 불필요: 겨울철 영하 현장에서도 리코일 시동 없이 배터리 장착 후 바로 작동합니다.',
+        '3단 전자식 속도 전환 스위치로 정밀 견인(1단)부터 빠른 로프 회수(3단)까지 현장 조건에 맞춰 조절합니다.',
+        '9.5kg 경량으로 단독 휴대가 간편하며 PCW 전용 액세서리(로프·도르래·히치플레이트)와 호환됩니다.'
+      ],
+      applications: ['지하 전력구·통신구 케이블 포설', '실내 공장·반도체·클린룸 설비 이설', '도심지·야간 저소음 작업', '친환경 국립공원 산림 작업', '소방·밀폐공간 구조'],
+      safetyTips: [
+        '동절기 영하 환경에서는 예비 배터리를 보온 케이스에 보관하면 출력 저하를 줄일 수 있습니다.',
+        '배터리팩 및 급속충전기 포함 세트(본체+배터리 2개+충전기+로프) 구성을 권장합니다.'
+      ],
+      accessories: ['82V 리튬이온 대용량 배터리팩', '82V 전용 급속 충전기', 'PCA-1205M (Ø10mm×50m 로프)', 'PCA-1274 (스윙도르래)', 'PCA-0106 (배터리 윈치 전용 케이스)'],
+      youtube: [
+        { id: 'kZb9gdurwpA', title: 'PCW3000-Li 배터리 무선 윈치 현장 시연' },
+        { id: 'tQOPYnXXaBA', title: 'PCW3000-Li 3단 속도 및 현장 활용' }
+      ],
+      gallery: ['official/eng_pcw3000li.jpg', 'PCW3000Li-Collection.jpg', 'feature_pcw3000li_bat.jpg', 'spec_table_pcw3000li.jpg', 'work_site_pcw3000li.jpg'],
+      links: [
+        { label: 'Portable Winch PCW3000-Li 제조사 페이지', url: 'https://www.portablewinch.com/products/pcw3000-li-battery-powered-pulling-winch' },
+        { label: '오라테크 기존 카탈로그', url: 'http://www.orawinch.co.kr/products/winch/engine/portable/PCW3000-Li/r01.htm' }
+      ]
+    },
+    'PCW-4500': {
+      maker: 'Portable Winch Co. (캐나다)',
+      origin: '캐나다 (엔진: 일본 Maruyama)',
+      tagline: '2행정 MARUYAMA 50cc 고출력 · 직선 1,200kg 산림 견인 윈치',
+      specs: [
+        ['구동 엔진', 'Maruyama CER500W 2행정 고출력 엔진 (50cc)'],
+        ['최대 직선 견인력', '1,200 kgf (PCW 시리즈 중 최고 단선 출력)'],
+        ['견인 속도', '12 ~ 18 m/min'],
+        ['적용 로프 규격', 'Ø10~12mm 더블브레이드 폴리에스터 로프'],
+        ['핵심 특장점', '2행정 특유의 강한 순간 토크 · 경사지 오일 제한 없음']
+      ],
+      highlights: [
+        '단선 1,200kg의 높은 견인력과 2행정 엔진의 강한 순간 토크로 대형 원목 집재 및 급경사 벌목 현장에 알맞습니다.',
+        '오일팬이 없는 2행정 혼합유 방식이라 어떤 각도로 기울여도 윤활 문제가 발생하지 않습니다.'
+      ],
+      applications: ['대경목 산림 벌목', '급경사 임업 집재', '고하중 오프로드 견인'],
+      safetyTips: ['2행정 전용 오일과 휘발유를 권장 비율(50:1)로 정확히 혼합해 사용하세요.'],
+      accessories: ['PCA-1215M (Ø12mm×100m 로프)', 'PCA-1274 (스윙도르래)'],
+      youtube: [{ id: 'DGCUMIVyy8o', title: 'PCW-4500 현장 시연' }],
+      gallery: ['official/eng_pcw4500.jpg', 'PCW4500-Collection.jpg', 'work_site_pcw4500.jpg'],
+      links: [{ label: '오라테크 기존 카탈로그', url: 'http://www.orawinch.co.kr/products/winch/engine/portable/PCW4500/r01.htm' }]
+    },
+    'PCH-1000': {
+      maker: 'Portable Winch Co. (캐나다 산업용 호이스트 라인)',
+      origin: '캐나다 (엔진: 일본 Honda)',
+      tagline: '수직 인양 가능 · PCS 자동 로프그립 브레이크 내장 캡스턴 호이스트',
+      specs: [
+        ['구동 엔진', 'Honda GXH-50 4행정 (49.4cc)'],
+        ['정격 수직 인양 하중', '250 kg (단선) / 500 kg (2:1 도르래 배력)'],
+        ['최대 수평 견인력', '775 kgf (1,700 lb)'],
+        ['권상 속도', '12 m/min (40 ft/min)'],
+        ['핵심 안전장치', 'PCS (Progressive Capture System) 자동 로프 포착·하강 제어 브레이크'],
+        ['제품 자중 / 용도', '19.0 kg / 수직 인양 및 수평 견인 겸용']
+      ],
+      highlights: [
+        '일반 견인 윈치와 달리 수직 인양·정지·정밀 하강이 모두 가능한 PCS(Progressive Capture System) 브레이크를 기본 탑재했습니다.',
+        '전기가 들어오지 않는 산악 송전탑·통신 철탑·전신주 변압기 인양 작업에 쓰입니다.'
+      ],
+      applications: ['통신철탑·안테나 수직 인양', '한전 송전탑 애자·자재 권상', '무전원 현장 수직 양중'],
+      safetyTips: ['수직 인양 시 반드시 인양용 저신율 로프와 PCS 브레이크 작동 상태를 작업 전 테스트하세요.'],
+      accessories: ['인양용 저신율 로프', '전용 스윙 도르래', '철탑 고정용 마운트 브라켓'],
+      youtube: [{ id: 'CaUqnMWspI0', title: 'Portable Winch 산업용 시연' }],
+      gallery: ['official/eng_pcw5000.jpg', 'PCW5000-Collection.jpg'],
+      links: [{ label: 'Portable Winch Industrial PCH1000', url: 'https://www.portablewinch.com/products/pch1000-gas-powered-pulling-and-lifting-winch' }]
+    },
+    'PCH-2000': {
+      maker: 'Portable Winch Co. (캐나다 대형 산업용 호이스트)',
+      origin: '캐나다 (엔진: 일본 Honda)',
+      tagline: '혼다 GX-160 대형 엔진 · 수직 인양 450kg · 송전탑·대형 플랜트 중량 인양 전용',
+      specs: [
+        ['구동 엔진', 'Honda GX-160 4행정 상업용 엔진 (163cc)'],
+        ['정격 수직 인양 하중', '450 kg (단선) / 900 kg (2:1 도르래 배력)'],
+        ['최대 수평 견인력', '1,150 kgf (2,530 lb)'],
+        ['권상 속도', '20 ~ 22 m/min (108mm 초대형 캡스턴 드럼)'],
+        ['핵심 안전장치', '대형 PCS 자동 로프 포착 브레이크 시스템'],
+        ['제품 자중', '34.5 kg']
+      ],
+      highlights: [
+        '108mm 대형 캡스턴 드럼과 혼다 GX-160 고출력 엔진으로 단선 450kg 수직 인양과 분당 22m 고속 권상을 동시에 실현합니다.',
+        '초고압 송전선로·통신 타워·풍력발전소·교량 보수 등 대형 현장 수직 인양 작업에 적합합니다.'
+      ],
+      applications: ['초고압 송전탑 중량 자재 인양', '통신 타워 대형 장비 설치', '플랜트·교량 무전원 수직 양중'],
+      safetyTips: ['중량물 인양 장비이므로 견고한 앵커 포인트 확보 후 작업하세요.'],
+      accessories: ['Ø16mm급 산업용 로프', '대형 스내치 블록'],
+      youtube: [{ id: 'CaUqnMWspI0', title: 'Portable Winch 산업용 시연' }],
+      gallery: ['official/eng_pcw5000.jpg', 'PCW5000-Collection.jpg'],
+      links: [{ label: 'Portable Winch Industrial PCH2000', url: 'https://www.portablewinch.com/' }]
+    },
+    'APW-6000': {
+      maker: 'Portable Winch / STIHL AP 배터리 호환 라인',
+      origin: '캐나다 / 독일 STIHL 배터리 시스템 호환',
+      tagline: '독일 STIHL AP 프로 배터리 직결! 최대 1,500kg 고출력 친환경 무선 윈치',
+      specs: [
+        ['배터리 호환', 'STIHL AP 시리즈 (AP 300 S / AP 500 S 프로 배터리 호환)'],
+        ['최대 견인력', '최대 1,500 kg (3,300 LB · 배력 활용 시 3톤+)'],
+        ['적용 로프', '고강도 저신율 합성로프'],
+        ['특장점', '기존 STIHL 임업 장비(체인톱·예초기) 보유 현장 배터리 100% 공유 가능']
+      ],
+      highlights: [
+        '산림·조경 현장에서 널리 쓰이는 독일 STIHL AP 배터리 규격을 그대로 공유해 추가 충전기·배터리 중복 비용을 줄여줍니다.',
+        '매연·소음 없이 최대 1,500kg급 강력한 견인력을 발휘합니다.'
+      ],
+      applications: ['STIHL 배터리 보유 조경·산림조합', '친환경 저소음 공원 관리', '도심지 수목 제거·견인'],
+      safetyTips: ['STIHL AP 300 S 이상 고용량 배터리 사용 시 최대 출력을 안정적으로 유지합니다.'],
+      accessories: ['STIHL AP 프로 배터리', '전용 합성로프 & 스윙활차'],
+      youtube: [{ id: 'Og7ohQypHgw', title: 'APW-6000 공식 현장 시연 영상' }],
+      gallery: ['official/eng_apw6000.jpg', 'apw6000_main_prod.jpg', 'feature_apw6000_mech.jpg', 'spec_table_apw6000.jpg'],
+      links: [{ label: '오라테크 기존 공식 카탈로그', url: 'http://www.orawinch.co.kr/products/winch/engine/portable/APW6000/r01.htm' }]
+    },
+    'VF-150': {
+      maker: 'DOCMA S.r.l. (이탈리아 산림장비 명가)',
+      origin: '이탈리아 (100% Made in Italy)',
+      tagline: '이탈리아 도크마 자동 권취 드럼 · 직선 1,420kg · 소나무재선충·대형 원목집재 최강자',
+      specs: [
+        ['구동 엔진', 'AL-KO Solo 2행정 54.2cc 고출력 산림 전용 엔진'],
+        ['최대 직선 견인력', '1,420 kgf (도르래 2:1 배력 시 2,840 kgf)'],
+        ['권취 속도', '20 m/min (고속 원목 회수)'],
+        ['드럼 수납 용량', '스틸 와이어 Ø5mm × 80m 또는 Ø6mm × 60m 드럼 내장'],
+        ['브레이크 시스템', '자동 브레이크(Auto-Stop) 기본 탑재 (손 놓으면 즉시 제동)'],
+        ['제품 자중 / 외형 치수', '23.0 kg (수동가이드) ~ 28.0 kg (자동가이드) / 550~590 × 360 × 360 mm']
+      ],
+      highlights: [
+        '본체 내장 드럼 방식: 와이어를 별도로 감아 다닐 필요 없이 본체 드럼에 80m 와이어가 일체 수납되어 1인 기동성과 정리가 매우 깔끔합니다.',
+        '단선 1,420kg의 견인력과 분당 20m의 빠른 권취 속도로 산림청·임업후계자·재선충 방제 현장에서 널리 쓰이고 있습니다.',
+        '이탈리아 도크마 특허 자동 브레이크가 경사지 하중을 안전하게 잡아줍니다.'
+      ],
+      applications: ['산림 벌목·소나무재선충 원목집재', '임업후계자·산림조합 전문 장비', '험지 중량물 장거리 견인'],
+      safetyTips: ['와이어 풀림 시 장력을 살짝 유지하면서 풀어주면 드럼 내부 꼬임을 예방할 수 있습니다.'],
+      accessories: ['예비 스틸 와이어 Ø5×80m', '스내치 블록 (2배 배력)', '원목 초커 체인'],
+      youtube: [{ id: 'nK4ZDNODo70', title: 'DOCMA VF-150 이탈리아 공식 현장 시연' }],
+      gallery: ['official/eng_vf150.jpg', 'docma_vf150_main.jpg', 'docma_vf150_detail.jpg'],
+      links: [
+        { label: 'DOCMA 이탈리아 공식 홈페이지', url: 'https://www.docma.it/en/forestwinch/' },
+        { label: '오라테크 기존 공식 카탈로그', url: 'http://www.orawinch.co.kr/products/winch/engine/docma/VF150/r01.htm' }
+      ]
+    },
+    'VF-155': {
+      maker: 'DOCMA S.r.l. (이탈리아 산림장비 명가)',
+      origin: '이탈리아 (엔진: Honda GX-50 / Solo)',
+      tagline: '도크마 특허 자동 정렬 가이드(AUTO) + 고강도 다이니마 섬유로프 대응 초경량 플래그십',
+      specs: [
+        ['구동 엔진', 'Honda GX-50 4행정 또는 Solo 50.8cc (사양 선택)'],
+        ['최대 직선 견인력', '1,260 ~ 1,485 kgf (배력 시 최대 2,970 kgf)'],
+        ['드럼 수납 용량', '고강도 Dy-Forest 합성 섬유로프 Ø5mm × 80m (와이어 대비 초경량)'],
+        ['핵심 기술', '특허 자동 로프 정렬 가이드(AUTO) + 자동 제동 브레이크'],
+        ['제품 자중 / 외형 치수', '약 25.0 kg / 595 × 360 × 360 mm']
+      ],
+      highlights: [
+        '자동 로프 정렬 가이드가 드럼에 로프를 균일하게 감아주어 꼬임·끼임 없이 장시간 고속 작업이 가능합니다.',
+        '철 와이어 대신 초고강도 다이니마 합성로프를 사용해 손 찔림 위험이 없고 산비탈 로프 끌고 올라가는 체력 소모를 70% 줄입니다.'
+      ],
+      applications: ['전문 임업 원목집재', '고강도 섬유로프 안전 중시 현장', '장시간 연속 벌목 작업'],
+      safetyTips: ['합성로프가 날카로운 바위나 강철 모서리에 직접 닿지 않도록 보호 슬리브를 활용하세요.'],
+      accessories: ['Dy-Forest Ø5×80m 교체 로프', '전용 스윙 도르래'],
+      youtube: [{ id: 'GkfcErMgXTQ', title: 'DOCMA VF-155 자동가이드 현장 시연' }],
+      gallery: ['official/eng_vf155.jpg', 'docma_vf150_detail.jpg'],
+      links: [
+        { label: 'DOCMA 공식 홈페이지', url: 'https://www.docma.it/en/forestwinch/' },
+        { label: '오라테크 기존 공식 카탈로그', url: 'http://www.orawinch.co.kr/products/winch/engine/docma/VF155_aut/r01.htm' }
+      ]
+    },
+    'VF-80': {
+      maker: 'DOCMA S.r.l. (이탈리아)',
+      origin: '이탈리아',
+      tagline: '초경량 10.5kg · 직선 815kg · 기동성 극대화 콤팩트 산림·범용 윈치',
+      specs: [
+        ['구동 방식', '초경량 포터블 구동 (Bolt 드릴/소형엔진 라인업)'],
+        ['최대 직선 견인력', '815 kgf (도르래 2:1 배력 시 1,630 kgf)'],
+        ['견인 속도', '최대 26 m/min'],
+        ['적용 로프', 'Ø10~12mm 전용 섬유로프'],
+        ['제품 자중 / 외형 치수', '10.5 kg / 336 × 346 × 253 mm'],
+        ['브레이크', '자동 제동 브레이크 시스템']
+      ],
+      highlights: [
+        '10.5kg의 초경량·콤팩트 사이즈로 차량 트렁크나 배낭에 간편하게 싣고 다녀 소규모 벌목·조경·보트·농장 작업에 만능으로 활용됩니다.'
+      ],
+      applications: ['소규모 벌목·조경', '보트·ATV·농기계 견인', '경량 이동식 견인 작업'],
+      safetyTips: ['정격 견인력 초과 시 도르래 배력 시스템을 활용해 장비 부하를 줄이세요.'],
+      accessories: ['전용 섬유로프', '스윙 활차'],
+      youtube: [
+        { id: 'gHo69G-EJhE', title: 'DOCMA VF-80 Bolt 공식 시연 1' },
+        { id: '_G2g6wIAokE', title: 'DOCMA VF-80 현장 활용 2' },
+        { id: 'RQv008kT8BM', title: 'DOCMA VF-80 상세 동작 3' }
+      ],
+      gallery: ['official/eng_vf80.jpg', 'docma_vf80_bolt.jpg'],
+      links: [
+        { label: 'DOCMA 공식 홈페이지', url: 'https://www.docma.it/en/forestwinch/' },
+        { label: '오라테크 기존 공식 카탈로그', url: 'http://www.orawinch.co.kr/products/winch/engine/docma/VF80_bolt/r01.htm' }
+      ]
+    }
+  };
+
+  // ==================== 전 제품군(380종+) 자동 프로파일 빌더 ====================
+  function buildRichProfileForItem(item) {
+    const code = String(item.code || '');
+    const slug = String(item.oraSlug || '');
+    const baseAsset = getAssetBase();
+    const ov = PDP_MODEL_OVERRIDES[code];
+    if (ov) {
+      return {
+        ...ov,
+        gallery: (ov.gallery || []).map(p => (p.startsWith('http') || p.startsWith('/') || p.startsWith('./') ? p : baseAsset + p)),
+        youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(code + ' winch')}`
+      };
+    }
+
+    const extraLink = item.oraDetailUrl
+      ? [{ label: '오라테크 기존 공식 원문 페이지', url: item.oraDetailUrl }]
+      : [];
+
+    // 1. Power-UP PU / FU / GG / PW / SB / SL / CED / K-300 전동윈치
+    if (/^(PU|FU|GG|PW1|PW2|SB|SL|CED|CEP|K-300|TX-1000T|LM-500)/i.test(code) || slug.startsWith('winch/electric/')) {
+      const isHeavy = /^FU-|SB|TX-1000|LM-500/i.test(code);
+      const is3p = /3B$|1060|1100|2000|3000|5000|10000|TX-1000T|LM-500/i.test(code);
+      const isComeup = /^(GX|GXR|CP|CWG|CEP)/i.test(code);
+      if (!isComeup && !/^KT/i.test(code)) {
+        return {
+          maker: /^K-300/i.test(code) ? 'ELEPHANT (엘레판트 전동윈치)' : 'Power-UP / 오라테크 산업용 전동윈치',
+          origin: '대만 / 한국 산업 표준 규격',
+          tagline: isHeavy
+            ? '플랜트·조선·토목·특수 현장 연속 작업용 고하중 산업용 전동윈치'
+            : '건설·공장·화물 승강 표준형 고정식 전동윈치 (실측 제원·외형 치수표 제공)',
+          specs: [
+            ['모델 코드', code],
+            ['품명 / 시리즈', item.series],
+            ['정격 하중 (1단)', item.cap],
+            ['기본 와이어 로프', item.rope],
+            ['전원 사양', is3p ? '삼상 220V / 380V (60Hz 산업용)' : '단상 220V / 삼상 사양 확인 (하단 공식 제원표 참조)'],
+            ['세부 제원 요약', item.spec],
+            ['브레이크 시스템', '전자식 스프링 작동 페일세이프 브레이크 (정전 시 자동 제동)'],
+            ['설치 / 제어', '강판 베이스 플레이트 고정식 · 유선 펜던트 기본 / 무선리모컨 확장 가능']
+          ],
+          highlights: [
+            '정전 또는 전원 차단 시 즉시 하중을 잡아주는 페일세이프 전자 브레이크를 탑재해 수직 양중 안전성이 뛰어납니다.',
+            '하단 [공식 제원표 & 외형 치수(mm)] 및 [원본 치수 도면]에서 베이스 볼트 간격, 드럼 폭, 전체 길이·높이를 바로 확인하실 수 있습니다.',
+            '오라테크 직영 정비실에서 모터·브레이크 라이닝·마그네트 스위치·와이어 교체를 신속하게 지원합니다.'
+          ],
+          applications: ['건축·인테리어 자재 양중', '공장·플랜트 화물 승강', '리프트·덤웨이터 구동부', '농수산·토목 현장 권상'],
+          safetyTips: [
+            '수직 인양 시 와이어로프는 드럼에 최소 3~5바퀴 이상 항상 남아있어야 합니다.',
+            '삼상 모델은 결선 시 상회전 방향(상승/하강)을 무부하 상태에서 반드시 사전 점검하세요.'
+          ],
+          accessories: ['산업용 무선 리모컨 (2채널/4채널)', '상·하한 리미트 스위치 킷', '고강도 6×19 아연도금 와이어로프 연장', '전용 베이스 프레임 제작'],
+          youtube: [],
+          youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent('전동윈치 ' + code)}`,
+          gallery: [item.img],
+          links: extraLink.length ? extraLink : [{ label: '오라테크 전동윈치 공식 목록', url: 'http://www.orawinch.co.kr/products/winch/electric/list-r1.htm' }]
+        };
+      }
+    }
+
+    // 2. COMEUP 대만 컴업 (GX/GXR, CP, CWG, DHC, DV, CEP)
+    if (/^(GX|GXR|CP|CWG|DHC|DV|CEP)/i.test(code)) {
+      const isDv = /^DV-/i.test(code);
+      const isDhc = /^DHC-/i.test(code);
+      const isGx = /^GX/i.test(code);
+      const isCwg = /^CWG-/i.test(code);
+      return {
+        maker: 'COMEUP Industries Inc. (대만)',
+        origin: '대만 (Taiwan)',
+        tagline: isDv
+          ? 'IP68 방수 · 외장형 풀로드 콘 브레이크 — 특장차·레카·험지 구난용 DC 윈치'
+          : isDhc
+            ? '수직 인양용 브레이크 탑재 — 차량·크레인 탑재용 DC 12V/24V 호이스트 윈치'
+            : isGx
+              ? '16~21kg 경량 알루미늄 하우징 · 최고 37m/min 고속 건축용 전동윈치'
+              : '대만 컴업 전자식 브레이크 · 산업용 정격 AC 전동윈치',
+        specs: [
+          ['제조사 / 모델', `COMEUP (컴업) · ${code}`],
+          ['시리즈 / 구분', item.series],
+          ['정격 하중', item.cap],
+          ['와이어 로프', item.rope],
+          ['핵심 기술 제원', item.spec],
+          ['브레이크 시스템', isDv ? '외장형 기계식 풀로드 콘 브레이크 (드럼 발열 차단)' : '전자식 스프링 브레이크 (IP44/IP54)'],
+          ['기어 구조', '열처리 유성 감속 기어 (Planetary Gear Train)'],
+          ['보호 등급 / 규격', isDv ? 'IP68 방수방진 구조' : '산업용 정격 설계']
+        ],
+        highlights: isDv ? [
+          '컴업 특허 외장형 기계식 콘 브레이크: 브레이크가 드럼 바깥에 위치해 합성로프 열손상을 막고 정격 하중 100%를 미끄러짐 없이 제동합니다.',
+          '고토크 직권(Series-Wound) DC 모터와 3단 유성기어 조합으로 셀프로더·구난차·특장차 연속 작업에서 안정적인 내구성을 발휘합니다.',
+          '방수 릴레이팩 및 IP68 밀폐 구조로 우천·진흙·침수 환경에서도 안정적으로 작동합니다.'
+        ] : [
+          '전 세계 60개국 이상에 수출되는 대만 COMEUP 정품으로 기어 가공 정밀도, 모터 수명, 브레이크 신뢰성이 뛰어납니다.',
+          isGx ? '분당 최대 30~37m의 빠른 권상 속도로 고층 건축 현장 자재 인양 작업 시간을 크게 줄여줍니다.' : '긴 드럼·고토크 감속비 설계로 공장·플랜트·호이스트 연속 작업에 적합합니다.',
+          '오라테크에서 컴업 순정 부품(솔레노이드, 카본브러시, 콘브레이크 패드, 유무선 리모컨)을 상시 공급합니다.'
+        ],
+        applications: isDv
+          ? ['셀프로더·구난차·레카 특장차', '오프로드·산악 4×4 구조', '중장비 트레일러 상하차']
+          : isCwg
+            ? ['대형 플랜트·중공업 권상', '교량·터널 토목 공사', '선박·항만 화물 인양']
+            : ['고층 건축 자재 양중', '공장 설비·크레인 장착', '상업용 화물 리프트'],
+        safetyTips: [
+          isDv ? 'DC 구난윈치는 반드시 시동을 건 상태(알터네이터 발전 중)에서 사용하고, 1분 이상 연속 고부하 작업 시 모터 냉각 시간을 확보하세요.'
+               : '정격 하중은 최상층(또는 1단) 기준이며, 전선 연장 시 전압강하 방지를 위해 굵은 규격(2.5~4SQ 이상) 케이블을 사용하세요.'
+        ],
+        accessories: isDv
+          ? ['무선 리모컨 킷', '스내치 블록 (2배 배력 활차)', '트리세이버 슬링 & 샤클', '전용 마운팅 플레이트']
+          : ['산업용 무선 리모컨', '전용 스탠드/거치 브라켓', '고강도 아연도금 와이어로프'],
+        youtube: [],
+        youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent('COMEUP ' + code + ' winch')}`,
+        gallery: [item.img],
+        links: [
+          { label: 'COMEUP 제조사 홈페이지', url: 'https://www.comeupwinch.com/' },
+          ...extraLink
+        ]
+      };
+    }
+
+    // 3. Runva / NVT / Walrus 차량용 DC 12V·24V 윈치 & DC 호이스트
+    if (/^(RKEP|RKEX|RKEXC|RKED|RKEN|NVT|WALRUS|EWH)/i.test(code) || slug.startsWith('winch/dc/') || slug.startsWith('winch/dc_hoist/')) {
+      const isRunva = /^RK/i.test(code);
+      const isNvt = /^NVT/i.test(code);
+      const isWalrus = /^WALRUS/i.test(code);
+      const isDcHoist = slug.startsWith('winch/dc_hoist/');
+      return {
+        maker: isRunva ? 'Runva (런바 글로벌 DC 12V/24V 특장·차량용 윈치 정품)'
+          : isNvt ? 'NVT (초소형~고용량 12V/24V 배터리 DC 윈치)'
+          : isWalrus ? 'COMEUP Walrus (군용·초중량 16.5톤급 특수 수평 윈치)'
+          : 'DC 12V/24V 차량 탑재용 전동 호이스트·윈치 (오라테크 공급)',
+        origin: isWalrus ? '대만 COMEUP' : '글로벌 전문 제조사 (오라테크 국내 검수·A/S)',
+        tagline: isRunva
+          ? '12V/24V 차량·셀프로더·구난차·트레일러 전용 고토크 방수 DC 전동윈치 (2속 스피드/대용량 라인업)'
+          : isNvt
+            ? 'ATV·보트·소형 트럭부터 4톤~8톤 특장차까지 폭넓은 배터리 직결 DC 윈치 시리즈'
+            : isDcHoist
+              ? '차량 배터리(12V/24V)로 수직 인양 가능 — 소형 트럭 크레인·유지보수 탑재 전용 DC 호이스트'
+              : '군용·특수 중장비 구난 및 초대형 견인용 고내구성 DC 윈치',
+        specs: [
+          ['모델 코드', code],
+          ['시리즈 / 구분', item.series],
+          ['정격 견인/인양력', item.cap],
+          ['전원 전압', 'DC 12V / DC 24V (차량 배터리·특장차 사양 선택 가능)'],
+          ['로프 / 와이어', item.rope],
+          ['세부 제원 요약', item.spec],
+          ['제동 / 클러치', isDcHoist ? '수직 인양용 자동 기계식 브레이크 내장' : '자동 로드홀딩 브레이크 + 프리 스풀링 클러치 (와이어 빠른 인출)'],
+          ['원본 치수·제원', '하단 [원본 제원표 · 외형 치수 도면] 이미지를 클릭해 크게 확인하세요']
+        ],
+        highlights: [
+          '차량 배터리(12V 또는 24V)에 직접 연결하여 별도 발전기 없이도 강력한 견인력을 발휘합니다.',
+          '하단 원본 실물 사진 및 제원표·외형 치수 도면(마운팅 볼트 패턴, 길이×폭×높이 mm)을 클릭하면 크게 확대해서 보실 수 있습니다.',
+          '12V/24V 전압 선택, 와이어/합성로프 교체, 무선리모컨 추가 및 마운트 브라켓 상담을 전화(1600-5157)로 즉시 지원합니다.'
+        ],
+        applications: ['셀프로더·카캐리어·특장차', '보트·제트스키·농기계 트레일러', 'ATV·4×4 오프로드 구난', '트럭 미니크레인 탑재'],
+        safetyTips: [
+          'DC 윈치는 시동이 걸린 상태(배터리 충전 중)에서 사용하고, 장시간 연속 견인 시 모터 발열을 식혀가며 작업하세요.',
+          '차량용 수평 견인 DC 윈치는 사람·중량물 수직 인양에 사용할 수 없습니다(수직 인양은 DC 호이스트 전용 기종 선택).'
+        ],
+        accessories: ['스내치 블록 (2배 배력 활차)', '무선 리모컨 세트', '마운팅 플레이트 / 롤러 페어리드', '배터리 전원 차단 킬스위치'],
+        youtube: [],
+        youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(code + ' winch')}`,
+        gallery: [item.img],
+        links: [
+          ...(isRunva ? [{ label: 'Runva 제조사 홈페이지', url: 'https://www.runvawinch.com/' }] : []),
+          ...extraLink
+        ]
+      };
+    }
+
+    // 4. 유압윈치 (Hydraulic Winch)
+    if (slug.startsWith('winch/oil/')) {
+      return {
+        maker: '산업·선박·특장차용 고토크 유압윈치 (COMEUP / Runva / 국내 특주)',
+        origin: '대만 / 한국 산업 유압 표준 규격',
+        tagline: '과열 부담 적음 · 장시간 연속 운전 가능! 렉카·크레인·어선·준설선 전용 유압 모터 구동 윈치',
+        specs: [
+          ['모델 코드', code],
+          ['품명 / 시리즈', item.series],
+          ['정격 견인력', item.cap],
+          ['구동 방식', '고압 유압 모터(Hydraulic Motor) + 유성 감속 기어 + 밸런스 밸브'],
+          ['특징', '전기 모터 대비 발열이 적고 방수·방폭 환경 및 장시간 연속 부하 작업에 적합'],
+          ['세부 제원 및 치수', '하단 원본 유압 유량(L/min)·작동압력(Bar)·외형 치수 도면 참조 (클릭 시 확대)']
+        ],
+        highlights: [
+          '차량 PTO 유압 펌프나 선박·플랜트 유압 유니트에 직결해 장시간 쉬지 않고 고하중 연속 견인이 가능합니다.',
+          '스파크가 발생하지 않아 해수·우천·방폭·선박 갑판·특장 구난차 현장에 가장 안전한 구동 방식입니다.'
+        ],
+        applications: ['대형 구난차·셀프로더·크레인', '어선·작업선·항만 계류', '방폭 플랜트·광산·준설 현장'],
+        safetyTips: ['차량/설비의 유압 펌프 토출 유량(L/min)과 최대 작동압력(MPa/Bar)에 맞춰 카운터밸런스 밸브를 세팅해야 합니다.'],
+        accessories: ['카운터밸런스 밸브', '유압 방향제어 밸브', '에어 클러치 옵션', '롤러 페어리드'],
+        youtube: [],
+        youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent('유압윈치 ' + code)}`,
+        gallery: [item.img],
+        links: extraLink
+      };
+    }
+
+    // 5. KT 전동윈치
+    if (/^KT/i.test(code)) {
+      return {
+        maker: 'KT 산업용 전동윈치 (오라테크 국내 공급)',
+        origin: '대만 / 한국 산업 표준',
+        tagline: '플러그타입 간편 결선 · 마그네트 고용량 브레이크 — 가성비·내구성 겸비 현장 주력 전동윈치',
+        specs: [
+          ['모델 코드', code],
+          ['정격 하중', item.cap],
+          ['와이어 로프', item.rope],
+          ['세부 사양', item.spec],
+          ['제어/브레이크', /M$/i.test(code) ? '고용량 마그네트 전자 브레이크 (정밀 제동)' : '플러그 타입 탈부착 제어 스위치 + 자동 브레이크']
+        ],
+        highlights: [
+          '제어 스위치와 전원선을 플러그 방식으로 간편하게 탈부착할 수 있어 현장 이동·보관 및 스위치 교체가 매우 쉽습니다.',
+          '200kg 경량형부터 1톤 대용량까지 폭넓은 라인업으로 공사 현장과 공장에서 검증된 베스트셀러입니다.'
+        ],
+        applications: ['건설현장 자재 양중', '공장·창고 고정식 리프트', '농업·축산 시설물 승강'],
+        safetyTips: ['마그네트 브레이크형(M)은 고빈도 반복 승강 작업 시 제동 안정성이 더욱 우수합니다.'],
+        accessories: ['플러그형 연장 펜던트 스위치', '무선 리모컨 변환 모듈', '와이어로프 30m/50m'],
+        youtube: [],
+        youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent('전동윈치 ' + code)}`,
+        gallery: [item.img],
+        links: extraLink.length ? extraLink : [{ label: '오라테크 KT 전동윈치 카탈로그', url: 'http://www.orawinch.co.kr/products/winch/electric/KT_plug/r01.htm' }]
+      };
+    }
+
+    // 6. 미니·특수·건축구조 윈치
+    if (/^(DU-|KIO-|YT-|FY-|KW-|AT-|NS-)/i.test(code) && !/K$/i.test(code) || slug.startsWith('winch/mini/') || slug.startsWith('winch/special/') || slug.startsWith('winch/structure/')) {
+      const brandLabel = code.startsWith('DU-') ? 'DUKE (대만 Chi Zong Machine 정품)'
+        : code.startsWith('KIO-') ? 'KIO Winch (대만 Chi Yeah Industrial 정품)'
+        : code.startsWith('NS-') ? '나가사키 (NAGASAKI 마그네트 브레이크)'
+        : code.startsWith('YT-') ? '야마가타 (YAMAGATA 고속 미니윈치)'
+        : code.startsWith('FY-') ? '후지야마 (FUJIYAMA)'
+        : code.startsWith('KW-') ? '쿠마모토 (KUMAMOTO)'
+        : code.startsWith('AT-') ? '아키타 (AKITA 초경량 미니윈치)'
+        : `오라테크 ${item.series || '미니·특수·건축용 윈치'}`;
+      return {
+        maker: brandLabel,
+        origin: code.startsWith('DU-') || code.startsWith('KIO-') ? '대만 (Taiwan 정품)' : '아시아 전문 제조 / 오라테크 직영 검수',
+        tagline: '단상 220V 가정용 콘센트 직결 · 고층 비계·옥상·인테리어·특수현장 고속 양중 윈치',
+        specs: [
+          ['제조사 / 브랜드', brandLabel],
+          ['모델 코드', code],
+          ['정격 인양 하중', item.cap],
+          ['기본 와이어 로프', item.rope],
+          ['전원 / 모터 / 속도', item.spec],
+          ['안전 장치', '상한 리미트 스위치(과권 방지) + 이중 기계식·전자 브레이크'],
+          ['설치 방식', '상부 고리(후크) 걸이식 또는 전용 거치대·삼각대 장착']
+        ],
+        highlights: [
+          '별도 삼상 전기 공사 없이 일반 220V 가정용 콘센트에 꽂아 즉시 사용할 수 있어 인테리어·리모델링·옥상 공사 현장에서 필수 장비입니다.',
+          '가벼운 무게로 작업자 혼자 비계 상단·거치대에 설치할 수 있으며, 상한 리미트 스위치가 후크 충돌을 자동 차단합니다.',
+          '하단 원본 제원표·외형 치수 도면을 클릭하면 크게 확대해서 상세 치수를 확인하실 수 있습니다.'
+        ],
+        applications: ['아파트·상가 인테리어 자재 양중', '건축 현장 비계·아시바 양중', '옥상 방수·태양광·에어컨 실외기 인양', '단독주택·창고 2층 화물 승강'],
+        safetyTips: [
+          '고층(30m 이상) 양중 시 바람에 의한 자재 흔들림 방지 가이드 로프를 함께 사용하세요.',
+          '연장 전선은 전압강하 방지를 위해 2.5~4sq 이상 굵은 전선을 단독 사용하세요.'
+        ],
+        accessories: ['옥상·비계 전용 거치대 (삼각대/암대)', '무선 리모컨 세트', '전용 중량추 & 안전 후크', '예비 카본 브러시'],
+        youtube: [],
+        youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(code + ' 미니윈치 양중')}`,
+        gallery: [item.img],
+        links: extraLink.length ? extraLink : [{ label: '오라테크 미니·특수윈치 목록', url: 'http://www.orawinch.co.kr/products/winch/mini/list-r1.htm' }]
+      };
+    }
+
+    // 7. 크레인 & 주문제작·특수납품
+    if (item.cat === '크레인/주문제작' || slug.startsWith('crane/') || slug.startsWith('winch/order_made/')) {
+      const isCrane = slug.startsWith('crane/');
+      return {
+        maker: '(주)오라테크 자체 설계·제작·시공 사업부',
+        origin: '대한민국 (오라테크 맞춤 엔지니어링)',
+        tagline: isCrane
+          ? '지브크레인·오버헤드·갠트리·모노레일 — 공장·현장 맞춤 설계부터 안전검사·시공까지 일괄 지원'
+          : '비표준 드럼·방폭·고속·이중드럼·특수 제어반까지 현장 도면 맞춤 1:1 주문제작 윈치',
+        specs: [
+          ['구분 / 모델', `${code} (${item.series})`],
+          ['정격 하중 / 사양', item.cap],
+          ['맞춤 설계 범위', isCrane ? '스팬(폭)·양정·주행거리·I빔/H빔 구조계산 및 시공' : '권취량·선속·전압(단상/삼상/DC/유압)·인버터 제어·특수 프레임'],
+          ['안전 검사 / 서류', '제작 사양서, 외형 치수 도면, 부하 테스트 검수 지원'],
+          ['상세 납품 사례', '하단 실물 제작 사진 및 상세 도면 참조 (클릭 시 확대)']
+        ],
+        highlights: [
+          '기성품으로 해결되지 않는 특수 양정, 초장거리 와이어 권취, 무대/수문/선박/플랜트 맞춤 윈치 및 크레인을 직접 설계·제작합니다.',
+          '현장 사진이나 간략한 스케치를 보내주시면 담당 엔지니어가 적정 용량·감속비·제어 방식을 검토해 드립니다.'
+        ],
+        applications: ['공장 생산라인 크레인 시공', '무대·조명·강당 특수 승강기구', '댐·수문·양식장·선박 특수 윈치', '관공서·플랜트 비표준 설비'],
+        safetyTips: ['주문제작·크레인 설비는 현장 실측(전원, 천장고, 지지 구조물 하중) 확인 후 정확한 견적과 납기를 안내드립니다.'],
+        accessories: ['인버터 속도 제어반', '산업용 무선 리모컨', '로드셀 과부하 차단장치', '쇼크레스타 소프트스타터'],
+        youtube: [],
+        youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent('오라테크 ' + item.series)}`,
+        gallery: [item.img],
+        links: extraLink
+      };
+    }
+
+    // 8. 전동 호이스트 (DUKE, LK, 극동 KD, LG/삼성, 쇼크레스타, 부품)
+    if (item.cat === '호이스트' || /^LK-DA/i.test(code) || slug.startsWith('hoist/')) {
+      const isShock = code === 'SHOCK-STAR';
+      return {
+        maker: isShock ? '쇼크레스타 (호이스트·크레인 소프트스타터)'
+          : slug.includes('/kd/') ? '극동호이스트 (KUKDONG 산업용 정품)'
+          : slug.includes('/lgm/') ? 'LGM 산업용 전동 호이스트'
+          : slug.includes('/ss/') ? 'SS / 삼성 산업용 전동 호이스트'
+          : (code.startsWith('LK-') ? 'LK 산업용 전동 체인호이스트' : 'DUKE / 오라테크 전동 호이스트'),
+        origin: '한국 / 대만 산업용 규격',
+        tagline: isShock
+          ? '호이스트·크레인 기동 충격 및 화물 흔들림(스웨이) 원천 차단 소프트스타트 제어기'
+          : 'G80 고장력 합금 로드체인·와이어 · 과부하 보호 · 전자브레이크 탑재 산업용 전동 호이스트',
+        specs: [
+          ['모델 코드', code],
+          ['시리즈 / 구분', item.series],
+          ['정격 하중', item.cap],
+          ['로드체인 / 와이어', item.rope],
+          ['세부 사양', item.spec],
+          ['안전 장치', isShock ? '기동 가속시간(0.5~5초) 미세 조절 · 기어/모터 충격 보호' : '전자식 페일세이프 브레이크 + 상·하한 리미트 + 역상방지(삼상)']
+        ],
+        highlights: isShock ? [
+          '크레인·호이스트 출발 시 발생하는 급격한 덜컹거림과 화물 흔들림을 부드럽게 제어해 정밀 금형·유리·중량물 파손을 예방합니다.',
+          '기존 3상 R·S·T 전원선에 간편하게 직렬 연결해 기어박스·모터 수명을 크게 늘려줍니다.'
+        ] : [
+          '산업 안전 기준을 충족하는 고강도 로드체인/와이어와 전자 브레이크로 공장·금형·크레인 수직 인양에 적합합니다.',
+          '정치식(후크걸이형), 수동 기어드 트로리형, 전동 트로리형(I빔 주행), 저상형(로헤드) 등 현장 H빔/I빔 규격에 맞춰 출고됩니다.'
+        ],
+        applications: ['금형·CNC 머시닝센터 공작물 탈착', '공장 I빔·지브크레인·오버헤드 크레인', '물류창고·정비소 엔진/중량물 인양'],
+        safetyTips: ['호이스트는 반드시 수직 인양 전용으로 사용하며, 대각선 끌기(사선 인양)는 체인/와이어 가이드 파손의 원인이 됩니다.'],
+        accessories: ['수동/전동 I빔 트로리', '산업용 무선 리모컨 (2~6버튼)', '로드체인 양정 연장', '쇼크레스타 소프트스타터'],
+        youtube: [],
+        youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent('전동 호이스트 ' + code)}`,
+        gallery: [item.img],
+        links: extraLink.length ? extraLink : [{ label: '오라테크 호이스트 카탈로그', url: 'http://www.orawinch.co.kr/products/hoist/lk/list-r1.htm' }]
+      };
+    }
+
+    // 9. 수동하역제품 (체인블럭, 레바블럭, 루퍼, 영구자석, 클램프, 트로리, 도비롤러, 삼각대, 도르래)
+    if (item.cat === '수동하역제품' || slug.startsWith('manual/')) {
+      const isMag = /^PML-/i.test(code) || slug.includes('magnetic');
+      const isTil = /^TIL-/i.test(code) || slug.includes('wirerope');
+      const isLever = /^LX-/i.test(code) || slug.includes('block_lever');
+      const isClamp = slug.includes('clamp');
+      const isTrolley = slug.includes('trolley');
+      const isDobi = slug.includes('dobi') || slug.includes('jaki');
+      const isPulley = slug.includes('dolelae') || slug.includes('tripod');
+      return {
+        maker: isMag ? 'PML 네오디뮴 영구자석 리프터'
+          : isTil ? 'SUPER TIL 수동 와이어로프 루퍼(만능윈치)'
+          : isLever ? '쌍용 MAX / 산업용 레바블럭'
+          : isClamp ? '산업용 강판·H빔·드럼 리프팅 클램프'
+          : isTrolley ? 'I빔 / H빔 주행용 기어드·플레인 트로리'
+          : isDobi ? '중량물 이설 도비롤러 · 유압 자키'
+          : isPulley ? '중량물 스내치 도르래 · 삼각대(트라이포드)'
+          : 'V-TAL / 산업 표준 수동 체인블럭',
+        origin: '한국 / 글로벌 산업 안전 규격 (안전율 3~4배)',
+        tagline: isMag
+          ? '전기 ZERO · 정전 시 낙하 위험 ZERO! 고자력 네오디뮴 영구자석 철판·환봉 리프터'
+          : isClamp
+            ? '철판 수직·수평 이송 및 H빔 클램핑 전용 고장력 안전 잠금 리프팅 클램프'
+            : isDobi
+              ? '공장 대형 기계·금형·변압기 중량물 바닥 이설 필수 도비롤러·자키 장비'
+              : '전기 없는 야외·공장·선박 어디서나 즉시 투입 가능한 산업 표준 수동 하역장비',
+        specs: [
+          ['모델 코드', code],
+          ['시리즈 / 품명', item.series],
+          ['정격 하중', item.cap],
+          ['핵심 사양', item.rope],
+          ['세부 제원', item.spec],
+          ['안전율 / 특징', '산업 안전 부하 테스트 합격 · 하단 원본 제원표·외형 치수 도면 클릭 확대 가능']
+        ],
+        highlights: [
+          '전기 공급이 없는 야외·선박·기계실·협소 공간에서도 즉시 투입 가능한 고신뢰 수동 하역 장비입니다.',
+          '하단 [원본 제원표 · 외형 치수 도면]에서 턱 개구 폭, 빔 플랜지 적용 범위, 치수(mm)와 자중을 정확히 확인하실 수 있습니다.'
+        ],
+        applications: ['배관·철골 정렬 및 설치', '기계 장비 도비·이설', '철판·강재·금형 이송', '무전원 현장 중량물 인양·고박'],
+        safetyTips: ['정격 하중을 초과하지 않도록 안전율을 확보하고, 사용 전 후크·핀·래치 마모 상태를 점검하세요.'],
+        accessories: ['벨트 슬링 & 샤클', '체인 슬링', 'I빔 클램프 / 트로리'],
+        youtube: [],
+        youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(item.series + ' ' + code)}`,
+        gallery: [item.img],
+        links: extraLink.length ? extraLink : [{ label: '오라테크 수동하역제품 목록', url: 'http://www.orawinch.co.kr/products/manual/block_chain/list-r1.htm' }]
+      };
+    }
+
+    // 10. 수동 핸드윈치 & PCW 액세서리 (Dutton-Lainson, 후지야마 스텐, 쌍용타이거, PCA)
+    if (/^(DLB-|BHW-|HW-|PCA-)/i.test(code) || slug.startsWith('winch/manual/')) {
+      const isDutton = /^DLB-/i.test(code) || slug.includes('dutton');
+      const isSts = /^HW-/i.test(code) || /스텐|SUS/i.test(item.series);
+      const isPca = /^PCA-/i.test(code);
+      return {
+        maker: isDutton ? 'Dutton-Lainson (미국 네브래스카 1886년 설립 정품)'
+          : isSts ? '후지야마 / 올스테인리스(SUS304) 방청 수동윈치'
+          : isPca ? 'Portable Winch Co. (캐나다 순정 정품 액세서리)'
+          : '쌍용타이거 / 오라테크 오토브레이크 수동 핸드윈치',
+        origin: isDutton ? '미국 (Made in USA)' : isPca ? '캐나다 정품' : '대만 / 한국 산업 정품',
+        tagline: isSts
+          ? '부식·염분·습기 완벽 차단! 수산·식품공장·양계장·정수장 전용 올스텐(SUS304) 오토브레이크 윈치'
+          : isDutton
+            ? '미국 정품 TUFFPLATE 방청 도금 · 핸들을 놓는 순간 자동 제동되는 오토브레이크 핸드윈치'
+            : isPca
+              ? 'PCW 캡스턴 윈치 견인력을 2~4배 증폭하고 현장 효율을 극대화하는 캐나다 순정 부자재'
+              : '디스크 마찰 오토브레이크 탑재 · 안전하고 부드러운 산업 표준 수동 핸드윈치',
+        specs: [
+          ['모델 코드', code],
+          ['시리즈 / 품명', item.series],
+          ['정격 하중 / 규격', item.cap],
+          ['재질 / 로프 사양', item.rope],
+          ['세부 제원', item.spec],
+          ['브레이크 / 특징', isSts ? 'SUS304 스테인리스 바디 + 자동 브레이크 (해풍·물청소 대응)' : isDutton ? '자동 마찰 브레이크 · 방청 코팅' : isPca ? 'Portable Winch 전 기종 호환' : '자동 브레이크 내장']
+        ],
+        highlights: isSts ? [
+          '몸체·기어 커버·볼트까지 스테인리스(SUS304)를 적용해 바닷가 선박, 양식장, 식품·도축·제약 공장, 하수처리장에서도 녹슬지 않습니다.',
+          '오토브레이크 내장으로 손잡이에서 손을 떼는 순간 하중이 정지해 추락 사고를 원천 차단합니다.'
+        ] : [
+          '현장 작업 환경과 하중에 딱 맞는 오라테크 검증 라인업으로, 와이어/로프 규격 맞춤 세팅 및 즉시 출고가 가능합니다.',
+          '하단 원본 제원표·외형 치수 도면 이미지를 클릭하면 베이스 볼트 홀 간격과 치수를 크게 보실 수 있습니다.'
+        ],
+        applications: isSts ? ['수산·양식장·선박 부두', '식품·제약·클린룸 공장', '하수·정수처리장 수문 개폐', '양계장·축사 급이라인 승강']
+          : ['축사·비닐하우스 개폐', '소형 크레인·리프트', '보트·장비 수동 견인'],
+        safetyTips: ['오토브레이크 수동윈치는 브레이크 디스크 패드에 절대 그리스나 오일을 바르지 마세요(제동력 상실 주의).'],
+        accessories: isSts ? ['SUS304 스테인리스 와이어로프 (Ø5~6mm)', '스텐 안전 후크 & 심블'] : ['아연도금 와이어로프 맞춤 재단', '전용 스냅후크'],
+        youtube: [],
+        youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(code + ' 수동윈치')}`,
+        gallery: [item.img],
+        links: [
+          ...(isDutton ? [{ label: 'Dutton-Lainson 제조사 홈페이지', url: 'https://www.dutton-lainson.com/' }] : []),
+          ...extraLink
+        ]
+      };
+    }
+
+    // 11. 운반하역유압 (파레트트럭, 수동/전동 스태커, 테이블리프트, 드럼운반, 고소작업대, 공조리프트, 대차)
+    const isScissor = /^JCPT-/i.test(code) || slug.includes('sy_work');
+    const isElecStacker = /^(SEF|EDYC)-/i.test(code) || /전동/.test(item.series);
+    const isPallet = /^JH-/i.test(code) || slug.includes('pallet');
+    const isTable = slug.includes('table');
+    const isDrum = slug.includes('drum');
+    return {
+      maker: isScissor ? 'DINGLI / 쌍용리프트 (고소작업대 정품)' : '쌍용리프트 (오라테크 운반·하역 유압장비)',
+      origin: '한국 / 글로벌 산업용 규격',
+      tagline: isScissor
+        ? '실내외 천장 배관·전기·소방 공사 필수 — 24V 전동 자주식 시저스·수직 고소작업대'
+        : isTable
+          ? '금형 교체·조립 라인·작업대 높이 맞춤용 유압/전동 시저스 테이블 리프트'
+          : isDrum
+            ? '200L 철·플라스틱 드럼통 1인 안전 운반·상승·회전 투입 전용 드럼리프트/포터'
+            : isElecStacker
+              ? '버튼 하나로 힘들이지 않고 상하차! 물류창고·1톤 트럭 적재용 전동 스태커'
+              : isPallet
+                ? '고하중 · 우레탄 저소음 바퀴 — 물류창고·공장 표준 핸드파레트 트럭'
+                : '전기 없이 페달·핸들로 간편 상승 — 유지비 부담 적은 산업용 수동 유압 스태커·운반장비',
+      specs: [
+        ['모델 코드', code],
+        ['시리즈 / 품명', item.series],
+        ['정격 하중', item.cap],
+        ['양정 / 작업높이 / 포크', item.rope],
+        ['세부 사양', item.spec],
+        ['구동 / 안전 장치', isScissor ? '24V 딥사이클 배터리 · 경사경보·포트홀 가드·비상하강 밸브' : isElecStacker ? 'DC 배터리 유압 상승 · 전자브레이크 · 비상정지 스위치' : '고강도 일체형 유압 실린더 · 과부하 바이패스 밸브 · 풋 브레이크']
+      ],
+      highlights: isScissor ? [
+        '슬림한 차체로 일반 출입문과 화물 엘리베이터 통과가 가능해 실내 천장 설비·전기·덕트·소방 공사에 매우 효율적입니다.',
+        '하단 원본 제원표·치수 도면을 클릭하면 최대 작업높이, 데크 치수, 최소 회전반경을 크게 확인하실 수 있습니다.'
+      ] : [
+        '좁은 창고 통로에서도 지게차 없이 파레트·금형·드럼 적재 및 화물차 상하차를 안전하고 경제적으로 해결합니다.',
+        '바닥 손상을 최소화하는 고강도 우레탄 바퀴와 안전 풋 브레이크를 기본 장착했습니다.'
+      ],
+      applications: isScissor ? ['공장·물류센터 천장 전기·소방·덕트 공사', '실내 유지보수·조명 설치'] : ['물류창고·공장 파레트 이송', '1톤~2.5톤 화물차 상하차', '금형·드럼·자재 적재'],
+      safetyTips: [
+        isScissor ? '작업 전 지면 수평(허용 경사각 이내)을 확인하고 안전난간 및 안전벨트를 반드시 착용하세요.' : '경사면에서는 반드시 하중을 내린 상태로 이동하고, 적재 중심이 포크/테이블 중앙에 오도록 배치하세요.'
+      ],
+      accessories: isScissor ? ['전용 자동 충전기', '논마킹 타이어'] : ['포크 폭 조절형 옵션', '전용 배터리 충전기'],
+      youtube: [],
+      youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(item.series + ' ' + code)}`,
+      gallery: [item.img],
+      links: extraLink.length ? extraLink : [{ label: '오라테크 운반·하역 유압장비 목록', url: 'http://www.orawinch.co.kr/products/lift/sy_stacker/list.htm' }]
+    };
+  }
+
+  // ==================== 380종 마스터 카탈로그 매칭 & 무누락 병합 엔진 ====================
+  function cleanSpecCell(s) {
+    return String(s || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function isRealDetailImg(url) {
+    const u = String(url || '').toLowerCase();
+    if (!u || !/\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(u)) return false;
+    if (/(\/images\/|\/img\/|menu|top_|bt_|btn_|icon|dot|blank|spacer|logo|banner|title|bar_|line_|arrow|copyright|left_|main_)/i.test(u)) return false;
+    return true;
+  }
+
+  function findMatchingOraRecordForCurated(item, fullList) {
+    const code = String(item.code || '').toUpperCase();
+    const codeCompact = code.replace(/[^A-Z0-9]/g, '');
+
+    // 1) 스펙 테이블 셀 안에 정확히 모델코드가 있는 경우 최우선 매칭 (예: PU-200B -> winch/electric/PU)
+    for (const rec of fullList) {
+      if (Array.isArray(rec.specTables)) {
+        for (const tbl of rec.specTables) {
+          for (const row of tbl) {
+            for (const cell of row) {
+              const c = String(cell || '').toUpperCase().replace(/\s+/g, '');
+              if (c === code || c.replace(/[^A-Z0-9]/g, '') === codeCompact) {
+                return rec;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // 2) 코드 직접 매칭 (하이픈 무시)
+    for (const rec of fullList) {
+      const rc = String(rec.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (rc && (rc === codeCompact || (rc.length >= 4 && codeCompact.startsWith(rc)))) {
+        return rec;
+      }
+    }
+
+    // 3) 시리즈별 명시적 슬러그 매핑
+    const slugRules = [
+      [/^PCW-5000/i, 'winch/engine/portable/PCW5000'],
+      [/^PCW-4000/i, 'winch/engine/portable/PCW4000'],
+      [/^PCW-3000LI/i, 'winch/engine/portable/PCW3000-Li'],
+      [/^PCW-3000$/i, 'winch/engine/portable/PCW3000'],
+      [/^PCW-4500/i, 'winch/engine/portable/PCW4500'],
+      [/^APW-6000/i, 'winch/engine/portable/APW6000'],
+      [/^VF-150/i, 'winch/engine/docma/VF150'],
+      [/^VF-155/i, 'winch/engine/docma/VF155_aut'],
+      [/^VF-80/i, 'winch/engine/docma/VF80_bolt'],
+      [/^PU-/i, 'winch/electric/PU'],
+      [/^FU-(300|500)$/i, 'winch/electric/FU'],
+      [/^FU-/i, 'winch/electric/FU'],
+      [/^CP-/i, 'winch/electric/CP'],
+      [/^CWG-/i, 'winch/electric/CWG'],
+      [/^GXR-/i, 'winch/electric/GXR'],
+      [/^GX-/i, 'winch/electric/GX'],
+      [/^KT-(500|750|1000)/i, 'winch/electric/KT_hc'],
+      [/^KT-/i, 'winch/electric/KT_plug'],
+      [/^DV-6000/i, 'winch/dc/DV-6000S'],
+      [/^DV-9000/i, 'winch/dc/DV-9i'],
+      [/^DV-(12000|15000)/i, 'winch/dc/DV-12'],
+      [/^DHC-/i, 'winch/dc_hoist/'],
+      [/^RKEP-3500U/i, 'winch/dc/RKEP-3500U'],
+      [/^DLB-/i, 'winch/manual/dutton'],
+      [/^BHW-/i, 'winch/manual/sy'],
+      [/^HW-/i, 'winch/manual/fujiyama'],
+      [/^DU-(500K|1000K)/i, 'hoist/sphase/'],
+      [/^DU-/i, 'winch/mini/duke'],
+      [/^KIO-/i, 'winch/mini/kio'],
+      [/^YT-/i, 'winch/mini/yamagata'],
+      [/^FY-/i, 'winch/mini/fujiyama'],
+      [/^KW-/i, 'winch/mini/kumamoto'],
+      [/^AT-/i, 'winch/mini/akita'],
+      [/^NS-/i, 'winch/mini/nagasaki'],
+      [/^LK-DA/i, 'hoist/lk/'],
+      [/^VC-/i, 'manual/block_chain/'],
+      [/^LX-/i, 'manual/block_lever/'],
+      [/^TIL-/i, 'manual/wirerope/'],
+      [/^PML-/i, 'manual/magnetic_lift/'],
+      [/^JCPT-/i, 'lift/sy_work/'],
+      [/^JH-/i, 'lift/sy_hd_pallet/'],
+      [/^(SYC|SEF|EDYC|SDJ)/i, 'lift/sy_stacker/']
+    ];
+    for (const [rx, sl] of slugRules) {
+      if (rx.test(code)) {
+        const hit = fullList.find(r => String(r.slug || '').toLowerCase().includes(sl.toLowerCase()));
+        if (hit) return hit;
+      }
+    }
+    return null;
+  }
+
+  function extractCapAndRopeFromOra(rec) {
+    let cap = cleanSpecCell(rec.cap || '');
+    if (!cap || cap === '상세 제원표 참조') {
+      const m = String(rec.name || '').match(/(\d+(?:\.\d+)?\s*(?:톤|ton|t|kg|lb))/i);
+      if (m) cap = m[1];
+      else cap = '상세 제원표 참조';
+    } else if (/^\d/.test(cap) && !/(kg|톤|ton|lb|t)/i.test(cap)) {
+      cap = cap + ' kg';
+    }
+    let rope = '상세 도면·제원 참조';
+    if (Array.isArray(rec.specTables)) {
+      for (const tbl of rec.specTables) {
+        const wr = tbl.find(r => /와이어|로프|체인|포크|양정/i.test(String(r[0] || '')));
+        if (wr && wr.length > 1) {
+          const vals = wr.slice(1).map(cleanSpecCell).filter(Boolean);
+          if (vals.length) {
+            rope = vals.length > 2 ? `${vals[0]} ~ ${vals[vals.length - 1]}` : vals.join(' / ');
+            break;
+          }
+        }
+      }
+    }
+    const spec = cleanSpecCell(rec.specSummary || rec.name || 'orawinch.co.kr 공식 등록 제품 (상세 도면·제원표 확인)');
+    return { cap, rope, spec };
+  }
+
+  function buildSearchAliases(code, name, subCat) {
+    const aliases = [code, name, subCat];
+    // Runva 폰트 오독 보정: RKEX <-> RKFX, RKED <-> RKFD, RKEN <-> RKFN
+    if (/^RKE/i.test(code)) aliases.push(code.replace(/^RKE/i, 'RKF'));
+    if (/^RKF/i.test(code)) aliases.push(code.replace(/^RKF/i, 'RKE'));
+    if (/NVT/i.test(code)) aliases.push('NVT-2500 NVT-3500 NVT-4500 NVT-10000S NVT-18000');
+    return aliases.filter(Boolean).join(' ');
+  }
+
+  async function bootstrapFullOraCatalog() {
+    if (typeof CATALOG_ITEMS === 'undefined' || !Array.isArray(CATALOG_ITEMS)) return;
+    try {
+      const res = await fetch(`${getApiBase()}/ora_catalog_full.json`);
+      if (!res.ok) return;
+      const fullList = await res.json();
+      if (!Array.isArray(fullList) || !fullList.length) return;
+
+      const baseAsset = getAssetBase();
+      const matchedRecordIds = new Set();
+
+      // 1단계: 기존 132종 상세 모델에 orawinch.co.kr 원본 HTML 제원표/치수표 + 원본 도면 이미지 연결
+      for (const it of CATALOG_ITEMS) {
+        const rec = findMatchingOraRecordForCurated(it, fullList);
+        if (rec) {
+          it.oraId = rec.id;
+          it.oraSlug = rec.slug;
+          it.oraDetailUrl = rec.detailUrl;
+          it.oraSpecTables = Array.isArray(rec.specTables) ? rec.specTables : [];
+          it.oraDetailImgs = (Array.isArray(rec.detailImgs) ? rec.detailImgs : []).filter(d => isRealDetailImg(d.url));
+          it.oraYoutubeIds = Array.isArray(rec.youtubeIds) ? rec.youtubeIds : [];
+          it.oraTextHints = Array.isArray(rec.textHints) ? rec.textHints : [];
+          it.oraPdfs = Array.isArray(rec.pdfs) ? rec.pdfs : [];
+          it.searchAlias = buildSearchAliases(it.code, rec.name, rec.subCat);
+          // 다중 모델 페이지가 아닌 1:1 단일 제품 페이지만 중복 제외 표시
+          const isSeriesMatched = /^(PU|FU|CP|CWG|GX|GXR|KT|PCW|VF|APW|DU|KIO|YT|FY|KW|AT|NS|DV|RKEP|DLB|BHW|HW|VC|LX|TIL|PML|JCPT|JH|SYC|SEF|EDYC|LK-DA)/i.test(it.code);
+          if (isSeriesMatched) matchedRecordIds.add(rec.id);
+        }
+      }
+
+      // 2단계: 기존 132종에 누락된 orawinch.co.kr 전 제품(Runva, NVT, 유압, 크레인, 주문제작, 호이스트, 수동하역, 리프트 등) 100% 추가
+      const existingCodes = new Set(CATALOG_ITEMS.map(x => String(x.code || '').toUpperCase()));
+      for (const rec of fullList) {
+        if (matchedRecordIds.has(rec.id)) continue;
+
+        let rawCode = String(rec.code || rec.id || '').trim().toUpperCase();
+        if (!rawCode || rawCode === 'R01' || rawCode === 'LIST' || rawCode === 'INDEX' || rawCode.length <= 1) {
+          rawCode = rec.id;
+        }
+        // 중복 코드 방지
+        let uniqueCode = rawCode;
+        if (existingCodes.has(uniqueCode)) {
+          const slugPart = String(rec.slug || '').split('/').pop() || rec.id;
+          uniqueCode = `${rawCode}-${slugPart}`.toUpperCase().replace(/[^A-Z0-9\-_]/g, '').slice(0, 26);
+          if (existingCodes.has(uniqueCode)) uniqueCode = `${rawCode}-${rec.id}`;
+        }
+        existingCodes.add(uniqueCode);
+
+        const mappedCat = CAT_MAP_FROM_FULL[rec.cat] || '크레인/주문제작';
+        const { cap, rope, spec } = extractCapAndRopeFromOra(rec);
+        const imgUrl = rec.thumbLocal ? (baseAsset + rec.thumbLocal) : (baseAsset + 'DU-250.jpg');
+        const detailImgs = (Array.isArray(rec.detailImgs) ? rec.detailImgs : []).filter(d => isRealDetailImg(d.url));
+
+        CATALOG_ITEMS.push({
+          cat: mappedCat,
+          series: `[${rec.subCat || rec.cat}] ${rec.name || uniqueCode}`,
+          liftSafe: Boolean(rec.liftSafe),
+          code: uniqueCode,
+          cap,
+          rope,
+          spec,
+          price: 0,
+          img: imgUrl,
+          cadImg: detailImgs.length ? window.proxyOraImg(detailImgs[0].url) : imgUrl,
+          oraId: rec.id,
+          oraSlug: rec.slug,
+          oraDetailUrl: rec.detailUrl,
+          oraSpecTables: Array.isArray(rec.specTables) ? rec.specTables : [],
+          oraDetailImgs: detailImgs,
+          oraYoutubeIds: Array.isArray(rec.youtubeIds) ? rec.youtubeIds : [],
+          oraTextHints: Array.isArray(rec.textHints) ? rec.textHints : [],
+          oraPdfs: Array.isArray(rec.pdfs) ? rec.pdfs : [],
+          searchAlias: buildSearchAliases(uniqueCode, rec.name, rec.subCat)
+        });
+      }
+
+      // 총 모델 수 및 탭/카탈로그/모델찾기 UI 즉시 갱신
+      document.querySelectorAll('.js-model-count').forEach(el => {
+        el.textContent = String(CATALOG_ITEMS.length);
+      });
+      if (typeof renderFilterBars === 'function') renderFilterBars();
+      if (typeof renderCatalog === 'function') renderCatalog();
+      if (typeof updateFinderPreviewCount === 'function') updateFinderPreviewCount();
+      if (typeof calcFieldPhysics === 'function') calcFieldPhysics();
+
+      // SEO 전용 URL(/product/CODE) 또는 URL 해시에 추가 로드된 모델이 지정되어 있었다면 자동 오픈
+      let targetCode = String(window.__INITIAL_PRODUCT_CODE || '').trim();
+      if (!targetCode) {
+        const pm = location.pathname.match(/\/product\/([^/?#]+)/i);
+        if (pm && pm[1]) targetCode = decodeURIComponent(pm[1]);
+      }
+      if (!targetCode) {
+        const m = location.hash.match(/#model=([^&]+)/i);
+        if (m && m[1]) targetCode = decodeURIComponent(m[1]);
+      }
+      if (targetCode) {
+        const modal = document.getElementById('pdpModal');
+        if (modal && modal.style.display !== 'flex') {
+          const hit = CATALOG_ITEMS.find(x => String(x.code || '').toUpperCase() === targetCode.toUpperCase());
+          if (hit && typeof openProductDetailByCode === 'function') {
+            openProductDetailByCode(hit.code);
+          }
+        }
+      }
+    } catch (e) {
+      console.warn('[ORA Catalog Merge]', e);
+    }
+  }
+
+  // ==================== 갤러리 & 영상 헬퍼 ====================
+  window.switchPdpMainImg = function (src, thumbEl, idx) {
+    const main = document.getElementById('pdpHeroMainImg');
+    if (main) {
+      main.src = src;
+      main.dataset.rawSrc = src;
+      if (typeof idx === 'number') main.dataset.zoomIdx = String(idx);
+    }
+    document.querySelectorAll('.pdp-thumb-btn').forEach(b => b.classList.remove('active'));
+    if (thumbEl) thumbEl.classList.add('active');
+  };
+
+  window.switchPdpVideo = function (ytId, btnEl) {
+    const iframe = document.getElementById('pdpYoutubeFrame');
+    if (iframe) iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?rel=0`;
+    document.querySelectorAll('.pdp-yt-tab').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+  };
+
+  window.requestConsultFromPdp = function (code) {
+    const opts = typeof getSelectedPdpOptions === 'function' ? getSelectedPdpOptions() : [];
+    const optStr = opts.length ? ` (+ ${opts.map(o => o.name).join(', ')})` : '';
+    if (typeof closeModalById === 'function') closeModalById('pdpModal');
+    if (typeof prefillDivisionInquiry === 'function') {
+      prefillDivisionInquiry(`${code}${optStr} — 단가·재고·납기 상담 요청`);
+    }
+  };
+
+  // 원본 HTML 제원표/치수표(mm) 렌더러 (규격화된 에디토리얼 기술표)
+  function renderOraSpecTablesHtml(it, esc) {
+    const tables = Array.isArray(it.oraSpecTables) ? it.oraSpecTables : [];
+    if (!tables.length) return '';
+    const targetCompact = String(it.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+    const htmlTables = tables.map((tbl, tIdx) => {
+      if (!Array.isArray(tbl) || !tbl.length) return '';
+      const isDimTbl = tbl.some(row => row.some(c => /^(A|B|C|D|E|M|K|R|치수|외형|mm)$/i.test(cleanSpecCell(c)) || /치수\(mm\)|외형/i.test(cleanSpecCell(c))));
+      const label = isDimTbl ? `외형 치수표 (단위: mm)` : `실측 상세 제원표 #${tIdx + 1}`;
+      let hiCol = -1;
+      if (tbl[0] && Array.isArray(tbl[0])) {
+        tbl[0].forEach((c, cIdx) => {
+          const cc = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+          if (cc && cc === targetCompact) hiCol = cIdx;
+        });
+      }
+      const rowsHtml = tbl.map((row, rIdx) => {
+        const isHead = rIdx === 0;
+        const cells = row.map((cell, cIdx) => {
+          const val = esc(cleanSpecCell(cell) || '-');
+          const hiStyle = (cIdx === hiCol && hiCol >= 0) ? 'background:#EDF2F7;color:#1B365D;font-weight:800;' : '';
+          if (isHead) return `<th style="${hiStyle}white-space:nowrap;text-align:center;">${val}</th>`;
+          if (cIdx === 0) return `<th style="background:#F7F7F5;text-align:left;white-space:nowrap;">${val}</th>`;
+          return `<td class="mono" style="text-align:center;${hiStyle}">${val}</td>`;
+        }).join('');
+        return `<tr>${cells}</tr>`;
+      }).join('');
+      return `
+        <div style="margin-bottom:${tIdx < tables.length - 1 ? '18px' : '0'};">
+          <div style="font-size:13px;font-weight:700;color:#3F3F46;margin-bottom:8px;display:flex;align-items:center;gap:8px;">
+            <span>${label}</span>
+            ${hiCol >= 0 ? `<span style="font-size:11px;background:#F7F7F5;border:1px solid #D4D4D8;color:#1B365D;padding:2px 7px;border-radius:2px;">${esc(it.code)} 해당 열</span>` : ''}
+          </div>
+          <div style="overflow-x:auto;border:1px solid #E4E4E0;">
+            <table class="pdp-ed-table">${rowsHtml}</table>
+          </div>
+        </div>
+      `;
+    }).filter(Boolean).join('');
+
+    if (!htmlTables) return '';
+    return `
+      <div class="pdp-rich-section">
+        <div class="pdp-sec-head">
+          <span><span class="pdp-sec-num">03</span>실측 제원표 · 외형 치수표 (mm)</span>
+          <span style="font-size:12px;color:#71717A;font-weight:600;">모델 ${esc(it.code)} 기준</span>
+        </div>
+        ${htmlTables}
+      </div>
+    `;
+  }
+
+  // ==================== 규격화된 에디토리얼 제품 상세페이지(PDP) 렌더링 ====================
+  window.renderEnhancedProductDetailModal = function (code) {
+    if (typeof CATALOG_ITEMS === 'undefined' || !CATALOG_ITEMS.length) return;
+    const it = CATALOG_ITEMS.find(x => x.code === code) || CATALOG_ITEMS[0];
+    if (!it) return;
+    if (typeof window !== 'undefined') window.CURRENT_PDP_ITEM = it;
+    try { CURRENT_PDP_ITEM = it; } catch (_) {}
+    if (typeof window.recordRecentOraModel === 'function') window.recordRecentOraModel(it);
+
+    const baseAsset = getAssetBase();
+    const profile = buildRichProfileForItem(it);
+    const siblings = CATALOG_ITEMS.filter(x => x.series === it.series).slice(0, 24);
+    const esc = typeof escapeHtmlOra === 'function' ? escapeHtmlOra : (s => String(s || ''));
+
+    // 갤러리 목록 구성
+    const proxiedDetailImgs = (Array.isArray(it.oraDetailImgs) ? it.oraDetailImgs : [])
+      .map((d, idx) => ({
+        src: window.proxyOraImg(d.url),
+        kind: d.kind || 'detail',
+        caption: `${it.code} ${d.kind === 'spec' ? '외형 치수·제원 도면' : '실물 상세 사진'} #${idx + 1}`
+      }))
+      .filter(d => d.src);
+
+    const heroCandidates = [it.img, ...(profile.gallery || [])].filter(Boolean);
+    const uniqHero = [...new Set(heroCandidates)];
+    const allZoomGallery = [];
+    const seenZoomNorm = new Map();
+    function pushZoomItem(src, caption) {
+      const k = normImgUrl(src);
+      if (seenZoomNorm.has(k)) return seenZoomNorm.get(k);
+      const idx = allZoomGallery.length;
+      allZoomGallery.push({ src, caption });
+      seenZoomNorm.set(k, idx);
+      return idx;
+    }
+    const heroZoomItems = uniqHero.map((u, i) => ({
+      src: u,
+      zoomIdx: pushZoomItem(u, `${it.code} 대표 사진 #${i + 1}`)
+    }));
+    const detailZoomItems = proxiedDetailImgs.map((d) => ({
+      ...d,
+      zoomIdx: pushZoomItem(d.src, d.caption)
+    }));
+    window.__CURRENT_PDP_ZOOM_GALLERY = allZoomGallery;
+
+    // SEO 전용 URL 업데이트
+    try {
+      if (history && history.replaceState) {
+        if (typeof IS_APP_SERVER !== 'undefined' && IS_APP_SERVER) {
+          const isOraDom = /(^|\.)orawinch\.(co\.kr|com)$/i.test(location.hostname);
+          const seoPath = `${isOraDom ? '' : '/orawinch'}/product/${encodeURIComponent(it.code)}`;
+          history.replaceState(null, '', seoPath);
+        } else {
+          history.replaceState(null, '', '#model=' + encodeURIComponent(it.code));
+        }
+      }
+    } catch (_) {}
+
+    const titleEl = document.getElementById('pdpModalTitle');
+    if (titleEl) titleEl.textContent = `${it.code} · ${it.cat} — 오라테크 제품 상세`;
+
+    // 유튜브 영상 통합
+    const ytMap = new Map();
+    (profile.youtube || []).forEach(v => ytMap.set(v.id, v));
+    (it.oraYoutubeIds || []).forEach((id, i) => {
+      if (!ytMap.has(id)) ytMap.set(id, { id, title: `${it.code} 현장 작동 영상 #${i + 1}` });
+    });
+    const ytList = [...ytMap.values()];
+
+    const ytHtml = ytList.length
+      ? `
+        <div class="pdp-rich-section">
+          <div class="pdp-sec-head">
+            <span><span class="pdp-sec-num">05</span>현장 작동 참고 영상 (${ytList.length})</span>
+            <a href="${esc(profile.youtubeSearchUrl)}" target="_blank" rel="noopener" class="pdp-ext-link">유튜브에서 더 보기 ↗</a>
+          </div>
+          ${ytList.length > 1 ? `
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+              ${ytList.map((v, idx) => `<button type="button" class="pdp-yt-tab ${idx === 0 ? 'active' : ''}" onclick="switchPdpVideo('${esc(v.id)}', this)">${esc(v.title)}</button>`).join('')}
+            </div>
+          ` : ''}
+          <div class="pdp-yt-wrap">
+            <iframe id="pdpYoutubeFrame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytList[0].id)}?rel=0" title="${esc(it.code)} 작동 영상" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+      `
+      : `
+        <div class="pdp-rich-section" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:15px;font-weight:800;color:#141414;"><span class="pdp-sec-num">05</span>${esc(it.code)} 현장 작동 참고 영상</div>
+            <div style="font-size:13px;color:#71717A;margin-top:4px;">유튜브에서 동일 기종 및 시리즈의 현장 작업 영상을 확인하실 수 있습니다.</div>
+          </div>
+          <a href="${esc(profile.youtubeSearchUrl)}" target="_blank" rel="noopener" class="pdp-ref-pill">유튜브 영상 검색 ↗</a>
+        </div>
+      `;
+
+    const detailImgsHtml = detailZoomItems.length
+      ? `
+        <div class="pdp-rich-section">
+          <div class="pdp-sec-head">
+            <span><span class="pdp-sec-num">04</span>실물 상세 사진 · 외형 치수 도면 (${detailZoomItems.length}장)</span>
+            <span style="font-size:12px;color:#71717A;font-weight:600;">이미지를 클릭하면 원본 크기로 확대됩니다</span>
+          </div>
+          <div class="pdp-detail-img-grid">
+            ${detailZoomItems.map((d, idx) => `
+              <figure class="pdp-detail-img-card" onclick="openOraImgZoom('${esc(d.src)}', '${esc(d.caption)}', window.__CURRENT_PDP_ZOOM_GALLERY, ${d.zoomIdx})">
+                <div class="pdp-detail-img-box">
+                  <img src="${esc(d.src)}" alt="${esc(d.caption)}" loading="lazy" onerror="this.closest('figure').style.display='none'" />
+                  <span class="pdp-zoom-pill">원본 확대</span>
+                </div>
+                <figcaption>${esc(d.kind === 'spec' ? '외형 치수·제원 도면' : '실물 상세 사진')} #${idx + 1}</figcaption>
+              </figure>
+            `).join('')}
+          </div>
+        </div>
+      `
+      : '';
+
+    const oraSpecHtml = renderOraSpecTablesHtml(it, esc);
+
+    const bodyEl = document.getElementById('pdpModalBody');
+    if (!bodyEl) return;
+
+    bodyEl.innerHTML = `
+      <div class="pdp-ed-wrap">
+        <!-- SECTION 01: 규격 에디토리얼 히어로 -->
+        <div class="pdp-ed-top">
+          <div>
+            <div class="pdp-hero-stage" style="cursor:zoom-in;" title="클릭 시 원본 확대" onclick="const m=document.getElementById('pdpHeroMainImg');openOraImgZoom(m.dataset.rawSrc||m.src, '${esc(it.code)} 대표 사진', window.__CURRENT_PDP_ZOOM_GALLERY, Number(m.dataset.zoomIdx||0))">
+              <img id="pdpHeroMainImg" src="${esc(heroZoomItems[0].src)}" data-raw-src="${esc(heroZoomItems[0].src)}" data-zoom-idx="${heroZoomItems[0].zoomIdx}" alt="${esc(it.code)}" onerror="this.src='${baseAsset}DU-250.jpg'" />
+              <span class="pdp-zoom-pill" style="bottom:10px;right:10px;">클릭 확대</span>
+            </div>
+            ${heroZoomItems.length > 1 ? `
+              <div class="pdp-thumb-strip">
+                ${heroZoomItems.slice(0, 8).map((g, idx) => `
+                  <button type="button" class="pdp-thumb-btn ${idx === 0 ? 'active' : ''}" onclick="switchPdpMainImg('${esc(g.src)}', this, ${g.zoomIdx})">
+                    <img src="${esc(g.src)}" alt="상세컷 ${idx + 1}" onerror="this.style.display='none'" />
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <div style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div class="pdp-ed-eyebrow">${esc(it.cat)} · ${it.liftSafe ? '수직 인양 가능 (브레이크 내장)' : '수평·경사 견인 전용'}</div>
+              <h2 class="mono" style="font-size:32px;font-weight:900;color:#141414;margin:0 0 8px 0;letter-spacing:-0.03em;">${esc(it.code)}</h2>
+              <div style="font-size:15px;font-weight:700;color:#1B365D;line-height:1.55;margin-bottom:6px;">${esc(profile.tagline)}</div>
+              <div style="font-size:13px;color:#71717A;">${esc(it.series)}</div>
+
+              <div class="pdp-ed-kpi-strip">
+                <div class="pdp-ed-kpi-cell">
+                  <div class="pdp-ed-kpi-lbl">정격 하중</div>
+                  <div class="pdp-ed-kpi-val mono" style="color:#1B365D;">${esc(it.cap)}</div>
+                </div>
+                <div class="pdp-ed-kpi-cell">
+                  <div class="pdp-ed-kpi-lbl">로프 / 체인</div>
+                  <div class="pdp-ed-kpi-val mono">${esc(it.rope)}</div>
+                </div>
+                <div class="pdp-ed-kpi-cell">
+                  <div class="pdp-ed-kpi-lbl">제조사</div>
+                  <div class="pdp-ed-kpi-val" style="font-size:12.5px;font-weight:700;">${esc(profile.maker)}</div>
+                </div>
+                <div class="pdp-ed-kpi-cell">
+                  <div class="pdp-ed-kpi-lbl">원산지</div>
+                  <div class="pdp-ed-kpi-val" style="font-size:12.5px;font-weight:700;">${esc(profile.origin)}</div>
+                </div>
+              </div>
+
+              ${(profile.applications && profile.applications.length) ? `
+                <div class="pdp-app-badges">
+                  ${profile.applications.map(a => `<span class="pdp-app-chip">${esc(a)}</span>`).join('')}
+                </div>
+              ` : ''}
+
+              <div style="margin:0 0 18px 0;">
+                <div style="font-size:12px;font-weight:700;color:#52525B;margin-bottom:8px;">함께 문의할 현장 옵션 선택</div>
+                <div class="pdp-opt-grid">
+                  ${(typeof PDP_ADDON_CATALOG !== 'undefined' ? PDP_ADDON_CATALOG : []).map(o => `<label style="border:1px solid #E4E4E0;border-radius:3px;padding:7px 10px;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:12.5px;color:#27272A;background:#FAFAF8;"><input type="checkbox" id="${o.id}" /> ${esc(o.name)}</label>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div style="display:grid;gap:8px;">
+              <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)" style="width:100%;height:46px;border-radius:4px;background:#141414;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14.5px;font-weight:800;letter-spacing:-0.01em;">직통 전화상담 · 단가·재고 문의 1600-5157</a>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <button type="button" onclick="requestConsultFromPdp('${esc(it.code)}')" style="height:42px;border-radius:4px;background:#1B365D;color:#fff;border:none;font-size:13.5px;font-weight:700;cursor:pointer;">온라인 견적·사양 상담</button>
+                <button type="button" onclick="addToQuoteCart('${esc(it.code)}', true)" style="height:42px;border-radius:4px;background:#FFFFFF;color:#141414;border:1px solid #D4D4D8;font-size:13.5px;font-weight:700;cursor:pointer;">상담함 담기</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 01-B: 핵심 특징 & 현장 설치·안전 참고 -->
+        <div class="pdp-rich-section">
+          <div class="pdp-sec-head">
+            <span><span class="pdp-sec-num">01</span>현장 핵심 특징 및 사용 참고사항</span>
+            <span style="font-size:12px;color:#71717A;font-weight:600;">${esc(it.code)} 실무 가이드</span>
+          </div>
+          <div class="pdp-two-col">
+            <div class="pdp-ed-col-box">
+              <div style="font-size:13.5px;font-weight:800;color:#141414;margin-bottom:12px;">주요 설계 및 현장 장점</div>
+              <ul class="pdp-bullet-list">
+                ${(profile.highlights || []).map((h, i) => `<li><span class="pdp-bullet-num">0${i + 1}</span><span>${esc(h)}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div class="pdp-ed-col-box muted">
+              <div style="font-size:13.5px;font-weight:800;color:#141414;margin-bottom:12px;">현장 설치·운용 시 주의사항</div>
+              <ul class="pdp-bullet-list">
+                ${(profile.safetyTips || []).map((s, i) => `<li><span class="pdp-bullet-num" style="color:#71717A;">0${i + 1}</span><span>${esc(s)}</span></li>`).join('')}
+              </ul>
+              ${(profile.accessories && profile.accessories.length) ? `
+                <div style="margin-top:14px;padding-top:12px;border-top:1px solid #ECECE8;">
+                  <div style="font-size:12px;font-weight:700;color:#52525B;margin-bottom:8px;">함께 사용하는 호환 부자재</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    ${profile.accessories.map(acc => `<span style="font-size:12px;background:#F7F7F5;border:1px solid #E4E4E0;color:#27272A;padding:3px 9px;border-radius:2px;font-weight:600;">${esc(acc)}</span>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 02: 표준 기술 사양표 -->
+        <div class="pdp-rich-section">
+          <div class="pdp-sec-head">
+            <span><span class="pdp-sec-num">02</span>표준 기술 사양표</span>
+            <span style="font-size:12px;color:#71717A;font-weight:600;">${esc(profile.origin)}</span>
+          </div>
+          <table class="pdp-ed-table">
+            <tbody>
+              ${(profile.specs || []).map(([k, v]) => `<tr><th style="width:28%;">${esc(k)}</th><td style="font-weight:600;">${esc(v)}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SECTION 03: 실측 제원표 · 외형 치수표(mm) -->
+        ${oraSpecHtml}
+
+        <!-- 드럼 권취 층수별 유효 견인력 & 도르래 배력표 -->
+        ${(typeof parseKg === 'function' && parseKg(it.cap) > 0 && /윈치/.test(it.cat)) ? `
+          <div class="pdp-rich-section">
+            <div class="pdp-sec-head"><span><span class="pdp-sec-num">03-B</span>드럼 권취 층수별 유효 견인력 및 도르래 배력표</span></div>
+            ${typeof buildLayerPullTable === 'function' ? buildLayerPullTable(it) : ''}
+          </div>
+        ` : ''}
+
+        <!-- SECTION 04: 실물 상세 사진 · 치수 도면 -->
+        ${detailImgsHtml}
+
+        <!-- SECTION 05: 현장 작동 영상 -->
+        ${ytHtml}
+
+        <!-- SECTION 06: 동일 시리즈 모델 비교 & 관련 자료 -->
+        ${siblings.length > 1 ? `
+          <div class="pdp-rich-section">
+            <div class="pdp-sec-head">
+              <span><span class="pdp-sec-num">06</span>동일 시리즈 모델 비교 (${siblings.length}종)</span>
+              <span style="font-size:12px;color:#71717A;font-weight:600;">모델코드 클릭 시 바로 이동</span>
+            </div>
+            <div style="overflow-x:auto;border:1px solid #E4E4E0;">
+              <table class="pdp-ed-table">
+                <thead><tr><th>모델코드</th><th>정격하중</th><th>로프/체인</th><th>세부 사양</th><th style="text-align:center;">문의</th></tr></thead>
+                <tbody>${siblings.map(s => `<tr style="${s.code === it.code ? 'background:#F7F7F5;font-weight:700;' : ''}">
+                  <td class="mono" style="font-weight:800;color:#1B365D;cursor:pointer;text-decoration:underline;font-size:13.5px;" onclick="openProductDetailByCode('${esc(s.code)}')">${esc(s.code)}</td>
+                  <td class="mono" style="color:#141414;font-weight:800;font-size:13.5px;">${esc(s.cap)}</td>
+                  <td class="mono" style="font-size:12.5px;">${esc(s.rope)}</td>
+                  <td style="font-size:12.5px;color:#52525B;">${esc(s.spec)}</td>
+                  <td style="text-align:center;"><button type="button" style="background:#141414;color:#fff;border:none;border-radius:3px;font-size:12px;font-weight:700;padding:5px 10px;cursor:pointer;" onclick="requestConsultFromPdp('${esc(s.code)}')">견적</button></td>
+                </tr>`).join('')}</tbody>
+              </table>
+            </div>
+          </div>
+        ` : ''}
+
+        ${(profile.links && profile.links.length) ? `
+          <div class="pdp-rich-section">
+            <div class="pdp-sec-head"><span>제조사 및 카탈로그 참고 링크</span></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${profile.links.map(lk => `<a href="${esc(lk.url)}" target="_blank" rel="noopener" class="pdp-ref-pill">${esc(lk.label)} ↗</a>`).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- 공통 규격 푸터: 출고 · 정비 · 서류 안내 -->
+        <div class="pdp-ed-footer">
+          <div class="pdp-ed-footer-grid">
+            <div class="pdp-ed-footer-item">
+              <b>출고 및 화물 발송</b>
+              <span>평일 오후 3시 이전 주문·입금 확인 시 당일 택배 및 경동화물 상차 출고</span>
+            </div>
+            <div class="pdp-ed-footer-item">
+              <b>자체 정비실 · 부품 수급</b>
+              <span>서울 중구 청계천로 110 매장 및 정비실 운영 · 소모품·핵심 부품 상시 보유</span>
+            </div>
+            <div class="pdp-ed-footer-item">
+              <b>견적서 · 세금계산서</b>
+              <span>전자세금계산서 당일 발행 · 관공서·기업 품의용 정식 견적서 및 규격서 지원</span>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:1px solid #E4E4E0;font-size:13px;">
+            <span style="color:#52525B;">현장 조건에 맞는 기종 선정이 필요하시면 명판이나 작업 현장 사진을 보내주십시오.</span>
+            <span class="mono" style="font-weight:800;color:#141414;">대표전화 1600-5157 · 매장 02-2266-0989</span>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const modal = document.getElementById('pdpModal');
+    if (modal) {
+      modal.style.display = 'flex';
+      bodyEl.scrollTop = 0;
+    }
+  };
+
+  // 페이지 로드 즉시 380종 전체 카탈로그 병합 실행
+  bootstrapFullOraCatalog();
+})();
