@@ -864,6 +864,7 @@
       border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
       box-shadow: var(--shadow-lg);
     }
+    .sec-title, .sec-desc, .hero-h1, .hero-lead, .pdp-sec-head, .pdp-ed-wrap h2 { text-wrap: balance; }
     .modal-hdr {
       background: linear-gradient(90deg, #093268 0%, #0E448A 100%); color: #fff; padding: 16px 24px;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -3014,59 +3015,200 @@
       return lines;
     }
 
-    // ==================== CARBON AI FIELD ENGINEER ====================
+    // ==================== 현장 조건 즉시 정밀 모델 추천 엔진 (물리 계산 + 안전 기준) ====================
     function presetCarbonPrompt(txt) { document.getElementById('carbonSitePrompt').value = txt; askCarbonFieldEngineer(); }
+    function parseSiteQuestionParams(q) {
+      const s = String(q || '').trim();
+      let weightKg = 0;
+      const tonM = s.match(/(\d+(?:\.\d+)?)\s*(?:톤|ton|t\b)/i);
+      const kgM = s.match(/(\d+(?:,\d{3})*(?:\.\d+)?)\s*kg/i);
+      if (tonM) weightKg = Math.round(parseFloat(tonM[1]) * 1000);
+      else if (kgM) weightKg = Math.round(parseFloat(kgM[1].replace(/,/g, '')));
+      const degM = s.match(/(\d+(?:\.\d+)?)\s*(?:도|°)/);
+      const slopeDeg = degM ? Math.min(89, Math.max(0, parseFloat(degM[1]))) : 0;
+      const isVertical = /수직|양중|인양|들어\s*올|권상|옥상|비계|아시바|금형|호이스트|크레인|층/.test(s) && !/수평\s*견인|원목.*견인|케이블.*포설/.test(s);
+      const isNoSmoke = /터널|지하|밀폐|배터리|무소음|매연|무매연|실내|야간|아파트/.test(s);
+      const isNoPower = /무전원|전기\s*없|야외|산악|산림|벌목|원목|철탑|오지|비탈|임업|등산/.test(s);
+      const is380 = /380|삼상|3상|공장|플랜트|금형|제조|라인|H빔|I빔/i.test(s);
+      const is220 = /220|단상|가정용|콘센트|인테리어|옥상|비계|아시바|리모델링/.test(s);
+      const isVehicle = /12v|24v|특장|셀프로더|레카|렉카|구난|차량|트럭|트랙터|트레일러|보트|오프로드/i.test(s);
+      const isStainless = /스텐|스테인리스|sus|바다|선박|양식|수산|염분|식품|물청소/i.test(s);
+      const isLiftEquip = /고소작업대|시저스|스태커|파레트|팔레트|지석|영구자석|철판/i.test(s);
+      return { s, weightKg, slopeDeg, isVertical, isNoSmoke, isNoPower, is380, is220, isVehicle, isStainless, isLiftEquip };
+    }
     function buildSmartFieldEngineerFallback(q) {
-      const s = String(q || '');
-      if (/무전원|야외|산악|산림|철탑/.test(s) && /수직|양중|인양/.test(s)) return '• [수직 인양 안전 기준 적용] 무전원 수직 인양에는 견인 전용 PCW-5000을 사용할 수 없습니다. 로프그립 브레이크 내장 PCH-1000(인양 250kg) 또는 PCH-2000(인양 450kg)을 선정하세요.\n• 필수 부자재: 전용 저신율 로프(PCA-1215M) + 스윙 활차(PCA-1274) 구성 권장.\n• 기술영업 직통: 1600-5157';
-      if (/터널|지하|밀폐|배터리|무소음|매연/.test(s)) return '• 지하·터널 무매연 작업에는 82V 브러시리스 PCW-3000LI(9.5kg) 또는 APW-6000을 추천합니다.\n• 수직 인양이 필요한 경우 단상 220V 마그네틱 브레이크형 DU-250 / CP-500을 적용하세요.';
-      if (/380|삼상|공장|플랜트|금형|2톤|3톤|5톤/.test(s)) return '• 공장 삼상 380V 수직 인양에는 LK-DA020(2톤) / LK-DA030(3톤) 체인호이스트, 와이어 권상에는 CWG-2000 / FU-2000을 권장합니다.\n• 출발 충격 완화를 위해 소프트스타트 SHOCK-STAR 병행 설치를 추천합니다.';
-      if (/수직|양중|인양|옥상|비계|5층/.test(s)) return '• 단상 220V 건축·비계 수직 양중에는 0.05초 마그네틱 브레이크가 탑재된 DU-250(250kg) · DU-300A(60m) · CP-500(500kg)이 표준입니다.\n• 30m 이상 연장 시 3.5sq 이상 전선과 무선 리모컨 구성을 권장합니다.';
-      return '• 무전원 산림·야외 견인: PCW-5000(혼다 4행정·배력 5톤) 또는 PCW-3000LI(82V 배터리)\n• 단상 220V 수직 양중: DU-250 / GXR-300 / CP-500\n• 삼상 380V 공장 중량물: LK-DA020 / CWG-2000 (직통 상담 1600-5157)';
-    }
-    function extractMatchedModelCodes(text) {
-      const upper = String(text || '').toUpperCase(), found = [];
-      for (const it of [...CATALOG_ITEMS].sort((a, b) => b.code.length - a.code.length)) {
-        if (upper.includes(it.code.toUpperCase()) && !found.includes(it.code)) { found.push(it.code); if (found.length >= 4) break; }
+      const p = parseSiteQuestionParams(q);
+      const { s, weightKg, slopeDeg, isVertical, isNoSmoke, isNoPower, is380, is220, isVehicle, isStainless, isLiftEquip } = p;
+
+      // 1) 수산·해풍·염분·올스텐 수동윈치
+      if (isStainless) {
+        const model = weightKg > 600 ? 'HW-2600SR' : 'HW-1200SR';
+        return {
+          badge: '오라테크 현장 검토 · 스테인리스(SUS304) 방청 규격',
+          codes: [model, 'DLB-1500'],
+          text: `• 염분·습기·물청소 환경에는 몸체와 기어까지 SUS304 스테인리스로 제작된 [${model}] 오토브레이크 수동윈치를 권장합니다.\n• 핸들에서 손을 놓으면 자동 제동되며, 스테인리스 와이어로프(Ø5~6mm)와 함께 출고 가능합니다.\n• 부자재·규격 상담: 1600-5157`
+        };
       }
-      return found.length ? found : ['PCW-5000', 'DU-250'];
+
+      // 2) 고소작업대·스태커·파레트·영구자석
+      if (isLiftEquip) {
+        if (/자석|철판/.test(s)) {
+          return {
+            badge: '오라테크 현장 검토 · 영구자석 리프터',
+            codes: ['PML-300'],
+            text: `• 전원 없이 철판·환봉을 인양하는 현장에는 네오디뮴 영구자석 리프터 [PML-300](300kg급) 시리즈를 권장합니다.\n• 정전 시에도 자력이 유지되며, 철판 두께와 재질에 따라 여유 하중(1.5배 이상)을 확보해 선정하십시오.`
+          };
+        }
+        if (/고소|천장|시저스/.test(s)) {
+          return {
+            badge: '오라테크 현장 검토 · 전동 고소작업대',
+            codes: ['JCPT-0807'],
+            text: `• 실내 천장 배관·전기·소방 작업에는 출입문·엘리베이터 진입이 가능한 자주식 고소작업대 [JCPT-0807]을 권장합니다.\n• 작업 높이·통로 폭을 알려주시면 적합한 모델과 납기를 바로 안내해 드립니다. (1600-5157)`
+          };
+        }
+        return {
+          badge: '오라테크 현장 검토 · 운반·하역 유압장비',
+          codes: ['JH-2500'],
+          text: `• 물류창고·공장 파레트 이동에는 우레탄 저소음 휠이 적용된 [JH-2500] 핸드파레트 트럭을 권장합니다.\n• 포크 폭·길이(표준/광폭)와 적재 중량을 확인해 상담해 주십시오. (1600-5157)`
+        };
+      }
+
+      // 3) 차량·특장차 12V/24V 구난·상하차
+      if (isVehicle) {
+        if (isVertical) {
+          return {
+            badge: '오라테크 현장 검토 · 차량 탑재 수직 인양 DC 호이스트',
+            codes: ['DHC-1600'],
+            text: `• 차량 배터리(12V/24V)로 수직 인양이 필요한 현장에는 일반 구난윈치가 아닌 수직 인양용 브레이크가 내장된 [DHC-1600] DC 호이스트를 사용해야 합니다.\n• 차량 전압(12V/24V)과 장착 브라켓 규격을 확인해 주십시오. (1600-5157)`
+          };
+        }
+        const needKg = weightKg > 0 ? Math.round(weightKg * 1.5) : 0;
+        const primary = needKg > 4000 ? 'DV-15000' : (needKg > 0 && needKg <= 1500 ? 'RKEP-3500U' : 'DV-9000');
+        const sub = primary === 'DV-15000' ? 'DV-9000' : 'DV-15000';
+        const calcNote = weightKg > 0 ? `적재 중량 ${weightKg.toLocaleString()}kg × 안전율 1.5배 = 약 ${needKg.toLocaleString()}kgf 이상 필요.` : '경사 상차·험로 저항을 고려해 차량 총중량의 1.5배 이상 정격을 권장합니다.';
+        return {
+          badge: '오라테크 현장 검토 · 특장차·구난 DC 윈치',
+          codes: [primary, sub],
+          text: `• ${calcNote}\n• 추천 기종: 외장형 콘 브레이크·IP68 방수 구조의 [${primary}] (대용량/대안 [${sub}]).\n• 차량 배터리 전압(12V/24V) 확인 및 시동을 켠 상태에서 작업하십시오. (상담 1600-5157)`
+        };
+      }
+
+      // 4) 밀폐·지하·터널·무매연 (가솔린 엔진 절대 금지!)
+      if (isNoSmoke) {
+        if (isVertical && !isNoPower) {
+          const model = weightKg > 300 ? 'CP-500' : 'DU-250';
+          return {
+            badge: '오라테크 현장 검토 · 실내·밀폐공간 수직 인양',
+            codes: [model, 'CP-500'],
+            text: `• 밀폐·실내 공간 수직 인양에는 매연이 없고 마그네틱 자동 브레이크가 탑재된 단상 220V [${model}]을 권장합니다.\n• 30m 이상 연장선 사용 시 전압 강하 방지를 위해 3.5sq 이상 굵은 전선을 끝까지 풀어서 사용하십시오.`
+          };
+        }
+        const needDouble = weightKg > 1000;
+        const primary = (weightKg > 0 && weightKg <= 600 && !/케이블|포설/.test(s)) ? 'APW-6000' : 'PCW-3000LI';
+        const weightNote = weightKg > 0
+          ? (needDouble ? `작업 하중 ${weightKg.toLocaleString()}kg은 단선 정격(1,000kg)을 초과하므로 스윙 도르래 [PCA-1274] 복선(2:1, 최대 2,000kg) 구성을 권장합니다.` : `작업 하중 ${weightKg.toLocaleString()}kg은 단선 정격(1,000kg) 이내로 여유 있게 포설·견인할 수 있습니다.`)
+          : '단선 1,000kg(도르래 복선 2,000kg)까지 배기가스 없이 연속 작업합니다.';
+        return {
+          badge: '오라테크 현장 검토 · 무매연 82V 배터리 캡스턴 (엔진 금지 구역)',
+          codes: [primary, 'PCA-1274', 'PCA-1215M'],
+          text: `• 지하·터널·밀폐 공간은 배기가스 위험으로 가솔린 엔진을 쓸 수 없어 82V 무선 배터리 캡스턴 [${primary}](자중 9.5kg · 무매연 · 저소음)을 권장합니다.\n• ${weightNote}\n• 권장 구성: 전용 저신율 로프 [PCA-1215M] + 스윙 도르래 [PCA-1274] + 예비 배터리 팩. (상담 1600-5157)`
+        };
+      }
+
+      // 5) 무전원 + 수직 인양 (PCW-5000 절대 금지! PCH-1000/PCH-2000만!)
+      if (isNoPower && isVertical) {
+        const need2000 = weightKg > 250;
+        const primary = need2000 ? 'PCH-2000' : 'PCH-1000';
+        const secondary = need2000 ? 'PCH-1000' : 'PCH-2000';
+        const capExplain = weightKg > 0
+          ? (need2000
+              ? `요청 하중 ${weightKg.toLocaleString()}kg은 PCH-1000 단선 정격(250kg)을 초과하므로 단선 450kg(복선 900kg) 규격인 [${primary}]를 우선 권장합니다. (PCH-1000은 복선 2:1 구성 시 500kg까지 대응)`
+              : `요청 하중 ${weightKg.toLocaleString()}kg은 [${primary}](단선 250kg / 복선 500kg) 규격으로 적합합니다.`)
+          : `무전원 수직 인양에는 PCS 자동 로프그립 브레이크가 내장된 [${primary}](단선 250kg) 또는 [${secondary}](단선 450kg)을 선정해야 합니다.`;
+        return {
+          badge: '오라테크 안전 기준 · 무전원 수직 인양 전용 (견인 윈치 불가)',
+          codes: [primary, secondary, 'PCA-1274'],
+          text: `• [수직 인양 안전 주의] PCW-5000 등 일반 견인 윈치는 수직 인양에 사용할 수 없습니다.\n• ${capExplain}\n• 필수 부자재: 인양용 저신율 로프 [PCA-1215M] + 스윙 도르래 [PCA-1274]. (상담 1600-5157)`
+        };
+      }
+
+      // 6) 공장·삼상 380V·중량물(1톤~5톤)
+      if (is380 || (isVertical && weightKg >= 1000)) {
+        const hoistCode = weightKg >= 4000 ? 'LK-DA050' : (weightKg >= 2500 ? 'LK-DA030' : (weightKg >= 1500 ? 'LK-DA020' : 'LK-DA010'));
+        const winchCode = weightKg >= 2500 ? 'CWG-3000' : (weightKg >= 1500 ? 'CWG-2000' : 'CWG-1000');
+        const capTxt = weightKg > 0 ? `${(weightKg / 1000).toFixed(weightKg % 1000 === 0 ? 0 : 1)}톤` : '1톤~3톤';
+        return {
+          badge: '오라테크 현장 검토 · 삼상 380V 산업용 수직 인양',
+          codes: [hoistCode, winchCode, 'SHOCK-STAR'],
+          text: `• 공장 삼상 380V ${capTxt} 수직 인양에는 전자 브레이크·G80 체인 적용 [${hoistCode}] 전동 체인호이스트, 장양정 와이어 권상에는 [${winchCode}]을 권장합니다.\n• 금형·정밀 설비 기동 시 흔들림을 줄이려면 소프트스타터 [SHOCK-STAR] 병행 설치가 유리합니다.\n• H빔 규격·양정 높이 맞춤 상담: 1600-5157`
+        };
+      }
+
+      // 7) 단상 220V 건축·비계·옥상 수직 양중
+      if (is220 || isVertical) {
+        let primary = 'DU-250';
+        let alt = 'DU-300A';
+        if (weightKg > 300) { primary = 'CP-500'; alt = 'PU-500B'; }
+        else if (weightKg > 250) { primary = 'DU-300A'; alt = 'GXR-300'; }
+        else if (weightKg > 0 && weightKg <= 200) { primary = 'DU-200'; alt = 'DU-250'; }
+        const wNote = weightKg > 0 ? `작업 중량 ${weightKg.toLocaleString()}kg 기준 ` : '';
+        return {
+          badge: '오라테크 현장 검토 · 단상 220V 고속 수직 양중',
+          codes: [primary, alt, 'CP-500'],
+          text: `• ${wNote}단상 220V 건축·비계·옥상 수직 양중에는 정전 시 자동 잠금 마그네틱 브레이크와 상한 리미트가 탑재된 [${primary}] (대안 [${alt}])을 권장합니다.\n• 30m 이상 연장 릴선 사용 시 전압 강하 방지를 위해 3.5sq 이상 전선을 끝까지 풀어서 연결하십시오.\n• 무선리모컨·거치대 세트 상담: 1600-5157`
+        };
+      }
+
+      // 8) 무전원 산림·경사지·원목·장거리 견인 (경사 물리 공식 실시간 계산!)
+      const effSlope = slopeDeg > 0 ? slopeDeg : (/급경사|비탈|산림|산악/.test(s) ? 30 : 0);
+      const rad = (effSlope * Math.PI) / 180;
+      const reqPullKg = weightKg > 0 ? Math.round(weightKg * (Math.sin(rad) + 0.35 * Math.cos(rad))) : 0;
+      const needPulley = reqPullKg > 950 || weightKg >= 1100;
+      const isSteepBrake = /역회전|브레이크|경사|비탈|절벽/.test(s) && weightKg <= 1000;
+      const isUltraLight = /가벼|경량|배낭|등산/.test(s) && weightKg <= 700;
+      const primary = isUltraLight ? 'PCW-3000' : (isSteepBrake ? 'PCW-4000' : 'PCW-5000');
+      const alt = primary === 'PCW-5000' ? 'VF-150' : 'PCW-5000';
+      const physicsLine = (weightKg > 0 && effSlope > 0)
+        ? `경사 ${effSlope}° · ${weightKg.toLocaleString()}kg 기준 실효 견인력 약 ${reqPullKg.toLocaleString()}kgf 필요 → ${needPulley ? `스윙 도르래 [PCA-1274] 복선(2:1, 최대 2,000kg) 구성 필수 권장.` : `단선 정격(1,000kg)으로 견인 가능하며 도르래 결합 시 2,000kg까지 여유 확보.`}`
+        : `로프 길이 제한 없이 끝까지 정격 1,000kg(스윙 도르래 복선 2,000kg) 힘을 일정하게 유지합니다.`;
+
+      return {
+        badge: '오라테크 현장 검토 · 무전원 산림·야외 견인',
+        codes: [primary, alt, 'PCA-1274'],
+        text: `• 무전원 야외·산림 견인에는 혼다 4행정 캡스턴 엔진윈치 [${primary}](자중 16kg · 거리 무제한) 또는 자동정렬 와이어 드럼형 [${alt}](1,420kg)을 권장합니다.\n• ${physicsLine}\n• 권장 부자재: 전용 저신율 로프 [PCA-1215M] + 스윙 도르래 [PCA-1274]. (상담 1600-5157)`
+      };
     }
-    function renderCarbonEngineerAnswer(outEl, badge, rawText) {
-      const codes = extractMatchedModelCodes(rawText);
+    function extractMatchedModelCodes(text, explicitCodes) {
+      const validSet = new Set(CATALOG_ITEMS.map(x => String(x.code || '').toUpperCase()));
+      const found = [];
+      if (Array.isArray(explicitCodes)) {
+        for (const c of explicitCodes) {
+          const u = String(c || '').toUpperCase();
+          if (validSet.has(u) && !found.includes(u)) found.push(u);
+        }
+      }
+      if (!found.length) {
+        const upper = String(text || '').toUpperCase();
+        for (const it of [...CATALOG_ITEMS].sort((a, b) => b.code.length - a.code.length)) {
+          if (upper.includes(it.code.toUpperCase()) && !found.includes(it.code)) { found.push(it.code); if (found.length >= 4) break; }
+        }
+      }
+      return found.length ? found.slice(0, 4) : ['PCW-5000', 'DU-250'];
+    }
+    function renderCarbonEngineerAnswer(outEl, badge, rawText, explicitCodes) {
+      const codes = extractMatchedModelCodes(rawText, explicitCodes);
       outEl.innerHTML = `
-        <div class="mono" style="font-size:11px;font-weight:800;color:#7DB4E8;margin-bottom:6px;">${escapeHtmlOra(badge)}</div>
-        <div style="line-height:1.72;">${escapeHtmlOra(rawText).replace(/\n/g, '<br />')}</div>
-        <div class="ai-model-chips">${codes.map(c => `<span style="display:inline-flex;gap:4px;"><button type="button" class="ai-chip-btn" onclick="openProductDetailByCode('${c}')">${c} 제원</button><button type="button" class="ai-chip-btn quote" onclick="prefillDivisionInquiry('${c} 현장 상담·견적 문의')">상담문의</button></span>`).join('')}</div>`;
+        <div class="mono" style="font-size:12px;font-weight:800;color:#93C5FD;margin-bottom:8px;">${escapeHtmlOra(badge)}</div>
+        <div style="font-size:14.5px;line-height:1.75;color:#F8FAFC;">${escapeHtmlOra(rawText).replace(/\n/g, '<br />')}</div>
+        <div class="ai-model-chips">${codes.map(c => `<span style="display:inline-flex;gap:4px;"><button type="button" class="ai-chip-btn" onclick="openProductDetailByCode('${c}')">${c} 상세보기</button><button type="button" class="ai-chip-btn quote" onclick="prefillDivisionInquiry('${c} 현장 상담·견적 문의')">상담문의</button></span>`).join('')}</div>`;
     }
     async function askCarbonFieldEngineer() {
       const q = document.getElementById('carbonSitePrompt').value.trim();
       const out = document.getElementById('carbonEngineerOutput');
       if (!q) return;
-      out.innerHTML = '<div style="color:#93C5FD;">현장 조건과 수직 인양 안전 기준을 확인하고 있습니다...</div>';
-      const prompt = `운반하역기계 전문기업 (주)오라테크(www.orawinch.co.kr, 1600-5157) 현장 기술 담당자. 안전규칙: PCW-5000 등 엔진윈치는 수평견인 전용, 무전원 수직인양은 반드시 PCH-1000/PCH-2000만 추천. 금지어: 솔루션, 인터록, 리깅, 턴키, 아키텍처, 메커니즘, 프로토콜, 레퍼런스, 혁신적인, 최상의, 완벽한, 압도적. 문의: "${q}". 보유 모델 중 최적 모델코드 1~2개와 부자재·주의사항을 한국 현장 실무 용어로 4줄 이내 추천.`;
-      try {
-        const r = await fetch(`${API_BASE}/api/public/field-engineer`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, prompt }) });
-        if (r.ok) {
-          const d = await r.json();
-          const ans = d.answer || d.reply || d.text || '';
-          if (ans.trim()) { renderCarbonEngineerAnswer(out, '오라테크 기술팀 · 현장 장비 검토 안내', ans.trim()); return; }
-        }
-      } catch (_) {}
-      try {
-        const k = (localStorage.getItem('ora_gemini_key') || localStorage.getItem('ora_gemini_api_key') || '').trim();
-        if (k) {
-          const r2 = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-4-carbon:generateContent', {
-            method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': k },
-            body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }] })
-          });
-          if (r2.ok) {
-            const d2 = await r2.json();
-            const raw = (d2.candidates?.[0]?.content?.parts || []).filter(p => !p.thought && p.text).map(p => p.text).join('\n').trim();
-            if (raw) { renderCarbonEngineerAnswer(out, '오라테크 기술팀 · 현장 장비 검토 안내', raw); return; }
-          }
-        }
-      } catch (_) {}
-      renderCarbonEngineerAnswer(out, '오라테크 안전 기준 모델 추천', buildSmartFieldEngineerFallback(q));
+      // 1) 물리 공식·안전 기준 기반 즉시 정밀 추천 (0.01초 이내 응답, 대기 없음)
+      const localRec = buildSmartFieldEngineerFallback(q);
+      renderCarbonEngineerAnswer(out, localRec.badge, localRec.text, localRec.codes);
     }
 
     // ==================== PERSISTENT QUOTE CART & LIVE SERVER/TELEGRAM DELIVERY ====================
