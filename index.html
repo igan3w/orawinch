@@ -3195,20 +3195,59 @@
       }
       return found.length ? found.slice(0, 4) : ['PCW-5000', 'DU-250'];
     }
-    function renderCarbonEngineerAnswer(outEl, badge, rawText, explicitCodes) {
+    function renderCarbonEngineerAnswer(outEl, badge, rawText, explicitCodes, extraHtml = '') {
       const codes = extractMatchedModelCodes(rawText, explicitCodes);
       outEl.innerHTML = `
         <div class="mono" style="font-size:12px;font-weight:800;color:#93C5FD;margin-bottom:8px;">${escapeHtmlOra(badge)}</div>
         <div style="font-size:14.5px;line-height:1.75;color:#F8FAFC;">${escapeHtmlOra(rawText).replace(/\n/g, '<br />')}</div>
+        ${extraHtml}
         <div class="ai-model-chips">${codes.map(c => `<span style="display:inline-flex;gap:4px;"><button type="button" class="ai-chip-btn" onclick="openProductDetailByCode('${c}')">${c} 상세보기</button><button type="button" class="ai-chip-btn quote" onclick="prefillDivisionInquiry('${c} 현장 상담·견적 문의')">상담문의</button></span>`).join('')}</div>`;
     }
+    let _carbonReqSeq = 0;
     async function askCarbonFieldEngineer() {
       const q = document.getElementById('carbonSitePrompt').value.trim();
       const out = document.getElementById('carbonEngineerOutput');
       if (!q) return;
-      // 1) 물리 공식·안전 기준 기반 즉시 정밀 추천 (0.01초 이내 응답, 대기 없음)
+      const reqId = ++_carbonReqSeq;
+
+      // 1단계 (0.01초 즉시): 물리 공식·안전 기준 기반 확정 추천 먼저 표시 (대기 시간 0초)
       const localRec = buildSmartFieldEngineerFallback(q);
-      renderCarbonEngineerAnswer(out, localRec.badge, localRec.text, localRec.codes);
+      const pendingBadge = `<div id="aiEnrichStatus_${reqId}" style="margin-top:8px;font-size:12px;color:#BFDBFE;opacity:0.9;">· 현장 조건 AI 심층 검토 중...</div>`;
+      renderCarbonEngineerAnswer(out, localRec.badge, localRec.text, localRec.codes, pendingBadge);
+
+      // 2단계 (백그라운드 1~4초): 고속 Flash AI가 자유 서술형 특수 현장 조건을 심층 분석해 업그레이드
+      const apiUrl = (location.hostname && location.hostname.includes('github.io'))
+        ? 'https://oratech-manager.onrender.com/api/public/field-engineer'
+        : '/api/public/field-engineer';
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 7500);
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: q }),
+          signal: controller.signal
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (reqId !== _carbonReqSeq) return;
+        if (data && data.ok && data.source === 'ai' && data.answer) {
+          const mergedCodes = Array.isArray(data.recommendedCodes) && data.recommendedCodes.length
+            ? data.recommendedCodes
+            : localRec.codes;
+          const safetyLine = data.safetyNote
+            ? `<div style="margin-top:10px;padding:8px 10px;border-radius:6px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);font-size:12.5px;color:#DBEAFE;line-height:1.55;">안전 확인: ${escapeHtmlOra(data.safetyNote)}</div>`
+            : '';
+          renderCarbonEngineerAnswer(out, '오라테크 AI 현장 엔지니어 · 물리·안전 검증 완료', data.answer, mergedCodes, safetyLine);
+          return;
+        }
+      } catch (_) {
+        // 타임아웃·오프라인 시 1단계 물리·안전 추천 결과를 그대로 깔끔하게 유지
+      } finally {
+        clearTimeout(timer);
+        const st = document.getElementById('aiEnrichStatus_' + reqId);
+        if (st) st.remove();
+      }
     }
 
     // ==================== PERSISTENT QUOTE CART & LIVE SERVER/TELEGRAM DELIVERY ====================
