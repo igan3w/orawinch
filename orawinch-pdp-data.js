@@ -1417,14 +1417,14 @@
           <div style="display:flex;flex-direction:column;justify-content:space-between;">
             <div>
               <div class="pdp-ed-eyebrow">${esc(it.cat)} · ${it.liftSafe ? '수직 인양 가능 (브레이크 내장)' : '수평·경사 견인 전용'}</div>
-              <h2 class="mono" style="font-size:32px;font-weight:900;color:#141414;margin:0 0 8px 0;letter-spacing:-0.03em;">${esc(it.code)}</h2>
-              <div style="font-size:15px;font-weight:700;color:#1B365D;line-height:1.55;margin-bottom:6px;">${esc(profile.tagline)}</div>
-              <div style="font-size:13px;color:#71717A;">${esc(it.series)}</div>
+              <h2 class="mono" style="font-size:34px;font-weight:900;color:#093268;margin:0 0 8px 0;letter-spacing:-0.03em;">${esc(it.code)}</h2>
+              <div style="font-size:17px;font-weight:700;color:#0E448A;line-height:1.58;margin-bottom:6px;">${esc(profile.tagline)}</div>
+              <div style="font-size:14.5px;color:#5B6B82;">${esc(it.series)}</div>
 
               <div class="pdp-ed-kpi-strip">
                 <div class="pdp-ed-kpi-cell">
                   <div class="pdp-ed-kpi-lbl">정격 하중</div>
-                  <div class="pdp-ed-kpi-val mono" style="color:#1B365D;">${esc(it.cap)}</div>
+                  <div class="pdp-ed-kpi-val mono" style="color:#0E448A;">${esc(it.cap)}</div>
                 </div>
                 <div class="pdp-ed-kpi-cell">
                   <div class="pdp-ed-kpi-lbl">로프 / 체인</div>
@@ -1432,11 +1432,11 @@
                 </div>
                 <div class="pdp-ed-kpi-cell">
                   <div class="pdp-ed-kpi-lbl">제조사</div>
-                  <div class="pdp-ed-kpi-val" style="font-size:12.5px;font-weight:700;">${esc(profile.maker)}</div>
+                  <div class="pdp-ed-kpi-val" style="font-size:14px;font-weight:700;">${esc(profile.maker)}</div>
                 </div>
                 <div class="pdp-ed-kpi-cell">
                   <div class="pdp-ed-kpi-lbl">원산지</div>
-                  <div class="pdp-ed-kpi-val" style="font-size:12.5px;font-weight:700;">${esc(profile.origin)}</div>
+                  <div class="pdp-ed-kpi-val" style="font-size:14px;font-weight:700;">${esc(profile.origin)}</div>
                 </div>
               </div>
 
@@ -1447,18 +1447,18 @@
               ` : ''}
 
               <div style="margin:0 0 18px 0;">
-                <div style="font-size:12px;font-weight:700;color:#52525B;margin-bottom:8px;">함께 문의할 현장 옵션 선택</div>
+                <div style="font-size:13.5px;font-weight:700;color:#334155;margin-bottom:8px;">함께 문의할 현장 옵션 선택</div>
                 <div class="pdp-opt-grid">
-                  ${(typeof PDP_ADDON_CATALOG !== 'undefined' ? PDP_ADDON_CATALOG : []).map(o => `<label style="border:1px solid #E4E4E0;border-radius:3px;padding:7px 10px;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:12.5px;color:#27272A;background:#FAFAF8;"><input type="checkbox" id="${o.id}" /> ${esc(o.name)}</label>`).join('')}
+                  ${(typeof PDP_ADDON_CATALOG !== 'undefined' ? PDP_ADDON_CATALOG : []).map(o => `<label style="border:1px solid #DCE6F2;border-radius:4px;padding:8px 11px;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:13.5px;color:#1E293B;background:#F5F9FF;"><input type="checkbox" id="${o.id}" /> ${esc(o.name)}</label>`).join('')}
                 </div>
               </div>
             </div>
 
-            <div style="display:grid;gap:8px;">
-              <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)" style="width:100%;height:46px;border-radius:4px;background:#141414;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14.5px;font-weight:800;letter-spacing:-0.01em;">직통 전화상담 · 단가·재고 문의 1600-5157</a>
+            <div style="display:grid;gap:9px;">
+              <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)" style="width:100%;height:50px;border-radius:5px;background:#0E448A;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:800;letter-spacing:-0.01em;">직통 전화상담 · 단가·재고 문의 1600-5157</a>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <button type="button" onclick="requestConsultFromPdp('${esc(it.code)}')" style="height:42px;border-radius:4px;background:#1B365D;color:#fff;border:none;font-size:13.5px;font-weight:700;cursor:pointer;">온라인 견적·사양 상담</button>
-                <button type="button" onclick="addToQuoteCart('${esc(it.code)}', true)" style="height:42px;border-radius:4px;background:#FFFFFF;color:#141414;border:1px solid #D4D4D8;font-size:13.5px;font-weight:700;cursor:pointer;">상담함 담기</button>
+                <button type="button" onclick="requestConsultFromPdp('${esc(it.code)}')" style="height:44px;border-radius:5px;background:#093268;color:#fff;border:none;font-size:14.5px;font-weight:700;cursor:pointer;">온라인 견적·사양 상담</button>
+                <button type="button" onclick="addToQuoteCart('${esc(it.code)}', true)" style="height:44px;border-radius:5px;background:#FFFFFF;color:#0E448A;border:1.5px solid #BFDBFE;font-size:14.5px;font-weight:700;cursor:pointer;">상담함 담기</button>
               </div>
             </div>
           </div>
@@ -1571,9 +1571,9 @@
               <span>전자세금계산서 당일 발행 · 관공서·기업 품의용 정식 견적서 및 규격서 지원</span>
             </div>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:1px solid #E4E4E0;font-size:13px;">
-            <span style="color:#52525B;">현장 조건에 맞는 기종 선정이 필요하시면 명판이나 작업 현장 사진을 보내주십시오.</span>
-            <span class="mono" style="font-weight:800;color:#141414;">대표전화 1600-5157 · 매장 02-2266-0989</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid #C3D4E9;font-size:14.5px;">
+            <span style="color:#334155;">현장 조건에 맞는 기종 선정이 필요하시면 명판이나 작업 현장 사진을 보내주십시오.</span>
+            <span class="mono" style="font-weight:800;color:#093268;font-size:15.5px;">대표전화 1600-5157 · 매장 02-2266-0989</span>
           </div>
         </div>
       </div>
