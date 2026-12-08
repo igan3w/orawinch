@@ -743,8 +743,8 @@
       transition: all 0.2s var(--ease); box-shadow: var(--shadow-sm);
     }
     .case-card:hover { border-color: var(--cobalt); box-shadow: var(--shadow-md); transform: translateY(-2px); }
-    .case-photo { position: relative; min-height: 240px; background: var(--obsidian); overflow: hidden; }
-    .case-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s var(--ease); }
+    .case-photo { position: relative; min-height: 240px; background: #ffffff; border-right: 1px solid var(--line); overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .case-photo img { width: 100%; height: 100%; max-height: 212px; object-fit: contain; display: block; transition: transform 0.4s var(--ease); }
     .case-card:hover .case-photo img { transform: scale(1.04); }
     .case-tag {
       position: absolute; top: 14px; left: 14px;
@@ -1110,7 +1110,7 @@
         <button type="button" class="gnb-link" onclick="scrollToSec('sec-about')">회사소개</button>
         <button type="button" class="gnb-link" onclick="scrollToSec('sec-divisions')">7대 사업분야</button>
         <button type="button" class="gnb-link" onclick="scrollToSec('sec-lab')">사양·하중계산</button>
-        <button type="button" class="gnb-link" onclick="scrollToSec('sec-cases')">현장 적용사례</button>
+        <button type="button" class="gnb-link" onclick="scrollToSec('sec-cases')">현장별 추천구성</button>
         <button type="button" class="gnb-link" onclick="scrollToSec('sec-hq')">위치·문의</button>
       </nav>
 
@@ -1143,7 +1143,7 @@
       <button type="button" onclick="scrollToSec('sec-divisions');toggleMobileNav()">7대 사업분야</button>
       <button type="button" onclick="scrollToSec('sec-lab');toggleMobileNav()">사양 선정 · 물리 하중 계산기</button>
       <button type="button" onclick="scrollToSec('sec-catalog');toggleMobileNav()">전 모델 <span class="js-model-count">380</span>종 전자카탈로그</button>
-      <button type="button" onclick="scrollToSec('sec-cases');toggleMobileNav()">현장 적용사례</button>
+      <button type="button" onclick="scrollToSec('sec-cases');toggleMobileNav()">작업 환경별 추천 구성</button>
       <button type="button" onclick="scrollToSec('sec-hq');toggleMobileNav()">오시는 길 · 전화·견적문의</button>
       <button type="button" onclick="openCompareModal();toggleMobileNav()">선택 모델 제원 비교함</button>
       <button type="button" onclick="window.__oraPwaOpenModal();toggleMobileNav()">스마트폰 홈화면 앱 설치</button>
@@ -1699,18 +1699,18 @@
     <div class="container">
       <div class="sec-head">
         <div>
-          <h2 class="sec-title">현장별 검증 완료 패키지 &amp; 실전 운용 사례</h2>
+          <h2 class="sec-title">작업 환경별 표준 장비 · 부자재 조합 안내</h2>
         </div>
         <p class="sec-desc">
           장비 본체만 구매했다가 로프·활차·거치대가 맞지 않아 공정이 지연되지 않도록,
-          현장별 표준 풀세트 조합을 사전에 검증해 두었습니다.
+          현장 조건별로 가장 많이 출고되는 표준 구성 조합을 정리했습니다.
         </p>
       </div>
 
       <div class="case-grid">
         <div class="case-card">
           <div class="case-photo">
-            <img id="caseImg1" src="/ora_assets/site_single_timber_skid.jpg" alt="산림 벌목 원목집재" />
+            <img id="caseImg1" src="/ora_assets/clean_kit_pcw5000.jpg" alt="PCW-5000 산림 벌목 표준 세트" />
             <span class="case-tag">산림 · 벌목</span>
           </div>
           <div class="case-body">
@@ -1730,7 +1730,7 @@
 
         <div class="case-card">
           <div class="case-photo">
-            <img id="caseImg2" src="/ora_assets/site_single_telecom_cable.jpg" alt="지하관로 송배전 무매연 케이블포설" />
+            <img id="caseImg2" src="/ora_assets/clean_kit_pcw3000li.jpg" alt="PCW-3000LI 무선 배터리 표준 세트" />
             <span class="case-tag">한전 · 지하관로</span>
           </div>
           <div class="case-body">
@@ -1750,7 +1750,7 @@
 
         <div class="case-card">
           <div class="case-photo">
-            <img id="caseImg3" src="/ora_assets/site_single_scaffold_pipe.jpg" alt="건설현장 고층 비계 자재양중" />
+            <img id="caseImg3" src="/ora_assets/DU-250.jpg" alt="DU-250 단상 220V 전동 양중 윈치" />
             <span class="case-tag">건설 · 양중</span>
           </div>
           <div class="case-body">
@@ -1770,7 +1770,7 @@
 
         <div class="case-card">
           <div class="case-photo">
-            <img id="caseImg4" src="/ora_assets/site_single_mud_recovery.jpg" alt="특장차 중장비 산악 구난" />
+            <img id="caseImg4" src="/ora_assets/official/dc_comeup_dv9i.jpg" alt="COMEUP DV-9000 특장차 DC 윈치" />
             <span class="case-tag">특장 · 구난</span>
           </div>
           <div class="case-body">
@@ -2085,7 +2085,7 @@
     if (!IS_APP_SERVER) {
       ['hdrLogoImg', 'hqLogoImg', 'ftrLogoImg'].forEach(id => { const el = document.getElementById(id); if (el) el.src = ASSET_BASE + 'ci_ora_logo.png'; });
       const sImg = document.getElementById('ceoSignImg'); if (sImg) sImg.src = ASSET_BASE + 'ceo_sign_oratech.gif';
-      const cMap = { caseImg1: 'site_single_timber_skid.jpg', caseImg2: 'site_single_telecom_cable.jpg', caseImg3: 'site_single_scaffold_pipe.jpg', caseImg4: 'site_single_mud_recovery.jpg' };
+      const cMap = { caseImg1: 'clean_kit_pcw5000.jpg', caseImg2: 'clean_kit_pcw3000li.jpg', caseImg3: 'DU-250.jpg', caseImg4: 'official/dc_comeup_dv9i.jpg' };
       Object.keys(cMap).forEach(id => { const el = document.getElementById(id); if (el) el.src = ASSET_BASE + cMap[id]; });
     }
 
