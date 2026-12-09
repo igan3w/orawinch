@@ -1665,7 +1665,7 @@
         <div class="filter-row2">
           <div class="cap-chips" id="catalogCapChips"></div>
           <div class="search-sort-row">
-            <input type="text" id="catalogSearchInput" class="search-input" placeholder="모델코드·용량·전압 검색 (예: PCW5000, PU-200B, RKEX, NVT, 1톤)" oninput="renderCatalog()" />
+            <input type="text" id="catalogSearchInput" class="search-input" placeholder="브랜드·모델코드·용량 검색 (예: 런바, 컴업, 포터블, PCW5000, RKEX, 1톤)" oninput="renderCatalog()" />
             <select id="catalogSortSel" class="sort-sel" onchange="renderCatalog()">
               <option value="DEFAULT">표준 정렬</option>
               <option value="LIFT_ONLY">수직 인양 가능 모델만</option>
@@ -2672,20 +2672,168 @@
       document.getElementById('catalogCapChips').innerHTML = `<span style="font-size:13px;font-weight:800;color:var(--ink-muted);margin-right:4px;">정격 하중:</span>` +
         CAPACITY_CHIPS.map(c => `<button type="button" class="cap-chip ${STATE.cap === c.id ? 'active' : ''}" onclick="STATE.cap='${c.id}';renderFilterBars();renderCatalog()">${c.label}</button>`).join('');
     }
+    // 한글 발음·브랜드·제품군 양방향 동의어 그룹 (예: 런바/룬바 <-> Runva/RK)
+    const CATALOG_SEARCH_SYNONYMS = [
+      ['runva', '런바', '룬바', '란바', '런봐', '룬봐'],
+      ['comeup', '컴업', '컴앞', '컴웝'],
+      ['portable', '포터블', '포터블윈치', '캡스턴', '포타블'],
+      ['docma', '도크마', '독마', '도마', '포레스트윈치'],
+      ['stihl', '스틸', '슈틸'],
+      ['honda', '혼다'],
+      ['powerup', 'power-up', '파워업', '파워앞'],
+      ['duke', '듀크', '두크'],
+      ['kio', '키오', '기오'],
+      ['yamagata', '야마가타', '야마가따'],
+      ['yamamoto', '야마모토', '야마모또'],
+      ['fujiyama', '후지야마', '푸지야마'],
+      ['kumamoto', '쿠마모토', '구마모토', '쿠마모또'],
+      ['akita', '아키타', '아끼타'],
+      ['nagasaki', '나가사키', '나까사키'],
+      ['ryouta', '료타', '료우타', '리요타'],
+      ['toyoas', '도요아스', '토요아스'],
+      ['toyo', '도요', '토요'],
+      ['tomy', '토미', '도미'],
+      ['kito', '키토', '기토', '키또', '기또'],
+      ['elephant', '엘리펀트', '엘리판트', '코끼리'],
+      ['vtal', 'v-tal', '브이탈', '브이딸'],
+      ['max', '맥스'],
+      ['til', 'tirfor', '슈퍼틸', '틸', '티르포', '틸포', '루퍼'],
+      ['daesan', '대산'],
+      ['dutton', '더튼', '덧튼', '더튼레인슨'],
+      ['walrus', '월러스', '왈러스', '월루스'],
+      ['nvt', '엔브이티', '엔비티'],
+      ['nvh', '엔브이에이치', '엔비에이치'],
+      ['bison', '바이슨', '바이손'],
+      ['yak', '야크'],
+      ['lk', '엘케이'],
+      ['kd', 'kukdong', '극동'],
+      ['shockstar', 'shock-star', '쇼크스타', '쇼크레스타', '소프트스타트'],
+      ['pml', '피엠엘', '영구자석', '마그네틱', '자석리프터'],
+      ['dingli', '딩리', '시저스', '고소작업대', '스카이'],
+      ['pallet', '파레트', '팔레트'],
+      ['stacker', '스태커', '스택커', '스타커'],
+      ['fork', '포크', '지게차'],
+      ['lift', '리프트'],
+      ['table', '테이블'],
+      ['gantry', '갠트리', '겐트리'],
+      ['jib', '지브'],
+      ['trolley', '트롤리', '트로리'],
+      ['pulley', '도르래', '활차', '풀리'],
+      ['tripod', '삼각대', '트라이포드'],
+      ['clamp', '클램프', '크램프'],
+      ['inverter', '인버터'],
+      ['remote', '리모컨', '리모콘', '무선'],
+      ['winch', '윈치', '원치'],
+      ['hoist', '호이스트'],
+      ['chain', '체인'],
+      ['cable', '케이블', '와이어'],
+      ['dc', '디씨', '디시', '차량용', '12v', '24v'],
+      ['battery', '배터리', '밧데리', '충전'],
+      ['hydraulic', '유압'],
+      ['manual', '수동', '핸드'],
+      ['electric', '전동'],
+      ['engine', '엔진'],
+      ['0.5톤', '0.5ton', '500kg'],
+      ['1톤', '1ton', '1000kg', '1,000kg'],
+      ['1.5톤', '1.5ton', '1500kg', '1,500kg'],
+      ['2톤', '2ton', '2000kg', '2,000kg'],
+      ['3톤', '3ton', '3000kg', '3,000kg'],
+      ['5톤', '5ton', '5000kg', '5,000kg'],
+      ['10톤', '10ton', '10000kg', '10,000kg']
+    ];
+
+    // 모델코드 접두어 기반 브랜드 자동 태깅 (모델명에 영문 브랜드가 빠져 있어도 한글 검색 허용)
+    const CATALOG_CODE_BRAND_HINTS = [
+      [/^RK/i, 'runva 런바 룬바'],
+      [/^(PCW|PCH|PCA)/i, 'portable 포터블 혼다 캡스턴'],
+      [/^VF[-\d]/i, 'docma 도크마 독마'],
+      [/^APW[-\d]/i, 'stihl 스틸'],
+      [/^(PU|FU)[-\d]/i, 'powerup 파워업'],
+      [/^(CP|CWG|GX|GXR|DV|DHC|SL)[-\d]/i, 'comeup 컴업'],
+      [/^DU([-\d]|KE)/i, 'duke 듀크'],
+      [/^KIO/i, 'kio 키오'],
+      [/^YT[-\d]/i, 'yamagata 야마가타'],
+      [/^FY[-\d]/i, 'fujiyama 후지야마'],
+      [/^KW[-\d]/i, 'kumamoto 쿠마모토'],
+      [/^AT[-\d]/i, 'akita 아키타'],
+      [/^NS[-\d]/i, 'nagasaki 나가사키'],
+      [/^LK[-\d]/i, 'lk 엘케이'],
+      [/^KD[-\d]/i, 'kd 극동'],
+      [/^VC[-\d]/i, 'vtal v-tal 브이탈'],
+      [/^LX[-\d]/i, 'max 맥스 쌍용'],
+      [/^TIL[-\d]/i, 'til 슈퍼틸 티르포 루퍼'],
+      [/^PML[-\d]/i, 'pml 영구자석 마그네틱'],
+      [/^(DLB|DL)[-\d]/i, 'dutton 더튼'],
+      [/^BHW[-\d]/i, '쌍용타이거 수동윈치'],
+      [/^HW[-\d]/i, 'fujiyama 후지야마 스텐'],
+      [/^NVT/i, 'nvt 엔브이티'],
+      [/^NVH/i, 'nvh 엔브이에이치 유압'],
+      [/^JCPT/i, 'dingli 딩리 시저스 고소작업대'],
+      [/^(SYC|SEF|EDYC)[-\d]/i, 'stacker 스태커 스텍커'],
+      [/^JH[-\d]/i, 'pallet 파레트 팔레트']
+    ];
+
+    function expandSearchTokenVariants(token) {
+      const t = String(token || '').trim().toLowerCase();
+      if (!t) return [];
+      const compact = t.replace(/[\s\-_]/g, '');
+      const out = new Set([t]);
+      if (compact) out.add(compact);
+      for (const group of CATALOG_SEARCH_SYNONYMS) {
+        if (group.some(w => w === t || w === compact || (w.length >= 2 && compact.length >= 2 && w.startsWith(compact)))) {
+          group.forEach(w => out.add(w));
+        }
+      }
+      return Array.from(out);
+    }
+
+    function splitCompoundKoreanToken(token) {
+      // 예: "런바윈치" -> ["런바", "윈치"], "컴업호이스트" -> ["컴업", "호이스트"]
+      const suffixes = ['호이스트', '고소작업대', '스태커', '파레트', '팔레트', '크레인', '리프트', '윈치', '원치', '블럭', '블록', '도르래', '리모컨', '리모콘'];
+      for (const sfx of suffixes) {
+        if (token.length > sfx.length + 1 && token.endsWith(sfx)) {
+          return [token.slice(0, -sfx.length), sfx];
+        }
+      }
+      return [token];
+    }
+
+    function getItemSearchHaystack(it) {
+      if (it._cachedHay && it._cachedHayAlias === (it.searchAlias || '')) return it._cachedHay;
+      const code = String(it.code || '');
+      let brandHints = '';
+      for (const [re, hint] of CATALOG_CODE_BRAND_HINTS) {
+        if (re.test(code)) brandHints += ' ' + hint;
+      }
+      const raw = `${code} ${it.series || ''} ${it.cap || ''} ${it.rope || ''} ${it.spec || ''} ${it.cat || ''} ${it.searchAlias || ''} ${brandHints}`.toLowerCase();
+      const compact = raw.replace(/[\s\-_,]/g, '');
+      it._cachedHay = { raw, compact };
+      it._cachedHayAlias = it.searchAlias || '';
+      return it._cachedHay;
+    }
+
     function getFilteredCatalog() {
       const kwRaw = (document.getElementById('catalogSearchInput')?.value || '').trim().toLowerCase();
-      const kwCompact = kwRaw.replace(/[\s\-_]/g, '');
       const sortMode = document.getElementById('catalogSortSel')?.value || 'DEFAULT';
+      const rawTokens = kwRaw
+        ? kwRaw.split(/\s+/).filter(Boolean).flatMap(splitCompoundKoreanToken)
+        : [];
+      const tokenVariantGroups = rawTokens.map(expandSearchTokenVariants);
+
       let res = CATALOG_ITEMS.filter(it => {
         if ((STATE.direction === 'LIFT' || sortMode === 'LIFT_ONLY') && !it.liftSafe) return false;
         if (STATE.cat !== 'ALL' && it.cat !== STATE.cat) return false;
         if (!matchCap(it, STATE.cap)) return false;
         if (STATE.minReqKg > 0 && parseKg(it.cap) < STATE.minReqKg) return false;
-        if (!kwRaw) return true;
-        const hay = `${it.code} ${it.series} ${it.cap} ${it.rope} ${it.spec} ${it.cat} ${it.searchAlias || ''}`.toLowerCase();
-        if (hay.includes(kwRaw)) return true;
-        if (kwCompact && hay.replace(/[\s\-_]/g, '').includes(kwCompact)) return true;
-        return false;
+        if (!tokenVariantGroups.length) return true;
+        const hay = getItemSearchHaystack(it);
+        return tokenVariantGroups.every(variants =>
+          variants.some(v => {
+            if (hay.raw.includes(v)) return true;
+            const vc = v.replace(/[\s\-_,]/g, '');
+            return vc.length >= 2 && hay.compact.includes(vc);
+          })
+        );
       });
       if (sortMode === 'CAP_ASC') res = [...res].sort((a, b) => parseKg(a.cap) - parseKg(b.cap));
       else if (sortMode === 'CAP_DESC') res = [...res].sort((a, b) => parseKg(b.cap) - parseKg(a.cap));
