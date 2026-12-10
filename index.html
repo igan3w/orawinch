@@ -1062,9 +1062,16 @@
     }
     .sec-title, .sec-desc, .hero-h1, .hero-lead, .pdp-sec-head, .pdp-ed-wrap h2 { text-wrap: balance; }
     .modal-hdr {
+      flex-shrink: 0;
       background: linear-gradient(90deg, #093268 0%, #0E448A 100%); color: #fff; padding: 16px 24px;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
       border-bottom: 2px solid #1D6FD8;
+    }
+    @media (min-width: 1121px) {
+      .pdp-tel-btn {
+        pointer-events: none !important;
+        cursor: default !important;
+      }
     }
     .modal-hdr .title { font-family: var(--mono); font-size: 14.5px; font-weight: 700; letter-spacing: 0.01em; color: #FFFFFF; }
     html.ora-modal-open, body.ora-modal-open {
@@ -1246,7 +1253,7 @@
       .stage-selector { grid-template-columns: repeat(2, 1fr); }
       .mobile-sticky-bar {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 250;
-        display: grid; grid-template-columns: 1.2fr 0.95fr 0.9fr 0.95fr;
+        display: grid; grid-template-columns: 1.2fr 1fr 1fr;
         background: var(--obsidian); border-top: 1px solid rgba(255,255,255,0.22);
         padding-bottom: env(safe-area-inset-bottom, 0px);
       }
@@ -1367,10 +1374,6 @@
         <button type="button" id="headerCompareBtn" class="hdr-pill-btn" onclick="openCompareModal()">
           <span>비교</span>
           <span class="badge-cnt" id="headerCompareCount">0/3</span>
-        </button>
-        <button type="button" class="hdr-pill-btn cart-btn" onclick="openQuoteCartModal()">
-          <span>상담함</span>
-          <span class="badge-cnt" id="headerCartCount">0</span>
         </button>
         <a href="tel:1600-5157" class="hdr-hotline">
           <svg class="svg-ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -2266,7 +2269,6 @@
   <div class="mobile-sticky-bar">
     <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)">📞 1600-5157</a>
     <button type="button" onclick="focusCatalogSearchMobile()">🔍 모델검색</button>
-    <button type="button" onclick="openQuoteCartModal()">상담함 (<span id="mobCartCount">0</span>)</button>
     <button type="button" class="cta-q" onclick="scrollToSec('sec-hq')">빠른견적</button>
   </div>
 
@@ -2283,23 +2285,12 @@
 
   <!-- MODAL 2: COMPARE MATRIX -->
   <div id="compareModal" class="modal-backdrop" onclick="if(event.target===this) closeModalById('compareModal')">
-    <div class="modal-box">
+    <div class="modal-box" style="max-width:1040px;max-height:88vh;">
       <div class="modal-hdr">
         <span class="title">모델별 제원 비교표 (최대 3종)</span>
         <button type="button" class="modal-close" onclick="closeModalById('compareModal')">닫기</button>
       </div>
-      <div class="modal-body" id="compareModalBody"></div>
-    </div>
-  </div>
-
-  <!-- MODAL 3: CONSULT CART -->
-  <div id="quoteCartModal" class="modal-backdrop" onclick="if(event.target===this) closeModalById('quoteCartModal')">
-    <div class="modal-box" style="max-width:840px;">
-      <div class="modal-hdr">
-        <span class="title">관심 모델 상담함 · 일괄 견적 문의</span>
-        <button type="button" class="modal-close" onclick="closeModalById('quoteCartModal')">닫기</button>
-      </div>
-      <div class="modal-body" id="quoteCartBody"></div>
+      <div class="modal-body" id="compareModalBody" style="padding:20px 24px 24px;"></div>
     </div>
   </div>
 
@@ -2426,7 +2417,7 @@
       if (e.key === 'Escape') {
         const zm = document.getElementById('oraImgZoomModal');
         if (zm && zm.style.display === 'flex') { if (typeof closeOraImgZoom === 'function') closeOraImgZoom(); return; }
-        ['pdpModal', 'compareModal', 'quoteCartModal', 'kakaoConsultModal', 'privacyModal', 'installGalleryModal'].forEach(id => { const el = document.getElementById(id); if (el && el.style.display === 'flex') closeModalById(id); });
+        ['pdpModal', 'compareModal', 'kakaoConsultModal', 'privacyModal', 'installGalleryModal'].forEach(id => { const el = document.getElementById(id); if (el && el.style.display === 'flex') closeModalById(id); });
       }
     });
 
@@ -2449,7 +2440,7 @@
     let ORA_IGNORE_NEXT_POP = false;
 
     function __oraSyncModalLock() {
-      const ids = ['pdpModal', 'compareModal', 'quoteCartModal', 'kakaoConsultModal', 'privacyModal', 'installGalleryModal', 'certModal', 'oraImgZoomModal'];
+      const ids = ['pdpModal', 'compareModal', 'kakaoConsultModal', 'privacyModal', 'installGalleryModal', 'certModal', 'oraImgZoomModal'];
       const active = ids.some(id => {
         const el = document.getElementById(id);
         return el && el.style.display === 'flex';
@@ -3566,31 +3557,117 @@
       dock.classList.add('show');
       chips.innerHTML = STATE.compare.map(c => `<span class="mono" style="background:rgba(255,255,255,0.12);padding:4px 9px;border-radius:4px;font-size:12px;display:inline-flex;align-items:center;gap:6px;">${escapeHtmlOra(c)}<button type="button" onclick="toggleCompareModel('${escapeHtmlOra(c)}')" style="background:none;border:none;color:#93C5FD;cursor:pointer;">✕</button></span>`).join('');
     }
+    function filterCompareAddSearch(q) {
+      const box = document.getElementById('compareAddResults');
+      if (!box) return;
+      const term = String(q || '').trim().toLowerCase();
+      if (!term) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+      }
+      const matches = (CATALOG_ITEMS || []).filter(it => {
+        const hay = `${it.code} ${it.name || ''} ${it.series || ''} ${it.cat || ''} ${it.cap || ''}`.toLowerCase();
+        return hay.includes(term);
+      }).slice(0, 8);
+      if (!matches.length) {
+        box.style.display = 'block';
+        box.innerHTML = '<div style="padding:10px 12px;font-size:13px;color:var(--ink-muted);">일치하는 모델이 없습니다. (예: PCW-5000, DU-250, VC1.0)</div>';
+        return;
+      }
+      box.style.display = 'block';
+      box.innerHTML = matches.map(it => {
+        const added = STATE.compare.includes(it.code);
+        const sc = escapeHtmlOra(it.code);
+        return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);background:#fff;">
+          <div style="min-width:0;">
+            <span class="mono" style="font-weight:900;color:var(--cobalt);font-size:13.5px;">${sc}</span>
+            <span style="font-size:12.5px;color:var(--ink-body);margin-left:6px;">${escapeHtmlOra(it.cat)} · ${escapeHtmlOra(it.cap)}</span>
+          </div>
+          <button type="button" onclick="addModelFromCompareModal('${sc}')" ${added ? 'disabled' : ''} style="flex-shrink:0;padding:5px 11px;border-radius:6px;border:1px solid ${added ? 'var(--line)' : 'var(--cobalt)'};background:${added ? 'var(--concrete)' : 'var(--cobalt)'};color:${added ? 'var(--ink-muted)' : '#fff'};font-size:12px;font-weight:800;cursor:${added ? 'default' : 'pointer'};">${added ? '비교중' : '+ 추가'}</button>
+        </div>`;
+      }).join('');
+    }
+
+    function addModelFromCompareModal(code) {
+      if (STATE.compare.includes(code)) return;
+      if (STATE.compare.length >= 3) {
+        showOraToast('최대 3종까지 비교할 수 있습니다. 기존 모델 [✕ 제외] 후 추가해 주세요.', 'warn');
+        return;
+      }
+      STATE.compare.push(code);
+      renderCompareDock();
+      renderCatalog();
+      openCompareModal();
+    }
+
+    function removeModelFromCompareModal(code) {
+      STATE.compare = STATE.compare.filter(c => c !== code);
+      renderCompareDock();
+      renderCatalog();
+      openCompareModal();
+    }
+
     function openCompareModal() {
       const body = document.getElementById('compareModalBody');
-      if (!STATE.compare.length) {
-        body.innerHTML = `<div style="padding:36px;text-align:center;">
-          <p style="font-size:15px;color:var(--ink-body);margin-bottom:16px;">비교함에 담긴 모델이 없습니다. 카탈로그에서 <b>[+ 비교]</b>를 눌러 최대 3종을 나란히 비교할 수 있습니다.</p>
-          <button type="button" class="btn-primary-corp" style="height:44px;font-size:14px;" onclick="STATE.compare=['PCW-5000','PCW-3000LI','PU-500B'];renderCompareDock();openCompareModal();renderCatalog();">대표 3종(PCW-5000 · 3000LI · PU-500B) 예시 비교</button>
+      const items = STATE.compare.map(c => CATALOG_ITEMS.find(x => x.code === c)).filter(Boolean);
+      const remain = Math.max(0, 3 - items.length);
+
+      const pickerHtml = `
+        <div style="background:var(--cobalt-soft);border:1px solid var(--cobalt-line);border-radius:10px;padding:12px 14px;margin-bottom:16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:${remain > 0 ? '8px' : '0'};">
+            <div style="font-size:13.5px;font-weight:800;color:var(--obsidian);">
+              🔍 비교 모델 직접 추가 <span class="mono" style="color:var(--cobalt);">(${items.length}/3 선택됨)</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              ${items.map(it => `<span class="mono" style="display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--cobalt-line);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800;color:var(--cobalt);">${escapeHtmlOra(it.code)}<button type="button" onclick="removeModelFromCompareModal('${escapeHtmlOra(it.code)}')" style="background:none;border:none;color:var(--ink-muted);cursor:pointer;font-weight:900;padding:0 2px;" title="제외">✕</button></span>`).join('')}
+              ${items.length ? `<button type="button" onclick="STATE.compare=[];renderCompareDock();renderCatalog();openCompareModal();" style="background:#fff;border:1px solid var(--line-strong);border-radius:6px;padding:3px 8px;font-size:11.5px;font-weight:700;color:var(--ink-muted);cursor:pointer;">전체 비우기</button>` : ''}
+            </div>
+          </div>
+          ${remain > 0 ? `
+          <div style="position:relative;">
+            <input type="text" id="compareAddSearch" oninput="filterCompareAddSearch(this.value)" placeholder="추가할 모델명·코드 검색 (예: PCW-5000, DU-250, VC1.0, 체인블럭) — 최대 ${remain}종 추가 가능" style="width:100%;height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--cobalt-line);background:#fff;font-size:13.5px;outline:none;box-sizing:border-box;" />
+            <div id="compareAddResults" style="display:none;margin-top:6px;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;max-height:220px;overflow-y:auto;box-shadow:var(--shadow-sm);"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;">
+            <span style="font-size:11.5px;color:var(--ink-muted);font-weight:700;">인기 모델 빠른 추가:</span>
+            ${['PCW-5000','PCW-3000LI','DU-250','PU-500B','VC1.0'].filter(c => !STATE.compare.includes(c)).slice(0, 4).map(c => `<button type="button" onclick="addModelFromCompareModal('${c}')" style="padding:3px 9px;border-radius:999px;border:1px solid var(--cobalt-line);background:#fff;color:var(--cobalt);font-family:var(--mono);font-size:11.5px;font-weight:800;cursor:pointer;">+ ${c}</button>`).join('')}
+          </div>` : `<div style="font-size:12px;color:var(--ink-muted);margin-top:4px;">최대 3종이 선택되었습니다. 다른 모델을 넣으려면 위 태그나 표 상단의 [✕ 제외]를 눌러주세요.</div>`}
+        </div>`;
+
+      if (!items.length) {
+        body.innerHTML = pickerHtml + `<div style="padding:32px 16px;text-align:center;border:1px dashed var(--line-strong);border-radius:10px;background:var(--concrete);">
+          <p style="font-size:14.5px;color:var(--ink-body);margin:0 0 14px 0;">위 검색창에서 비교할 모델을 추가하거나, 제품 목록 카드의 <b>[+ 비교]</b> 버튼을 눌러주세요.</p>
+          <button type="button" class="btn-primary-corp" style="height:42px;font-size:13.5px;" onclick="STATE.compare=['PCW-5000','PCW-3000LI','PU-500B'];renderCompareDock();openCompareModal();renderCatalog();">대표 3종 (PCW-5000 · PCW-3000LI · PU-500B) 바로 비교하기</button>
         </div>`;
       } else {
-        const items = STATE.compare.map(c => CATALOG_ITEMS.find(x => x.code === c)).filter(Boolean);
-        body.innerHTML = `<div style="overflow-x:auto;"><table class="eng-table" style="min-width:640px;border:1px solid var(--line);">
-          <thead><tr><th style="width:140px;">비교 항목</th>${items.map(it => `<th style="text-align:center;"><div class="mono" style="font-size:16px;color:var(--cobalt);">${escapeHtmlOra(it.code)}</div><div style="font-size:12px;color:var(--ink-muted);">${escapeHtmlOra(it.cat)}</div></th>`).join('')}</tr></thead>
+        const emptySlots = Array.from({ length: remain }, () => `<th style="text-align:center;vertical-align:middle;background:var(--concrete);color:var(--ink-muted);font-weight:700;min-width:140px;">빈 슬롯<div style="font-size:11px;font-weight:500;margin-top:3px;">위 검색창에서 추가</div></th>`).join('');
+        const emptyCells = (fnHtml) => Array.from({ length: remain }, () => `<td style="text-align:center;color:var(--ink-muted);background:#FAFAFA;">${fnHtml || '-'}</td>`).join('');
+
+        body.innerHTML = pickerHtml + `<div style="overflow-x:auto;border:1px solid var(--line);border-radius:10px;"><table class="eng-table" style="min-width:620px;margin:0;">
+          <thead><tr>
+            <th style="width:130px;vertical-align:middle;">비교 항목</th>
+            ${items.map(it => `<th style="text-align:center;vertical-align:top;padding:12px 10px;">
+              <div style="display:flex;justify-content:flex-end;margin-bottom:4px;"><button type="button" onclick="removeModelFromCompareModal('${escapeHtmlOra(it.code)}')" style="border:1px solid var(--line-strong);background:#fff;color:var(--ink-muted);border-radius:5px;padding:2px 7px;font-size:11px;font-weight:700;cursor:pointer;">✕ 제외</button></div>
+              <div class="mono" style="font-size:15.5px;font-weight:900;color:var(--cobalt);">${escapeHtmlOra(it.code)}</div>
+              <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">${escapeHtmlOra(it.cat)}</div>
+            </th>`).join('')}
+            ${emptySlots}
+          </tr></thead>
           <tbody>
-            <tr><th>실물 사진</th>${items.map(it => `<td style="text-align:center;"><img src="${escapeHtmlOra(it.img)}" style="height:110px;object-fit:contain;" /></td>`).join('')}</tr>
-            <tr><th>정격하중</th>${items.map(it => `<td class="mono" style="text-align:center;font-weight:900;font-size:15.5px;color:var(--cobalt);">${escapeHtmlOra(it.cap)}</td>`).join('')}</tr>
-            <tr><th>권장 안전하중</th>${items.map(it => { const kg = parseKg(it.cap); return `<td class="mono" style="text-align:center;">${kg > 0 ? Math.round(kg/1.5).toLocaleString() + ' kg 이하 (1.5x)' : '상세 제원 참조'}</td>`; }).join('')}</tr>
-            <tr><th>수직 인양 가능</th>${items.map(it => `<td style="text-align:center;font-weight:700;color:${it.liftSafe ? 'var(--ok)' : 'var(--signal)'};">${it.liftSafe ? '가능 (브레이크 내장)' : '수평 견인·운반 전용'}</td>`).join('')}</tr>
-            <tr><th>로프 / 체인</th>${items.map(it => `<td class="mono" style="text-align:center;">${escapeHtmlOra(it.rope)}</td>`).join('')}</tr>
-            <tr><th>상세 사양</th>${items.map(it => `<td style="font-size:13.5px;">${escapeHtmlOra(it.spec)}</td>`).join('')}</tr>
-            <tr><th>공급가 안내</th>${items.map(() => `<td style="text-align:center;font-weight:800;color:#9A3412;">전화·상담 별도 문의</td>`).join('')}</tr>
-            <tr><th>상담 · 문의</th>${items.map(it => `<td style="text-align:center;"><button type="button" class="view-btn active" onclick="closeModalById('compareModal');prefillDivisionInquiry('${escapeHtmlOra(it.code)} 비교 상담·견적 문의')">상담 문의</button></td>`).join('')}</tr>
+            <tr><th>실물 사진</th>${items.map(it => `<td style="text-align:center;"><img src="${escapeHtmlOra(it.img)}" style="height:96px;object-fit:contain;" /></td>`).join('')}${emptyCells('')}</tr>
+            <tr><th>정격하중</th>${items.map(it => `<td class="mono" style="text-align:center;font-weight:900;font-size:15px;color:var(--cobalt);">${escapeHtmlOra(it.cap)}</td>`).join('')}${emptyCells('-')}</tr>
+            <tr><th>권장 안전하중</th>${items.map(it => { const kg = parseKg(it.cap); return `<td class="mono" style="text-align:center;">${kg > 0 ? Math.round(kg/1.5).toLocaleString() + ' kg 이하 (1.5x)' : '상세 제원 참조'}</td>`; }).join('')}${emptyCells('-')}</tr>
+            <tr><th>수직 인양 가능</th>${items.map(it => `<td style="text-align:center;font-weight:700;color:${it.liftSafe ? 'var(--ok)' : 'var(--signal)'};">${it.liftSafe ? '가능 (브레이크 내장)' : '수평 견인·운반 전용'}</td>`).join('')}${emptyCells('-')}</tr>
+            <tr><th>로프 / 체인</th>${items.map(it => `<td class="mono" style="text-align:center;">${escapeHtmlOra(it.rope)}</td>`).join('')}${emptyCells('-')}</tr>
+            <tr><th>상세 사양</th>${items.map(it => `<td style="font-size:13px;">${escapeHtmlOra(it.spec)}</td>`).join('')}${emptyCells('-')}</tr>
+            <tr><th>공급가 안내</th>${items.map(() => `<td style="text-align:center;font-weight:800;color:#9A3412;">전화·상담 별도 문의</td>`).join('')}${emptyCells('-')}</tr>
+            <tr><th>상담 · 문의</th>${items.map(it => `<td style="text-align:center;"><button type="button" class="view-btn active" onclick="closeModalById('compareModal');prefillDivisionInquiry('${escapeHtmlOra(it.code)} 비교 상담·견적 문의')">상담 문의</button></td>`).join('')}${emptyCells('')}</tr>
           </tbody>
         </table></div>
-        <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <span style="font-size:12px;color:var(--ink-muted);">※ 모바일에서는 표를 좌우로 밀어 비교할 수 있습니다.</span>
-          <button type="button" class="btn-primary-corp" style="height:40px;font-size:13.5px;" onclick="closeModalById('compareModal');prefillDivisionInquiry(STATE.compare.join(', ') + ' 모델 비교 견적 요청')">📋 비교 모델 전체 일괄 견적 문의</button>
+          <button type="button" class="btn-primary-corp" style="height:42px;font-size:13.5px;" onclick="closeModalById('compareModal');prefillDivisionInquiry(STATE.compare.join(', ') + ' 모델 비교 견적 요청')">📋 비교 모델 전체 일괄 견적 문의</button>
         </div>`;
       }
       openModalById('compareModal');
@@ -3642,7 +3719,7 @@
               <div><b>핵심 제원:</b> ${escapeHtmlOra(it.spec)}</div>
               <div><b>공급가 안내:</b> 전화·상담 별도 문의 (1600-5157)</div>
             </div>
-            <a href="tel:1600-5157" class="btn-primary-corp" style="width:100%;height:46px;justify-content:center;text-decoration:none;font-size:15px;">📞 직통 전화상담 1600-5157</a>
+            <a href="tel:1600-5157" class="btn-primary-corp pdp-tel-btn" onclick="if(window.innerWidth>=1121){event.preventDefault();return false;}" style="width:100%;height:46px;justify-content:center;text-decoration:none;font-size:15px;">📞 직통 전화상담 1600-5157</a>
           </div>
         </div>`;
       openModalById('pdpModal');
@@ -3896,75 +3973,7 @@
       }
     }
 
-    // ==================== PERSISTENT QUOTE CART & LIVE SERVER/TELEGRAM DELIVERY ====================
-    function loadPersistedCart() {
-      try { const s = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]'); if (Array.isArray(s)) STATE.cart = s; } catch (_) { STATE.cart = []; }
-      updateCartBadge();
-    }
-    function savePersistedCart() {
-      try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(STATE.cart)); } catch (_) {}
-      updateCartBadge();
-    }
-    function getCartTotalQty() { return STATE.cart.reduce((s, c) => s + Math.max(1, Number(c.qty || 1)), 0); }
-    function updateCartBadge() {
-      const q = String(getCartTotalQty());
-      const a = document.getElementById('headerCartCount'); if (a) a.textContent = q;
-      const b = document.getElementById('mobCartCount'); if (b) b.textContent = q;
-    }
-    function addToQuoteCart(code, fromPdp = false) {
-      const opts = fromPdp ? getSelectedPdpOptions() : [];
-      const sig = opts.map(o => o.code).sort().join(',');
-      const ex = STATE.cart.find(c => c.code === code && ((c.options || []).map(o => o.code).sort().join(',') === sig));
-      if (ex) ex.qty = Math.max(1, Number(ex.qty || 1)) + 1;
-      else STATE.cart.push({ code, qty: 1, options: opts });
-      savePersistedCart();
-      if (window.fireNaverConversion) window.fireNaverConversion('add_to_cart');
-      showOraToast(`[${code}] 상담함에 담겼습니다. (총 ${getCartTotalQty()}대)`, 'ok');
-    }
-    function updateCartItemQty(idx, val) { if (!STATE.cart[idx]) return; STATE.cart[idx].qty = Math.max(1, Number(val) || 1); savePersistedCart(); openQuoteCartModal(); }
-    function removeCartItem(idx) { STATE.cart.splice(idx, 1); savePersistedCart(); openQuoteCartModal(); }
-    function openQuoteCartModal() {
-      const box = document.getElementById('quoteCartBody');
-      if (!STATE.cart.length) {
-        box.innerHTML = '<div style="padding:40px;text-align:center;color:var(--ink-muted);font-size:15px;">상담함에 담긴 모델이 없습니다. 제품 카탈로그에서 관심 기종을 담아 한 번에 문의해 보세요.</div>';
-      } else {
-        const prevC = document.getElementById('cartClientName')?.value || '', prevT = document.getElementById('cartClientTel')?.value || '';
-        box.innerHTML = `
-          <div style="overflow-x:auto;"><table class="eng-table" style="border:1px solid var(--line);margin-bottom:14px;">
-            <thead><tr><th>모델코드</th><th>시리즈 및 선택 옵션</th><th>정격하중</th><th style="width:78px;">수량</th><th style="width:52px;">삭제</th></tr></thead>
-            <tbody>${STATE.cart.map((c, idx) => {
-              const info = CATALOG_ITEMS.find(x => x.code === c.code) || {};
-              const opts = c.options || [];
-              return `<tr>
-                <td class="mono" style="font-weight:900;color:var(--cobalt);">${escapeHtmlOra(c.code)}</td>
-                <td><div style="font-weight:700;">${escapeHtmlOra(info.series || '-')}</div>${opts.length ? `<div style="font-size:12.5px;color:var(--cobalt);margin-top:3px;">+ ${opts.map(o => escapeHtmlOra(o.name)).join(', ')}</div>` : ''}</td>
-                <td class="mono" style="color:var(--signal);font-weight:800;">${escapeHtmlOra(info.cap || '-')}</td>
-                <td><input type="number" value="${c.qty}" min="1" class="f-input mono" style="height:34px;padding:0 4px;text-align:center;" onchange="updateCartItemQty(${idx},this.value)" /></td>
-                <td><button type="button" class="btn-cmp-mini" onclick="removeCartItem(${idx})">✕</button></td>
-              </tr>`;
-            }).join('')}</tbody>
-          </table></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:var(--cobalt-soft);border:1px solid var(--cobalt-line);border-radius:8px;padding:12px 16px;margin-bottom:14px;font-size:14.5px;">
-            <span>총 선택 수량: <b class="mono">${getCartTotalQty()}대</b></span>
-            <span style="font-weight:800;color:var(--cobalt);">단가 및 납기: 담당 엔지니어 상담 후 맞춤 안내</span>
-          </div>
-          <div class="cart-client-row">
-            <input type="text" id="cartClientName" value="${escapeHtmlOra(prevC)}" class="hq-input" placeholder="업체명 / 기관명 / 담당자 *" />
-            <input type="text" id="cartClientTel" value="${escapeHtmlOra(prevT)}" class="hq-input" placeholder="회신 연락처 *" />
-          </div>
-          <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-body);margin-bottom:10px;cursor:pointer;">
-            <input type="checkbox" id="cartPrivacyAgree" checked style="width:15px;height:15px;accent-color:var(--cobalt);" />
-            <span>[필수] 견적 회신을 위한 개인정보 수집·이용에 동의합니다. <button type="button" onclick="openPrivacyModal()" style="background:none;border:none;color:var(--cobalt);text-decoration:underline;font-weight:700;cursor:pointer;padding:0;font-size:11.5px;">[보기]</button></span>
-          </label>
-          <div id="cartDeliveryFeedback" style="display:none;margin-bottom:10px;padding:10px 12px;border-radius:6px;font-size:13px;"></div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)" class="hdr-pill-btn" style="height:46px;justify-content:center;border-color:var(--cobalt);color:var(--cobalt);text-decoration:none;font-size:14.5px;font-weight:800;">📞 직통 전화상담 1600-5157</a>
-            <button type="button" id="cartSubmitBtn" class="btn-primary-corp" style="height:46px;justify-content:center;font-size:14.5px;" onclick="submitCartToErp()">담당자 일괄 상담·견적 접수</button>
-          </div>`;
-      }
-      openModalById('quoteCartModal');
-    }
-
+    // ==================== PRIVACY & LIVE SERVER/TELEGRAM DELIVERY ====================
     function openPrivacyModal() {
       openModalById('privacyModal');
     }
@@ -4028,22 +4037,6 @@
       const subj = `[오라테크 견적문의] ${p.client} (${p.tel || ''})`;
       const body = `업체명: ${p.client}\n연락처: ${p.tel || ''}\n내용: ${p.memo || ''}\n\n` + (p.lines || []).map(l => `- ${l.code} ${l.name} × ${l.qty}`).join('\n');
       return `mailto:orawinch@naver.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-    }
-    async function submitCartToErp() {
-      const client = document.getElementById('cartClientName')?.value.trim(), tel = document.getElementById('cartClientTel')?.value.trim();
-      const fb = document.getElementById('cartDeliveryFeedback'), btn = document.getElementById('cartSubmitBtn');
-      if (!client || !tel) { showOraToast('업체명과 연락처를 입력해 주세요.', 'warn'); return; }
-      if (document.getElementById('cartPrivacyAgree') && !document.getElementById('cartPrivacyAgree').checked) { showOraToast('개인정보 수집·이용에 동의해 주세요.', 'warn'); return; }
-      const lines = expandCartToQuoteLines().map(l => ({ code: l.code, name: l.title, qty: l.qty, price: l.unitPrice }));
-      const payload = { id: Date.now(), date: new Date().toISOString().slice(0,10), source: 'www.orawinch.co.kr (견적서함)', client, tel, memo: `공식홈페이지 견적서함 일괄접수 (${lines.length}건)`, lines, totalAmount: lines.reduce((s,l)=>s+l.price*l.qty,0), status: '신규접수' };
-      if (btn) { btn.disabled = true; btn.textContent = '오라테크 서버 접수 중...'; }
-      const r = await deliverPublicInquiryToServer(payload, () => { if (btn) btn.textContent = '서버 연결 재시도 중... (잠시만요)'; });
-      if (btn) { btn.disabled = false; btn.textContent = '담당자 일괄 견적 접수'; }
-      if (r.delivered) {
-        if (window.fireNaverConversion) window.fireNaverConversion('lead', 1);
-        STATE.cart = []; savePersistedCart(); closeModalById('quoteCartModal'); showOraToast(`[${client}] 담당 엔지니어에게 실시간 접수되었습니다.`, 'ok');
-      }
-      else if (fb) { fb.style.display = 'block'; fb.style.background = '#FEF3C7'; fb.style.border = '1px solid #F59E0B'; fb.innerHTML = `서버 응답이 지연되어 임시 저장되었습니다. 즉시 접수: <a href="tel:1600-5157"><b style="white-space:nowrap;">1600-5157</b></a> 또는 <a href="${buildInquiryMailtoLink(payload)}"><b>이메일 발송(orawinch@naver.com)</b></a>`; }
     }
     async function submitHqInquiry() {
       const client = document.getElementById('hqInqClient').value.trim(), tel = document.getElementById('hqInqTel').value.trim();
@@ -4292,7 +4285,6 @@
 
     // ==================== BOOT ====================
     if (CATALOG_ITEMS.length >= 400) document.querySelectorAll('.js-model-count').forEach(el => { el.textContent = String(CATALOG_ITEMS.length); });
-    loadPersistedCart();
     renderRecentViewedBar();
     selectHeroStage('PCW-5000', 0);
     calcFieldPhysics();

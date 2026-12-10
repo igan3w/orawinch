@@ -1465,11 +1465,8 @@
             </div>
 
             <div style="display:grid;gap:9px;">
-              <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)" style="width:100%;height:50px;border-radius:5px;background:#0E448A;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:800;letter-spacing:-0.01em;">직통 전화상담 · 단가·재고 문의 1600-5157</a>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <button type="button" onclick="requestConsultFromPdp('${esc(it.code)}')" style="height:44px;border-radius:5px;background:#093268;color:#fff;border:none;font-size:14.5px;font-weight:700;cursor:pointer;">온라인 견적·사양 상담</button>
-                <button type="button" onclick="addToQuoteCart('${esc(it.code)}', true)" style="height:44px;border-radius:5px;background:#FFFFFF;color:#0E448A;border:1.5px solid #BFDBFE;font-size:14.5px;font-weight:700;cursor:pointer;">상담함 담기</button>
-              </div>
+              <a href="tel:1600-5157" class="pdp-tel-btn" onclick="if(window.innerWidth>=1121){event.preventDefault();return false;} window.fireNaverConversion && window.fireNaverConversion('custom001', 1);" style="width:100%;height:50px;border-radius:5px;background:#0E448A;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:800;letter-spacing:-0.01em;">직통 전화상담 · 단가·재고 문의 1600-5157</a>
+              <button type="button" onclick="requestConsultFromPdp('${esc(it.code)}')" style="width:100%;height:46px;border-radius:5px;background:#093268;color:#fff;border:none;font-size:15px;font-weight:800;cursor:pointer;">온라인 견적·사양 상담</button>
             </div>
           </div>
         </div>
