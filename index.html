@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>오라테크 — 윈치·호이스트·크레인 수입·공급·정비 전문기업 (www.orawinch.co.kr)</title>
+  <title>오라테크 — 윈치·호이스트·크레인 수입·공급·정비 전문기업 (www.orawinch.com)</title>
   <!-- ORA_PWA_META_START -->
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -24,7 +24,7 @@
   <meta property="og:title" content="오라테크 — 윈치·호이스트·크레인 수입·공급·정비 전문기업" />
   <meta property="og:description" content="포터블 엔진·82V 배터리 윈치, 220V/380V 전동윈치, 호이스트, 체인블럭, 유압하역기 전 모델 정밀 제원 및 직영 A/S · 상담 1600-5157" />
   <meta property="og:url" content="https://www.orawinch.com/" />
-  <meta property="og:image" content="https://igan3w.github.io/studio/ora_assets/clean_kit_pcw5000.jpg" />
+  <meta property="og:image" content="https://www.orawinch.com/ora_assets/clean_kit_pcw5000.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
@@ -32,7 +32,7 @@
     "@type": "LocalBusiness",
     "name": "오라테크 (ORATECH)",
     "url": "https://www.orawinch.com/",
-    "image": "https://igan3w.github.io/studio/ora_assets/clean_kit_pcw5000.jpg",
+    "image": "https://www.orawinch.com/ora_assets/clean_kit_pcw5000.jpg",
     "telephone": "+82-1600-5157",
     "email": "orawinch@naver.com",
     "taxID": "104-05-66181",
@@ -1107,10 +1107,12 @@
     }
     .recent-float-chip:hover { background: var(--cobalt); border-color: #93C5FD; }
     @media (max-width: 720px) {
-      .ora-float-actions { right: 12px; bottom: 72px; }
-      .ora-float-btn { height: 44px; padding: 0 14px; font-size: 13.5px; }
+      body { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
+      .ora-float-actions { right: 10px; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+      .ora-float-btn { height: 40px; padding: 0 13px; font-size: 13px; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22); }
       .ora-float-btn.tel { display: none; }
-      .recent-float-dock { left: 10px; right: 10px; bottom: 124px; max-width: none; padding: 9px 11px; }
+      .recent-float-dock { display: none !important; }
+      .compare-dock { bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important; }
     }
   </style>
 </head>
@@ -1123,7 +1125,7 @@
         <span><i class="u-status-dot"></i><b style="color:#fff;">평일 15:00 이전 발주 당일 화물·택배 출고</b><span class="u-hide-md"> · 서울 직영 전시장·자체 정비실 운영</span></span>
       </div>
       <div class="u-right">
-        <span class="u-link" onclick="scrollToSec('sec-catalog')">전자카탈로그 (<span class="js-model-count">380</span>종)</span>
+        <span class="u-link" onclick="scrollToSec('sec-catalog')">전자카탈로그 (<span class="js-model-count">473</span>종)</span>
         <span class="u-sep">|</span>
         <span class="u-link" onclick="openKakaoConsultAction()">카카오톡·사진 상담</span>
         <span class="u-sep">|</span>
@@ -1136,7 +1138,7 @@
   <header class="site-header" id="top">
     <div class="header-inner">
       <a href="#top" class="brand-box">
-        <img id="hdrLogoImg" src="https://igan3w.github.io/studio/ora_assets/ci_ora_logo.png" decoding="async" alt="오라테크" class="brand-logo" />
+        <img id="hdrLogoImg" src="./ora_assets/ci_ora_logo.png" decoding="async" alt="오라테크" class="brand-logo" />
         <div class="brand-div"></div>
         <div class="brand-meta">
           <span class="kr">윈치·호이스트 전문기업</span>
@@ -1179,7 +1181,7 @@
       <button type="button" onclick="scrollToSec('sec-about');toggleMobileNav()">회사소개 및 CEO 인사말</button>
       <button type="button" onclick="scrollToSec('sec-divisions');toggleMobileNav()">7대 사업분야</button>
       <button type="button" onclick="scrollToSec('sec-lab');toggleMobileNav()">사양 선정 · 물리 하중 계산기</button>
-      <button type="button" onclick="scrollToSec('sec-catalog');toggleMobileNav()">전 모델 <span class="js-model-count">380</span>종 전자카탈로그</button>
+      <button type="button" onclick="scrollToSec('sec-catalog');toggleMobileNav()">전 모델 <span class="js-model-count">473</span>종 전자카탈로그</button>
       <button type="button" onclick="scrollToSec('sec-cases');toggleMobileNav()">작업 환경별 추천 구성</button>
       <button type="button" onclick="scrollToSec('sec-hq');toggleMobileNav()">오시는 길 · 전화·견적문의</button>
       <button type="button" onclick="openCompareModal();toggleMobileNav()">선택 모델 제원 비교함</button>
@@ -1203,7 +1205,7 @@
           </p>
           <div class="hero-cta-row">
             <button type="button" class="btn-primary-corp" onclick="scrollToSec('sec-catalog')">
-              <span>전 모델 <span class="js-model-count">380</span>종 전자카탈로그</span>
+              <span>전 모델 <span class="js-model-count">473</span>종 전자카탈로그</span>
               <svg class="svg-ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
             <button type="button" class="btn-outline-light" onclick="scrollToSec('sec-lab')">
@@ -1268,7 +1270,7 @@
       <!-- Bottom Precision Metric Rail -->
       <div class="hero-kpi-rail">
         <div class="kpi-cell">
-          <div class="kpi-num"><span class="js-model-count" style="font-size:inherit;color:inherit;margin:0;">132</span><span>종</span></div>
+          <div class="kpi-num"><span class="js-model-count" style="font-size:inherit;color:inherit;margin:0;">473</span><span>종</span></div>
           <div class="kpi-txt">전압·하중별 실측 제원표 및 외형 치수 도면 공개</div>
         </div>
         <div class="kpi-cell">
@@ -1324,7 +1326,7 @@
               <span class="co">오라테크 대표이사</span>
               <span class="nm">김 향 래</span>
             </div>
-            <img id="ceoSignImg" src="https://igan3w.github.io/studio/ora_assets/ceo_sign_oratech.gif" loading="lazy" decoding="async" alt="대표이사 김향래 서명" class="ceo-sign-img" onerror="this.style.display='none'" />
+            <img id="ceoSignImg" src="./ora_assets/ceo_sign_oratech.gif" loading="lazy" decoding="async" alt="대표이사 김향래 서명" class="ceo-sign-img" onerror="this.style.display='none'" />
           </div>
         </div>
 
@@ -1637,7 +1639,7 @@
               </div>
               <button type="button" class="lab-submit-btn" onclick="executeQuickFinder()">
                 <span>조건에 맞는 검증 모델 즉시 조회</span>
-                <span class="tag" id="finderMatchCountBadge">132종 보기 →</span>
+                <span class="tag" id="finderMatchCountBadge">473종 보기 →</span>
               </button>
             </div>
           </div>
@@ -1670,7 +1672,7 @@
             <div id="carbonEngineerOutput" class="ai-output-box">
               <div style="color:#DBEAFE;font-size:13.5px;line-height:1.65;">
                 <b style="color:#FFFFFF;">현장 장비 선정 대기 중</b><br />
-                위 예시 버튼을 누르거나 현장 조건을 입력하시면 오라테크 <span class="js-model-count">380</span>종 전체 제원표와 수직 인양·제동 안전 기준에 맞춰 적합한 모델코드·부자재·주의사항을 안내합니다.
+                위 예시 버튼을 누르거나 현장 조건을 입력하시면 오라테크 <span class="js-model-count">473</span>종 전체 제원표와 수직 인양·제동 안전 기준에 맞춰 적합한 모델코드·부자재·주의사항을 안내합니다.
               </div>
             </div>
           </div>
@@ -1689,7 +1691,7 @@
     <div class="container">
       <div class="sec-head">
         <div>
-          <h2 class="sec-title">전 모델 정밀 전자카탈로그 (<span class="js-model-count">380</span>종)</h2>
+          <h2 class="sec-title">전 모델 정밀 전자카탈로그 (<span class="js-model-count">473</span>종)</h2>
         </div>
         <p class="sec-desc">
           현재 조건 일치 <b class="mono" style="color:var(--cobalt);font-size:18px;" id="catalogResultCount">380</b>개 모델.
@@ -1747,7 +1749,7 @@
       <div class="case-grid">
         <div class="case-card">
           <div class="case-photo">
-            <img id="caseImg1" src="https://igan3w.github.io/studio/ora_assets/clean_kit_pcw5000.jpg" loading="lazy" decoding="async" alt="PCW-5000 산림 벌목 표준 세트" />
+            <img id="caseImg1" src="./ora_assets/clean_kit_pcw5000.jpg" loading="lazy" decoding="async" alt="PCW-5000 산림 벌목 표준 세트" />
             <span class="case-tag">산림 · 벌목</span>
           </div>
           <div class="case-body">
@@ -1767,7 +1769,7 @@
 
         <div class="case-card">
           <div class="case-photo">
-            <img id="caseImg2" src="https://igan3w.github.io/studio/ora_assets/clean_kit_pcw3000li.jpg" loading="lazy" decoding="async" alt="PCW-3000LI 무선 배터리 표준 세트" />
+            <img id="caseImg2" src="./ora_assets/clean_kit_pcw3000li.jpg" loading="lazy" decoding="async" alt="PCW-3000LI 무선 배터리 표준 세트" />
             <span class="case-tag">한전 · 지하관로</span>
           </div>
           <div class="case-body">
@@ -1787,7 +1789,7 @@
 
         <div class="case-card">
           <div class="case-photo">
-            <img id="caseImg3" src="https://igan3w.github.io/studio/ora_assets/DU-250.jpg" loading="lazy" decoding="async" alt="DU-250 단상 220V 전동 양중 윈치" />
+            <img id="caseImg3" src="./ora_assets/DU-250.jpg" loading="lazy" decoding="async" alt="DU-250 단상 220V 전동 양중 윈치" />
             <span class="case-tag">건설 · 양중</span>
           </div>
           <div class="case-body">
@@ -1807,7 +1809,7 @@
 
         <div class="case-card">
           <div class="case-photo">
-            <img id="caseImg4" src="https://igan3w.github.io/studio/ora_assets/official/dc_comeup_dv9i.jpg" loading="lazy" decoding="async" alt="COMEUP DV-9000 특장차 DC 윈치" />
+            <img id="caseImg4" src="./ora_assets/official/dc_comeup_dv9i.jpg" loading="lazy" decoding="async" alt="COMEUP DV-9000 특장차 DC 윈치" />
             <span class="case-tag">특장 · 구난</span>
           </div>
           <div class="case-body">
@@ -1847,7 +1849,7 @@
             <div>
               <h3 style="font-size:21px;font-weight:800;color:var(--ink);">오라테크 (ORATECH) 전시장 · 정비실</h3>
             </div>
-            <img id="hqLogoImg" src="https://igan3w.github.io/studio/ora_assets/ci_ora_logo.png" loading="lazy" decoding="async" alt="오라테크" style="height:30px;object-fit:contain;" />
+            <img id="hqLogoImg" src="./ora_assets/ci_ora_logo.png" loading="lazy" decoding="async" alt="오라테크" style="height:30px;object-fit:contain;" />
           </div>
 
           <table class="eng-table" style="border:1px solid var(--line);margin-bottom:18px;">
@@ -1959,7 +1961,7 @@
   <footer class="site-footer">
     <div class="footer-grid">
       <div>
-        <img id="ftrLogoImg" src="https://igan3w.github.io/studio/ora_assets/ci_ora_logo.png" loading="lazy" decoding="async" alt="오라테크" style="height:32px;background:#fff;padding:4px 10px;border-radius:5px;margin-bottom:16px;object-fit:contain;" />
+        <img id="ftrLogoImg" src="./ora_assets/ci_ora_logo.png" loading="lazy" decoding="async" alt="오라테크" style="height:32px;background:#fff;padding:4px 10px;border-radius:5px;margin-bottom:16px;object-fit:contain;" />
         <p style="color:#E2E8F0;font-weight:700;font-size:14px;margin-bottom:8px;">오라테크 (ORATECH) · 운반하역기계 제작·공급·컨설팅 전문기업</p>
         <p style="font-size:12.5px;line-height:1.75;">
           대표자: 김향래 &nbsp;|&nbsp; 사업자등록번호: <span class="mono">104-05-66181</span><br />
@@ -1975,7 +1977,9 @@
           <button type="button" onclick="filterByCategory('호이스트')">전동 체인호이스트 (LK · 극동 · DUKE)</button>
           <button type="button" onclick="filterByCategory('수동하역제품')">수동 체인블럭 · 레바블럭 · 영구자석</button>
           <button type="button" onclick="filterByCategory('운반하역유압')">운반·하역 유압스태커 · 고소작업대</button>
-          <button type="button" onclick="window.__oraPwaOpenModal()" style="color:#93C5FD;font-weight:700;">모바일 카탈로그 웹앱 설치 (PWA)</button>
+          <button type="button" onclick="prefillDivisionInquiry('산업용 크레인 (오버헤드/겐트리/지브/서스펜션) 제작·설치 문의')">산업용 크레인 제작·설치</button>
+          <button type="button" onclick="prefillDivisionInquiry('무대설치용 장비 · 특수 제작·설치 시공 문의')">무대설치용 장비 · 특수 제작 시공</button>
+          <button type="button" onclick="window.__oraPwaOpenModal()" style="color:#93C5FD;font-weight:700;">스마트폰 홈화면 바로가기 설치</button>
         </div>
       </div>
       <div>
@@ -1989,7 +1993,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© ORATECH. All Rights Reserved. (www.orawinch.co.kr / www.orawinch.com) &nbsp;|&nbsp; <button type="button" onclick="openPrivacyModal()" style="background:none;border:none;color:#93C5FD;text-decoration:underline;cursor:pointer;font-size:12px;padding:0;">개인정보처리방침</button></span>
+      <span>© 2026 ORATECH. All Rights Reserved. (www.orawinch.com) &nbsp;|&nbsp; <button type="button" onclick="openPrivacyModal()" style="background:none;border:none;color:#93C5FD;text-decoration:underline;cursor:pointer;font-size:12px;padding:0;">개인정보처리방침</button></span>
     </div>
   </footer>
 
@@ -2076,7 +2080,7 @@
         <button type="button" class="ora-zoom-btn" onclick="setOraImgZoomScale(1.5)">150%</button>
         <button type="button" class="ora-zoom-btn" onclick="setOraImgZoomScale(2.2)">220%</button>
         <span id="oraZoomScaleLbl" class="mono" style="font-size:12px;color:#BAE6FD;padding:0 4px;">화면 맞춤</span>
-        <a id="oraZoomOrigLink" href="#" target="_blank" rel="noopener" class="ora-zoom-btn" style="background:var(--cobalt);border-color:var(--cobalt);">원본 새 창 ↗</a>
+        <a id="oraZoomOrigLink" target="_blank" rel="noopener" class="ora-zoom-btn" style="background:var(--cobalt);border-color:var(--cobalt);">원본 새 창 ↗</a>
         <button type="button" class="ora-zoom-btn" style="background:#DC2626;border-color:#DC2626;" onclick="closeOraImgZoom()">닫기 (ESC)</button>
       </div>
     </div>
@@ -2116,7 +2120,7 @@
           전용 카카오톡 1:1 상담 채널을 준비 중입니다. 현장 사진·장비 명판·견적 문의는 아래 대표번호 또는 이메일로 연락 주시면 담당자가 즉시 안내해 드립니다.
         </p>
         <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:16px;margin-bottom:16px;">
-          <div style="font-size:13px;font-weight:800;color:#92400E;margin-bottom:4px;">오라테크 대표 상담번호 (평일 08:30~18:00)</div>
+          <div style="font-size:13px;font-weight:800;color:#92400E;margin-bottom:4px;">오라테크 대표 상담번호 (평일 08:30 ~ 18:00)</div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <span class="mono" style="font-size:26px;font-weight:900;color:var(--ink);">1600-5157</span>
             <button type="button" class="hdr-pill-btn" style="height:36px;font-size:13px;border-color:var(--cobalt);color:var(--cobalt);" onclick="copyTextWithToast('1600-5157','대표번호 1600-5157이 복사되었습니다.')">번호 복사</button>
@@ -2138,14 +2142,14 @@
     const IS_LAN_HOST = /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
     const IS_APP_SERVER = (!IS_FILE_LOCAL && (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || IS_LAN_HOST || (location.hostname.endsWith('.up.railway.app') || location.hostname.endsWith('.onrender.com'))));
     const API_BASE = IS_APP_SERVER ? '' : 'https://oratech-manager.onrender.com';
-    const ASSET_BASE = IS_FILE_LOCAL ? './ora_assets/' : (IS_APP_SERVER ? '/ora_assets/' : 'https://igan3w.github.io/studio/ora_assets/');
+    const ASSET_BASE = IS_APP_SERVER ? '/ora_assets/' : './ora_assets/';
     const CART_STORAGE_KEY = 'ora_orawinch_cart_v1';
 
     // Rewrite same-origin local/LAN/Railway/Desktop assets & Staff Suite links
     document.querySelectorAll('.suite-item[data-local]').forEach(a => {
       if (IS_APP_SERVER) a.href = a.getAttribute('data-local');
     });
-    if (!IS_APP_SERVER) {
+    if (IS_APP_SERVER) {
       ['hdrLogoImg', 'hqLogoImg', 'ftrLogoImg'].forEach(id => { const el = document.getElementById(id); if (el) el.src = ASSET_BASE + 'ci_ora_logo.png'; });
       const sImg = document.getElementById('ceoSignImg'); if (sImg) sImg.src = ASSET_BASE + 'ceo_sign_oratech.gif';
       const cMap = { caseImg1: 'clean_kit_pcw5000.jpg', caseImg2: 'clean_kit_pcw3000li.jpg', caseImg3: 'DU-250.jpg', caseImg4: 'official/dc_comeup_dv9i.jpg' };
@@ -3614,7 +3618,7 @@
         window.wcs_add['wa'] = window.__NAVER_NA_ID;
         if (window.wcs) {
           if (/(^|\.)orawinch\.co\.kr$/i.test(location.hostname)) {
-            if (window.wcs.inflow) window.wcs.inflow('orawinch.co.kr');
+            if (window.wcs.inflow) window.wcs.inflow('orawinch.com');
           } else {
             if (window.wcs.inflow) window.wcs.inflow();
           }
@@ -3640,7 +3644,7 @@
     })();
 
     // ==================== BOOT ====================
-    document.querySelectorAll('.js-model-count').forEach(el => { el.textContent = String(CATALOG_ITEMS.length); });
+    if (CATALOG_ITEMS.length >= 400) document.querySelectorAll('.js-model-count').forEach(el => { el.textContent = String(CATALOG_ITEMS.length); });
     loadPersistedCart();
     renderRecentViewedBar();
     selectHeroStage('PCW-5000', 0);
@@ -3685,12 +3689,12 @@
     }
   </style>
   <div id="oraPwaModalBg" onclick="if(event.target===this) window.__oraPwaCloseModal()">
-    <div id="oraPwaModalCard" role="dialog" aria-modal="true" aria-label="웹앱 설치 안내">
+    <div id="oraPwaModalCard" role="dialog" aria-modal="true" aria-label="홈화면 바로가기 설치 안내">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
         <img id="oraPwaModalIcon" src="./icon-192.png" alt="오라테크" style="width:56px;height:56px;border-radius:14px;flex-shrink:0;box-shadow:0 6px 16px rgba(0,0,0,0.2);background:#0f172a;" />
         <div style="min-width:0;flex:1;">
           <div style="font-size:17px;font-weight:800;color:#0f172a;">오라테크</div>
-          <div style="font-size:12px;color:#64748b;">(주)오라테크 ORATECH 공식 카탈로그 & 견적</div>
+          <div style="font-size:12px;color:#64748b;">오라테크 (ORATECH) 공식 카탈로그 & 견적</div>
         </div>
         <button type="button" onclick="window.__oraPwaCloseModal()" style="border:none;background:#f1f5f9;color:#475569;width:32px;height:32px;border-radius:999px;font-size:15px;font-weight:800;cursor:pointer;flex-shrink:0;">✕</button>
       </div>
@@ -3700,7 +3704,7 @@
       <div id="oraPwaHttpsNotice" style="display:none;background:#fef3c7;border:1px solid #f59e0b;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:12px;color:#78350f;">
         <b>💡 폰 설치 안내:</b> 현재 로컬 파일(<code>file://</code>) 또는 비보안 주소로 열려 있습니다. 스마트폰에서는 아래 공식 HTTPS 주소를 열면 앱으로 설치됩니다!<br>
         <div style="display:flex;gap:6px;margin-top:6px;align-items:center;">
-          <input id="oraPwaHttpsInput" type="text" readonly value="https://igan3w.github.io/orawinch/" style="flex:1;min-width:0;padding:6px 8px;border:1px solid #d97706;border-radius:6px;font-size:11.5px;background:#fff;color:#0f172a;font-family:monospace;" />
+          <input id="oraPwaHttpsInput" type="text" readonly value="https://www.orawinch.com/" style="flex:1;min-width:0;padding:6px 8px;border:1px solid #d97706;border-radius:6px;font-size:11.5px;background:#fff;color:#0f172a;font-family:monospace;" />
           <button type="button" onclick="window.__oraPwaCopyUrl()" style="padding:6px 10px;border:none;border-radius:6px;background:#d97706;color:#fff;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;">주소복사</button>
         </div>
       </div>
@@ -3715,7 +3719,7 @@
   <script id="oraPwaScript">
     (function() {
       const APP_KEY = 'orawinch';
-      const OFFICIAL_HTTPS_URL = 'https://igan3w.github.io/orawinch/';
+      const OFFICIAL_HTTPS_URL = 'https://www.orawinch.com/';
       const IS_STANDALONE = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
       const IS_SECURE_SW = (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
 
