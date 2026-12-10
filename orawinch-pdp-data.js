@@ -1177,6 +1177,12 @@
       if (typeof updateFinderPreviewCount === 'function') updateFinderPreviewCount();
       if (typeof calcFieldPhysics === 'function') calcFieldPhysics();
 
+      // 새로고침(reload)인 경우 모바일·PC 모두 제품 팝업을 자동 오픈하지 않고 메인 URL 유지
+      if (typeof window.__isOraPageReload === 'function' && window.__isOraPageReload()) {
+        window.__INITIAL_PRODUCT_CODE = '';
+        if (typeof window.__cleanOraProductUrl === 'function') window.__cleanOraProductUrl();
+        return;
+      }
       // SEO 전용 URL(/product/CODE) 또는 URL 해시에 추가 로드된 모델이 지정되어 있었다면 자동 오픈
       let targetCode = String(window.__INITIAL_PRODUCT_CODE || '').trim();
       if (!targetCode) {

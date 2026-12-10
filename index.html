@@ -2845,10 +2845,56 @@
 
     function openCertLightbox() { openModalById('certModal'); }
 
+    window.__isOraPageReload = function() {
+      try {
+        const nav = performance.getEntriesByType && performance.getEntriesByType('navigation');
+        if (nav && nav[0] && nav[0].type === 'reload') return true;
+        if (performance.navigation && performance.navigation.type === 1) return true;
+      } catch (_) {}
+      return false;
+    };
+
+    window.__cleanOraProductUrl = function() {
+      try {
+        if (!history || !history.replaceState) return;
+        const url = new URL(window.location.href);
+        let changed = false;
+        if (/\/product\/[^/?#]+/i.test(url.pathname)) {
+          url.pathname = url.pathname.replace(/\/product\/[^/?#]+\/?$/i, '') || '/';
+          if (url.pathname === '/orawinch') url.pathname = '/orawinch/';
+          changed = true;
+        }
+        if (url.searchParams.has('model')) {
+          url.searchParams.delete('model');
+          changed = true;
+        }
+        if (/^#model=/i.test(url.hash || '')) {
+          url.hash = '';
+          changed = true;
+        }
+        if (changed) {
+          history.replaceState(null, '', url.pathname + url.search + url.hash);
+        }
+      } catch (_) {}
+    };
+
+    window.addEventListener('pageshow', (ev) => {
+      if (ev && ev.persisted) {
+        const pdp = document.getElementById('pdpModal');
+        if (pdp && pdp.style.display === 'flex') {
+          pdp.style.display = 'none';
+          __oraRegisterModalClose('pdpModal', true);
+        }
+      }
+    });
+
     window.closeModalById = function(id, fromPop) {
       const el = document.getElementById(id);
       if (el) el.style.display = 'none';
       __oraRegisterModalClose(id, fromPop === true);
+      if (id === 'pdpModal' && typeof window.__cleanOraProductUrl === 'function') {
+        window.__cleanOraProductUrl();
+      }
     };
     const closeModalById = window.closeModalById;
 
@@ -4701,8 +4747,13 @@
     renderCatalog();
     renderCompareDock();
     renderInstallGallery();
-    // SEO 전용 URL(/product/PU-200B, /orawinch/product/PU-200B) 또는 해시(#model=...) 진입 시 즉시 해당 제품 오픈
+    // SEO 전용 URL(/product/PU-200B, /orawinch/product/PU-200B) 또는 해시(#model=...) 진입 시 즉시 해당 제품 오픈 (새로고침 시에는 메인 유지)
     window.addEventListener('DOMContentLoaded', () => {
+      if (typeof window.__isOraPageReload === 'function' && window.__isOraPageReload()) {
+        window.__INITIAL_PRODUCT_CODE = '';
+        if (typeof window.__cleanOraProductUrl === 'function') window.__cleanOraProductUrl();
+        return;
+      }
       let targetCode = String(window.__INITIAL_PRODUCT_CODE || '').trim();
       if (!targetCode) {
         const pm = location.pathname.match(/\/product\/([^/?#]+)/i);
@@ -4718,7 +4769,7 @@
       }
     });
   </script>
-  <script>(function(){var s=document.createElement('script');s.src=location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js';document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261210_3';document.body.appendChild(s);})();</script>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {
@@ -4745,7 +4796,11 @@
           }, 250);
         }
         if (model && typeof openProductDetailByCode === 'function') {
-          setTimeout(() => openProductDetailByCode(model.toUpperCase()), 350);
+          if (typeof window.__isOraPageReload === 'function' && window.__isOraPageReload()) {
+            if (typeof window.__cleanOraProductUrl === 'function') window.__cleanOraProductUrl();
+          } else {
+            setTimeout(() => openProductDetailByCode(model.toUpperCase()), 350);
+          }
         }
       } catch (_) {}
     });
