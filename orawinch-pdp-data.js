@@ -1,4 +1,4 @@
-/* ==================== (주)오라테크 전 제품 상세페이지(PDP) & 카탈로그 로더 ==================== */
+/* ==================== 오라테크 전 제품 상세페이지(PDP) & 카탈로그 로더 ==================== */
 /* orawinch.co.kr 100% 전수 데이터 · HTML 제원표/치수표(mm) · 원본 치수도면 확대 뷰어 · 제조사 공식 스펙 통합 */
 /* 정책: 가격 전면 미공개(전화·상담 중심) · 큰 글씨 가독성 적용 */
 
@@ -750,7 +750,7 @@
     if (item.cat === '크레인/주문제작' || slug.startsWith('crane/') || slug.startsWith('winch/order_made/')) {
       const isCrane = slug.startsWith('crane/');
       return {
-        maker: '(주)오라테크 자체 설계·제작·시공 사업부',
+        maker: '오라테크 자체 설계·제작·시공 사업부',
         origin: '대한민국 (오라테크 맞춤 엔지니어링)',
         tagline: isCrane
           ? '지브크레인·오버헤드·갠트리·모노레일 — 공장·현장 맞춤 설계부터 안전검사·시공까지 일괄 지원'
@@ -958,6 +958,7 @@
 
   // ==================== 380종 마스터 카탈로그 매칭 & 무누락 병합 엔진 ====================
   function cleanSpecCell(s) {
+    if (s && (/404\s*File\s*Not\s*Found|\uFFFD/i.test(String(s)))) return '상세 제원 및 규격은 전화·온라인 상담으로 안내해 드립니다.';
     return String(s || '').replace(/\s+/g, ' ').trim();
   }
 
@@ -1330,18 +1331,7 @@
     }));
     window.__CURRENT_PDP_ZOOM_GALLERY = allZoomGallery;
 
-    // SEO 전용 URL 업데이트
-    try {
-      if (history && history.replaceState) {
-        if (typeof IS_APP_SERVER !== 'undefined' && IS_APP_SERVER) {
-          const isOraDom = /(^|\.)orawinch\.(co\.kr|com)$/i.test(location.hostname);
-          const seoPath = `${isOraDom ? '' : '/orawinch'}/product/${encodeURIComponent(it.code)}`;
-          history.replaceState(null, '', seoPath);
-        } else {
-          history.replaceState(null, '', '#model=' + encodeURIComponent(it.code));
-        }
-      }
-    } catch (_) {}
+    // 팝업 오픈 시 브라우저 주소창 URL을 변경하지 않아 새로고침 시 메인 화면을 유지합니다.
 
     const titleEl = document.getElementById('pdpModalTitle');
     if (titleEl) titleEl.textContent = `${it.code} · ${it.oraSubCat || it.cat}`;

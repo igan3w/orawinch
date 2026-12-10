@@ -1068,7 +1068,7 @@
       border-bottom: 2px solid #1D6FD8;
     }
     @media (min-width: 1121px) {
-      .pdp-tel-btn {
+      a[href^="tel:"], .pdp-tel-btn, .hdr-hotline, .ora-float-btn.tel {
         pointer-events: none !important;
         cursor: default !important;
       }
@@ -2535,7 +2535,7 @@
         </div>
 
         <!-- Right: Live B2B Inquiry Form -->
-        <div class="hq-card">
+        <div class="hq-card" id="hqInquiryCard">
           <div style="border-bottom:2px solid var(--obsidian);padding-bottom:16px;margin-bottom:18px;">
             <h3 style="font-size:21px;font-weight:800;color:var(--ink);">B2B 견적 · 대량발주 · 특주 상담 접수</h3>
           </div>
@@ -2635,7 +2635,7 @@
   <div class="mobile-sticky-bar">
     <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)">📞 1600-5157</a>
     <button type="button" onclick="focusCatalogSearchMobile()">🔍 모델검색</button>
-    <button type="button" class="cta-q" onclick="scrollToSec('sec-hq')">빠른견적</button>
+    <button type="button" class="cta-q" onclick="scrollToSec('hqInquiryCard')">빠른견적</button>
   </div>
 
   <!-- MODAL 1: PDP (PRODUCT DETAIL SHEET) -->
@@ -3312,12 +3312,21 @@
     }
 
     function toggleMobileNav() { document.getElementById('mobileDrawer')?.classList.toggle('open'); }
-    function scrollToSec(id) { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    function scrollToSec(id) {
+      const target = document.getElementById(id);
+      if (!target) return;
+      const hdr = document.querySelector('.site-header');
+      const offset = (hdr ? hdr.getBoundingClientRect().height : 72) + 12;
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
     function prefillDivisionInquiry(subjectText) {
       const el = document.getElementById('hqInqModel');
       if (el) el.value = subjectText;
-      scrollToSec('sec-hq');
-      setTimeout(() => document.getElementById('hqInqClient')?.focus(), 450);
+      scrollToSec('hqInquiryCard');
+      setTimeout(() => {
+        try { document.getElementById('hqInqClient')?.focus({ preventScroll: true }); } catch (_) {}
+      }, 480);
     }
     function switchResourceTab(key, btn) {
       document.querySelectorAll('.res-tab').forEach(b => b.classList.remove('active'));
@@ -4441,32 +4450,57 @@
       openModalById('kakaoConsultModal');
     }
 
+    function __isOraModalVisible(el) {
+      if (!el) return false;
+      if (el.style.display === 'flex' || el.style.display === 'block' || el.classList.contains('open')) return true;
+      try { return window.getComputedStyle(el).display !== 'none'; } catch (_) { return false; }
+    }
+
     function goHomeTopOra() {
-      const openIds = ['pdpModal', 'compareModal', 'kakaoConsultModal', 'privacyModal', 'installGalleryModal', 'certModal', 'oraImgZoomModal'];
+      const zm = document.getElementById('oraImgZoomModal');
+      if (zm && __isOraModalVisible(zm) && typeof closeOraImgZoom === 'function') closeOraImgZoom();
+      const openIds = ['pdpModal', 'compareModal', 'kakaoConsultModal', 'privacyModal', 'installGalleryModal', 'certModal'];
       openIds.forEach(id => {
         const el = document.getElementById(id);
-        if (el && el.classList.contains('open') && typeof closeModalById === 'function') closeModalById(id);
+        if (el && __isOraModalVisible(el) && typeof closeModalById === 'function') closeModalById(id);
       });
       document.getElementById('mobileDrawer')?.classList.remove('open');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    document.addEventListener('click', function (ev) {
+      if (window.innerWidth < 1121) return;
+      const telLink = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"]') : null;
+      if (telLink) {
+        ev.preventDefault();
+        ev.stopPropagation();
+      }
+    }, true);
 
     document.addEventListener('keydown', function (ev) {
       if (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown' && ev.key !== 'PageUp' && ev.key !== 'PageDown') return;
       const tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toUpperCase() : '';
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (ev.target && ev.target.isContentEditable)) return;
 
-      const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
-      const activeModal = openModals.length ? openModals[openModals.length - 1] : null;
-      const scrollTarget = activeModal ? activeModal.querySelector('.modal-body') : null;
+      const modalIds = ['installGalleryModal', 'certModal', 'privacyModal', 'kakaoConsultModal', 'compareModal', 'pdpModal'];
+      let activeModal = null;
+      for (const id of modalIds) {
+        const el = document.getElementById(id);
+        if (el && __isOraModalVisible(el)) { activeModal = el; break; }
+      }
+      if (!activeModal) {
+        const anyVisible = Array.from(document.querySelectorAll('.modal-backdrop')).filter(__isOraModalVisible);
+        if (anyVisible.length) activeModal = anyVisible[anyVisible.length - 1];
+      }
+
+      const scrollTarget = activeModal ? (activeModal.querySelector('.modal-body') || activeModal) : null;
       const step = (ev.key === 'PageUp' || ev.key === 'PageDown') ? Math.round(window.innerHeight * 0.75) : 130;
       const delta = (ev.key === 'ArrowUp' || ev.key === 'PageUp') ? -step : step;
 
+      ev.preventDefault();
       if (scrollTarget) {
-        ev.preventDefault();
         scrollTarget.scrollBy({ top: delta, behavior: 'smooth' });
       } else {
-        ev.preventDefault();
         window.scrollBy({ top: delta, behavior: 'smooth' });
       }
     });
