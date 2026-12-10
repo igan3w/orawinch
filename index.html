@@ -821,46 +821,46 @@
     }
     .prod-card:hover { border-color: var(--cobalt); box-shadow: var(--shadow-md); transform: translateY(-3px); }
     .prod-top {
-      padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--concrete);
-      display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+      padding: 7px 11px; border-bottom: 1px solid var(--line); background: var(--concrete);
+      display: flex; justify-content: space-between; align-items: center; font-size: 12px;
     }
     .prod-cat { font-weight: 800; color: var(--cobalt); }
     .btn-cmp-mini {
-      padding: 2px 8px; border-radius: 5px; border: 1px solid var(--line-strong);
-      background: #fff; color: var(--ink-body); font-size: 13px; font-weight: 700; cursor: pointer;
+      padding: 2px 7px; border-radius: 5px; border: 1px solid var(--line-strong);
+      background: #fff; color: var(--ink-body); font-size: 11.5px; font-weight: 700; cursor: pointer;
     }
     .btn-cmp-mini.active { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
     .prod-img-wrap {
-      height: 184px; padding: 16px; background: #fff; position: relative;
+      height: 164px; padding: 12px; background: #fff; position: relative;
       display: flex; align-items: center; justify-content: center; cursor: pointer;
       border-bottom: 1px solid var(--line);
     }
-    .prod-img-wrap img { max-width: 100%; max-height: 152px; object-fit: contain; transition: transform 0.25s var(--ease); }
+    .prod-img-wrap img { max-width: 100%; max-height: 138px; object-fit: contain; transition: transform 0.25s var(--ease); }
     .prod-card:hover .prod-img-wrap img { transform: scale(1.05); }
     .prod-cap-tag {
-      position: absolute; bottom: 10px; left: 10px;
+      position: absolute; bottom: 8px; left: 8px;
       background: rgba(14, 68, 138, 0.94); color: #fff;
-      font-family: var(--mono); font-size: 15px; font-weight: 800; padding: 4px 10px; border-radius: 6px;
+      font-family: var(--mono); font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 5px;
     }
     .prod-lift-dot {
-      position: absolute; top: 10px; right: 10px;
-      font-size: 13.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px;
+      position: absolute; top: 8px; right: 8px;
+      font-size: 11.5px; font-weight: 800; padding: 2px 7px; border-radius: 5px;
     }
     .prod-lift-dot.safe { background: var(--ok-soft); color: var(--ok); border: 1px solid #A7F3D0; }
     .prod-lift-dot.pull { background: var(--cobalt-soft); color: var(--cobalt); border: 1px solid var(--cobalt-line); }
-    .prod-body { padding: 16px 16px 14px; cursor: pointer; }
-    .prod-series { font-size: 15.5px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 5px; }
-    .prod-code-row { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 10px; }
-    .prod-code { font-family: var(--mono); font-size: 21.5px; font-weight: 900; color: var(--ink); letter-spacing: -0.01em; }
-    .prod-price { font-family: var(--mono); font-size: 16.5px; font-weight: 800; color: var(--cobalt); }
-    .prod-spec-tbl { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
-    .prod-spec-tbl td { padding: 6px 0; border-top: 1px solid var(--concrete-2); vertical-align: top; }
-    .prod-spec-tbl .k { color: var(--ink-muted); width: 74px; font-weight: 700; white-space: nowrap; }
+    .prod-body { padding: 12px 13px 10px; cursor: pointer; }
+    .prod-series { font-size: 12px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+    .prod-code-row { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 8px; }
+    .prod-code { font-family: var(--mono); font-size: 17px; font-weight: 900; color: var(--ink); letter-spacing: -0.01em; }
+    .prod-price { font-family: var(--mono); font-size: 12.5px; font-weight: 800; color: var(--cobalt); white-space: nowrap; }
+    .prod-spec-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.4; }
+    .prod-spec-tbl td { padding: 4px 0; border-top: 1px solid var(--concrete-2); vertical-align: top; }
+    .prod-spec-tbl .k { color: var(--ink-muted); width: 58px; font-weight: 700; white-space: nowrap; }
     .prod-spec-tbl .v { color: var(--ink); font-family: var(--mono); font-weight: 700; text-align: right; word-break: keep-all; }
     .prod-foot { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
     .pf-btn {
-      height: 44px; border: none; border-right: 1px solid var(--line);
-      background: var(--concrete); color: var(--ink); font-size: 15.5px; font-weight: 800;
+      height: 38px; border: none; border-right: 1px solid var(--line);
+      background: var(--concrete); color: var(--ink); font-size: 12.5px; font-weight: 800;
       cursor: pointer; transition: background 0.14s;
     }
     .pf-btn:last-child { border-right: none; }
@@ -3281,6 +3281,12 @@
     }
 
     const CURATED_SERIES_RULES = [
+      [/^(PCW|PCH|APW)-?/i, 'PORTABLE_WINCH', 'PORTABLE Winch 엔진·배터리 윈치', '700Kg ~ 1톤 (배력 5톤)'],
+      [/^VF-?/i, 'DOCMA_WINCH', 'Forest Winch DOCMA 산림용 윈치', '800Kg ~ 1.5톤'],
+      [/^RKH[DXNP]/i, 'RUNVA_HYD', 'Runva 유압 윈치 시리즈', '5톤 ~ 10톤'],
+      [/^TOYOAS_/i, 'TOYOAS_MINI', 'TOYOAS(토요야스) 미니윈치', '상세 제원표 참조'],
+      [/^HV-/i, 'HV_HYD', '유압구동윈치 (HV 시리즈)', '상세 제원표 참조'],
+      [/^YAK-/i, 'YAK_HYD', '웜기어 유압윈치 (YAK 시리즈)', '상세 제원표 참조'],
       [/^PU-/, 'PU_SERIES', '파워-업 표준형 전동윈치 (PU 시리즈)', '200Kg ~ 500Kg'],
       [/^FU-/, 'FU_SERIES', '파워-업 고급형 전동윈치 (FU 시리즈)', '300Kg ~ 10톤'],
       [/^GXR-/, 'GXR_SERIES', '컴-업 가벼운 윈치 마그네트형 (GXR)', '200Kg ~ 300Kg'],
@@ -3313,6 +3319,13 @@
 
     function getGalleryGroupMeta(it) {
       const code = String(it.code || '').toUpperCase();
+      const sub = String(it.oraSubCat || '').trim();
+      if (sub === 'DC호이스트' && (/^RKE/i.test(code) || /^EWH-100U/i.test(code))) {
+        return { key: 'RUNVA_DC_HOIST', title: 'Runva 차량용 DC 호이스트', capRange: '1.6톤 ~ 4.5톤' };
+      }
+      if (/^RKE[PXDN]/i.test(code)) {
+        return { key: 'RUNVA_DC', title: 'Runva 차량용 DC 윈치', capRange: '1.6톤 ~ 8.4톤' };
+      }
       for (const [re, key, title, capRange] of CURATED_SERIES_RULES) {
         if (re.test(code)) return { key, title, capRange };
       }
@@ -3930,6 +3943,16 @@
           }
         });
         const groups = Array.from(gMap.values());
+        const titleFreq = new Map();
+        groups.forEach(g => titleFreq.set(g.title, (titleFreq.get(g.title) || 0) + 1));
+        groups.forEach(g => {
+          if ((titleFreq.get(g.title) || 0) > 1) {
+            const rawC = String(g.rep.code || '').replace(/\.JPG$/i, '').replace(/^SY_[A-Z_]+-/, '#');
+            if (rawC && !g.title.toUpperCase().includes(rawC.toUpperCase())) {
+              g.title = `${g.title} (${rawC})`;
+            }
+          }
+        });
         box.innerHTML = minBanner + `<div class="gallery-grid">${groups.map(g => {
           const repCode = escapeHtmlOra(g.rep.code);
           const cntBadge = g.items.length > 1 ? `<span class="gal-cnt-badge">${g.items.length}종</span>` : '';
@@ -4769,7 +4792,7 @@
       }
     });
   </script>
-  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261210_3';document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261210_4';document.body.appendChild(s);})();</script>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {

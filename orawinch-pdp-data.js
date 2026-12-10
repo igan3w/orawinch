@@ -992,7 +992,7 @@
     // 2) 코드 직접 매칭 (하이픈 무시)
     for (const rec of fullList) {
       const rc = String(rec.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-      if (rc && (rc === codeCompact || (rc.length >= 4 && codeCompact.startsWith(rc)))) {
+      if (rc && rc === codeCompact) {
         return rec;
       }
     }
@@ -1020,12 +1020,13 @@
       [/^DV-6000/i, 'winch/dc/DV-6000S'],
       [/^DV-9000/i, 'winch/dc/DV-9i'],
       [/^DV-(12000|15000)/i, 'winch/dc/DV-12'],
-      [/^DHC-/i, 'winch/dc_hoist/'],
-      [/^RKEP-3500U/i, 'winch/dc/RKEP-3500U'],
-      [/^DLB-/i, 'winch/manual/dutton'],
-      [/^BHW-/i, 'winch/manual/sy'],
+      [/^DHC-/i, 'winch/dc_hoist/dhc'],
+      [/^RKEP-3500U/i, 'winch/dc/runva/RKEP-3500U'],
+      [/^DLB-/i, 'winch/manual/dutton_dlb'],
+      [/^BHW-/i, 'winch/manual/sy_bhw'],
       [/^HW-/i, 'winch/manual/fujiyama'],
-      [/^DU-(500K|1000K)/i, 'hoist/sphase/'],
+      [/^DU-500K/i, 'hoist/sphase/du_series'],
+      [/^DU-1000K/i, 'hoist/sphase/du-1000k'],
       [/^DU-/i, 'winch/mini/duke'],
       [/^KIO-/i, 'winch/mini/kio'],
       [/^YT-/i, 'winch/mini/yamagata'],
@@ -1033,14 +1034,11 @@
       [/^KW-/i, 'winch/mini/kumamoto'],
       [/^AT-/i, 'winch/mini/akita'],
       [/^NS-/i, 'winch/mini/nagasaki'],
-      [/^LK-DA/i, 'hoist/lk/'],
-      [/^VC-/i, 'manual/block_chain/'],
-      [/^LX-/i, 'manual/block_lever/'],
-      [/^TIL-/i, 'manual/wirerope/'],
-      [/^PML-/i, 'manual/magnetic_lift/'],
-      [/^JCPT-/i, 'lift/sy_work/'],
-      [/^JH-/i, 'lift/sy_hd_pallet/'],
-      [/^(SYC|SEF|EDYC|SDJ)/i, 'lift/sy_stacker/']
+      [/^LK-DA/i, 'hoist/lk/dadb'],
+      [/^VC-/i, 'manual/block_chain/v-tal'],
+      [/^LX-/i, 'manual/block_lever/max'],
+      [/^TIL-/i, 'manual/wr_winch/s_series'],
+      [/^PML-/i, 'magnetic_lift']
     ];
     for (const [rx, sl] of slugRules) {
       if (rx.test(code)) {
@@ -1114,7 +1112,7 @@
           it.oraPdfs = Array.isArray(rec.pdfs) ? rec.pdfs : [];
           it.searchAlias = buildSearchAliases(it.code, rec.name, rec.subCat);
           // 다중 모델 페이지가 아닌 1:1 단일 제품 페이지만 중복 제외 표시
-          const isSeriesMatched = /^(PU|FU|CP|CWG|GX|GXR|KT|PCW|VF|APW|DU|KIO|YT|FY|KW|AT|NS|DV|RKEP|DLB|BHW|HW|VC|LX|TIL|PML|JCPT|JH|SYC|SEF|EDYC|LK-DA)/i.test(it.code);
+          const isSeriesMatched = /^(PU|FU|CP|CWG|GX|GXR|KT|PCW|VF|APW|DU|KIO|YT|FY|KW|AT|NS|DV|DHC|RKEP|DLB|BHW|HW|VC|LX|TIL|PML|LK-DA)/i.test(it.code);
           if (isSeriesMatched) matchedRecordIds.add(rec.id);
         }
       }
