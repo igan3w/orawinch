@@ -188,11 +188,11 @@
     'PCW-5000HS': {
       maker: 'Portable Winch Co. (캐나다)',
       origin: '캐나다 (엔진: 일본 Honda)',
-      tagline: '장거리 케이블 포설 · 빠른 로프 회수 전용 고속(최대 28m/min) 캡스턴 윈치',
+      tagline: '장거리 케이블 포설 · 빠른 로프 회수 전용 고속(최대 36m/min) 캡스턴 윈치',
       specs: [
         ['구동 엔진', 'Honda GXH-50 4행정 공랭식 (49.4cc)'],
-        ['최대 직선 견인력', '350~700 kgf (고속 기어비 53:1 / 57mm·85mm 드럼)'],
-        ['견인 속도', '18 ~ 28 m/min (표준형 대비 1.5~2배 고속)'],
+        ['최대 직선 견인력', '350 kgf (85mm 표준 드럼, 배력 700kg) / 500 kgf (57mm 옵션, 배력 1,000kg)'],
+        ['견인 속도', '36 m/min (85mm 표준 드럼, 고속 기어비 53:1) / 24 m/min (57mm 옵션)'],
         ['기어박스', '알루미늄 합금 오일배스 고속 기어비 (53:1)'],
         ['적용 로프 규격', 'Ø10~13mm 더블브레이드 폴리에스터 로프 (길이 무제한)'],
         ['제품 자중 / 외형 치수', '16.0 kg / 371 × 366 × 366 mm']
@@ -207,7 +207,7 @@
         '본 모델은 수평·경사 견인 전용입니다.'
       ],
       accessories: ['PCA-1215M (Ø12mm×100m 로프)', 'PCA-1274 (스윙도르래)', 'PCA-1100 (85mm 고속 옵션 드럼)'],
-      youtube: [{ id: 'CaUqnMWspI0', title: 'PCW-5000 시리즈 현장 시연' }],
+      youtube: [{ id: 'p4TPboSMhUg', title: 'Portable Winch PCW-5000HS 고속형 공식 시연' }],
       gallery: ['official/eng_pcw5000.jpg', 'single_angle_5000_side.jpg', 'spec_table_pcw5000.jpg'],
       links: [{ label: 'Portable Winch 제조사 사이트', url: 'https://www.portablewinch.com/' }]
     },
@@ -330,7 +330,7 @@
       applications: ['대경목 산림 벌목', '급경사 임업 집재', '고하중 오프로드 견인'],
       safetyTips: ['2행정 전용 오일과 휘발유를 권장 비율(50:1)로 정확히 혼합해 사용하세요.'],
       accessories: ['PCA-1215M (Ø12mm×100m 로프)', 'PCA-1274 (스윙도르래)'],
-      youtube: [{ id: 'DGCUMIVyy8o', title: 'PCW-4500 현장 시연' }],
+      youtube: [{ id: 'oMYkLW_G-tQ', title: 'Portable Winch PCW-4500 공식 현장 시연' }],
       gallery: ['official/eng_pcw4500.jpg', 'PCW4500-Collection.jpg', 'work_site_pcw4500.jpg'],
       links: [{ label: '오라테크 기존 카탈로그', url: 'http://www.orawinch.co.kr/products/winch/engine/portable/PCW4500/r01.htm' }]
     },
@@ -353,7 +353,7 @@
       applications: ['통신철탑·안테나 수직 인양', '한전 송전탑 애자·자재 권상', '무전원 현장 수직 양중'],
       safetyTips: ['수직 인양 시 반드시 인양용 저신율 로프와 PCS 브레이크 작동 상태를 작업 전 테스트하세요.'],
       accessories: ['인양용 저신율 로프', '전용 스윙 도르래', '철탑 고정용 마운트 브라켓'],
-      youtube: [{ id: 'CaUqnMWspI0', title: 'Portable Winch 산업용 시연' }],
+      youtube: [{ id: 'QVz3yP8sFcI', title: 'Portable Winch PCH-1000 수직인양 호이스트 공식 시연' }],
       gallery: ['official/eng_pcw5000.jpg', 'PCW5000-Collection.jpg'],
       links: [{ label: 'Portable Winch Industrial PCH1000', url: 'https://www.portablewinch.com/products/pch1000-gas-powered-pulling-and-lifting-winch' }]
     },
@@ -376,7 +376,7 @@
       applications: ['초고압 송전탑 중량 자재 인양', '통신 타워 대형 장비 설치', '플랜트·교량 무전원 수직 양중'],
       safetyTips: ['중량물 인양 장비이므로 견고한 앵커 포인트 확보 후 작업하세요.'],
       accessories: ['Ø16mm급 산업용 로프', '대형 스내치 블록'],
-      youtube: [{ id: 'CaUqnMWspI0', title: 'Portable Winch 산업용 시연' }],
+      youtube: [{ id: '8bDLNndkw4k', title: 'Portable Winch PCH-2000 대형 호이스트 공식 시연' }],
       gallery: ['official/eng_pcw5000.jpg', 'PCW5000-Collection.jpg'],
       links: [{ label: 'Portable Winch Industrial PCH2000', url: 'https://www.portablewinch.com/' }]
     },
@@ -406,7 +406,7 @@
       origin: '이탈리아 (100% Made in Italy)',
       tagline: '이탈리아 도크마 자동 권취 드럼 · 직선 1,420kg · 소나무재선충·대형 원목집재 최강자',
       specs: [
-        ['구동 엔진', 'AL-KO Solo 2행정 54.2cc 고출력 산림 전용 엔진'],
+        ['구동 엔진', '이탈리아 DOCMA 50.8cc 2행정 고출력 산림 전용 엔진'],
         ['최대 직선 견인력', '1,420 kgf (도르래 2:1 배력 시 2,840 kgf)'],
         ['권취 속도', '20 m/min (고속 원목 회수)'],
         ['드럼 수납 용량', '스틸 와이어 Ø5mm × 80m 또는 Ø6mm × 60m 드럼 내장'],
@@ -433,8 +433,8 @@
       origin: '이탈리아 (엔진: Honda GX-50 / Solo)',
       tagline: '도크마 특허 자동 정렬 가이드(AUTO) + 고강도 다이니마 섬유로프 대응 초경량 플래그십',
       specs: [
-        ['구동 엔진', 'Honda GX-50 4행정 또는 Solo 50.8cc (사양 선택)'],
-        ['최대 직선 견인력', '1,260 ~ 1,485 kgf (배력 시 최대 2,970 kgf)'],
+        ['구동 엔진', '이탈리아 DOCMA 50.8cc 2행정 고출력 산림 전용 엔진 (자동권취 초경량)'],
+        ['최대 직선 견인력', '1,485 kgf (도르래 2:1 배력 시 2,970 kgf)'],
         ['드럼 수납 용량', '고강도 Dy-Forest 합성 섬유로프 Ø5mm × 80m (와이어 대비 초경량)'],
         ['핵심 기술', '특허 자동 로프 정렬 가이드(AUTO) + 자동 제동 브레이크'],
         ['제품 자중 / 외형 치수', '약 25.0 kg / 595 × 360 × 360 mm']
@@ -458,7 +458,7 @@
       origin: '이탈리아',
       tagline: '초경량 10.5kg · 직선 815kg · 기동성 극대화 콤팩트 산림·범용 윈치',
       specs: [
-        ['구동 방식', '초경량 포터블 구동 (Bolt 드릴/소형엔진 라인업)'],
+        ['구동 방식', '50.8cc 2행정 초경량 캡스턴 엔진 구동'],
         ['최대 직선 견인력', '815 kgf (도르래 2:1 배력 시 1,630 kgf)'],
         ['견인 속도', '최대 26 m/min'],
         ['적용 로프', 'Ø10~12mm 전용 섬유로프'],
