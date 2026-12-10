@@ -1259,9 +1259,9 @@
       }).join('');
       return `
         <div style="margin-bottom:${tIdx < tables.length - 1 ? '18px' : '0'};">
-          <div style="font-size:13px;font-weight:700;color:#3F3F46;margin-bottom:8px;display:flex;align-items:center;gap:8px;">
+          <div style="font-size:15px;font-weight:700;color:#3F3F46;margin-bottom:8px;display:flex;align-items:center;gap:8px;">
             <span>${label}</span>
-            ${hiCol >= 0 ? `<span style="font-size:11px;background:#F7F7F5;border:1px solid #D4D4D8;color:#1B365D;padding:2px 7px;border-radius:2px;">${esc(it.code)} 해당 열</span>` : ''}
+            ${hiCol >= 0 ? `<span style="font-size:13px;background:#F7F7F5;border:1px solid #D4D4D8;color:#1B365D;padding:2px 7px;border-radius:2px;">${esc(it.code)} 해당 열</span>` : ''}
           </div>
           <div style="overflow-x:auto;border:1px solid #E4E4E0;">
             <table class="pdp-ed-table">${rowsHtml}</table>
@@ -1275,7 +1275,7 @@
       <div class="pdp-rich-section">
         <div class="pdp-sec-head">
           <span><span class="pdp-sec-num">03</span>실측 제원표 · 외형 치수표 (mm)</span>
-          <span style="font-size:12px;color:#71717A;font-weight:600;">모델 ${esc(it.code)} 기준</span>
+          <span style="font-size:14px;color:#71717A;font-weight:600;">모델 ${esc(it.code)} 기준</span>
         </div>
         ${htmlTables}
       </div>
@@ -1364,8 +1364,8 @@
       : `
         <div class="pdp-rich-section" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
           <div>
-            <div style="font-size:15px;font-weight:800;color:#141414;"><span class="pdp-sec-num">05</span>${esc(it.code)} 현장 작동 참고 영상</div>
-            <div style="font-size:13px;color:#71717A;margin-top:4px;">유튜브에서 동일 기종 및 시리즈의 현장 작업 영상을 확인하실 수 있습니다.</div>
+            <div style="font-size:16.5px;font-weight:800;color:#141414;"><span class="pdp-sec-num">05</span>${esc(it.code)} 현장 작동 참고 영상</div>
+            <div style="font-size:15px;color:#71717A;margin-top:4px;">유튜브에서 동일 기종 및 시리즈의 현장 작업 영상을 확인하실 수 있습니다.</div>
           </div>
           <a href="${esc(profile.youtubeSearchUrl)}" target="_blank" rel="noopener" class="pdp-ref-pill">유튜브 영상 검색 ↗</a>
         </div>
@@ -1376,7 +1376,7 @@
         <div class="pdp-rich-section">
           <div class="pdp-sec-head">
             <span><span class="pdp-sec-num">04</span>실물 상세 사진 · 외형 치수 도면 (${detailZoomItems.length}장)</span>
-            <span style="font-size:12px;color:#71717A;font-weight:600;">이미지를 클릭하면 원본 크기로 확대됩니다</span>
+            <span style="font-size:14px;color:#71717A;font-weight:600;">이미지를 클릭하면 원본 크기로 확대됩니다</span>
           </div>
           <div class="pdp-detail-img-grid">
             ${detailZoomItems.map((d, idx) => `
@@ -1421,9 +1421,9 @@
           <div style="display:flex;flex-direction:column;justify-content:space-between;">
             <div>
               <div class="pdp-ed-eyebrow">${esc(it.cat)} · ${it.liftSafe ? '수직 인양 가능 (브레이크 내장)' : '수평·경사 견인 전용'}</div>
-              <h2 class="mono" style="font-size:34px;font-weight:900;color:#093268;margin:0 0 8px 0;letter-spacing:-0.03em;">${esc(it.code)}</h2>
-              <div style="font-size:17px;font-weight:700;color:#0E448A;line-height:1.58;margin-bottom:6px;">${esc(profile.tagline)}</div>
-              <div style="font-size:14.5px;color:#5B6B82;">${esc(it.series)}</div>
+              <h2 class="mono" style="font-size:36px;font-weight:900;color:#093268;margin:0 0 8px 0;letter-spacing:-0.03em;">${esc(it.code)}</h2>
+              <div style="font-size:18.5px;font-weight:700;color:#0E448A;line-height:1.58;margin-bottom:6px;">${esc(profile.tagline)}</div>
+              <div style="font-size:16.5px;color:#5B6B82;">${esc(it.series)}</div>
 
               <div class="pdp-ed-kpi-strip">
                 <div class="pdp-ed-kpi-cell">
@@ -1436,11 +1436,11 @@
                 </div>
                 <div class="pdp-ed-kpi-cell">
                   <div class="pdp-ed-kpi-lbl">제조사</div>
-                  <div class="pdp-ed-kpi-val" style="font-size:14px;font-weight:700;">${esc(profile.maker)}</div>
+                  <div class="pdp-ed-kpi-val" style="font-size:16px;font-weight:700;">${esc(profile.maker)}</div>
                 </div>
                 <div class="pdp-ed-kpi-cell">
                   <div class="pdp-ed-kpi-lbl">원산지</div>
-                  <div class="pdp-ed-kpi-val" style="font-size:14px;font-weight:700;">${esc(profile.origin)}</div>
+                  <div class="pdp-ed-kpi-val" style="font-size:16px;font-weight:700;">${esc(profile.origin)}</div>
                 </div>
               </div>
 
@@ -1451,16 +1451,16 @@
               ` : ''}
 
               <div style="margin:0 0 18px 0;">
-                <div style="font-size:13.5px;font-weight:700;color:#334155;margin-bottom:8px;">함께 문의할 현장 옵션 선택</div>
+                <div style="font-size:15.5px;font-weight:700;color:#334155;margin-bottom:8px;">함께 문의할 현장 옵션 선택</div>
                 <div class="pdp-opt-grid">
-                  ${(typeof PDP_ADDON_CATALOG !== 'undefined' ? PDP_ADDON_CATALOG : []).map(o => `<label style="border:1px solid #DCE6F2;border-radius:4px;padding:8px 11px;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:13.5px;color:#1E293B;background:#F5F9FF;"><input type="checkbox" id="${o.id}" /> ${esc(o.name)}</label>`).join('')}
+                  ${(typeof PDP_ADDON_CATALOG !== 'undefined' ? PDP_ADDON_CATALOG : []).map(o => `<label style="border:1px solid #DCE6F2;border-radius:4px;padding:8px 11px;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:15.5px;color:#1E293B;background:#F5F9FF;"><input type="checkbox" id="${o.id}" /> ${esc(o.name)}</label>`).join('')}
                 </div>
               </div>
             </div>
 
             <div style="display:grid;gap:9px;">
-              <a href="tel:1600-5157" class="pdp-tel-btn" onclick="if(window.innerWidth>=1121){event.preventDefault();return false;} window.fireNaverConversion && window.fireNaverConversion('custom001', 1);" style="width:100%;height:50px;border-radius:5px;background:#0E448A;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:800;letter-spacing:-0.01em;">직통 전화상담 · 단가·재고 문의 1600-5157</a>
-              <button type="button" onclick="requestConsultFromPdp('${esc(it.code)}')" style="width:100%;height:46px;border-radius:5px;background:#093268;color:#fff;border:none;font-size:15px;font-weight:800;cursor:pointer;">온라인 견적·사양 상담</button>
+              <a href="tel:1600-5157" class="pdp-tel-btn" onclick="if(window.innerWidth>=1121){event.preventDefault();return false;} window.fireNaverConversion && window.fireNaverConversion('custom001', 1);" style="width:100%;height:50px;border-radius:5px;background:#0E448A;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17.5px;font-weight:800;letter-spacing:-0.01em;">직통 전화상담 · 단가·재고 문의 1600-5157</a>
+              <button type="button" onclick="requestConsultFromPdp('${esc(it.code)}')" style="width:100%;height:46px;border-radius:5px;background:#093268;color:#fff;border:none;font-size:16.5px;font-weight:800;cursor:pointer;">온라인 견적·사양 상담</button>
             </div>
           </div>
         </div>
@@ -1469,25 +1469,25 @@
         <div class="pdp-rich-section">
           <div class="pdp-sec-head">
             <span><span class="pdp-sec-num">01</span>현장 핵심 특징 및 사용 참고사항</span>
-            <span style="font-size:12px;color:#71717A;font-weight:600;">${esc(it.code)} 실무 가이드</span>
+            <span style="font-size:14px;color:#71717A;font-weight:600;">${esc(it.code)} 실무 가이드</span>
           </div>
           <div class="pdp-two-col">
             <div class="pdp-ed-col-box">
-              <div style="font-size:13.5px;font-weight:800;color:#141414;margin-bottom:12px;">주요 설계 및 현장 장점</div>
+              <div style="font-size:15.5px;font-weight:800;color:#141414;margin-bottom:12px;">주요 설계 및 현장 장점</div>
               <ul class="pdp-bullet-list">
                 ${(profile.highlights || []).map((h, i) => `<li><span class="pdp-bullet-num">0${i + 1}</span><span>${esc(h)}</span></li>`).join('')}
               </ul>
             </div>
             <div class="pdp-ed-col-box muted">
-              <div style="font-size:13.5px;font-weight:800;color:#141414;margin-bottom:12px;">현장 설치·운용 시 주의사항</div>
+              <div style="font-size:15.5px;font-weight:800;color:#141414;margin-bottom:12px;">현장 설치·운용 시 주의사항</div>
               <ul class="pdp-bullet-list">
                 ${(profile.safetyTips || []).map((s, i) => `<li><span class="pdp-bullet-num" style="color:#71717A;">0${i + 1}</span><span>${esc(s)}</span></li>`).join('')}
               </ul>
               ${(profile.accessories && profile.accessories.length) ? `
                 <div style="margin-top:14px;padding-top:12px;border-top:1px solid #ECECE8;">
-                  <div style="font-size:12px;font-weight:700;color:#52525B;margin-bottom:8px;">함께 사용하는 호환 부자재</div>
+                  <div style="font-size:14px;font-weight:700;color:#52525B;margin-bottom:8px;">함께 사용하는 호환 부자재</div>
                   <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                    ${profile.accessories.map(acc => `<span style="font-size:12px;background:#F7F7F5;border:1px solid #E4E4E0;color:#27272A;padding:3px 9px;border-radius:2px;font-weight:600;">${esc(acc)}</span>`).join('')}
+                    ${profile.accessories.map(acc => `<span style="font-size:14px;background:#F7F7F5;border:1px solid #E4E4E0;color:#27272A;padding:3px 9px;border-radius:2px;font-weight:600;">${esc(acc)}</span>`).join('')}
                   </div>
                 </div>
               ` : ''}
@@ -1499,7 +1499,7 @@
         <div class="pdp-rich-section">
           <div class="pdp-sec-head">
             <span><span class="pdp-sec-num">02</span>표준 기술 사양표</span>
-            <span style="font-size:12px;color:#71717A;font-weight:600;">${esc(profile.origin)}</span>
+            <span style="font-size:14px;color:#71717A;font-weight:600;">${esc(profile.origin)}</span>
           </div>
           <table class="pdp-ed-table">
             <tbody>
@@ -1530,17 +1530,17 @@
           <div class="pdp-rich-section">
             <div class="pdp-sec-head">
               <span><span class="pdp-sec-num">06</span>동일 시리즈 모델 비교 (${siblings.length}종)</span>
-              <span style="font-size:12px;color:#71717A;font-weight:600;">모델코드 클릭 시 바로 이동</span>
+              <span style="font-size:14px;color:#71717A;font-weight:600;">모델코드 클릭 시 바로 이동</span>
             </div>
             <div style="overflow-x:auto;border:1px solid #E4E4E0;">
               <table class="pdp-ed-table">
                 <thead><tr><th>모델코드</th><th>정격하중</th><th>로프/체인</th><th>세부 사양</th><th style="text-align:center;">문의</th></tr></thead>
                 <tbody>${siblings.map(s => `<tr style="${s.code === it.code ? 'background:#F7F7F5;font-weight:700;' : ''}">
-                  <td class="mono" style="font-weight:800;color:#1B365D;cursor:pointer;text-decoration:underline;font-size:13.5px;" onclick="openProductDetailByCode('${esc(s.code)}')">${esc(s.code)}</td>
-                  <td class="mono" style="color:#141414;font-weight:800;font-size:13.5px;">${esc(s.cap)}</td>
-                  <td class="mono" style="font-size:12.5px;">${esc(s.rope)}</td>
-                  <td style="font-size:12.5px;color:#52525B;">${esc(s.spec)}</td>
-                  <td style="text-align:center;"><button type="button" style="background:#141414;color:#fff;border:none;border-radius:3px;font-size:12px;font-weight:700;padding:5px 10px;cursor:pointer;" onclick="requestConsultFromPdp('${esc(s.code)}')">견적</button></td>
+                  <td class="mono" style="font-weight:800;color:#1B365D;cursor:pointer;text-decoration:underline;font-size:15.5px;" onclick="openProductDetailByCode('${esc(s.code)}')">${esc(s.code)}</td>
+                  <td class="mono" style="color:#141414;font-weight:800;font-size:15.5px;">${esc(s.cap)}</td>
+                  <td class="mono" style="font-size:14.5px;">${esc(s.rope)}</td>
+                  <td style="font-size:14.5px;color:#52525B;">${esc(s.spec)}</td>
+                  <td style="text-align:center;"><button type="button" style="background:#141414;color:#fff;border:none;border-radius:3px;font-size:14px;font-weight:700;padding:5px 10px;cursor:pointer;" onclick="requestConsultFromPdp('${esc(s.code)}')">견적</button></td>
                 </tr>`).join('')}</tbody>
               </table>
             </div>
@@ -1575,9 +1575,9 @@
               <span>전자세금계산서 당일 발행 · 관공서·기업 품의용 정식 견적서 및 규격서 지원</span>
             </div>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid #C3D4E9;font-size:14.5px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid #C3D4E9;font-size:16.5px;">
             <span style="color:#334155;">현장 조건에 맞는 기종 선정이 필요하시면 명판이나 작업 현장 사진을 보내주십시오.</span>
-            <span class="mono" style="font-weight:800;color:#093268;font-size:15px;display:inline-flex;flex-wrap:wrap;gap:4px 10px;"><span style="white-space:nowrap;">대표전화 1600-5157</span><span style="white-space:nowrap;">매장 02-2266-0989</span></span>
+            <span class="mono" style="font-weight:800;color:#093268;font-size:16.5px;display:inline-flex;flex-wrap:wrap;gap:4px 10px;"><span style="white-space:nowrap;">대표전화 1600-5157</span><span style="white-space:nowrap;">매장 02-2266-0989</span></span>
           </div>
         </div>
       </div>
