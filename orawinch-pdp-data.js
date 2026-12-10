@@ -108,7 +108,8 @@
       return;
     }
     renderZoomSlide();
-    modal.style.display = 'flex';
+    if (typeof window.openModalById === 'function') window.openModalById('oraImgZoomModal');
+    else modal.style.display = 'flex';
   };
 
   window.stepOraImgZoom = function (delta) {
@@ -127,9 +128,12 @@
     applyZoomTransform();
   };
 
-  window.closeOraImgZoom = function () {
-    const modal = document.getElementById('oraImgZoomModal');
-    if (modal) modal.style.display = 'none';
+  window.closeOraImgZoom = function (fromPop) {
+    if (typeof window.closeModalById === 'function') window.closeModalById('oraImgZoomModal', fromPop === true);
+    else {
+      const modal = document.getElementById('oraImgZoomModal');
+      if (modal) modal.style.display = 'none';
+    }
   };
 
   document.addEventListener('keydown', (e) => {
@@ -1336,7 +1340,7 @@
     } catch (_) {}
 
     const titleEl = document.getElementById('pdpModalTitle');
-    if (titleEl) titleEl.textContent = `${it.code} · ${it.cat} — 오라테크 제품 상세`;
+    if (titleEl) titleEl.textContent = `${it.code} · ${it.oraSubCat || it.cat}`;
 
     // 유튜브 영상 통합
     const ytMap = new Map();
@@ -1579,7 +1583,7 @@
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid #C3D4E9;font-size:14.5px;">
             <span style="color:#334155;">현장 조건에 맞는 기종 선정이 필요하시면 명판이나 작업 현장 사진을 보내주십시오.</span>
-            <span class="mono" style="font-weight:800;color:#093268;font-size:15.5px;">대표전화 1600-5157 · 매장 02-2266-0989</span>
+            <span class="mono" style="font-weight:800;color:#093268;font-size:15px;display:inline-flex;flex-wrap:wrap;gap:4px 10px;"><span style="white-space:nowrap;">대표전화 1600-5157</span><span style="white-space:nowrap;">매장 02-2266-0989</span></span>
           </div>
         </div>
       </div>
@@ -1587,7 +1591,8 @@
 
     const modal = document.getElementById('pdpModal');
     if (modal) {
-      modal.style.display = 'flex';
+      if (typeof window.openModalById === 'function') window.openModalById('pdpModal');
+      else modal.style.display = 'flex';
       bodyEl.scrollTop = 0;
     }
   };

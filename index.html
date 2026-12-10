@@ -1066,7 +1066,29 @@
       border-bottom: 2px solid #1D6FD8;
     }
     .modal-hdr .title { font-family: var(--mono); font-size: 14.5px; font-weight: 700; letter-spacing: 0.01em; color: #FFFFFF; }
+    html.ora-modal-open, body.ora-modal-open {
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+    }
+    body, .modal-box, .pdp-ed-wrap, .sec-desc, p, h1, h2, h3, li {
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .modal-backdrop, .ora-zoom-backdrop {
+      overscroll-behavior: contain;
+    }
+    .modal-body, .ora-zoom-stage {
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+    .modal-hdr .title {
+      min-width: 0;
+      word-break: keep-all;
+      line-height: 1.35;
+    }
     .modal-close {
+      white-space: nowrap;
+      flex-shrink: 0;
       background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.34);
       color: #fff; padding: 6px 14px; border-radius: 4px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
@@ -2055,7 +2077,7 @@
     <div class="modal-box" style="max-width:760px;">
       <div class="modal-hdr">
         <span class="title" id="igModalTitle">현장 시공 실적</span>
-        <button type="button" class="modal-close" onclick="closeModalById('installGalleryModal')">닫기 (ESC)</button>
+        <button type="button" class="modal-close" onclick="closeModalById('installGalleryModal')">닫기</button>
       </div>
       <div class="modal-body" style="padding:18px;">
         <div class="ig-modal-img-wrap">
@@ -2117,12 +2139,12 @@
               <tr>
                 <th>대표 / 매장 전화</th>
                 <td>
-                  <b class="mono" style="color:var(--cobalt);font-size:16px;">1600-5157</b> · 매장 <span class="mono">02-2266-0989</span>
+                  <b class="mono" style="color:var(--cobalt);font-size:16px;">1600-5157</b> · 매장 <span class="mono" style="white-space:nowrap;">02-2266-0989</span>
                 </td>
               </tr>
               <tr>
                 <th>팩스 / 이메일</th>
-                <td>FAX <span class="mono">02-2264-8272</span> · <span class="mono">orawinch@naver.com</span><button type="button" class="copy-mini" onclick="copyTextOra('orawinch@naver.com','이메일')">복사</button></td>
+                <td>FAX <span class="mono" style="white-space:nowrap;">02-2264-8272</span> · <span class="mono">orawinch@naver.com</span><button type="button" class="copy-mini" onclick="copyTextOra('orawinch@naver.com','이메일')">복사</button></td>
               </tr>
               <tr>
                 <th>지정 입금계좌</th>
@@ -2198,7 +2220,7 @@
             </button>
           </div>
           <div style="font-size:11.5px;color:var(--ink-muted);margin-top:12px;line-height:1.6;">
-            접수된 문의는 오라테크 영업관리 시스템과 담당 엔지니어에게 실시간 전송됩니다. 긴급 출고 건은 대표전화 <b>1600-5157</b> (또는 <b>02-2266-0989</b>)로 직접 연락 주시면 최우선 처리됩니다.
+            접수된 문의는 오라테크 영업관리 시스템과 담당 엔지니어에게 실시간 전송됩니다. 긴급 출고 건은 대표전화 <b style="white-space:nowrap;">1600-5157</b> (또는 <b style="white-space:nowrap;">02-2266-0989</b>)로 직접 연락 주시면 최우선 처리됩니다.
           </div>
         </div>
       </div>
@@ -2214,7 +2236,7 @@
         <p style="font-size:12.5px;line-height:1.75;">
           대표자: 김향래 &nbsp;|&nbsp; 사업자등록번호: <span class="mono">104-05-66181</span><br />
           주소: (우)04543 서울특별시 중구 청계천로 110, 1층 (수표동 11-9)<br />
-          TEL: <span class="mono">1600-5157</span> (대표) · <span class="mono">02-2266-0989</span> &nbsp;|&nbsp; FAX: <span class="mono">02-2264-8272</span> &nbsp;|&nbsp; E-mail: <span class="mono">orawinch@naver.com</span>
+          TEL: <span class="mono" style="white-space:nowrap;">1600-5157</span> (대표) · <span class="mono" style="white-space:nowrap;">02-2266-0989</span> &nbsp;|&nbsp; FAX: <span class="mono" style="white-space:nowrap;">02-2264-8272</span> &nbsp;|&nbsp; E-mail: <span class="mono">orawinch@naver.com</span>
         </p>
       </div>
       <div>
@@ -2265,7 +2287,7 @@
     <div class="modal-box">
       <div class="modal-hdr">
         <span class="title" id="pdpModalTitle">상세 제원표</span>
-        <button type="button" class="modal-close" onclick="closeModalById('pdpModal')">닫기 (ESC)</button>
+        <button type="button" class="modal-close" onclick="closeModalById('pdpModal')">닫기</button>
       </div>
       <div class="modal-body" id="pdpModalBody"></div>
     </div>
@@ -2307,7 +2329,7 @@
           <div><b>2. 수집·이용 목적:</b> 제품 기술 상담, 본견적서·규격서 회신, 납기 및 A/S 안내</div>
           <div><b>3. 보유 및 이용 기간:</b> 상담 완료 후 1년 보관 후 지체 없이 파기 (삭제 요청 시 즉시 파기)</div>
           <div><b>4. 제3자 제공:</b> 법령에 의한 경우를 제외하고 외부에 제공하지 않습니다.</div>
-          <div><b>5. 개인정보 보호책임자:</b> 오라테크 대표 김향래 (TEL: 1600-5157 / 02-2266-0989, E-mail: orawinch@naver.com)</div>
+          <div><b>5. 개인정보 보호책임자:</b> 오라테크 대표 김향래 (TEL: <span style="white-space:nowrap;">1600-5157</span> / <span style="white-space:nowrap;">02-2266-0989</span>, E-mail: <span style="white-space:nowrap;">orawinch@naver.com</span>)</div>
         </div>
         <p style="font-size:12px;color:var(--ink-muted);">※ 동의를 거부할 권리가 있으나, 미동의 시 온라인 견적 접수 이용이 제한될 수 있습니다. (전화 상담 1600-5157은 별도 이용 가능)</p>
       </div>
@@ -2329,7 +2351,7 @@
         <button type="button" class="ora-zoom-btn" onclick="setOraImgZoomScale(2.2)">220%</button>
         <span id="oraZoomScaleLbl" class="mono" style="font-size:12px;color:#BAE6FD;padding:0 4px;">화면 맞춤</span>
         <a id="oraZoomOrigLink" target="_blank" rel="noopener" class="ora-zoom-btn" style="background:var(--cobalt);border-color:var(--cobalt);">원본 새 창 ↗</a>
-        <button type="button" class="ora-zoom-btn" style="background:#DC2626;border-color:#DC2626;" onclick="closeOraImgZoom()">닫기 (ESC)</button>
+        <button type="button" class="ora-zoom-btn" style="background:#DC2626;border-color:#DC2626;" onclick="closeOraImgZoom()">닫기</button>
       </div>
     </div>
     <div id="oraZoomStage" class="ora-zoom-stage" onclick="if(event.target===this) closeOraImgZoom()">
@@ -2373,7 +2395,7 @@
             <span class="mono" style="font-size:26px;font-weight:900;color:var(--ink);">1600-5157</span>
             <button type="button" class="hdr-pill-btn" style="height:36px;font-size:13px;border-color:var(--cobalt);color:var(--cobalt);" onclick="copyTextWithToast('1600-5157','대표번호 1600-5157이 복사되었습니다.')">번호 복사</button>
           </div>
-          <div style="font-size:13px;color:var(--ink-muted);margin-top:8px;">매장 직통: <b>02-2266-0989</b> · 이메일 사진 접수: <b>orawinch@naver.com</b></div>
+          <div style="font-size:13px;color:var(--ink-muted);margin-top:8px;">매장 직통: <b style="white-space:nowrap;">02-2266-0989</b> · 이메일 사진 접수: <b>orawinch@naver.com</b></div>
         </div>
         <div style="display:grid;gap:9px;">
           <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)" class="btn-primary-corp" style="height:48px;justify-content:center;text-decoration:none;font-size:15.5px;">📞 대표 직통 전화상담 1600-5157</a>
@@ -2416,7 +2438,7 @@
       if (e.key === 'Escape') {
         const zm = document.getElementById('oraImgZoomModal');
         if (zm && zm.style.display === 'flex') { if (typeof closeOraImgZoom === 'function') closeOraImgZoom(); return; }
-        ['pdpModal', 'compareModal', 'quoteCartModal', 'kakaoConsultModal', 'installGalleryModal'].forEach(closeModalById);
+        ['pdpModal', 'compareModal', 'quoteCartModal', 'kakaoConsultModal', 'privacyModal', 'installGalleryModal'].forEach(id => { const el = document.getElementById(id); if (el && el.style.display === 'flex') closeModalById(id); });
       }
     });
 
@@ -2435,8 +2457,65 @@
     function copyTextOra(val, label) {
       navigator.clipboard?.writeText(val).then(() => showOraToast(`${label} 복사 완료: ${val}`, 'ok')).catch(() => showOraToast(val, 'info'));
     }
-    function openCertLightbox() { document.getElementById('certModal').style.display = 'flex'; }
-    function closeModalById(id) { const el = document.getElementById(id); if (el) el.style.display = 'none'; }
+    const ORA_MODAL_STACK = [];
+    let ORA_IGNORE_NEXT_POP = false;
+
+    function __oraSyncModalLock() {
+      const ids = ['pdpModal', 'compareModal', 'quoteCartModal', 'kakaoConsultModal', 'privacyModal', 'installGalleryModal', 'certModal', 'oraImgZoomModal'];
+      const active = ids.some(id => {
+        const el = document.getElementById(id);
+        return el && el.style.display === 'flex';
+      });
+      document.documentElement.classList.toggle('ora-modal-open', active);
+      document.body.classList.toggle('ora-modal-open', active);
+    }
+
+    function __oraRegisterModalOpen(id) {
+      if (!ORA_MODAL_STACK.includes(id)) {
+        ORA_MODAL_STACK.push(id);
+        try { history.pushState({ oraModal: id, depth: ORA_MODAL_STACK.length }, ''); } catch (_) {}
+      }
+      __oraSyncModalLock();
+    }
+
+    function __oraRegisterModalClose(id, fromPop) {
+      const idx = ORA_MODAL_STACK.lastIndexOf(id);
+      if (idx !== -1) ORA_MODAL_STACK.splice(idx, 1);
+      __oraSyncModalLock();
+      if (!fromPop && history.state && history.state.oraModal === id) {
+        ORA_IGNORE_NEXT_POP = true;
+        try { history.back(); } catch (_) { ORA_IGNORE_NEXT_POP = false; }
+      }
+    }
+
+    window.__oraRegisterModalOpen = __oraRegisterModalOpen;
+    window.__oraRegisterModalClose = __oraRegisterModalClose;
+
+    window.openModalById = function(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.display = 'flex';
+      __oraRegisterModalOpen(id);
+    };
+
+    function openCertLightbox() { openModalById('certModal'); }
+
+    window.closeModalById = function(id, fromPop) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+      __oraRegisterModalClose(id, fromPop === true);
+    };
+    const closeModalById = window.closeModalById;
+
+    window.addEventListener('popstate', () => {
+      if (ORA_IGNORE_NEXT_POP) { ORA_IGNORE_NEXT_POP = false; return; }
+      if (ORA_MODAL_STACK.length > 0) {
+        const topId = ORA_MODAL_STACK.pop();
+        const el = document.getElementById(topId);
+        if (el) el.style.display = 'none';
+        __oraSyncModalLock();
+      }
+    });
     function safeHttpsImg(u) { return u || (ASSET_BASE + 'DU-250.jpg'); }
 
     // ==================== MASTER 132-MODEL DATABASE (orawinch.co.kr 정품 사진 1:1 재매칭 완료) ====================
@@ -3526,7 +3605,7 @@
           <button type="button" class="btn-primary-corp" style="height:40px;font-size:13.5px;" onclick="closeModalById('compareModal');prefillDivisionInquiry(STATE.compare.join(', ') + ' 모델 비교 견적 요청')">📋 비교 모델 전체 일괄 견적 문의</button>
         </div>`;
       }
-      document.getElementById('compareModal').style.display = 'flex';
+      openModalById('compareModal');
     }
 
     function buildLayerPullTable(item) {
@@ -3578,7 +3657,7 @@
             <a href="tel:1600-5157" class="btn-primary-corp" style="width:100%;height:46px;justify-content:center;text-decoration:none;font-size:15px;">📞 직통 전화상담 1600-5157</a>
           </div>
         </div>`;
-      document.getElementById('pdpModal').style.display = 'flex';
+      openModalById('pdpModal');
     }
     function openInstantOfficialQuote(code) {
       prefillDivisionInquiry(`${code || '장비'} 단가·재고·납기 상담 문의`);
@@ -3895,12 +3974,11 @@
             <button type="button" id="cartSubmitBtn" class="btn-primary-corp" style="height:46px;justify-content:center;font-size:14.5px;" onclick="submitCartToErp()">담당자 일괄 상담·견적 접수</button>
           </div>`;
       }
-      document.getElementById('quoteCartModal').style.display = 'flex';
+      openModalById('quoteCartModal');
     }
 
     function openPrivacyModal() {
-      const m = document.getElementById('privacyModal');
-      if (m) m.style.display = 'flex';
+      openModalById('privacyModal');
     }
 
     function captureAdAttribution() {
@@ -3977,7 +4055,7 @@
         if (window.fireNaverConversion) window.fireNaverConversion('lead', 1);
         STATE.cart = []; savePersistedCart(); closeModalById('quoteCartModal'); showOraToast(`[${client}] 담당 엔지니어에게 실시간 접수되었습니다.`, 'ok');
       }
-      else if (fb) { fb.style.display = 'block'; fb.style.background = '#FEF3C7'; fb.style.border = '1px solid #F59E0B'; fb.innerHTML = `서버 응답이 지연되어 임시 저장되었습니다. 즉시 접수: <a href="tel:1600-5157"><b>1600-5157</b></a> 또는 <a href="${buildInquiryMailtoLink(payload)}"><b>이메일 발송(orawinch@naver.com)</b></a>`; }
+      else if (fb) { fb.style.display = 'block'; fb.style.background = '#FEF3C7'; fb.style.border = '1px solid #F59E0B'; fb.innerHTML = `서버 응답이 지연되어 임시 저장되었습니다. 즉시 접수: <a href="tel:1600-5157"><b style="white-space:nowrap;">1600-5157</b></a> 또는 <a href="${buildInquiryMailtoLink(payload)}"><b>이메일 발송(orawinch@naver.com)</b></a>`; }
     }
     async function submitHqInquiry() {
       const client = document.getElementById('hqInqClient').value.trim(), tel = document.getElementById('hqInqTel').value.trim();
@@ -3992,11 +4070,11 @@
       if (r.delivered) {
         if (window.fireNaverConversion) window.fireNaverConversion('lead', 1);
         fb.style.display = 'block'; fb.style.background = '#ECFDF5'; fb.style.border = '1px solid #10B981'; fb.style.color = '#065F46';
-        fb.innerHTML = `<b>[${escapeHtmlOra(client)}]</b> 견적·상담 문의가 오라테크 담당자에게 실시간 접수되었습니다. 담당 엔지니어가 신속히 회신드리겠습니다. (직통 <b>1600-5157</b>)`;
+        fb.innerHTML = `<b>[${escapeHtmlOra(client)}]</b> 견적·상담 문의가 오라테크 담당자에게 실시간 접수되었습니다. 담당 엔지니어가 신속히 회신드리겠습니다. (직통 <b style="white-space:nowrap;">1600-5157</b>)`;
         showOraToast('담당자에게 실시간 접수 완료!', 'ok');
       } else {
         fb.style.display = 'block'; fb.style.background = '#FEF3C7'; fb.style.border = '1px solid #F59E0B'; fb.style.color = '#78350F';
-        fb.innerHTML = `외부 서버 연결 지연으로 임시 보관되었습니다. 빠른 회신을 위해 <a href="tel:1600-5157"><b>1600-5157</b></a> / <b>02-2266-0989</b> 또는 <a href="${buildInquiryMailtoLink(payload)}"><b>이메일 발송</b></a>을 이용해 주세요.`;
+        fb.innerHTML = `외부 서버 연결 지연으로 임시 보관되었습니다. 빠른 회신을 위해 <a href="tel:1600-5157"><b style="white-space:nowrap;">1600-5157</b></a> / <b style="white-space:nowrap;">02-2266-0989</b> 또는 <a href="${buildInquiryMailtoLink(payload)}"><b>이메일 발송</b></a>을 이용해 주세요.`;
       }
     }
 
@@ -4009,8 +4087,7 @@
         window.open(url, '_blank', 'noopener');
         return;
       }
-      const m = document.getElementById('kakaoConsultModal');
-      if (m) m.style.display = 'flex';
+      openModalById('kakaoConsultModal');
     }
 
     const RECENT_STORAGE_KEY = 'ora_recent_models_v1';
@@ -4213,7 +4290,7 @@
       document.getElementById('igModalImg').src = ASSET_BASE + item.img;
       document.getElementById('igModalCatBadge').textContent = grp.label;
       document.getElementById('igModalCaption').textContent = item.cap;
-      document.getElementById('installGalleryModal').style.display = 'flex';
+      openModalById('installGalleryModal');
     }
     function stepInstallGallery(delta) {
       openInstallGalleryModal(IG_MODAL_IDX + delta);
