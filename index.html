@@ -173,29 +173,29 @@
       box-shadow: 0 4px 20px -8px rgba(14, 68, 138, 0.08);
     }
     .header-inner {
-      max-width: 1360px; margin: 0 auto; padding: 0 24px; height: 74px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      max-width: 1360px; margin: 0 auto; padding: 0 28px; height: 78px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
     }
-    .brand-box { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
-    .brand-logo { height: 34px; width: auto; object-fit: contain; display: block; }
-    .brand-div { width: 1px; height: 24px; background: var(--line-strong); }
+    .brand-box { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+    .brand-logo { height: 38px; width: auto; object-fit: contain; display: block; }
+    .brand-div { width: 1px; height: 26px; background: var(--line-strong); }
     .brand-meta { display: flex; flex-direction: column; line-height: 1.2; }
-    .brand-meta .kr { font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-meta .kr { font-size: 16px; font-weight: 800; color: var(--ink); letter-spacing: -0.025em; white-space: nowrap; }
 
-    .gnb-nav { display: flex; align-items: center; gap: 2px; }
+    .gnb-nav { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; }
     .gnb-link {
       background: transparent; border: none; color: var(--ink-body);
-      font-size: 13.5px; font-weight: 700; padding: 8px 9px; border-radius: 8px;
-      cursor: pointer; transition: color 0.15s, background 0.15s; white-space: nowrap;
+      font-size: 16px; font-weight: 800; padding: 10px 18px; border-radius: 9px;
+      cursor: pointer; transition: color 0.15s, background 0.15s; white-space: nowrap; letter-spacing: -0.02em;
     }
     .gnb-link:hover { color: var(--cobalt); background: var(--cobalt-soft); }
     .gnb-link.active { color: var(--cobalt); background: var(--cobalt-soft); font-weight: 800; }
 
-    .hdr-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .hdr-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .hdr-pill-btn {
-      height: 36px; padding: 0 12px; border-radius: 8px;
+      height: 38px; padding: 0 13px; border-radius: 8px;
       border: 1px solid var(--line-strong); background: var(--white); color: var(--ink);
-      font-size: 12.5px; font-weight: 700; cursor: pointer;
+      font-size: 13.5px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s var(--ease); white-space: nowrap;
     }
     .hdr-pill-btn:hover { border-color: var(--cobalt); color: var(--cobalt); background: var(--cobalt-tint); }
@@ -218,10 +218,10 @@
     .hdr-pill-btn.cart-btn:hover { filter: brightness(1.06); color: #fff; }
     .hdr-pill-btn.cart-btn .badge-cnt { background: var(--signal); color: #fff; }
     .hdr-hotline {
-      height: 36px; padding: 0 13px; border-radius: 8px;
+      height: 38px; padding: 0 14px; border-radius: 8px;
       border: 1px solid var(--cobalt-line); background: var(--cobalt-soft); color: var(--cobalt);
       text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-      font-family: var(--mono); font-size: 13px; font-weight: 800; transition: all 0.15s;
+      font-family: var(--mono); font-size: 14px; font-weight: 800; transition: all 0.15s;
     }
     .hdr-hotline:hover { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
     .mobile-menu-btn {
@@ -1192,7 +1192,8 @@
     }
     @media (max-width: 1260px) {
       .brand-meta, .brand-div { display: none; }
-      .gnb-link { font-size: 12.5px; padding: 7px 8px; }
+      .gnb-nav { gap: 4px; }
+      .gnb-link { font-size: 14.5px; padding: 8px 12px; }
       .header-inner { padding: 0 18px; gap: 10px; }
     }
     @media (max-width: 1120px) {
@@ -1937,18 +1938,6 @@
             <button type="button" id="btnViewCard" class="view-btn" onclick="setCatalogView('card')">개별 모델</button>
             <button type="button" id="btnViewTable" class="view-btn" onclick="setCatalogView('table')">제원표형</button>
           </div>
-        </div>
-      </div>
-
-      <div id="recentViewedBar" class="recent-viewed-bar">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span style="font-size:14px;font-weight:900;color:var(--cobalt);white-space:nowrap;">🕒 최근 본 모델</span>
-          <div id="recentViewedChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)" class="view-btn active" style="height:34px;text-decoration:none;display:inline-flex;align-items:center;padding:0 12px;font-size:13px;">📞 이 모델 전화문의 1600-5157</a>
-          <button type="button" class="view-btn" style="height:34px;font-size:13px;" onclick="inquireRecentModels()">일괄 상담 접수</button>
-          <button type="button" class="view-btn" style="height:34px;padding:0 10px;font-size:12.5px;" onclick="clearRecentOraModels()" title="최근 본 모델 비우기">✕</button>
         </div>
       </div>
 
