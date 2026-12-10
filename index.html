@@ -831,36 +831,26 @@
     }
     .btn-cmp-mini.active { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
     .prod-img-wrap {
-      height: 164px; padding: 12px; background: #fff; position: relative;
+      height: 176px; padding: 14px; background: #fff; position: relative;
       display: flex; align-items: center; justify-content: center; cursor: pointer;
       border-bottom: 1px solid var(--line);
     }
-    .prod-img-wrap img { max-width: 100%; max-height: 138px; object-fit: contain; transition: transform 0.25s var(--ease); }
-    .prod-card:hover .prod-img-wrap img { transform: scale(1.05); }
-    .prod-cap-tag {
-      position: absolute; bottom: 8px; left: 8px;
-      background: rgba(14, 68, 138, 0.94); color: #fff;
-      font-family: var(--mono); font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 5px;
+    .prod-img-wrap img { max-width: 100%; max-height: 148px; object-fit: contain; transition: transform 0.25s var(--ease); }
+    .prod-card:hover .prod-img-wrap img { transform: scale(1.04); }
+    .prod-body { padding: 14px 15px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
+    .prod-code { font-family: var(--mono); font-size: 18.5px; font-weight: 900; color: var(--ink); letter-spacing: -0.015em; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .prod-series { font-size: 13px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; }
+    .prod-cap-clean {
+      margin-top: 4px; padding: 7px 10px; border-radius: 7px;
+      background: var(--cobalt-tint); border: 1px solid var(--cobalt-line);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .prod-lift-dot {
-      position: absolute; top: 8px; right: 8px;
-      font-size: 11.5px; font-weight: 800; padding: 2px 7px; border-radius: 5px;
-    }
-    .prod-lift-dot.safe { background: var(--ok-soft); color: var(--ok); border: 1px solid #A7F3D0; }
-    .prod-lift-dot.pull { background: var(--cobalt-soft); color: var(--cobalt); border: 1px solid var(--cobalt-line); }
-    .prod-body { padding: 12px 13px 10px; cursor: pointer; }
-    .prod-series { font-size: 12px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
-    .prod-code-row { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 8px; }
-    .prod-code { font-family: var(--mono); font-size: 17px; font-weight: 900; color: var(--ink); letter-spacing: -0.01em; }
-    .prod-price { font-family: var(--mono); font-size: 12.5px; font-weight: 800; color: var(--cobalt); white-space: nowrap; }
-    .prod-spec-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.4; }
-    .prod-spec-tbl td { padding: 4px 0; border-top: 1px solid var(--concrete-2); vertical-align: top; }
-    .prod-spec-tbl .k { color: var(--ink-muted); width: 58px; font-weight: 700; white-space: nowrap; }
-    .prod-spec-tbl .v { color: var(--ink); font-family: var(--mono); font-weight: 700; text-align: right; word-break: keep-all; }
+    .prod-cap-clean .k { font-size: 12px; font-weight: 700; color: var(--ink-muted); white-space: nowrap; }
+    .prod-cap-clean .v { font-family: var(--mono); font-size: 14px; font-weight: 900; color: var(--cobalt); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .prod-foot { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
     .pf-btn {
-      height: 38px; border: none; border-right: 1px solid var(--line);
-      background: var(--concrete); color: var(--ink); font-size: 12.5px; font-weight: 800;
+      height: 40px; border: none; border-right: 1px solid var(--line);
+      background: var(--concrete); color: var(--ink); font-size: 13.5px; font-weight: 800;
       cursor: pointer; transition: background 0.14s;
     }
     .pf-btn:last-child { border-right: none; }
@@ -3974,33 +3964,29 @@
       box.innerHTML = minBanner + `<div class="product-grid">${list.map(it => {
         const inCmp = STATE.compare.includes(it.code);
         const safeCode = escapeHtmlOra(it.code);
+        const tx = resolveItemTaxonomy(it);
+        const cleanSeries = String(it.series || '').replace(/^\[[^\]]+\]\s*/, '').trim();
         return `<div class="prod-card">
           <div>
             <div class="prod-top">
-              <span class="prod-cat">${escapeHtmlOra(it.cat)}</span>
+              <span class="prod-cat">${escapeHtmlOra(tx.sub || it.cat)}</span>
               <button type="button" class="btn-cmp-mini ${inCmp ? 'active' : ''}" onclick="toggleCompareModel('${safeCode}',event)">${inCmp ? '✓ 비교중' : '+ 비교'}</button>
             </div>
             <div class="prod-img-wrap" onclick="openProductDetailByCode('${safeCode}')">
               <img src="${escapeHtmlOra(it.img)}" alt="${safeCode}" loading="lazy" onerror="this.src='${ASSET_BASE}DU-250.jpg'" />
-              <span class="prod-cap-tag">${escapeHtmlOra(it.cap)}</span>
-              <span class="prod-lift-dot ${it.liftSafe ? 'safe' : 'pull'}">${it.liftSafe ? '수직인양 가능' : '견인·운반'}</span>
             </div>
             <div class="prod-body" onclick="openProductDetailByCode('${safeCode}')">
-              <div class="prod-series">${escapeHtmlOra(it.series)}</div>
-              <div class="prod-code-row">
-                <span class="prod-code">${safeCode}</span>
-                <span style="font-size:15px;color:var(--cobalt);font-weight:800;white-space:nowrap;">상세·도면 →</span>
+              <div class="prod-code">${safeCode}</div>
+              <div class="prod-series" title="${escapeHtmlOra(cleanSeries)}">${escapeHtmlOra(cleanSeries)}</div>
+              <div class="prod-cap-clean">
+                <span class="k">정격하중</span>
+                <span class="v">${escapeHtmlOra(it.cap)}</span>
               </div>
-              <table class="prod-spec-tbl">
-                <tr><td class="k">정격하중</td><td class="v" style="color:var(--cobalt);font-size:16.5px;font-weight:900;">${escapeHtmlOra(it.cap)}</td></tr>
-                <tr><td class="k">로프/체인</td><td class="v">${escapeHtmlOra(it.rope)}</td></tr>
-                <tr><td class="k">핵심제원</td><td class="v" style="font-family:var(--sans);font-weight:600;color:var(--ink-body);">${escapeHtmlOra(it.spec)}</td></tr>
-              </table>
             </div>
           </div>
           <div class="prod-foot">
-            <button type="button" class="pf-btn" onclick="openProductDetailByCode('${safeCode}')">🔍 상세·치수도면</button>
-            <button type="button" class="pf-btn quote" onclick="prefillDivisionInquiry('${safeCode} 단가·재고·납기 상담 문의')">📞 상담·견적 문의</button>
+            <button type="button" class="pf-btn" onclick="openProductDetailByCode('${safeCode}')">상세·도면 보기</button>
+            <button type="button" class="pf-btn quote" onclick="prefillDivisionInquiry('${safeCode} 단가·재고·납기 상담 문의')">견적 문의</button>
           </div>
         </div>`;
       }).join('')}</div>`;
