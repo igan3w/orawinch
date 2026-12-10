@@ -877,6 +877,60 @@
     .eng-table td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; line-height: 1.5; }
     .eng-table tr:hover td { background: var(--cobalt-tint); }
 
+    /* ==================== 8.5 INSTALLATION PORTFOLIO GALLERY ==================== */
+    .ig-tabs {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .ig-tab {
+      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: #fff; color: var(--ink-body); font-size: 13.5px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      white-space: nowrap; transition: all 0.15s;
+    }
+    .ig-tab:hover { border-color: var(--cobalt); color: var(--cobalt); background: var(--cobalt-tint); }
+    .ig-tab.active { background: var(--cobalt); border-color: var(--cobalt); color: #fff; box-shadow: 0 4px 12px rgba(14,68,138,0.22); }
+    .ig-tab .cnt { font-family: var(--mono); font-size: 11px; opacity: 0.82; }
+    .ig-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+    }
+    .ig-card {
+      position: relative; border-radius: 10px; overflow: hidden; cursor: pointer;
+      background: #0F172A; border: 1px solid #DCE5F2; aspect-ratio: 4 / 3;
+      box-shadow: var(--shadow-sm); transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .ig-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(15,23,42,0.18); }
+    .ig-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .ig-card:hover img { transform: scale(1.04); }
+    .ig-cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 22px 11px 9px;
+      background: linear-gradient(to top, rgba(9, 24, 54, 0.88), rgba(9, 24, 54, 0));
+      color: #fff; font-size: 12.5px; font-weight: 700; line-height: 1.3;
+    }
+    .ig-modal-img-wrap {
+      background: #0B1220; border-radius: 10px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 260px; max-height: 60vh; margin-bottom: 14px;
+    }
+    .ig-modal-img-wrap img { max-width: 100%; max-height: 60vh; object-fit: contain; display: block; }
+    .ig-modal-nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .ig-modal-cta {
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px;
+    }
+    @media (max-width: 960px) {
+      .ig-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .ig-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
+      .ig-tabs::-webkit-scrollbar { display: none; }
+      .ig-tab { padding: 7px 12px; font-size: 12.5px; flex-shrink: 0; }
+      .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .ig-cap { font-size: 11.5px; padding: 18px 8px 7px; }
+      .ig-modal-cta { grid-template-columns: 1fr; }
+    }
     /* ==================== 8. FIELD CASE STUDIES (현장 적용사례) ==================== */
     .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
     .case-card {
@@ -1272,6 +1326,7 @@
         <button type="button" class="gnb-link" onclick="scrollToSec('sec-divisions')">7대 사업분야</button>
         <button type="button" class="gnb-link" onclick="scrollToSec('sec-lab')">사양·하중계산</button>
         <button type="button" class="gnb-link" onclick="scrollToSec('sec-cases')">현장별 추천구성</button>
+        <button type="button" class="gnb-link" onclick="scrollToSec('sec-install-gallery')">시공실적</button>
         <button type="button" class="gnb-link" onclick="scrollToSec('sec-hq')">위치·문의</button>
       </nav>
 
@@ -1305,6 +1360,7 @@
       <button type="button" onclick="scrollToSec('sec-lab');toggleMobileNav()">사양 선정 · 물리 하중 계산기</button>
       <button type="button" onclick="scrollToSec('sec-catalog');toggleMobileNav()">전 모델 <span class="js-model-count">473</span>종 전자카탈로그</button>
       <button type="button" onclick="scrollToSec('sec-cases');toggleMobileNav()">작업 환경별 추천 구성</button>
+      <button type="button" onclick="scrollToSec('sec-install-gallery');toggleMobileNav()">제작·시공 실적 갤러리</button>
       <button type="button" onclick="scrollToSec('sec-hq');toggleMobileNav()">오시는 길 · 전화·견적문의</button>
       <button type="button" onclick="openCompareModal();toggleMobileNav()">선택 모델 제원 비교함</button>
       </div>
@@ -1971,6 +2027,52 @@
   </section>
 
   <!-- 10. HEADQUARTERS, DIRECTIONS & LIVE B2B INQUIRY -->
+  <!-- 8.5 INSTALLATION PORTFOLIO GALLERY -->
+  <section class="sec" id="sec-install-gallery" style="border-top:1px solid var(--line);">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">현장 제작 · 시공 실적 갤러리</h2>
+        </div>
+        <p class="sec-desc">
+          오라테크가 전국 공장·극장·물류현장에 직접 설계·제작·시공한 실제 납품 사진입니다.
+          사진을 누르시면 크게 보시고 비슷한 현장 견적·실측을 바로 문의하실 수 있습니다.
+        </p>
+      </div>
+      <div class="ig-tabs" id="installGalleryTabs"></div>
+      <div class="ig-grid" id="installGalleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- MODAL: INSTALL GALLERY LIGHTBOX -->
+  <div id="installGalleryModal" class="modal-backdrop" onclick="if(event.target===this) closeModalById('installGalleryModal')">
+    <div class="modal-box" style="max-width:760px;">
+      <div class="modal-hdr">
+        <span class="title" id="igModalTitle">현장 시공 실적</span>
+        <button type="button" class="modal-close" onclick="closeModalById('installGalleryModal')">닫기 (ESC)</button>
+      </div>
+      <div class="modal-body" style="padding:18px;">
+        <div class="ig-modal-img-wrap">
+          <img id="igModalImg" src="" alt="오라테크 시공 실적 사진" />
+        </div>
+        <div class="ig-modal-nav">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span id="igModalCatBadge" style="background:var(--cobalt-soft);color:var(--cobalt);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;"></span>
+            <span id="igModalCaption" style="font-size:14.5px;font-weight:800;color:var(--ink);"></span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="view-btn" onclick="stepInstallGallery(-1)">◀ 이전</button>
+            <button type="button" class="view-btn" onclick="stepInstallGallery(1)">다음 ▶</button>
+          </div>
+        </div>
+        <div class="ig-modal-cta">
+          <button type="button" class="btn-primary-corp" style="height:46px;justify-content:center;font-size:14px;" onclick="inquireCurrentInstallPhoto()">📝 이 시공과 비슷한 현장 견적·실측 문의</button>
+          <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)" class="hdr-pill-btn" style="height:46px;justify-content:center;text-decoration:none;font-size:14px;border-color:var(--cobalt);color:var(--cobalt);">📞 직통 상담 1600-5157</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <section class="sec concrete" id="sec-hq">
     <div class="container">
       <div class="sec-head">
@@ -2308,7 +2410,7 @@
       if (e.key === 'Escape') {
         const zm = document.getElementById('oraImgZoomModal');
         if (zm && zm.style.display === 'flex') { if (typeof closeOraImgZoom === 'function') closeOraImgZoom(); return; }
-        ['pdpModal', 'compareModal', 'quoteCartModal', 'kakaoConsultModal'].forEach(closeModalById);
+        ['pdpModal', 'compareModal', 'quoteCartModal', 'kakaoConsultModal', 'installGalleryModal'].forEach(closeModalById);
       }
     });
 
@@ -3379,7 +3481,8 @@
         if (STATE.compare.length >= 3) { showOraToast('제원 비교는 최대 3개 모델까지 가능합니다.', 'warn'); return; }
         STATE.compare.push(code);
       }
-      renderCompareDock(); renderCatalog();
+      renderCompareDock();
+    renderInstallGallery(); renderCatalog();
     }
     function clearCompareModels() { STATE.compare = []; renderCompareDock(); renderCatalog(); }
     function renderCompareDock() {
@@ -4015,6 +4118,107 @@
         }
       } catch (_) {}
     })();
+
+    // ==================== 현장 제작·시공 실적 갤러리 ====================
+    const INSTALL_GALLERY_DATA = [
+      {
+        id: 'hoist_crane',
+        label: '호이스트크레인',
+        inquiryLabel: '호이스트크레인 (오버헤드/지브/겐트리) 제작·시공 문의',
+        items: [
+          { img: 'gallery/hoist_crane_01.jpg', cap: '공장 오버헤드 크레인 거더 제작·조립 현장' },
+          { img: 'gallery/hoist_crane_02.jpg', cap: '공장 천장 호이스트크레인 설치 완료' },
+          { img: 'gallery/hoist_crane_03.jpg', cap: '작업장 안전표지 전동 호이스트크레인 시공' },
+          { img: 'gallery/hoist_crane_04.jpg', cap: '야외 철골 구조물 겐트리 크레인 설치' },
+          { img: 'gallery/hoist_crane_05.jpg', cap: '실내 천장형 단상·삼상 호이스트 레일 시공' },
+          { img: 'gallery/hoist_crane_06.jpg', cap: '야외 대형 스팬 크레인 호이스트 듀얼 설치' },
+          { img: 'gallery/hoist_crane_07.jpg', cap: '대형 공장동 오버헤드 크레인 일괄 시공' },
+          { img: 'gallery/hoist_crane_08.jpg', cap: '작업장 벽부·기둥형 지브크레인(Jib Crane) 설치' }
+        ]
+      },
+      {
+        id: 'stage',
+        label: '극장·강당 무대설비',
+        inquiryLabel: '극장·강당 무대설비 (무대모터·트러스·바텐) 제작·시공 문의',
+        items: [
+          { img: 'gallery/stage_01.jpg', cap: '극장·공연장 무대 상부 승강 장치 시공' },
+          { img: 'gallery/stage_02.jpg', cap: '강당 조명·음향 바텐 호이스트 설치 현장' },
+          { img: 'gallery/stage_03.jpg', cap: '무대 상부 트러스 및 체인모터 정밀 배선' },
+          { img: 'gallery/stage_04.jpg', cap: '공연장 다중 무대모터 일괄 납품·검수' },
+          { img: 'gallery/stage_05.jpg', cap: '강당 무대 장치 와이어·활차 시스템 시공' },
+          { img: 'gallery/stage_06.jpg', cap: '무대 제어 콘솔 및 안전 인터록 세팅' },
+          { img: 'gallery/stage_07.jpg', cap: '야외·실내 대형 트러스 리깅 구조물 설치' },
+          { img: 'gallery/stage_08.jpg', cap: '극장 무대 승강 설비 시운전 완료' }
+        ]
+      },
+      {
+        id: 'cargo',
+        label: '화물승강기',
+        inquiryLabel: '산업용 화물승강기 (수직반송기·리프트) 제작·시공 문의',
+        items: [
+          { img: 'gallery/cargo_01.jpg', cap: '공장·물류창고 수직 화물승강기 제작·설치' },
+          { img: 'gallery/cargo_02.jpg', cap: '작업장 층간 자재 운반용 화물승강기 시공' },
+          { img: 'gallery/cargo_03.jpg', cap: '안전도어·인터록 적용 화물용 리프트 설치' },
+          { img: 'gallery/cargo_04.jpg', cap: '협소 공간 맞춤형 화물승강기 철골 프레임 시공' },
+          { img: 'gallery/cargo_05.jpg', cap: '고하중 산업용 화물승강기 구동부 설치' },
+          { img: 'gallery/cargo_06.jpg', cap: '현장 맞춤 화물승강기 마감 및 시운전' }
+        ]
+      },
+      {
+        id: 'dumbwt',
+        label: '덤웨이터',
+        inquiryLabel: '업소·기관용 덤웨이터 (소형 화물승강기) 제작·시공 문의',
+        items: [
+          { img: 'gallery/dumbwt_01.jpg', cap: '스테인리스(SUS) 위생형 덤웨이터 설치 완료' },
+          { img: 'gallery/dumbwt_02.jpg', cap: '식당·급식실 층간 운반용 덤웨이터 시공' },
+          { img: 'gallery/dumbwt_03.jpg', cap: '업소·병원용 저소음 덤웨이터 도어 마감' },
+          { img: 'gallery/dumbwt_04.jpg', cap: '협소 현장 맞춤 덤웨이터 승강로 시공' },
+          { img: 'gallery/dumbwt_05.jpg', cap: '다층 건물 덤웨이터 호출 스위치·제어반 설치' },
+          { img: 'gallery/dumbwt_06.jpg', cap: '덤웨이터 출입구 안전장치 점검 완료' }
+        ]
+      }
+    ];
+    let IG_ACTIVE_CAT = 'hoist_crane';
+    let IG_MODAL_IDX = 0;
+
+    function selectInstallGalleryCat(catId) {
+      IG_ACTIVE_CAT = catId;
+      renderInstallGallery();
+    }
+    function renderInstallGallery() {
+      const tabEl = document.getElementById('installGalleryTabs');
+      const gridEl = document.getElementById('installGalleryGrid');
+      if (!tabEl || !gridEl) return;
+      tabEl.innerHTML = INSTALL_GALLERY_DATA.map(g =>
+        `<button type="button" class="ig-tab ${IG_ACTIVE_CAT === g.id ? 'active' : ''}" onclick="selectInstallGalleryCat('${g.id}')">${g.label}<span class="cnt">${g.items.length}</span></button>`
+      ).join('');
+      const grp = INSTALL_GALLERY_DATA.find(g => g.id === IG_ACTIVE_CAT) || INSTALL_GALLERY_DATA[0];
+      gridEl.innerHTML = grp.items.map((it, idx) =>
+        `<div class="ig-card" onclick="openInstallGalleryModal(${idx})">
+          <img src="${ASSET_BASE}${it.img}" alt="${escapeHtmlOra(it.cap)}" loading="lazy" />
+          <div class="ig-cap">${escapeHtmlOra(it.cap)}</div>
+        </div>`
+      ).join('');
+    }
+    function openInstallGalleryModal(idx) {
+      const grp = INSTALL_GALLERY_DATA.find(g => g.id === IG_ACTIVE_CAT) || INSTALL_GALLERY_DATA[0];
+      IG_MODAL_IDX = ((idx % grp.items.length) + grp.items.length) % grp.items.length;
+      const item = grp.items[IG_MODAL_IDX];
+      document.getElementById('igModalTitle').textContent = `${grp.label} 시공 실적 (${IG_MODAL_IDX + 1} / ${grp.items.length})`;
+      document.getElementById('igModalImg').src = ASSET_BASE + item.img;
+      document.getElementById('igModalCatBadge').textContent = grp.label;
+      document.getElementById('igModalCaption').textContent = item.cap;
+      document.getElementById('installGalleryModal').style.display = 'flex';
+    }
+    function stepInstallGallery(delta) {
+      openInstallGalleryModal(IG_MODAL_IDX + delta);
+    }
+    function inquireCurrentInstallPhoto() {
+      const grp = INSTALL_GALLERY_DATA.find(g => g.id === IG_ACTIVE_CAT) || INSTALL_GALLERY_DATA[0];
+      const item = grp.items[IG_MODAL_IDX];
+      closeModalById('installGalleryModal');
+      prefillDivisionInquiry(`${grp.inquiryLabel} — 참고: ${item ? item.cap : grp.label}`);
+    }
 
     // ==================== BOOT ====================
     if (CATALOG_ITEMS.length >= 400) document.querySelectorAll('.js-model-count').forEach(el => { el.textContent = String(CATALOG_ITEMS.length); });
