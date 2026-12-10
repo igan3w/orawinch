@@ -678,16 +678,16 @@
       cursor: pointer; transition: all 0.14s;
     }
     .ai-preset-btn:hover { background: rgba(255,255,255,0.24); color: #fff; border-color: #FFFFFF; }
-    .ai-input-row { display: flex; gap: 8px; }
+    .ai-input-row { display: flex; gap: 8px; width: 100%; min-width: 0; }
     .ai-input-row input {
-      flex: 1; height: 44px; padding: 0 14px; border-radius: 8px;
+      flex: 1 1 0%; width: 0; min-width: 0; height: 44px; padding: 0 12px; border-radius: 8px;
       background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.32);
-      color: #fff; font-size: 13.5px; outline: none;
+      color: #fff; font-size: 13.5px; outline: none; box-sizing: border-box;
     }
     .ai-input-row input::placeholder { color: #BFDBFE; }
     .ai-input-row input:focus { border-color: #FFFFFF; background: rgba(255,255,255,0.20); }
     .ai-input-row button {
-      height: 44px; padding: 0 18px; border-radius: 8px; border: none;
+      flex-shrink: 0; height: 44px; padding: 0 14px; border-radius: 8px; border: none;
       background: #FFFFFF; color: var(--obsidian); font-size: 13.5px; font-weight: 800;
       cursor: pointer; white-space: nowrap; transition: transform 0.14s;
     }
@@ -1071,12 +1071,14 @@
       .sec { padding: 54px 0; }
       .hero-inner { padding-top: 34px; }
       .ceo-editorial, .hq-card, .lab-panel, .res-panel { padding: 20px 18px; }
-      .divisions-grid, .product-grid, .partner-grid, .sector-strip, .qc-rail { grid-template-columns: 1fr; }
+      .divisions-grid, .product-grid, .partner-grid, .sector-strip, .qc-rail { grid-template-columns: minmax(0, 1fr); }
       .div-card.featured { grid-column: span 1; }
-      .case-card { grid-template-columns: 1fr; }
+      .case-card { grid-template-columns: minmax(0, 1fr); }
       .case-photo { min-height: 200px; }
-      .pdp-main-grid, .pdp-opt-grid, .hq-form-row, .cart-client-row, .phy-inputs, .dir-grid, .hq-submit-row { grid-template-columns: 1fr !important; }
-      .search-input { width: 100%; }
+      .pdp-main-grid, .pdp-opt-grid, .hq-form-row, .cart-client-row, .phy-inputs, .dir-grid, .hq-submit-row { grid-template-columns: minmax(0, 1fr) !important; }
+      .lab-panel, .carbon-ai-panel, .hq-card, .res-panel, .case-card, .div-card, .prod-card, .catalog-toolbar { min-width: 0; max-width: 100%; box-sizing: border-box; }
+      .search-sort-row { width: 100%; }
+      .search-input, .sort-sel, .hq-input, .hq-textarea, .f-input, .f-select { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
       .stage-selector { grid-template-columns: repeat(2, 1fr); }
       .mobile-sticky-bar {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 250;
