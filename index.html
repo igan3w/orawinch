@@ -94,7 +94,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 17px; }
+    html { scroll-behavior: smooth; font-size: 17px; max-width: 100%; overflow-x: hidden; overflow-x: clip; }
     body {
       font-family: var(--sans);
       color: var(--ink);
@@ -103,8 +103,11 @@
       line-height: 1.7;
       word-break: keep-all;
       -webkit-font-smoothing: antialiased;
+      max-width: 100%;
       overflow-x: hidden;
+      overflow-x: clip;
     }
+    section, header, footer, main { max-width: 100%; }
     a { color: inherit; }
     button, input, select, textarea { font-family: inherit; }
     .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
@@ -1051,6 +1054,9 @@
       .modal-backdrop { padding: 10px !important; }
       .modal-body { padding: 16px !important; }
       .hero-h1 { font-size: clamp(23px, 6.2vw, 34px) !important; line-height: 1.26; }
+      .hero-section, .sec, .site-header, .site-footer { max-width: 100vw; overflow-x: hidden; overflow-x: clip; }
+      .hero-inner > *, .container > *, .header-inner > * { min-width: 0; max-width: 100%; }
+      .recent-float-dock { left: 10px !important; right: 10px !important; max-width: calc(100vw - 20px) !important; }
     }
     @media print {
       body * { visibility: hidden; }
@@ -3802,7 +3808,15 @@
         } else if (q) {
           setTimeout(() => {
             const inp = document.getElementById('catSearch');
-            if (inp) { inp.value = q; inp.dispatchEvent(new Event('input')); }
+            if (inp) {
+              inp.value = q;
+              inp.dispatchEvent(new Event('input'));
+              const grid = document.getElementById('catalogGrid');
+              if (grid && (!grid.children.length || grid.textContent.includes('검색 결과가 없습니다'))) {
+                inp.value = '';
+                inp.dispatchEvent(new Event('input'));
+              }
+            }
             if (typeof scrollToSec === 'function') scrollToSec('sec-catalog');
           }, 250);
         }
