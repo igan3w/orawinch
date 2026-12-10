@@ -1691,6 +1691,151 @@
       .ora-float-btn.tel { display: none; }
       .compare-dock { bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important; }
     }
+
+    /* ==================== PDP 모달·표 모바일/PC 가독성 및 여백 정밀 보정 (2026-12-11) ==================== */
+    .pdp-table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid #DCE6F2;
+      border-radius: 5px;
+      background: #FFFFFF;
+    }
+    .pdp-scroll-hint {
+      display: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748B;
+      text-align: right;
+      margin-bottom: 5px;
+      letter-spacing: -0.01em;
+    }
+    .pdp-ed-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 2px solid #0E448A;
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+    .pdp-ed-table th, .pdp-ed-table td {
+      padding: 10px 12px;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .pdp-ed-table--2col {
+      table-layout: fixed;
+      width: 100%;
+    }
+    .pdp-ed-table--2col th {
+      width: 34%;
+      white-space: normal;
+      text-align: left;
+    }
+    .pdp-ed-table--2col td {
+      width: 66%;
+      white-space: normal;
+      text-align: left;
+    }
+    .pdp-ed-table--multi th, .pdp-ed-table--multi td {
+      white-space: nowrap;
+    }
+    .pdp-ed-table--siblings th {
+      white-space: nowrap;
+    }
+    .pdp-sib-code {
+      font-weight: 800;
+      color: #1B365D;
+      cursor: pointer;
+      text-decoration: underline;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+    .pdp-sib-cap {
+      color: #141414;
+      font-weight: 800;
+      white-space: nowrap;
+      font-size: 13.5px;
+    }
+    .pdp-sib-rope {
+      white-space: nowrap;
+      font-size: 13px;
+      color: #334155;
+    }
+    .pdp-sib-spec {
+      min-width: 180px;
+      font-size: 13px;
+      color: #52525B;
+      line-height: 1.45;
+    }
+    .pdp-sib-btn {
+      background: #093268;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pdp-table-scroll .eng-table {
+      width: 100%;
+      margin-top: 0 !important;
+      border: none !important;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .pdp-table-scroll .eng-table th,
+    .pdp-table-scroll .eng-table td {
+      padding: 9px 11px;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .pdp-detail-img-grid.single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pdp-detail-img-grid.single .pdp-detail-img-box {
+      height: 240px;
+    }
+    @media (max-width: 720px) {
+      .pdp-scroll-hint { display: block; }
+      #pdpModal.modal-backdrop { padding: 6px !important; }
+      #pdpModal .modal-body { padding: 0 !important; }
+      .pdp-ed-wrap {
+        padding: 16px 14px 22px !important;
+        font-size: 14.5px !important;
+      }
+      .pdp-ed-top { gap: 18px !important; padding-bottom: 20px !important; }
+      .pdp-ed-wrap h2.mono { font-size: 26px !important; }
+      .pdp-ed-kpi-cell { padding: 9px 10px !important; }
+      .pdp-ed-kpi-lbl { font-size: 12.5px !important; }
+      .pdp-ed-kpi-val { font-size: 14.5px !important; }
+      .pdp-app-chip { font-size: 13px !important; padding: 4px 8px !important; }
+      .pdp-rich-section { padding: 20px 0 !important; }
+      .pdp-sec-head { font-size: 17px !important; margin-bottom: 12px !important; gap: 4px 8px !important; }
+      .pdp-sec-num { font-size: 13px !important; margin-right: 6px !important; }
+      .pdp-bullet-list { font-size: 14px !important; line-height: 1.6 !important; gap: 10px !important; }
+      .pdp-bullet-num { font-size: 13px !important; }
+      .pdp-ed-table { font-size: 13px !important; line-height: 1.45 !important; }
+      .pdp-ed-table th, .pdp-ed-table td { padding: 8px 9px !important; }
+      .pdp-ed-table--2col th { width: 35% !important; }
+      .pdp-ed-table--2col td { width: 65% !important; }
+      .pdp-table-scroll .eng-table { font-size: 12.5px !important; }
+      .pdp-table-scroll .eng-table th,
+      .pdp-table-scroll .eng-table td { padding: 8px 9px !important; }
+      .pdp-sib-code { font-size: 13px !important; }
+      .pdp-sib-cap { font-size: 12.5px !important; }
+      .pdp-sib-rope, .pdp-sib-spec { font-size: 12.5px !important; }
+      .pdp-yt-tab { font-size: 13px !important; padding: 6px 10px !important; }
+      .pdp-detail-img-grid { gap: 10px !important; }
+      .pdp-detail-img-grid:not(.single) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .pdp-detail-img-box { height: 150px !important; }
+      .pdp-detail-img-card figcaption { padding: 7px 8px !important; font-size: 12.5px !important; line-height: 1.35 !important; }
+      .pdp-zoom-pill { font-size: 11.5px !important; padding: 3px 7px !important; }
+      .pdp-ed-footer { padding: 16px 14px !important; margin-top: 20px !important; }
+      .pdp-ed-footer-item b { font-size: 14.5px !important; }
+      .pdp-ed-footer-item span { font-size: 13.5px !important; }
+    }
   </style>
 </head>
 <body>
@@ -1806,7 +1951,7 @@
             </span>
             <span class="hero-cred-item">
               <svg class="svg-ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <span>직통 전화상담 1600-5157 · 관공서/G2B 당일 견적</span>
+              <span>전화상담 1600-5157 · 관공서/G2B 당일 견적</span>
             </span>
           </div>
         </div>
@@ -2568,7 +2713,7 @@
 
           <div class="hq-submit-row" style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:10px;">
             <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)" class="hdr-pill-btn" style="height:48px;justify-content:center;border-color:var(--cobalt);color:var(--cobalt);font-size:16.5px;text-decoration:none;font-weight:800;">
-              📞 직통 전화상담 1600-5157
+              📞 전화상담 1600-5157
             </a>
             <button type="button" id="hqInqSubmitBtn" class="btn-primary-corp" style="height:48px;justify-content:center;font-size:16.5px;background:linear-gradient(135deg,var(--obsidian),var(--cobalt-mid));color:#fff;border-color:var(--cobalt);" onclick="submitHqInquiry()">
               담당자 즉시 상담·견적 접수
@@ -2733,7 +2878,7 @@
           <div style="font-size:15px;color:var(--ink-muted);margin-top:8px;">매장 직통: <b style="white-space:nowrap;">02-2266-0989</b> · 이메일 사진 접수: <b>orawinch@naver.com</b></div>
         </div>
         <div style="display:grid;gap:9px;">
-          <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)" class="btn-primary-corp" style="height:48px;justify-content:center;text-decoration:none;font-size:17px;">📞 대표 직통 전화상담 1600-5157</a>
+          <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)" class="btn-primary-corp" style="height:48px;justify-content:center;text-decoration:none;font-size:17px;">📞 대표 전화상담 1600-5157</a>
           <button type="button" class="hdr-pill-btn" style="height:44px;justify-content:center;font-size:16px;border-color:var(--obsidian);color:var(--obsidian);" onclick="closeModalById('kakaoConsultModal');scrollToSec('sec-hq')">📝 온라인 빠른 상담·견적 남기기</button>
         </div>
       </div>
@@ -4178,7 +4323,7 @@
               <div><b>핵심 제원:</b> ${escapeHtmlOra(it.spec)}</div>
               <div><b>공급가 안내:</b> 전화·상담 별도 문의 (1600-5157)</div>
             </div>
-            <a href="tel:1600-5157" class="btn-primary-corp pdp-tel-btn" onclick="if(window.innerWidth>=1121){event.preventDefault();return false;}" style="width:100%;height:46px;justify-content:center;text-decoration:none;font-size:16.5px;">📞 직통 전화상담 1600-5157</a>
+            <a href="tel:1600-5157" class="btn-primary-corp pdp-tel-btn" onclick="if(window.innerWidth>=1121){event.preventDefault();return false;}" style="width:100%;height:46px;justify-content:center;text-decoration:none;font-size:16.5px;">📞 전화상담 1600-5157</a>
           </div>
         </div>`;
       openModalById('pdpModal');
@@ -4778,7 +4923,7 @@
       }
     });
   </script>
-  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261210_5';document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261211_1';document.body.appendChild(s);})();</script>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {

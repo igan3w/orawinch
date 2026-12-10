@@ -965,8 +965,20 @@
   function isRealDetailImg(url) {
     const u = String(url || '').toLowerCase();
     if (!u || !/\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(u)) return false;
-    if (/(\/images\/|\/img\/|menu|top_|bt_|btn_|icon|dot|blank|spacer|logo|banner|title|bar_|line_|arrow|copyright|left_|main_)/i.test(u)) return false;
+    if (/\/common\/images\//i.test(u)) return false;
+    const fname = u.split('/').pop().split('?')[0];
+    if (/(closeup|title_catagori|menu|top_|bt_|btn_|icon|dot|blank|spacer|logo|banner|bar_|line_|arrow|copyright|left_|main_)/i.test(fname)) return false;
     return true;
+  }
+
+  function getDetailImgCaption(url, kind) {
+    const fname = String(url || '').split('/').pop().split('?')[0].toLowerCase();
+    if (/block_tackle/i.test(fname)) return '도르래 배력 구성도';
+    if (/accessories/i.test(fname)) return '호환 액세서리 구성';
+    if (/user_guide/i.test(fname)) return '사용 가이드';
+    if (/(work_site|slide_|feature)/i.test(fname)) return '실물·현장 상세 사진';
+    if (kind === 'spec' || /(spec|dim|size|draw|chisu|table|chart)/i.test(fname)) return '외형 치수·제원 도면';
+    return '실물 상세 사진';
   }
 
   function findMatchingOraRecordForCurated(item, fullList) {
@@ -1250,25 +1262,28 @@
           if (cc && cc === targetCompact) hiCol = cIdx;
         });
       }
+      const maxCols = Math.max(...tbl.map(r => Array.isArray(r) ? r.length : 0));
+      const isTwoCol = maxCols <= 2;
       const rowsHtml = tbl.map((row, rIdx) => {
         const isHead = rIdx === 0;
         const cells = row.map((cell, cIdx) => {
           const val = esc(cleanSpecCell(cell) || '-');
           const hiStyle = (cIdx === hiCol && hiCol >= 0) ? 'background:#EDF2F7;color:#1B365D;font-weight:800;' : '';
-          if (isHead) return `<th style="${hiStyle}white-space:nowrap;text-align:center;">${val}</th>`;
-          if (cIdx === 0) return `<th style="background:#F7F7F5;text-align:left;white-space:nowrap;">${val}</th>`;
-          return `<td class="mono" style="text-align:center;${hiStyle}">${val}</td>`;
+          if (isHead) return `<th style="${hiStyle}text-align:${isTwoCol && cIdx === 0 ? 'left' : 'center'};">${val}</th>`;
+          if (cIdx === 0) return `<th style="background:#F7F7F5;text-align:left;">${val}</th>`;
+          return `<td class="${isTwoCol ? '' : 'mono'}" style="text-align:${isTwoCol ? 'left' : 'center'};${hiStyle}">${val}</td>`;
         }).join('');
         return `<tr>${cells}</tr>`;
       }).join('');
       return `
-        <div style="margin-bottom:${tIdx < tables.length - 1 ? '18px' : '0'};">
-          <div style="font-size:15px;font-weight:700;color:#3F3F46;margin-bottom:8px;display:flex;align-items:center;gap:8px;">
+        <div style="margin-bottom:${tIdx < tables.length - 1 ? '16px' : '0'};">
+          <div style="font-size:14px;font-weight:700;color:#3F3F46;margin-bottom:7px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
             <span>${label}</span>
-            ${hiCol >= 0 ? `<span style="font-size:13px;background:#F7F7F5;border:1px solid #D4D4D8;color:#1B365D;padding:2px 7px;border-radius:2px;">${esc(it.code)} 해당 열</span>` : ''}
+            ${hiCol >= 0 ? `<span style="font-size:12px;background:#F7F7F5;border:1px solid #D4D4D8;color:#1B365D;padding:2px 7px;border-radius:2px;">${esc(it.code)} 해당 열</span>` : ''}
           </div>
-          <div style="overflow-x:auto;border:1px solid #E4E4E0;">
-            <table class="pdp-ed-table">${rowsHtml}</table>
+          ${!isTwoCol ? `<div class="pdp-scroll-hint">← 표를 좌우로 밀어 전체 제원을 확인하세요 →</div>` : ''}
+          <div class="pdp-table-scroll">
+            <table class="pdp-ed-table ${isTwoCol ? 'pdp-ed-table--2col' : 'pdp-ed-table--multi'}">${rowsHtml}</table>
           </div>
         </div>
       `;
@@ -1306,11 +1321,15 @@
 
     // 갤러리 목록 구성
     const proxiedDetailImgs = (Array.isArray(it.oraDetailImgs) ? it.oraDetailImgs : [])
-      .map((d, idx) => ({
-        src: window.proxyOraImg(d.url),
-        kind: d.kind || 'detail',
-        caption: `${it.code} ${d.kind === 'spec' ? '외형 치수·제원 도면' : '실물 상세 사진'} #${idx + 1}`
-      }))
+      .map((d, idx) => {
+        const label = getDetailImgCaption(d.url, d.kind);
+        return {
+          src: window.proxyOraImg(d.url),
+          kind: d.kind || 'detail',
+          label,
+          caption: `${it.code} ${label} #${idx + 1}`
+        };
+      })
       .filter(d => d.src);
 
     const heroCandidates = [it.img, ...(profile.gallery || [])].filter(Boolean);
@@ -1382,14 +1401,14 @@
             <span><span class="pdp-sec-num">04</span>실물 상세 사진 · 외형 치수 도면 (${detailZoomItems.length}장)</span>
             <span style="font-size:14px;color:#71717A;font-weight:600;">이미지를 클릭하면 원본 크기로 확대됩니다</span>
           </div>
-          <div class="pdp-detail-img-grid">
+          <div class="pdp-detail-img-grid${detailZoomItems.length === 1 ? ' single' : ''}">
             ${detailZoomItems.map((d, idx) => `
               <figure class="pdp-detail-img-card" onclick="openOraImgZoom('${esc(d.src)}', '${esc(d.caption)}', window.__CURRENT_PDP_ZOOM_GALLERY, ${d.zoomIdx})">
                 <div class="pdp-detail-img-box">
                   <img src="${esc(d.src)}" alt="${esc(d.caption)}" loading="lazy" onerror="this.closest('figure').style.display='none'" />
                   <span class="pdp-zoom-pill">원본 확대</span>
                 </div>
-                <figcaption>${esc(d.kind === 'spec' ? '외형 치수·제원 도면' : '실물 상세 사진')} #${idx + 1}</figcaption>
+                <figcaption>${esc(d.label || '실물 상세 사진')} #${idx + 1}</figcaption>
               </figure>
             `).join('')}
           </div>
@@ -1463,7 +1482,7 @@
             </div>
 
             <div style="display:grid;gap:9px;">
-              <a href="tel:1600-5157" class="pdp-tel-btn" onclick="if(window.innerWidth>=1121){event.preventDefault();return false;} window.fireNaverConversion && window.fireNaverConversion('custom001', 1);" style="width:100%;height:50px;border-radius:5px;background:#0E448A;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17.5px;font-weight:800;letter-spacing:-0.01em;">직통 전화상담 · 단가·재고 문의 1600-5157</a>
+              <a href="tel:1600-5157" class="pdp-tel-btn" onclick="if(window.innerWidth>=1121){event.preventDefault();return false;} window.fireNaverConversion && window.fireNaverConversion('custom001', 1);" style="width:100%;min-height:48px;height:auto;padding:10px 14px;border-radius:5px;background:#0E448A;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 6px;font-size:clamp(14.5px,3.8vw,16.5px);font-weight:800;line-height:1.35;text-align:center;letter-spacing:-0.02em;box-sizing:border-box;"><span>전화상담 · 단가·재고 문의</span><span style="white-space:nowrap;">1600-5157</span></a>
               <button type="button" onclick="requestConsultFromPdp('${esc(it.code)}')" style="width:100%;height:46px;border-radius:5px;background:#093268;color:#fff;border:none;font-size:16.5px;font-weight:800;cursor:pointer;">온라인 견적·사양 상담</button>
             </div>
           </div>
@@ -1505,11 +1524,13 @@
             <span><span class="pdp-sec-num">02</span>표준 기술 사양표</span>
             <span style="font-size:14px;color:#71717A;font-weight:600;">${esc(profile.origin)}</span>
           </div>
-          <table class="pdp-ed-table">
-            <tbody>
-              ${(profile.specs || []).map(([k, v]) => `<tr><th style="width:28%;">${esc(k)}</th><td style="font-weight:600;">${esc(v)}</td></tr>`).join('')}
-            </tbody>
-          </table>
+          <div class="pdp-table-scroll">
+            <table class="pdp-ed-table pdp-ed-table--2col">
+              <tbody>
+                ${(profile.specs || []).map(([k, v]) => `<tr><th>${esc(k)}</th><td style="font-weight:600;">${esc(v)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <!-- SECTION 03: 실측 제원표 · 외형 치수표(mm) -->
@@ -1519,7 +1540,8 @@
         ${(typeof parseKg === 'function' && parseKg(it.cap) > 0 && /윈치/.test(it.cat)) ? `
           <div class="pdp-rich-section">
             <div class="pdp-sec-head"><span><span class="pdp-sec-num">03-B</span>드럼 권취 층수별 유효 견인력 및 도르래 배력표</span></div>
-            ${typeof buildLayerPullTable === 'function' ? buildLayerPullTable(it) : ''}
+            <div class="pdp-scroll-hint">← 표를 좌우로 밀어 전체 항목을 확인하세요 →</div>
+            <div class="pdp-table-scroll">${typeof buildLayerPullTable === 'function' ? buildLayerPullTable(it) : ''}</div>
           </div>
         ` : ''}
 
@@ -1536,15 +1558,16 @@
               <span><span class="pdp-sec-num">06</span>동일 시리즈 모델 비교 (${siblings.length}종)</span>
               <span style="font-size:14px;color:#71717A;font-weight:600;">모델코드 클릭 시 바로 이동</span>
             </div>
-            <div style="overflow-x:auto;border:1px solid #E4E4E0;">
-              <table class="pdp-ed-table">
+            <div class="pdp-scroll-hint">← 표를 좌우로 밀어 전체 모델 사양을 비교하세요 →</div>
+            <div class="pdp-table-scroll">
+              <table class="pdp-ed-table pdp-ed-table--siblings">
                 <thead><tr><th>모델코드</th><th>정격하중</th><th>로프/체인</th><th>세부 사양</th><th style="text-align:center;">문의</th></tr></thead>
-                <tbody>${siblings.map(s => `<tr style="${s.code === it.code ? 'background:#F7F7F5;font-weight:700;' : ''}">
-                  <td class="mono" style="font-weight:800;color:#1B365D;cursor:pointer;text-decoration:underline;font-size:15.5px;" onclick="openProductDetailByCode('${esc(s.code)}')">${esc(s.code)}</td>
-                  <td class="mono" style="color:#141414;font-weight:800;font-size:15.5px;">${esc(s.cap)}</td>
-                  <td class="mono" style="font-size:14.5px;">${esc(s.rope)}</td>
-                  <td style="font-size:14.5px;color:#52525B;">${esc(s.spec)}</td>
-                  <td style="text-align:center;"><button type="button" style="background:#141414;color:#fff;border:none;border-radius:3px;font-size:14px;font-weight:700;padding:5px 10px;cursor:pointer;" onclick="requestConsultFromPdp('${esc(s.code)}')">견적</button></td>
+                <tbody>${siblings.map(s => `<tr style="${s.code === it.code ? 'background:#F0F6FF;font-weight:700;' : ''}">
+                  <td class="mono pdp-sib-code" onclick="openProductDetailByCode('${esc(s.code)}')">${esc(s.code)}</td>
+                  <td class="mono pdp-sib-cap">${esc(s.cap)}</td>
+                  <td class="mono pdp-sib-rope">${esc(s.rope)}</td>
+                  <td class="pdp-sib-spec">${esc(s.spec)}</td>
+                  <td style="text-align:center;white-space:nowrap;"><button type="button" class="pdp-sib-btn" onclick="requestConsultFromPdp('${esc(s.code)}')">견적</button></td>
                 </tr>`).join('')}</tbody>
               </table>
             </div>
