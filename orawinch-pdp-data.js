@@ -1288,11 +1288,15 @@
     if (!it) return;
     if (typeof window !== 'undefined') window.CURRENT_PDP_ITEM = it;
     try { CURRENT_PDP_ITEM = it; } catch (_) {}
-    if (typeof window.recordRecentOraModel === 'function') window.recordRecentOraModel(it);
+    if (window.fireNaverConversion) window.fireNaverConversion('view_content');
 
     const baseAsset = getAssetBase();
     const profile = buildRichProfileForItem(it);
-    const siblings = CATALOG_ITEMS.filter(x => x.series === it.series).slice(0, 24);
+    const myGroupKey = typeof getGalleryGroupMeta === 'function' ? getGalleryGroupMeta(it).key : it.series;
+    const siblings = CATALOG_ITEMS.filter(x => {
+      if (typeof getGalleryGroupMeta === 'function') return getGalleryGroupMeta(x).key === myGroupKey;
+      return x.series === it.series;
+    }).slice(0, 30);
     const esc = typeof escapeHtmlOra === 'function' ? escapeHtmlOra : (s => String(s || ''));
 
     // 갤러리 목록 구성
