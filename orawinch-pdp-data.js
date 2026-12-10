@@ -1553,14 +1553,17 @@
           </div>
         ` : ''}
 
-        ${(profile.links && profile.links.length) ? `
+        ${(() => {
+          const extLinks = (profile.links || []).filter(lk => lk && lk.url && !/orawinch\.co\.kr/i.test(lk.url) && !/기존/.test(lk.label || ''));
+          return extLinks.length ? `
           <div class="pdp-rich-section">
-            <div class="pdp-sec-head"><span>제조사 및 카탈로그 참고 링크</span></div>
+            <div class="pdp-sec-head"><span>제조사 참고 링크</span></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              ${profile.links.map(lk => `<a href="${esc(lk.url)}" target="_blank" rel="noopener" class="pdp-ref-pill">${esc(lk.label)} ↗</a>`).join('')}
+              ${extLinks.map(lk => `<a href="${esc(lk.url)}" target="_blank" rel="noopener" class="pdp-ref-pill">${esc(lk.label)} ↗</a>`).join('')}
             </div>
           </div>
-        ` : ''}
+        ` : '';
+        })()}
 
         <!-- 공통 규격 푸터: 출고 · 정비 · 서류 안내 -->
         <div class="pdp-ed-footer">
