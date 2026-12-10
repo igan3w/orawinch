@@ -1098,6 +1098,9 @@
         if (rec) {
           it.oraId = rec.id;
           it.oraSlug = rec.slug;
+          it.oraSubCat = rec.subCat || '';
+          it.oraName = rec.name || '';
+          it.oraRawCat = rec.cat || '';
           it.oraDetailUrl = rec.detailUrl;
           it.oraSpecTables = Array.isArray(rec.specTables) ? rec.specTables : [];
           it.oraDetailImgs = (Array.isArray(rec.detailImgs) ? rec.detailImgs : []).filter(d => isRealDetailImg(d.url));
@@ -1147,6 +1150,9 @@
           cadImg: detailImgs.length ? window.proxyOraImg(detailImgs[0].url) : imgUrl,
           oraId: rec.id,
           oraSlug: rec.slug,
+          oraSubCat: rec.subCat || '',
+          oraName: rec.name || '',
+          oraRawCat: rec.cat || '',
           oraDetailUrl: rec.detailUrl,
           oraSpecTables: Array.isArray(rec.specTables) ? rec.specTables : [],
           oraDetailImgs: detailImgs,

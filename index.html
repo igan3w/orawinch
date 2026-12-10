@@ -707,9 +707,79 @@
     /* ==================== 7. MASTER CATALOG (132 MODELS) ==================== */
     .catalog-toolbar {
       background: var(--white); border: 1px solid var(--cobalt-line); border-radius: var(--radius-md);
-      padding: 18px 20px; margin-bottom: 24px; box-shadow: var(--shadow-sm);
+      padding: 14px 16px; margin-bottom: 18px; box-shadow: var(--shadow-sm);
     }
-    .cat-tabs { display: flex; gap: 6px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+    .cat-tabs {
+      display: flex; gap: 6px; flex-wrap: wrap;
+      padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 10px;
+    }
+    .subcat-tabs {
+      display: none; gap: 6px; flex-wrap: wrap; align-items: center;
+      padding: 0 0 10px; border-bottom: 1px solid var(--line); margin-bottom: 10px;
+    }
+    .subcat-tabs.show { display: flex; }
+    .sc-tab {
+      padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: #F8FAFC; color: var(--ink-body); font-size: 12.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; transition: all 0.14s;
+    }
+    .sc-tab:hover { border-color: var(--cobalt); color: var(--cobalt); background: var(--cobalt-tint); }
+    .sc-tab.active { background: var(--obsidian); border-color: var(--obsidian); color: #fff; }
+    .sc-tab .cnt { font-family: var(--mono); font-size: 10.5px; opacity: 0.78; }
+    .catalog-search-bar {
+      display: flex; gap: 8px; align-items: center; width: 100%; min-width: 0;
+    }
+    .catalog-search-bar .search-input {
+      flex: 1 1 0%; width: 0; min-width: 0; height: 38px;
+    }
+    .adv-filter-toggle {
+      height: 38px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-strong);
+      background: #F8FAFC; color: var(--ink); font-size: 12.5px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .adv-filter-toggle.open { background: var(--cobalt-soft); border-color: var(--cobalt); color: var(--cobalt); }
+    .adv-filter-panel {
+      display: none; padding-top: 12px; margin-top: 10px; border-top: 1px dashed var(--line);
+      flex-direction: column; gap: 10px;
+    }
+    .adv-filter-panel.open { display: flex; }
+
+    /* Clean Series Gallery Grid (orawinch.co.kr inspired, modern responsive) */
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+    }
+    .gal-card {
+      background: #FFFFFF; border: 1px solid #DCE5F2; border-radius: 10px;
+      overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .gal-card:hover { transform: translateY(-3px); border-color: var(--cobalt); box-shadow: 0 10px 24px rgba(14, 68, 138, 0.11); }
+    .gal-img-box {
+      position: relative; background: #FFFFFF; aspect-ratio: 4 / 3;
+      display: flex; align-items: center; justify-content: center;
+      padding: 12px; border-bottom: 1px solid #EEF2F7; overflow: hidden;
+    }
+    .gal-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.2s ease; }
+    .gal-card:hover .gal-img-box img { transform: scale(1.04); }
+    .gal-cnt-badge {
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(15, 23, 42, 0.82); color: #fff;
+      font-family: var(--mono); font-size: 11px; font-weight: 800;
+      padding: 3px 7px; border-radius: 999px;
+    }
+    .gal-info {
+      padding: 12px 12px 13px; text-align: center; display: flex; flex-direction: column; gap: 4px; flex: 1;
+    }
+    .gal-subcat {
+      font-size: 11px; font-weight: 800; color: var(--cobalt); letter-spacing: -0.01em;
+    }
+    .gal-title {
+      font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.35;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .gal-cap {
+      font-size: 12px; font-weight: 600; color: var(--ink-muted); margin-top: auto; padding-top: 3px;
+    }
     .c-tab {
       padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line-strong);
       background: var(--white); color: var(--ink-body); font-size: 13px; font-weight: 700;
@@ -1038,6 +1108,7 @@
       .hero-grid > *, .about-grid > *, .lab-grid > *, .hq-grid > * { min-width: 0; max-width: 100%; }
       .divisions-grid { grid-template-columns: repeat(2, 1fr); }
       .product-grid { grid-template-columns: repeat(3, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .partner-grid { grid-template-columns: repeat(3, 1fr); }
       .sector-strip { grid-template-columns: repeat(2, 1fr); }
       .qc-rail { grid-template-columns: repeat(4, 1fr); }
@@ -1071,6 +1142,16 @@
       .hero-inner { padding-top: 34px; }
       .ceo-editorial, .hq-card, .lab-panel, .res-panel { padding: 20px 18px; }
       .divisions-grid, .product-grid, .partner-grid, .sector-strip, .qc-rail { grid-template-columns: minmax(0, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .gal-img-box { padding: 8px; }
+      .gal-info { padding: 9px 8px 11px; }
+      .gal-title { font-size: 13px; }
+      .gal-cap { font-size: 11.5px; }
+      .catalog-toolbar { padding: 11px 12px; margin-bottom: 14px; }
+      .cat-tabs, .subcat-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 8px; margin-bottom: 8px; }
+      .cat-tabs::-webkit-scrollbar, .subcat-tabs::-webkit-scrollbar { display: none; }
+      .c-tab { padding: 7px 11px; font-size: 12.5px; white-space: nowrap; flex-shrink: 0; }
+      .sc-tab { padding: 5px 10px; font-size: 12px; flex-shrink: 0; }
       .div-card.featured { grid-column: span 1; }
       .case-card { grid-template-columns: minmax(0, 1fr); }
       .case-photo { min-height: 200px; }
@@ -1755,17 +1836,22 @@
 
       <div class="catalog-toolbar">
         <div class="cat-tabs" id="catalogCatTabs"></div>
-        <div class="filter-row2">
+        <div class="subcat-tabs" id="catalogSubTabs"></div>
+        <div class="catalog-search-bar">
+          <input type="text" id="catalogSearchInput" class="search-input" placeholder="제품명·모델코드 검색 (예: 체인블럭, PCW-5000, 핸드파레트, 1톤)" oninput="renderCatalog()" />
+          <button type="button" id="btnAdvFilterToggle" class="adv-filter-toggle" onclick="toggleCatalogAdvFilters()">상세필터 ▾</button>
+        </div>
+        <div id="catalogAdvFilters" class="adv-filter-panel">
           <div class="cap-chips" id="catalogCapChips"></div>
           <div class="search-sort-row">
-            <input type="text" id="catalogSearchInput" class="search-input" placeholder="브랜드·모델코드·용량 검색 (예: 런바, 컴업, 포터블, PCW5000, RKEX, 1톤)" oninput="renderCatalog()" />
             <select id="catalogSortSel" class="sort-sel" onchange="renderCatalog()">
               <option value="DEFAULT">표준 정렬</option>
               <option value="LIFT_ONLY">수직 인양 가능 모델만</option>
               <option value="CAP_ASC">하중 낮은순</option>
               <option value="CAP_DESC">하중 높은순</option>
             </select>
-            <button type="button" id="btnViewCard" class="view-btn active" onclick="setCatalogView('card')">카드형</button>
+            <button type="button" id="btnViewSeries" class="view-btn active" onclick="setCatalogView('series')">시리즈 갤러리</button>
+            <button type="button" id="btnViewCard" class="view-btn" onclick="setCatalogView('card')">개별 모델</button>
             <button type="button" id="btnViewTable" class="view-btn" onclick="setCatalogView('table')">제원표형</button>
           </div>
         </div>
@@ -2529,16 +2615,132 @@
     });
 
     const CATEGORY_TABS = [
-      { id: 'ALL', label: '전체 라인업' },
-      { id: '엔진윈치', label: '엔진·배터리 캡스턴' },
-      { id: '전동윈치', label: '산업용 AC 전동윈치' },
-      { id: '미니/특수윈치', label: '220V 미니·특수윈치' },
-      { id: '호이스트', label: '전동 체인호이스트' },
-      { id: '수동하역제품', label: '수동 블럭·영구자석' },
-      { id: '수동/DC/유압윈치', label: '차량용 DC·유압·수동윈치' },
-      { id: '운반하역유압', label: '유압스태커·리프트·고소작업대' },
-      { id: '크레인/주문제작', label: '크레인·주문제작' }
+      { id: 'ALL', label: '전체' },
+      { id: '수동제품', label: '수동제품' },
+      { id: '윈치', label: '윈치' },
+      { id: '호이스트', label: '호이스트' },
+      { id: '크레인', label: '크레인' },
+      { id: '운반·하역유압', label: '운반·하역유압' },
+      { id: '무대설치용장비', label: '무대설치용장비' },
+      { id: '주문제작', label: '특수·주문제작' }
     ];
+
+    const LEGACY_CAT_ROUTE = {
+      'ALL': { main: 'ALL', sub: 'ALL' },
+      '수동하역제품': { main: '수동제품', sub: 'ALL' },
+      '수동제품': { main: '수동제품', sub: 'ALL' },
+      '엔진윈치': { main: '윈치', sub: '엔진·배터리윈치' },
+      '전동윈치': { main: '윈치', sub: '전동윈치' },
+      '미니/특수윈치': { main: '윈치', sub: '미니윈치' },
+      '수동/DC/유압윈치': { main: '윈치', sub: 'DC윈치' },
+      '윈치': { main: '윈치', sub: 'ALL' },
+      '호이스트': { main: '호이스트', sub: 'ALL' },
+      '크레인': { main: '크레인', sub: 'ALL' },
+      '운반하역유압': { main: '운반·하역유압', sub: 'ALL' },
+      '운반·하역유압': { main: '운반·하역유압', sub: 'ALL' },
+      '무대설치용장비': { main: '무대설치용장비', sub: 'ALL' },
+      '크레인/주문제작': { main: '주문제작', sub: 'ALL' },
+      '주문제작': { main: '주문제작', sub: 'ALL' }
+    };
+
+    function resolveItemTaxonomy(it) {
+      if (it._taxMain && it._taxSub && it._taxSynced === (it.oraSubCat || '')) {
+        return { main: it._taxMain, sub: it._taxSub };
+      }
+      const code = String(it.code || '').toUpperCase();
+      const rawSub = String(it.oraSubCat || '').trim();
+      const rawName = String(it.oraName || it.series || '').trim();
+      const rawCat = String(it.oraRawCat || it.cat || '').trim();
+
+      let main = '주문제작';
+      let sub = rawSub || '주문제작';
+
+      if (/무대/.test(rawName) || /무대/.test(rawSub)) {
+        main = '무대설치용장비';
+        sub = '무대모터·호이스트';
+      } else if (rawSub) {
+        if (['체인블럭','레바블럭','와이어로프윈치','트로리','클램프','도비/롤러','도르래/활차','영구자석리프터','삼각대','케이블바이스','체인타이다운'].includes(rawSub)) {
+          main = '수동제품'; sub = rawSub;
+        } else if (rawSub === '엔진윈치') {
+          main = '윈치'; sub = '엔진·배터리윈치';
+        } else if (['전동윈치','미니윈치','특수윈치','건축/구조윈치','수동윈치','DC윈치','DC호이스트','유압윈치'].includes(rawSub)) {
+          main = '윈치'; sub = rawSub;
+        } else if (rawSub.includes('호이스트')) {
+          main = '호이스트'; sub = rawSub;
+        } else if (rawSub === '크레인') {
+          main = '크레인'; sub = '크레인';
+        } else if (['핸드파레트','유압스태커','테이블리프트','드럼리프트','고소작업대','공조리프트','차량용리프트'].includes(rawSub)) {
+          main = '운반·하역유압'; sub = rawSub;
+        } else {
+          main = '주문제작'; sub = rawSub;
+        }
+      } else {
+        if (/^(PCW|PCH|APW|VF)/.test(code)) { main = '윈치'; sub = '엔진·배터리윈치'; }
+        else if (/^(PU-|FU-|GX|GXR|CP-|CWG-|KT-)/.test(code)) { main = '윈치'; sub = '전동윈치'; }
+        else if (/^(YT-|FY-|KW-|AT-|KIO-|NS-|DU-160|DU-200|DU-250|DU-300|DU-500$)/.test(code)) { main = '윈치'; sub = '미니윈치'; }
+        else if (/^(DV-|RKEP-|DHC-)/.test(code)) { main = '윈치'; sub = 'DC윈치'; }
+        else if (/^(DLB-|BHW-|HW-)/.test(code)) { main = '윈치'; sub = '수동윈치'; }
+        else if (/^DU-(500K|1000K)/.test(code)) { main = '호이스트'; sub = '단상호이스트'; }
+        else if (/^LK-DA/.test(code)) { main = '호이스트'; sub = '호이스트(LK)'; }
+        else if (/^SHOCK-STAR/.test(code)) { main = '호이스트'; sub = '호이스트부품'; }
+        else if (/^VC-/.test(code)) { main = '수동제품'; sub = '체인블럭'; }
+        else if (/^LX-/.test(code)) { main = '수동제품'; sub = '레바블럭'; }
+        else if (/^TIL-/.test(code)) { main = '수동제품'; sub = '와이어로프윈치'; }
+        else if (/^PML-/.test(code)) { main = '수동제품'; sub = '영구자석리프터'; }
+        else if (/^PCA-/.test(code)) { main = '수동제품'; sub = '도르래/활차'; }
+        else if (/^JH-/.test(code)) { main = '운반·하역유압'; sub = '핸드파레트'; }
+        else if (/^(SYC-|SEF-|EDYC-)/.test(code)) { main = '운반·하역유압'; sub = '유압스태커'; }
+        else if (/^JCPT-/.test(code)) { main = '운반·하역유압'; sub = '고소작업대'; }
+        else if (rawCat.includes('호이스트')) { main = '호이스트'; sub = '단상호이스트'; }
+        else if (rawCat.includes('수동')) { main = '수동제품'; sub = '체인블럭'; }
+        else if (rawCat.includes('유압')) { main = '운반·하역유압'; sub = '유압스태커'; }
+        else if (rawCat.includes('윈치')) { main = '윈치'; sub = '전동윈치'; }
+      }
+      it._taxMain = main;
+      it._taxSub = sub;
+      it._taxSynced = rawSub;
+      return { main, sub };
+    }
+
+    const CURATED_SERIES_RULES = [
+      [/^PU-/, 'PU_SERIES', '파워-업 표준형 전동윈치 (PU 시리즈)', '200Kg ~ 500Kg'],
+      [/^FU-/, 'FU_SERIES', '파워-업 고급형 전동윈치 (FU 시리즈)', '300Kg ~ 10톤'],
+      [/^GXR-/, 'GXR_SERIES', '컴-업 가벼운 윈치 마그네트형 (GXR)', '200Kg ~ 300Kg'],
+      [/^GX-/, 'GX_SERIES', '컴-업 가벼운 고속 윈치 (GX 시리즈)', '100Kg ~ 300Kg'],
+      [/^CP-/, 'CP_SERIES', '컴-업 산업용 정격 윈치 (CP 시리즈)', '200Kg ~ 900Kg'],
+      [/^CWG-/, 'CWG_SERIES', '컴-업 중하중 산업 윈치 (CWG 시리즈)', '300Kg ~ 5톤'],
+      [/^KT-/, 'KT_SERIES', 'KT 전동윈치 (플러그·고용량)', '200Kg ~ 1톤'],
+      [/^YT-/, 'YT_SERIES', '야마가타 220V 미니윈치 (YT 시리즈)', '180Kg ~ 500Kg'],
+      [/^FY-/, 'FY_SERIES', '후지야마 220V 미니윈치 (FY 시리즈)', '230Kg ~ 250Kg'],
+      [/^KW-/, 'KW_SERIES', '쿠마모토 220V 미니윈치 (KW 시리즈)', '250Kg'],
+      [/^AT-/, 'AT_SERIES', '아키타 경량 미니윈치 (AT 시리즈)', '80Kg ~ 280Kg'],
+      [/^DU-(160|200|250|300|500$)/, 'DU_MINI', 'DUKE 정품 전동 미니윈치 (DU 시리즈)', '160Kg ~ 500Kg'],
+      [/^KIO-/, 'KIO_SERIES', '대만 KIO 고속 미니윈치 (KIO 시리즈)', '80Kg ~ 500Kg'],
+      [/^NS-/, 'NS_SERIES', '나가사키 브레이크 미니윈치 (NS 시리즈)', '250Kg ~ 300Kg'],
+      [/^DU-(500K|1000K)/, 'DU_HOIST', 'DUKE 단상 220V 체인호이스트', '500Kg ~ 1톤'],
+      [/^LK-DA/, 'LK_HOIST', 'LK 삼상 전동 체인호이스트 (DA 시리즈)', '0.5톤 ~ 7.5톤'],
+      [/^VC-/, 'VTAL_CB', 'V-TAL 수동 체인블럭', '0.5톤 ~ 5톤'],
+      [/^LX-/, 'MAX_LB', '쌍용 MAX 레바블럭', '0.75톤 ~ 3톤'],
+      [/^TIL-/, 'TIL_WR', 'SUPER TIL 와이어로프 윈치', '1.5톤 ~ 3톤'],
+      [/^PML-/, 'PML_MAG', '네오디뮴 영구자석 리프터 (PML)', '300Kg ~ 2톤'],
+      [/^DLB-/, 'DLB_MAN', 'Dutton-Lainson 오토브레이크 수동윈치', '540Kg ~ 900Kg'],
+      [/^BHW-/, 'BHW_MAN', '쌍용타이거 디스크 브레이크 수동윈치', '810Kg ~ 1,180Kg'],
+      [/^HW-/, 'HW_MAN', '후지야마 올스텐(SUS304) 수동윈치', '540Kg ~ 1,180Kg'],
+      [/^DV-/, 'DV_DC', '컴-업 방수 특장·구난 DC 윈치 (DV)', '4.1톤 ~ 6.8톤'],
+      [/^SYC-/, 'SYC_STK', '수동 유압 스태커 (SYC 시리즈)', '500Kg ~ 2톤'],
+      [/^SEF-/, 'SEF_STK', '전동 미니 스태커 (SEF 시리즈)', '400Kg (1.2~1.5m)'],
+      [/^EDYC-/, 'EDYC_STK', '전동 주행·상승 스태커 (EDYC)', '1톤 ~ 1.5톤'],
+      [/^JCPT-/, 'JCPT_SCIS', '딩리 자주식 시저스 고소작업대', '230Kg ~ 450Kg (7.8~10m)']
+    ];
+
+    function getGalleryGroupMeta(it) {
+      const code = String(it.code || '').toUpperCase();
+      for (const [re, key, title, capRange] of CURATED_SERIES_RULES) {
+        if (re.test(code)) return { key, title, capRange };
+      }
+      const cleanName = (it.oraName || String(it.series || '').replace(/^\[[^\]]+\]\s*/, '') || code).trim();
+      return { key: 'ITEM_' + code, title: it.oraName ? cleanName : `${code}`, capRange: it.cap || '상세 제원 확인' };
+    }
     const CAPACITY_CHIPS = [
       { id: 'ALL', label: '전체 하중' },
       { id: 'LIGHT', label: '~ 250kg' },
@@ -2550,9 +2752,10 @@
     let STATE = {
       commerceMode: 'B2B',
       cat: 'ALL',
+      subCat: 'ALL',
       cap: 'ALL',
       direction: 'ALL',
-      view: 'card',
+      view: 'series',
       cart: [],
       compare: [],
       minReqKg: 0
@@ -2770,7 +2973,7 @@
       document.getElementById('finderMatchCountBadge').textContent = `${matched.length}종 보기 →`;
     }
     function executeQuickFinder() {
-      STATE.cat = document.getElementById('finderCatSel').value;
+      const _fr = LEGACY_CAT_ROUTE[document.getElementById('finderCatSel').value] || { main: 'ALL', sub: 'ALL' }; STATE.cat = _fr.main; STATE.subCat = _fr.sub;
       STATE.cap = document.getElementById('finderCapSel').value;
       STATE.minReqKg = 0;
       renderFilterBars(); renderCatalog(); scrollToSec('sec-catalog');
@@ -2780,7 +2983,7 @@
       const catInp = document.getElementById('catalogSearchInput');
       const q = (heroInp ? heroInp.value : '').trim();
       if (catInp) catInp.value = q;
-      STATE.cat = 'ALL'; STATE.cap = 'ALL'; STATE.direction = 'ALL'; STATE.minReqKg = 0;
+      STATE.cat = 'ALL'; STATE.subCat = 'ALL'; STATE.cap = 'ALL'; STATE.direction = 'ALL'; STATE.minReqKg = 0;
       renderFilterBars(); renderCatalog(); scrollToSec('sec-catalog');
     }
     function focusCatalogSearchMobile() {
@@ -2790,22 +2993,81 @@
         if (inp) { inp.focus(); inp.select && inp.select(); }
       }, 320);
     }
+    function toggleCatalogAdvFilters() {
+      const p = document.getElementById('catalogAdvFilters');
+      const b = document.getElementById('btnAdvFilterToggle');
+      if (!p || !b) return;
+      const open = p.classList.toggle('open');
+      b.classList.toggle('open', open);
+      b.textContent = open ? '상세필터 ▴' : '상세필터 ▾';
+    }
+    function selectMainCategory(mainId) {
+      STATE.cat = mainId;
+      STATE.subCat = 'ALL';
+      STATE.cap = 'ALL';
+      STATE.direction = 'ALL';
+      STATE.minReqKg = 0;
+      renderFilterBars();
+      renderCatalog();
+    }
+    function selectSubCategory(subId) {
+      STATE.subCat = subId;
+      renderFilterBars();
+      renderCatalog();
+    }
     function filterByCategory(catId) {
-      STATE.cat = catId; STATE.cap = 'ALL'; STATE.direction = 'ALL'; STATE.minReqKg = 0;
-      renderFilterBars(); renderCatalog(); scrollToSec('sec-catalog');
+      const route = LEGACY_CAT_ROUTE[catId] || { main: 'ALL', sub: 'ALL' };
+      STATE.cat = route.main;
+      STATE.subCat = route.sub;
+      STATE.cap = 'ALL';
+      STATE.direction = 'ALL';
+      STATE.minReqKg = 0;
+      const inp = document.getElementById('catalogSearchInput');
+      if (inp) inp.value = '';
+      renderFilterBars();
+      renderCatalog();
+      scrollToSec('sec-catalog');
     }
     function setCatalogView(v) {
       STATE.view = v;
-      document.getElementById('btnViewCard').classList.toggle('active', v === 'card');
-      document.getElementById('btnViewTable').classList.toggle('active', v === 'table');
+      document.getElementById('btnViewSeries')?.classList.toggle('active', v === 'series');
+      document.getElementById('btnViewCard')?.classList.toggle('active', v === 'card');
+      document.getElementById('btnViewTable')?.classList.toggle('active', v === 'table');
       renderCatalog();
     }
     function renderFilterBars() {
+      const mainCounts = {};
+      const subCounts = {};
+      CATALOG_ITEMS.forEach(it => {
+        const tx = resolveItemTaxonomy(it);
+        mainCounts[tx.main] = (mainCounts[tx.main] || 0) + 1;
+        if (STATE.cat !== 'ALL' && tx.main === STATE.cat) {
+          subCounts[tx.sub] = (subCounts[tx.sub] || 0) + 1;
+        }
+      });
       document.getElementById('catalogCatTabs').innerHTML = CATEGORY_TABS.map(t => {
-        const cnt = t.id === 'ALL' ? CATALOG_ITEMS.length : CATALOG_ITEMS.filter(x => x.cat === t.id).length;
-        return `<button type="button" class="c-tab ${STATE.cat === t.id ? 'active' : ''}" onclick="STATE.cat='${t.id}';renderFilterBars();renderCatalog()">${t.label}<span class="cnt">${cnt}</span></button>`;
+        const cnt = t.id === 'ALL' ? CATALOG_ITEMS.length : (mainCounts[t.id] || 0);
+        return `<button type="button" class="c-tab ${STATE.cat === t.id ? 'active' : ''}" onclick="selectMainCategory('${t.id}')">${t.label}<span class="cnt">${cnt}</span></button>`;
       }).join('');
-      document.getElementById('catalogCapChips').innerHTML = `<span style="font-size:13px;font-weight:800;color:var(--ink-muted);margin-right:4px;">정격 하중:</span>` +
+
+      const subWrap = document.getElementById('catalogSubTabs');
+      if (subWrap) {
+        const subEntries = Object.entries(subCounts).sort((a, b) => b[1] - a[1]);
+        if (STATE.cat !== 'ALL' && subEntries.length > 1) {
+          subWrap.classList.add('show');
+          const totalInMain = mainCounts[STATE.cat] || 0;
+          subWrap.innerHTML =
+            `<button type="button" class="sc-tab ${STATE.subCat === 'ALL' ? 'active' : ''}" onclick="selectSubCategory('ALL')">전체<span class="cnt">${totalInMain}</span></button>` +
+            subEntries.map(([sc, cnt]) =>
+              `<button type="button" class="sc-tab ${STATE.subCat === sc ? 'active' : ''}" onclick="selectSubCategory('${escapeHtmlOra(sc)}')">${escapeHtmlOra(sc)}<span class="cnt">${cnt}</span></button>`
+            ).join('');
+        } else {
+          subWrap.classList.remove('show');
+          subWrap.innerHTML = '';
+        }
+      }
+
+      document.getElementById('catalogCapChips').innerHTML = `<span style="font-size:12.5px;font-weight:800;color:var(--ink-muted);margin-right:4px;">정격 하중:</span>` +
         CAPACITY_CHIPS.map(c => `<button type="button" class="cap-chip ${STATE.cap === c.id ? 'active' : ''}" onclick="STATE.cap='${c.id}';renderFilterBars();renderCatalog()">${c.label}</button>`).join('');
     }
     // 한글 발음·브랜드·제품군 양방향 동의어 그룹 (예: 런바/룬바 <-> Runva/RK)
@@ -2958,7 +3220,9 @@
 
       let res = CATALOG_ITEMS.filter(it => {
         if ((STATE.direction === 'LIFT' || sortMode === 'LIFT_ONLY') && !it.liftSafe) return false;
-        if (STATE.cat !== 'ALL' && it.cat !== STATE.cat) return false;
+        const tx = resolveItemTaxonomy(it);
+        if (STATE.cat !== 'ALL' && tx.main !== STATE.cat) return false;
+        if (STATE.subCat !== 'ALL' && tx.sub !== STATE.subCat) return false;
         if (!matchCap(it, STATE.cap)) return false;
         if (STATE.minReqKg > 0 && parseKg(it.cap) < STATE.minReqKg) return false;
         if (!tokenVariantGroups.length) return true;
@@ -2984,7 +3248,7 @@
       if (!list.length) {
         box.innerHTML = `<div style="background:#fff;border:1px solid var(--line);border-radius:8px;padding:48px;text-align:center;">
           <h3 style="font-size:18px;margin-bottom:12px;">선택하신 조건에 일치하는 세부 모델이 없습니다.</h3>
-          <button type="button" class="view-btn active" onclick="STATE.cat='ALL';STATE.cap='ALL';STATE.direction='ALL';STATE.minReqKg=0;document.getElementById('catalogSearchInput').value='';document.getElementById('catalogSortSel').value='DEFAULT';renderFilterBars();renderCatalog();">전체 ${CATALOG_ITEMS.length}종 초기화</button>
+          <button type="button" class="view-btn active" onclick="STATE.cat='ALL';STATE.subCat='ALL';STATE.cap='ALL';STATE.direction='ALL';STATE.minReqKg=0;document.getElementById('catalogSearchInput').value='';document.getElementById('catalogSortSel').value='DEFAULT';renderFilterBars();renderCatalog();">전체 ${CATALOG_ITEMS.length}종 초기화</button>
         </div>`;
         return;
       }
@@ -3029,6 +3293,46 @@
             </div>
           </div>`;
         }).join('');
+        return;
+      }
+
+      const kwActive = Boolean((document.getElementById('catalogSearchInput')?.value || '').trim());
+      const useSeriesGallery = (STATE.view === 'series' && !kwActive && STATE.cap === 'ALL' && STATE.minReqKg === 0);
+
+      if (useSeriesGallery) {
+        const gMap = new Map();
+        list.forEach(it => {
+          const tx = resolveItemTaxonomy(it);
+          const meta = getGalleryGroupMeta(it);
+          if (!gMap.has(meta.key)) {
+            gMap.set(meta.key, {
+              key: meta.key,
+              title: meta.title,
+              capRange: meta.capRange,
+              subCat: tx.sub,
+              rep: it,
+              items: [it]
+            });
+          } else {
+            gMap.get(meta.key).items.push(it);
+          }
+        });
+        const groups = Array.from(gMap.values());
+        box.innerHTML = minBanner + `<div class="gallery-grid">${groups.map(g => {
+          const repCode = escapeHtmlOra(g.rep.code);
+          const cntBadge = g.items.length > 1 ? `<span class="gal-cnt-badge">${g.items.length}종</span>` : '';
+          return `<div class="gal-card" onclick="openProductDetailByCode('${repCode}')">
+            <div class="gal-img-box">
+              <img src="${escapeHtmlOra(g.rep.img)}" alt="${escapeHtmlOra(g.title)}" loading="lazy" onerror="this.src='${ASSET_BASE}DU-250.jpg'" />
+              ${cntBadge}
+            </div>
+            <div class="gal-info">
+              <span class="gal-subcat">${escapeHtmlOra(g.subCat)}</span>
+              <div class="gal-title">${escapeHtmlOra(g.title)}</div>
+              <div class="gal-cap">${escapeHtmlOra(g.capRange)}</div>
+            </div>
+          </div>`;
+        }).join('')}</div>`;
         return;
       }
 
