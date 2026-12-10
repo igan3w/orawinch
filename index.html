@@ -312,6 +312,43 @@
     }
     .btn-outline-light:hover { background: rgba(255, 255, 255, 0.24); border-color: #FFFFFF; transform: translateY(-1px); }
 
+    .hero-quick-box {
+      margin-bottom: 18px;
+      background: rgba(15, 23, 42, 0.34);
+      border: 1px solid rgba(191, 219, 254, 0.28);
+      border-radius: 12px;
+      padding: 12px;
+      backdrop-filter: blur(6px);
+      max-width: 560px;
+    }
+    .hero-quick-form {
+      display: flex; gap: 8px; align-items: center;
+    }
+    .hero-quick-input {
+      flex: 1; min-width: 0; height: 42px; padding: 0 13px;
+      border-radius: 8px; border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.96); color: #0F172A;
+      font-size: 13.5px; font-weight: 600; outline: none;
+    }
+    .hero-quick-input::placeholder { color: #64748B; font-weight: 500; }
+    .hero-quick-input:focus { border-color: #60A5FA; box-shadow: 0 0 0 3px rgba(96,165,250,0.28); }
+    .hero-quick-btn {
+      height: 42px; padding: 0 16px; border-radius: 8px; border: none;
+      background: #2563EB; color: #FFFFFF; font-size: 13.5px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .hero-quick-btn:hover { background: #1D4ED8; }
+    .hero-quick-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px;
+    }
+    .hero-quick-chip {
+      padding: 5px 10px; border-radius: 999px;
+      border: 1px solid rgba(191, 219, 254, 0.34);
+      background: rgba(255, 255, 255, 0.12);
+      color: #F8FAFC; font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: background 0.15s;
+    }
+    .hero-quick-chip:hover { background: rgba(255, 255, 255, 0.24); border-color: #93C5FD; }
     .hero-cred-strip {
       display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
       font-size: 12.5px; color: #DBEAFE; font-weight: 600;
@@ -1040,14 +1077,14 @@
       .stage-selector { grid-template-columns: repeat(2, 1fr); }
       .mobile-sticky-bar {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 250;
-        display: grid; grid-template-columns: 1.2fr 1fr 1fr;
+        display: grid; grid-template-columns: 1.2fr 0.95fr 0.9fr 0.95fr;
         background: var(--obsidian); border-top: 1px solid rgba(255,255,255,0.22);
         padding-bottom: env(safe-area-inset-bottom, 0px);
       }
       .mobile-sticky-bar a, .mobile-sticky-bar button {
-        height: 54px; border: none; border-right: 1px solid rgba(255,255,255,0.18);
-        background: transparent; color: #fff; font-size: 13px; font-weight: 700;
-        text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer;
+        height: 54px; padding: 0 4px; border: none; border-right: 1px solid rgba(255,255,255,0.18);
+        background: transparent; color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap;
+        text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
       }
       .mobile-sticky-bar .cta-q { background: var(--cobalt-mid); border-right: none; }
       .compare-dock { bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important; }
@@ -1212,6 +1249,20 @@
               <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-4 4-2-2"/></svg>
               <span>10초 조건별 모델 찾기</span>
             </button>
+          </div>
+          <div class="hero-quick-box">
+            <form class="hero-quick-form" onsubmit="event.preventDefault();runHeroQuickSearch();">
+              <input type="text" id="heroQuickSearchInput" class="hero-quick-input" placeholder="모델명·품목 바로 검색 (예: PCW-5000, 220V, 호이스트)" aria-label="빠른 제품 검색" />
+              <button type="submit" class="hero-quick-btn">바로 검색</button>
+            </form>
+            <div class="hero-quick-chips">
+              <button type="button" class="hero-quick-chip" onclick="filterByCategory('엔진윈치')">엔진·배터리 윈치</button>
+              <button type="button" class="hero-quick-chip" onclick="filterByCategory('미니/특수윈치')">220V 미니윈치</button>
+              <button type="button" class="hero-quick-chip" onclick="filterByCategory('전동윈치')">산업용 전동윈치</button>
+              <button type="button" class="hero-quick-chip" onclick="filterByCategory('호이스트')">체인호이스트</button>
+              <button type="button" class="hero-quick-chip" onclick="filterByCategory('수동하역제품')">수동윈치·블럭</button>
+              <button type="button" class="hero-quick-chip" onclick="filterByCategory('운반하역유압')">유압스태커·리프트</button>
+            </div>
           </div>
           <div class="hero-cred-strip">
             <span class="hero-cred-item">
@@ -2007,9 +2058,10 @@
 
   <!-- MOBILE STICKY ACTION BAR -->
   <div class="mobile-sticky-bar">
-    <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)">📞 전화상담 1600-5157</a>
+    <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)">📞 1600-5157</a>
+    <button type="button" onclick="focusCatalogSearchMobile()">🔍 모델검색</button>
     <button type="button" onclick="openQuoteCartModal()">상담함 (<span id="mobCartCount">0</span>)</button>
-    <button type="button" class="cta-q" onclick="scrollToSec('sec-hq')">빠른 견적문의</button>
+    <button type="button" class="cta-q" onclick="scrollToSec('sec-hq')">빠른견적</button>
   </div>
 
   <!-- MODAL 1: PDP (PRODUCT DETAIL SHEET) -->
@@ -2720,6 +2772,21 @@
       STATE.cap = document.getElementById('finderCapSel').value;
       STATE.minReqKg = 0;
       renderFilterBars(); renderCatalog(); scrollToSec('sec-catalog');
+    }
+    function runHeroQuickSearch() {
+      const heroInp = document.getElementById('heroQuickSearchInput');
+      const catInp = document.getElementById('catalogSearchInput');
+      const q = (heroInp ? heroInp.value : '').trim();
+      if (catInp) catInp.value = q;
+      STATE.cat = 'ALL'; STATE.cap = 'ALL'; STATE.direction = 'ALL'; STATE.minReqKg = 0;
+      renderFilterBars(); renderCatalog(); scrollToSec('sec-catalog');
+    }
+    function focusCatalogSearchMobile() {
+      scrollToSec('sec-catalog');
+      setTimeout(() => {
+        const inp = document.getElementById('catalogSearchInput');
+        if (inp) { inp.focus(); inp.select && inp.select(); }
+      }, 320);
     }
     function filterByCategory(catId) {
       STATE.cat = catId; STATE.cap = 'ALL'; STATE.direction = 'ALL'; STATE.minReqKg = 0;
