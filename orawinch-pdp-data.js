@@ -933,7 +933,7 @@
           : slug.includes('/kd/') ? '극동호이스트 (KUKDONG 산업용 정품)'
           : slug.includes('/lgm/') ? 'LGM 산업용 전동 호이스트'
           : slug.includes('/ss/') ? 'SS / 삼성 산업용 전동 호이스트'
-          : ((code.startsWith('DS-') || slug.startsWith('daesan/')) ? '대산이노텍 (DAESAN INOTEC · 대한민국 정품)' : ((code.startsWith('LK-') || slug.includes('/lk/')) ? '(주)엘케이 LK 산업용 전동 체인호이스트 (국산 정품)' : 'DUKE / 오라테크 전동 호이스트')),
+          : ((code.startsWith('DS-') || slug.startsWith('daesan/')) ? '대산이노텍 (DAESAN INOTEC · 대한민국 정품)' : ((code.startsWith('LK-') || slug.includes('/lk/')) ? '(주)엘케이 LK 산업용 전동 체인호이스트 (국산 정품)' : ((item.oraSubCat === '호이스트(쌍용)' || slug.startsWith('sy_') || /sylift\.net/i.test(String(item.oraMakerUrl || ''))) ? '쌍용리프트 (SYLIFT · 오라테크 공식 취급)' : 'DUKE / 오라테크 전동 호이스트'))),
         origin: '한국 / 대만 산업용 규격',
         tagline: isShock
           ? '호이스트·크레인 기동 충격 및 화물 흔들림(스웨이) 원천 차단 소프트스타트 제어기'
@@ -1067,7 +1067,7 @@
     const isTable = slug.includes('table');
     const isDrum = slug.includes('drum');
     return {
-      maker: isScissor ? 'DINGLI / 쌍용리프트 (고소작업대 정품)' : '쌍용리프트 (오라테크 운반·하역 유압장비)',
+      maker: (/^ih_/i.test(slug) || /inhwaiom\.com/i.test(String(item.oraMakerUrl || ''))) ? '런바코리아 (인화아이오엠 정품)' : ((/^jh_/i.test(slug) || /jhlift\.or\.kr/i.test(String(item.oraMakerUrl || ''))) ? '(주)종혁산업 (JONG HYUK · 리프트 전문 정품)' : (isScissor ? 'DINGLI / 쌍용리프트 (고소작업대 정품)' : '쌍용리프트 (오라테크 운반·하역 유압장비)')),
       origin: '한국 / 글로벌 산업용 규격',
       tagline: isScissor
         ? '실내외 천장 배관·전기·소방 공사 필수 — 24V 전동 자주식 시저스·수직 고소작업대'
@@ -1678,7 +1678,20 @@
 
           <div style="display:flex;flex-direction:column;justify-content:space-between;">
             <div>
-              <div class="pdp-ed-eyebrow">${esc(it.cat)} · ${it.liftSafe ? '수직 인양 가능 (브레이크 내장)' : '수평·경사 견인 전용'}</div>
+              <div class="pdp-ed-eyebrow">${esc(it.cat)} · ${(() => {
+                const sub = String(it.oraSubCat || '');
+                if (it.cat === '크레인/주문제작' || sub === '주문제작') return sub === '크레인' ? '산업용 크레인·호이스트 설비' : '현장 맞춤형 주문제작';
+                if (it.cat === '운반하역유압' || it.cat === '운반·유압·리프트') {
+                  if (/파레트/.test(sub)) return '파레트 운반·하역 장비';
+                  if (/팜잭/.test(sub)) return '차량·현장 리프팅 잭';
+                  return '수직 승강·하역 장비';
+                }
+                if (it.cat === '수동하역제품' || it.cat === '수동하역·도르래') {
+                  if (/도비|롤러|타이다운|바이스/.test(sub)) return '중량물 운반·결속 공구';
+                  return '수동 하역·인양 장비';
+                }
+                return it.liftSafe ? '수직 인양 가능 (브레이크 내장)' : '수평·경사 견인 전용';
+              })()}</div>
               <h2 class="mono" style="font-size:36px;font-weight:900;color:#093268;margin:0 0 8px 0;letter-spacing:-0.03em;">${esc(it.code)}</h2>
               <div style="font-size:18.5px;font-weight:700;color:#0E448A;line-height:1.58;margin-bottom:6px;">${esc(profile.tagline)}</div>
               <div style="font-size:16.5px;color:#5B6B82;">${esc(it.series)}</div>

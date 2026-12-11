@@ -1110,6 +1110,22 @@
       color: #F8FAFC; font-size: 15px; font-weight: 800; min-width: 84px; text-align: center;
       white-space: nowrap;
     }
+    @media (max-width: 640px) {
+      .ora-zoom-slice-bar {
+        width: calc(100vw - 16px); max-width: calc(100vw - 16px);
+        bottom: max(10px, env(safe-area-inset-bottom));
+        padding: 7px 8px; gap: 5px; justify-content: space-between;
+        border-radius: 16px; box-sizing: border-box;
+      }
+      .ora-zoom-slice-btn {
+        padding: 8px 6px; font-size: 12px; border-radius: 10px;
+        flex: 1 1 0; text-align: center; min-width: 0;
+        overflow: hidden; text-overflow: ellipsis;
+      }
+      .ora-zoom-slice-lbl {
+        font-size: 12px; min-width: 52px; flex: 0 0 auto; padding: 0 2px;
+      }
+    }
     .ora-zoom-side-arrow {
       position: fixed; top: 50%; transform: translateY(-50%);
       width: 52px; height: 76px; border-radius: 12px;
