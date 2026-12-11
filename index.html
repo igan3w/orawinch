@@ -1973,6 +1973,118 @@
     .pdp-table th { background: #EBF2FC !important; color: #0B1F42 !important; font-weight: 800 !important; padding: 10px 11px !important; }
     .pdp-table td { color: #111827 !important; font-weight: 600 !important; padding: 10px 11px !important; line-height: 1.55 !important; }
     .pdp-table tbody tr:nth-child(even) td { background: #F8FAFC; }
+
+    /* === 어르신·고객 맞춤형 고가독성 & 대형 제품 상세 팝업 패치 === */
+    #pdpModal .modal-box {
+      max-width: 1260px !important;
+      width: 96vw !important;
+      max-height: 94vh !important;
+      border-radius: 14px !important;
+    }
+    #pdpModal .modal-header {
+      padding: 18px 28px !important;
+    }
+    #pdpModal .modal-header h3, #pdpModal .modal-title {
+      font-size: 22px !important;
+      font-weight: 900 !important;
+    }
+    #pdpModal .modal-close {
+      font-size: 16px !important;
+      font-weight: 800 !important;
+      padding: 8px 18px !important;
+    }
+    #pdpModal .modal-body {
+      padding: 28px 36px !important;
+      font-size: 17.5px !important;
+      line-height: 1.75 !important;
+      color: #09101D !important;
+    }
+    .pdp-ed-title {
+      font-size: 32px !important;
+      line-height: 1.25 !important;
+      color: #09101D !important;
+      font-weight: 900 !important;
+    }
+    .pdp-ed-tagline, .pdp-ed-series {
+      font-size: 18px !important;
+      line-height: 1.65 !important;
+      color: #111827 !important;
+      font-weight: 600 !important;
+    }
+    .pdp-ed-kpi-lbl {
+      font-size: 15px !important;
+      font-weight: 800 !important;
+      color: #334155 !important;
+    }
+    .pdp-ed-kpi-val {
+      font-size: 19px !important;
+      font-weight: 900 !important;
+      color: #09101D !important;
+    }
+    .pdp-sec-head {
+      font-size: 23px !important;
+      font-weight: 900 !important;
+      color: #09101D !important;
+      margin-bottom: 16px !important;
+    }
+    .pdp-rich-section p, .pdp-rich-section li, .pdp-ed-list li {
+      font-size: 17.5px !important;
+      line-height: 1.78 !important;
+      color: #111827 !important;
+      font-weight: 500 !important;
+    }
+    .pdp-ed-table, .pdp-table {
+      font-size: 17px !important;
+      color: #09101D !important;
+    }
+    .pdp-ed-table th, .pdp-table th {
+      font-size: 16.5px !important;
+      font-weight: 800 !important;
+      color: #0B1F42 !important;
+      background: #E8F1FD !important;
+      padding: 13px 16px !important;
+    }
+    .pdp-ed-table td, .pdp-table td {
+      font-size: 16.5px !important;
+      font-weight: 600 !important;
+      color: #09101D !important;
+      padding: 13px 16px !important;
+      line-height: 1.6 !important;
+    }
+    .pdp-ed-table tbody tr:nth-child(even) td {
+      background: #F8FAFC !important;
+    }
+    .pdp-ref-pill {
+      font-size: 15.5px !important;
+      font-weight: 800 !important;
+      padding: 11px 17px !important;
+      border-radius: 8px !important;
+      color: #093268 !important;
+      background: #F0F6FF !important;
+      border: 1.5px solid #93B4DF !important;
+    }
+    .pdp-ref-pill--pdf {
+      background: #FFF7ED !important;
+      border-color: #FDBA74 !important;
+      color: #9A3412 !important;
+    }
+    .pdp-ref-pill--pdf:hover {
+      background: #FFEDD5 !important;
+      border-color: #EA580C !important;
+    }
+    .prod-code { font-size: 20px !important; }
+    .prod-series { font-size: 15px !important; line-height: 1.45 !important; }
+    .prod-cap-clean .k { font-size: 14px !important; }
+    .prod-cap-clean .v { font-size: 15.5px !important; }
+    @media (max-width: 768px) {
+      #pdpModal .modal-box { width: 98vw !important; max-height: 95vh !important; }
+      #pdpModal .modal-body { padding: 14px 14px !important; font-size: 16px !important; }
+      .pdp-ed-title { font-size: 24px !important; }
+      .pdp-sec-head { font-size: 19px !important; }
+      .pdp-ed-table, .pdp-ed-table th, .pdp-ed-table td { font-size: 15px !important; padding: 10px 10px !important; }
+      .pdp-rich-section p, .pdp-rich-section li { font-size: 16px !important; }
+      .pdp-ref-pill { font-size: 14.5px !important; padding: 10px 13px !important; }
+    }
   </style>
 </head>
 <body>
@@ -3352,11 +3464,6 @@
         models: [
           ['DU-500K', '500Kg (0.5톤)', 'G80 로드체인 Ø6.3mm', '단상 220V 전동 체인호이스트 / 전자식 브레이크', 780000, ASSET_BASE + 'official/hoist_du_ks.jpg'],
           ['DU-1000K', '1,000Kg (1톤)', 'G80 로드체인 Ø7.1mm', '단상 220V 전동 체인호이스트 / 전자식 브레이크', 950000, ASSET_BASE + 'official/hoist_du_1000k.jpg'],
-          ['LK-DA005', '0.5톤 (500Kg)', 'G80 로드체인 Ø6.3mm', 'LK 삼상 220/380V 체인호이스트 (정치식/전동트로리형 선택)', 1150000, ASSET_BASE + 'official/hoist_lk_da.jpg'],
-          ['LK-DA010', '1톤 (1,000Kg)', 'G80 로드체인 Ø7.1mm', 'LK 삼상 220/380V 체인호이스트 (정치식/전동트로리형 선택)', 1350000, ASSET_BASE + 'official/hoist_lk_da.jpg'],
-          ['LK-DA020', '2톤 (2,000Kg)', 'G80 로드체인 Ø7.1mm×2줄', 'LK 삼상 220/380V 체인호이스트', 1750000, ASSET_BASE + 'official/hoist_lk_da.jpg'],
-          ['LK-DA030', '3톤 (3,000Kg)', 'G80 로드체인 Ø10mm', 'LK 삼상 220/380V 체인호이스트', 2350000, ASSET_BASE + 'official/hoist_lk_da.jpg'],
-          ['LK-DA050', '5톤 (5,000Kg)', 'G80 로드체인 Ø11.2mm×2줄', 'LK 삼상 220/380V 중하중 체인호이스트', 3400000, ASSET_BASE + 'official/hoist_lk_da.jpg'],
           ['SHOCK-STAR', '전용량 호환', 'R·S·T 3상 결선형', '호이스트·크레인 출발 충격 및 화물 흔들림 방지 소프트스타트(쇼크레스타)', 180000, ASSET_BASE + 'official/hoist_shockstar.jpg']
         ]
       },
@@ -3431,7 +3538,6 @@
           ['DV-9000', '4,082kg (9,000LB)', 'Ø8.3mm × 30.5m (A7×19)', '컴업(COMEUP) DC 12V(3,430W)/24V(1,940W) / 감속비 156:1 / IP68 / 자중 33kg', 1150000, ASSET_BASE + 'official/dc_comeup_dv9i.jpg'],
           ['DV-15000', '6,804kg (15,000LB)', 'Ø11.1mm × 27m (6×29 IWRC)', '컴업(COMEUP) 대형 레카·셀프로더 DC 24V 구난윈치 / 감속비 315:1 / 자중 57kg', 1850000, ASSET_BASE + 'official/dc_comeup_dv12.jpg'],
           ['CWG-5000', '5,000Kg (5톤)', 'Ø20mm × 100m', '컴업 초고하중 플랜트 전동윈치 / 삼상 380V / 320Kg', 12500000, ASSET_BASE + 'official/elec_cwg2.jpg'],
-          ['LK-DA075', '7.5톤 (7,500Kg)', 'G80 로드체인 Ø11.2mm×3줄', 'LK 삼상 380V 대형 크레인 체인호이스트', 4900000, ASSET_BASE + 'official/hoist_lk_da.jpg'],
           ['PCA-1274', '배력 2배 (파단 9톤)', 'Ø12~13mm 로프겸용', '캐나다 포터블 스윙 사이드 알루미늄·스텐 활차 도르래', 180000, ASSET_BASE + 'official/pulley_swing.jpg'],
           ['PCA-1215M', '인장 3,300Kg', 'Ø12mm × 100m', '캐나다 더블브레이드 저신율 전용 폴리에스터 견인로프', 290000, ASSET_BASE + 'clean_rope_spool.jpg'],
           ['PCA-1290', '직경 50cm 통과', '고강도 폴리머', '산림·원목 견인 시 걸림 방지 스키딩 콘 (견인 고깔)', 260000, ASSET_BASE + 'single_5000_forester.jpg']
@@ -3536,7 +3642,7 @@
         else if (/^(DV-|RKEP-|DHC-)/.test(code)) { main = '윈치'; sub = 'DC윈치'; }
         else if (/^(DLB-|BHW-|HW-)/.test(code)) { main = '윈치'; sub = '수동윈치'; }
         else if (/^DU-(500K|1000K)/.test(code)) { main = '호이스트'; sub = '단상호이스트'; }
-        else if (/^LK-DA/.test(code)) { main = '호이스트'; sub = '호이스트(LK)'; }
+        else if (/^LK-(DA|DB|LT)/i.test(code)) { main = '호이스트'; sub = '호이스트(LK)'; }
         else if (/^SHOCK-STAR/.test(code)) { main = '호이스트'; sub = '호이스트부품'; }
         else if (/^VC-/.test(code)) { main = '수동제품'; sub = '체인블럭'; }
         else if (/^LX-/.test(code)) { main = '수동제품'; sub = '레바블럭'; }
@@ -3579,7 +3685,8 @@
       [/^KIO-/, 'KIO_SERIES', '대만 KIO 고속 미니윈치 (KIO 시리즈)', '80Kg ~ 500Kg'],
       [/^NS-/, 'NS_SERIES', '나가사키 브레이크 미니윈치 (NS 시리즈)', '250Kg ~ 300Kg'],
       [/^DU-(500K|1000K)/, 'DU_HOIST', 'DUKE 단상 220V 체인호이스트', '500Kg ~ 1톤'],
-      [/^LK-DA/, 'LK_HOIST', 'LK 삼상 전동 체인호이스트 (DA 시리즈)', '0.5톤 ~ 7.5톤'],
+      [/^LK-(DA|DB|LT)/i, 'LK_HOIST', 'LK 공식 전동 체인호이스트 (DA · DB · LT 시리즈)', '0.5톤 ~ 20톤'],
+      [/^DS-(DL|DST|DSS|DSA|DSM|DSH|DSD)/i, 'DS_HOIST', '대산이노텍 전동 체인호이스트', '0.25톤 ~ 20톤'],
       [/^VC-/, 'VTAL_CB', 'V-TAL 수동 체인블럭', '0.5톤 ~ 5톤'],
       [/^LX-/, 'MAX_LB', '쌍용 MAX 레바블럭', '0.75톤 ~ 3톤'],
       [/^TIL-/, 'TIL_WR', 'SUPER TIL 와이어로프 윈치', '1.5톤 ~ 3톤'],
@@ -3923,7 +4030,7 @@
     const SUBCAT_ORDER = {
       '수동제품': ['체인블럭', '레바블럭', '와이어로프윈치', '트로리', '클램프', '삼각대', '도비/롤러', '케이블바이스', '체인타이다운', '도르래/활차', '영구자석리프터'],
       '윈치': ['전동윈치', '미니윈치', '특수윈치', '엔진·배터리윈치', '건축/구조윈치', '수동윈치', 'DC윈치', 'DC호이스트', '유압윈치'],
-      '호이스트': ['호이스트(LK)', '호이스트(극동)', '호이스트(LGM)', '호이스트(쌍용)', '호이스트(삼성)', '단상호이스트', '호이스트부품'],
+      '호이스트': ['호이스트(LK)', '호이스트(대산)', '호이스트(극동)', '호이스트(LGM)', '호이스트(쌍용)', '호이스트(삼성)', '단상호이스트', '호이스트부품'],
       '운반·하역유압': ['핸드파레트', '유압스태커', '테이블리프트', '드럼리프트', '고소작업대', '공조리프트', '차량용리프트']
     };
     function sortSubEntries(mainCat, entries) {
@@ -4603,7 +4710,7 @@
 
       // 6) 공장·삼상 380V·중량물(1톤~5톤)
       if (is380 || (isVertical && weightKg >= 1000)) {
-        const hoistCode = weightKg >= 4000 ? 'LK-DA050' : (weightKg >= 2500 ? 'LK-DA030' : (weightKg >= 1500 ? 'LK-DA020' : 'LK-DA010'));
+        const hoistCode = weightKg >= 4000 ? 'LK-DA-5T' : (weightKg >= 2500 ? 'LK-DA-3T' : (weightKg >= 1500 ? 'LK-DA-2T-W' : 'LK-DA-1T'));
         const winchCode = weightKg >= 2500 ? 'CWG-3000' : (weightKg >= 1500 ? 'CWG-2000' : 'CWG-1000');
         const capTxt = weightKg > 0 ? `${(weightKg / 1000).toFixed(weightKg % 1000 === 0 ? 0 : 1)}톤` : '1톤~3톤';
         return {
