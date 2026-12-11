@@ -33,26 +33,99 @@
   };
 
   // ==================== 풀스크린 이미지 확대 / 원본 보기 라이트박스 ====================
-  let ZOOM_STATE = { gallery: [], index: 0, scale: 1 };
+  let ZOOM_STATE = { gallery: [], index: 0, scale: 1, isTall: false, tallFitAll: false, sliceIndex: 0, sliceCount: 1 };
+
+  function updateTallSliceIndicator() {
+    const stage = document.getElementById('oraZoomStage');
+    const img = document.getElementById('oraZoomImg');
+    const bar = document.getElementById('oraZoomSliceBar');
+    const lbl = document.getElementById('oraZoomSliceLbl');
+    const modeBtn = document.getElementById('oraZoomTallModeBtn');
+    if (!bar) return;
+    if (!ZOOM_STATE.isTall) {
+      bar.style.display = 'none';
+      return;
+    }
+    bar.style.display = 'flex';
+    if (modeBtn) modeBtn.textContent = ZOOM_STATE.tallFitAll ? '크게 나눠보기' : '한눈에 보기';
+    if (ZOOM_STATE.tallFitAll) {
+      if (lbl) lbl.textContent = '전체 축소';
+      return;
+    }
+    if (stage && img) {
+      const stepPx = Math.max(260, Math.floor(stage.clientHeight * 0.82));
+      const totalH = Math.max(img.offsetHeight || img.scrollHeight || 0, stage.scrollHeight - 96);
+      const count = Math.max(2, Math.ceil(totalH / stepPx));
+      const cur = Math.min(count - 1, Math.max(0, Math.round(stage.scrollTop / stepPx)));
+      ZOOM_STATE.sliceCount = count;
+      ZOOM_STATE.sliceIndex = cur;
+      if (lbl) lbl.textContent = `${cur + 1} / ${count} 구간`;
+    }
+  }
 
   function applyZoomTransform() {
     const img = document.getElementById('oraZoomImg');
+    const stage = document.getElementById('oraZoomStage');
     const lbl = document.getElementById('oraZoomScaleLbl');
     if (img) {
-      if (ZOOM_STATE.scale === 1) {
-        img.style.width = 'auto';
-        img.style.maxWidth = '100%';
-        img.style.maxHeight = '76vh';
-        img.style.cursor = 'zoom-in';
-      } else {
+      if (ZOOM_STATE.isTall && !ZOOM_STATE.tallFitAll) {
+        // 세로로 긴 상세페이지 이미지: 가독성 좋은 가로 폭으로 자동 맞춤 + 위에서부터 구간별 스크롤
+        if (stage) stage.classList.add('tall-mode');
+        const baseW = Math.min(Math.floor(window.innerWidth * 0.90), 920);
         img.style.maxWidth = 'none';
         img.style.maxHeight = 'none';
-        img.style.width = Math.round(ZOOM_STATE.scale * 100) + '%';
-        img.style.cursor = 'zoom-out';
+        img.style.height = 'auto';
+        img.style.width = Math.round(baseW * ZOOM_STATE.scale) + 'px';
+        img.style.cursor = ZOOM_STATE.scale > 1 ? 'zoom-out' : 'zoom-in';
+      } else {
+        if (stage) stage.classList.remove('tall-mode');
+        if (ZOOM_STATE.scale === 1) {
+          img.style.width = 'auto';
+          img.style.height = 'auto';
+          img.style.maxWidth = '100%';
+          img.style.maxHeight = '76vh';
+          img.style.cursor = 'zoom-in';
+        } else {
+          img.style.maxWidth = 'none';
+          img.style.maxHeight = 'none';
+          img.style.height = 'auto';
+          img.style.width = Math.round(ZOOM_STATE.scale * 100) + '%';
+          img.style.cursor = 'zoom-out';
+        }
       }
     }
-    if (lbl) lbl.textContent = ZOOM_STATE.scale === 1 ? '화면 맞춤' : Math.round(ZOOM_STATE.scale * 100) + '%';
+    if (lbl) {
+      if (ZOOM_STATE.isTall && !ZOOM_STATE.tallFitAll) {
+        lbl.textContent = ZOOM_STATE.scale === 1 ? '세로 읽기' : Math.round(ZOOM_STATE.scale * 100) + '%';
+      } else {
+        lbl.textContent = ZOOM_STATE.scale === 1 ? '화면 맞춤' : Math.round(ZOOM_STATE.scale * 100) + '%';
+      }
+    }
+    setTimeout(updateTallSliceIndicator, 40);
   }
+
+  window.stepOraZoomSlice = function (delta) {
+    const stage = document.getElementById('oraZoomStage');
+    if (!stage || !ZOOM_STATE.isTall) return;
+    if (ZOOM_STATE.tallFitAll) {
+      ZOOM_STATE.tallFitAll = false;
+      applyZoomTransform();
+    }
+    const stepPx = Math.max(260, Math.floor(stage.clientHeight * 0.82));
+    const nextIdx = Math.max(0, Math.min(ZOOM_STATE.sliceCount - 1, ZOOM_STATE.sliceIndex + delta));
+    ZOOM_STATE.sliceIndex = nextIdx;
+    stage.scrollTo({ top: nextIdx * stepPx, behavior: 'smooth' });
+    setTimeout(updateTallSliceIndicator, 260);
+  };
+
+  window.toggleOraZoomTallMode = function () {
+    if (!ZOOM_STATE.isTall) return;
+    ZOOM_STATE.tallFitAll = !ZOOM_STATE.tallFitAll;
+    ZOOM_STATE.scale = 1;
+    applyZoomTransform();
+    const stage = document.getElementById('oraZoomStage');
+    if (stage) { stage.scrollTop = 0; stage.scrollLeft = 0; }
+  };
 
   function renderZoomSlide() {
     const item = ZOOM_STATE.gallery[ZOOM_STATE.index];
@@ -63,18 +136,38 @@
     const openOrig = document.getElementById('oraZoomOrigLink');
     const prevBtn = document.getElementById('oraZoomPrevBtn');
     const nextBtn = document.getElementById('oraZoomNextBtn');
+    const stage = document.getElementById('oraZoomStage');
+    ZOOM_STATE.scale = 1;
+    ZOOM_STATE.isTall = false;
+    ZOOM_STATE.tallFitAll = false;
+    ZOOM_STATE.sliceIndex = 0;
+    ZOOM_STATE.sliceCount = 1;
+    if (stage && !stage.__sliceScrollBound) {
+      stage.__sliceScrollBound = true;
+      stage.addEventListener('scroll', () => {
+        if (ZOOM_STATE.isTall && !ZOOM_STATE.tallFitAll) updateTallSliceIndicator();
+      }, { passive: true });
+    }
     if (img) {
+      img.onload = function () {
+        const w = img.naturalWidth || 0;
+        const h = img.naturalHeight || 0;
+        ZOOM_STATE.isTall = w > 0 && (h / w) > 1.65;
+        applyZoomTransform();
+        if (stage) { stage.scrollTop = 0; stage.scrollLeft = 0; }
+      };
       img.src = item.src;
       img.alt = item.caption || '원본 이미지';
+      if (img.complete && img.naturalWidth > 0) {
+        ZOOM_STATE.isTall = (img.naturalHeight / img.naturalWidth) > 1.65;
+      }
     }
     if (cap) cap.textContent = item.caption || '제품 상세 · 제원 도면 원본';
     if (cnt) cnt.textContent = ZOOM_STATE.gallery.length > 1 ? `${ZOOM_STATE.index + 1} / ${ZOOM_STATE.gallery.length}` : '1 / 1';
     if (openOrig) openOrig.href = item.src;
     if (prevBtn) prevBtn.style.display = ZOOM_STATE.gallery.length > 1 ? 'inline-flex' : 'none';
     if (nextBtn) nextBtn.style.display = ZOOM_STATE.gallery.length > 1 ? 'inline-flex' : 'none';
-    ZOOM_STATE.scale = 1;
     applyZoomTransform();
-    const stage = document.getElementById('oraZoomStage');
     if (stage) { stage.scrollTop = 0; stage.scrollLeft = 0; }
   }
 
@@ -142,6 +235,8 @@
     if (e.key === 'Escape') { e.stopPropagation(); closeOraImgZoom(); }
     else if (e.key === 'ArrowLeft') stepOraImgZoom(-1);
     else if (e.key === 'ArrowRight') stepOraImgZoom(1);
+    else if ((e.key === 'ArrowDown' || e.key === 'PageDown') && ZOOM_STATE.isTall) { e.preventDefault(); stepOraZoomSlice(1); }
+    else if ((e.key === 'ArrowUp' || e.key === 'PageUp') && ZOOM_STATE.isTall) { e.preventDefault(); stepOraZoomSlice(-1); }
   });
 
   // ==================== 제조사 공식 스펙 오버라이드 (핵심 주력 모델) ====================
@@ -1002,7 +1097,7 @@
     if (!isGoogleCdn && !/\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(u)) return false;
     if (/\/common\/images\//i.test(u)) return false;
     const fname = u.split('/').pop().split('?')[0];
-    if (/(closeup|title_catagori|menu|top_|bt_|btn_|icon|dot|blank|spacer|logo|banner|bar_|line_|arrow|copyright|left_|main_)/i.test(fname)) return false;
+    if (/(closeup|celink|kcslink|snlink|title_catagori|menu|top_|bt_|btn_|icon|dot|blank|spacer|logo|banner|bar_|line_|arrow|copyright|left_|main_)/i.test(fname)) return false;
     return true;
   }
 
@@ -1477,7 +1572,7 @@
             ${detailZoomItems.map((d, idx) => `
               <figure class="pdp-detail-img-card" onclick="openOraImgZoom('${esc(d.src)}', '${esc(d.caption)}', window.__CURRENT_PDP_ZOOM_GALLERY, ${d.zoomIdx})">
                 <div class="pdp-detail-img-box">
-                  <img src="${esc(d.src)}" alt="${esc(d.caption)}" loading="lazy" onerror="this.closest('figure').style.display='none'" />
+                  <img src="${esc(d.src)}" alt="${esc(d.caption)}" loading="lazy" onload="if(this.naturalWidth>0 && this.naturalHeight/this.naturalWidth>1.8){this.classList.add('is-tall-sheet');var p=this.parentElement&&this.parentElement.querySelector('.pdp-zoom-pill');if(p)p.textContent='긴 상세 · 나눠보기';}" onerror="this.closest('figure').style.display='none'" />
                   <span class="pdp-zoom-pill">원본 확대</span>
                 </div>
                 <figcaption>${esc(d.label || '실물 상세 사진')} #${idx + 1}</figcaption>

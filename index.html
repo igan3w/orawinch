@@ -1083,6 +1083,37 @@
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
     }
+    .ora-zoom-stage.tall-mode {
+      align-items: flex-start !important;
+      justify-content: center;
+      overflow-y: auto !important;
+      padding: 18px 16px 96px !important;
+    }
+    .ora-zoom-slice-bar {
+      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+      display: none; align-items: center; gap: 10px; flex-wrap: nowrap;
+      background: rgba(15, 23, 42, 0.94); border: 1.5px solid rgba(147, 197, 253, 0.55);
+      padding: 10px 16px; border-radius: 999px; box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+      z-index: 10050; backdrop-filter: blur(8px);
+    }
+    .ora-zoom-slice-btn {
+      background: #1E40AF; color: #FFFFFF; border: 1px solid #60A5FA;
+      padding: 8px 16px; border-radius: 999px; font-size: 15px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; transition: background 0.15s;
+    }
+    .ora-zoom-slice-btn:hover { background: #2563EB; }
+    .ora-zoom-slice-btn.secondary {
+      background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.35);
+    }
+    .ora-zoom-slice-btn.secondary:hover { background: rgba(255,255,255,0.24); }
+    .ora-zoom-slice-lbl {
+      color: #F8FAFC; font-size: 15px; font-weight: 800; min-width: 84px; text-align: center;
+      white-space: nowrap;
+    }
+    .pdp-detail-img-box img.is-tall-sheet {
+      object-fit: cover !important;
+      object-position: top center !important;
+    }
     .modal-hdr .title {
       min-width: 0;
       word-break: keep-all;
@@ -3114,6 +3145,12 @@
     </div>
     <div id="oraZoomStage" class="ora-zoom-stage" onclick="if(event.target===this) closeOraImgZoom()">
       <img id="oraZoomImg" src="" alt="확대 이미지" onclick="toggleOraImgZoomClick()" title="클릭하면 확대/축소됩니다" />
+    </div>
+    <div id="oraZoomSliceBar" class="ora-zoom-slice-bar" onclick="event.stopPropagation()">
+      <button type="button" class="ora-zoom-slice-btn" onclick="stepOraZoomSlice(-1)">▲ 이전 구간</button>
+      <span id="oraZoomSliceLbl" class="ora-zoom-slice-lbl mono">1 / 1 구간</span>
+      <button type="button" class="ora-zoom-slice-btn" onclick="stepOraZoomSlice(1)">다음 구간 ▼</button>
+      <button type="button" id="oraZoomTallModeBtn" class="ora-zoom-slice-btn secondary" onclick="toggleOraZoomTallMode()">한눈에 보기</button>
     </div>
   </div>
 
@@ -5193,7 +5230,7 @@
       }
     });
   </script>
-  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261211_4';document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261211_5';document.body.appendChild(s);})();</script>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {
