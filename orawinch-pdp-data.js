@@ -997,14 +997,17 @@
 
   function isRealDetailImg(url) {
     const u = String(url || '').toLowerCase();
-    if (!u || !/\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(u)) return false;
+    if (!u) return false;
+    const isGoogleCdn = /^https?:\/\/(?:lh\d\.googleusercontent\.com\/|storage\.googleapis\.com\/cr-resource\/image\/)/i.test(u);
+    if (!isGoogleCdn && !/\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(u)) return false;
     if (/\/common\/images\//i.test(u)) return false;
     const fname = u.split('/').pop().split('?')[0];
     if (/(closeup|title_catagori|menu|top_|bt_|btn_|icon|dot|blank|spacer|logo|banner|bar_|line_|arrow|copyright|left_|main_)/i.test(fname)) return false;
     return true;
   }
 
-  function getDetailImgCaption(url, kind) {
+  function getDetailImgCaption(url, kind, customCaption) {
+    if (customCaption && String(customCaption).trim()) return String(customCaption).trim();
     const fname = String(url || '').split('/').pop().split('?')[0].toLowerCase();
     if (kind === 'cert' || /_cert\.(jpg|jpeg|png|webp)$/i.test(fname)) return '안전인증서 (공식 PDF)';
     if (kind === 'dim' || /_dim\.(jpg|jpeg|png|webp)$/i.test(fname)) return '외형도 · 치수도면 (공식 PDF)';
@@ -1084,7 +1087,8 @@
       [/^VC-/i, 'manual/block_chain/v-tal'],
       [/^LX-/i, 'manual/block_lever/max'],
       [/^TIL-/i, 'manual/wr_winch/s_series'],
-      [/^PML-/i, 'magnetic_lift']
+      [/^PML-/i, 'magnetic_lift'],
+      [/^JH-2500/i, 'lift/hand/hand01']
     ];
     for (const [rx, sl] of slugRules) {
       if (rx.test(code)) {
@@ -1160,7 +1164,7 @@
           it.oraMakerUrl = rec.makerUrl || rec.jhRefUrl || '';
           it.searchAlias = (buildSearchAliases(it.code, rec.name, rec.subCat) + (rec.searchAlias ? (' ' + rec.searchAlias) : '')).trim();
           // 다중 모델 페이지가 아닌 1:1 단일 제품 페이지만 중복 제외 표시
-          const isSeriesMatched = /^(PU|FU|CP|CWG|GX|GXR|KT|PCW|VF|APW|DU|KIO|YT|FY|KW|AT|NS|DV|DHC|RKEP|DLB|BHW|HW|VC|LX|TIL|PML|LK-DA)/i.test(it.code);
+          const isSeriesMatched = /^(PU|FU|CP|CWG|GX|GXR|KT|PCW|VF|APW|DU|KIO|YT|FY|KW|AT|NS|DV|DHC|RKEP|RKEX|RKED|RKEN|RKEXC|DLB|BHW|HW|VC|LX|TIL|PML|LK-DA|JH-)/i.test(it.code);
           if (isSeriesMatched) matchedRecordIds.add(rec.id);
         }
       }
@@ -1174,19 +1178,27 @@
         if (!rawCode || rawCode === 'R01' || rawCode === 'LIST' || rawCode === 'INDEX' || rawCode.length <= 1) {
           rawCode = rec.id;
         }
-        // 중복 코드 방지
+        // 중복 코드 방지 (동일 모델코드 이중 표기 방지: RKEX-5000U-RKEX-5000U 금지)
         let uniqueCode = rawCode;
         if (existingCodes.has(uniqueCode)) {
-          const slugPart = String(rec.slug || '').split('/').pop() || rec.id;
-          uniqueCode = `${rawCode}-${slugPart}`.toUpperCase().replace(/[^A-Z0-9\-_]/g, '').slice(0, 26);
-          if (existingCodes.has(uniqueCode)) uniqueCode = `${rawCode}-${rec.id}`;
+          const subTag = /호이스트/.test(String(rec.subCat || '')) ? 'HOIST' : '';
+          const slugPart = String(rec.slug || '').split('/').pop() || '';
+          const cleanSlug = slugPart.toUpperCase().replace(/[^A-Z0-9\-_]/g, '');
+          if (subTag && !existingCodes.has(`${rawCode}-${subTag}`)) {
+            uniqueCode = `${rawCode}-${subTag}`;
+          } else if (cleanSlug && cleanSlug !== rawCode && !cleanSlug.includes(rawCode)) {
+            uniqueCode = `${rawCode}-${cleanSlug}`.slice(0, 26);
+          }
+          if (existingCodes.has(uniqueCode)) {
+            uniqueCode = `${rawCode}-${String(rec.id || '').replace(/^ORA-0*/i, '')}`;
+          }
         }
         existingCodes.add(uniqueCode);
 
         const mappedCat = CAT_MAP_FROM_FULL[rec.cat] || '크레인/주문제작';
         const { cap, rope, spec } = extractCapAndRopeFromOra(rec);
         const thumbBase = getApiBase() ? (getApiBase() + '/ora_assets/') : baseAsset;
-        const imgUrl = rec.thumbLocal ? (/^https?:\/\//i.test(rec.thumbLocal) ? rec.thumbLocal : (thumbBase + rec.thumbLocal)) : (baseAsset + 'DU-250.jpg');
+        const imgUrl = rec.thumbLocal ? (/^https?:\/\//i.test(rec.thumbLocal) ? window.proxyOraImg(rec.thumbLocal) : (thumbBase + rec.thumbLocal)) : (baseAsset + 'DU-250.jpg');
         const detailImgs = (Array.isArray(rec.detailImgs) ? rec.detailImgs : []).filter(d => isRealDetailImg(d.url));
 
         CATALOG_ITEMS.push({
@@ -1382,7 +1394,7 @@
     // 갤러리 목록 구성
     const proxiedDetailImgs = (Array.isArray(it.oraDetailImgs) ? it.oraDetailImgs : [])
       .map((d, idx) => {
-        const label = getDetailImgCaption(d.url, d.kind);
+        const label = getDetailImgCaption(d.url, d.kind, d.caption);
         return {
           src: window.proxyOraImg(d.url),
           kind: d.kind || 'detail',
