@@ -1156,7 +1156,9 @@
           it.oraYoutubeIds = Array.isArray(rec.youtubeIds) ? rec.youtubeIds : [];
           it.oraTextHints = Array.isArray(rec.textHints) ? rec.textHints : [];
           it.oraPdfs = Array.isArray(rec.pdfs) ? rec.pdfs : [];
-          it.searchAlias = buildSearchAliases(it.code, rec.name, rec.subCat);
+          it.oraFeatures = Array.isArray(rec.features) ? rec.features : [];
+          it.oraMakerUrl = rec.makerUrl || rec.jhRefUrl || '';
+          it.searchAlias = (buildSearchAliases(it.code, rec.name, rec.subCat) + (rec.searchAlias ? (' ' + rec.searchAlias) : '')).trim();
           // 다중 모델 페이지가 아닌 1:1 단일 제품 페이지만 중복 제외 표시
           const isSeriesMatched = /^(PU|FU|CP|CWG|GX|GXR|KT|PCW|VF|APW|DU|KIO|YT|FY|KW|AT|NS|DV|DHC|RKEP|DLB|BHW|HW|VC|LX|TIL|PML|LK-DA)/i.test(it.code);
           if (isSeriesMatched) matchedRecordIds.add(rec.id);
@@ -1209,7 +1211,9 @@
           oraYoutubeIds: Array.isArray(rec.youtubeIds) ? rec.youtubeIds : [],
           oraTextHints: Array.isArray(rec.textHints) ? rec.textHints : [],
           oraPdfs: Array.isArray(rec.pdfs) ? rec.pdfs : [],
-          searchAlias: buildSearchAliases(uniqueCode, rec.name, rec.subCat)
+          oraFeatures: Array.isArray(rec.features) ? rec.features : [],
+          oraMakerUrl: rec.makerUrl || rec.jhRefUrl || '',
+          searchAlias: (buildSearchAliases(uniqueCode, rec.name, rec.subCat) + (rec.searchAlias ? (' ' + rec.searchAlias) : '')).trim()
         });
       }
 
@@ -1554,7 +1558,7 @@
             <div class="pdp-ed-col-box">
               <div style="font-size:15.5px;font-weight:800;color:#141414;margin-bottom:12px;">주요 설계 및 현장 장점</div>
               <ul class="pdp-bullet-list">
-                ${(profile.highlights || []).map((h, i) => `<li><span class="pdp-bullet-num">0${i + 1}</span><span>${esc(h)}</span></li>`).join('')}
+                ${[...(Array.isArray(it.oraFeatures) ? it.oraFeatures : []), ...(profile.highlights || [])].filter((v, idx, arr) => v && arr.indexOf(v) === idx).slice(0, 6).map((h, i) => `<li><span class="pdp-bullet-num">0${i + 1}</span><span>${esc(h)}</span></li>`).join('')}
               </ul>
             </div>
             <div class="pdp-ed-col-box muted">
