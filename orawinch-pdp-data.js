@@ -705,6 +705,44 @@
       };
     }
 
+    function buildLkOfficialLinks(codeStr, slugStr) {
+      const c = String(codeStr || '').toUpperCase();
+      const s = String(slugStr || '').toLowerCase();
+      const links = [{ label: 'LK 호이스트 공식 홈페이지', url: 'https://lk.co.kr/ko' }];
+      if (/X-?WINCH/i.test(c) || s.includes('x-winch')) {
+        links.push({ label: 'LK X-Winch 공식 제품안내', url: 'https://lk.co.kr/ko/catalogue/items/x-winch' });
+        links.push({ label: 'LK 제품인증자료 (ISO·CE)', url: 'https://lk.co.kr/ko/boards/certifications' });
+        return links;
+      }
+      if (/LK-LT|\/lt\/|1_lt/i.test(c) || s.includes('/lk/lt') || s.includes('/lk/1_lt')) {
+        links.push({ label: 'LK LT·LD 저상형 공식 제품안내', url: 'https://lk.co.kr/ko/catalogue/items/lk-chain-hoist-ltld-seires' });
+        const insModel = /MOT|1_lt3/i.test(c + s) ? 'LTM' : (/MAN|1_lt2/i.test(c + s) ? 'LTP' : 'LT');
+        links.push({ label: `LK ${insModel} 설계검사자료 (인증서·외형도·전기도면)`, url: `https://lk.co.kr/ko/inspections?model_code=${insModel}` });
+      } else if (/DH|1_dadb4/i.test(c + s)) {
+        links.push({ label: 'LK DA·DB 수평형(DH) 공식 제품안내', url: 'https://lk.co.kr/ko/catalogue/items/dadb-series-dh-type' });
+        links.push({ label: 'LK DHDAM 설계검사자료 (인증서·외형도·전기도면)', url: 'https://lk.co.kr/ko/inspections?model_code=DHDAM' });
+      } else if (/SH|1_dadb5/i.test(c + s)) {
+        links.push({ label: 'LK DA·DB 로우헤드(SH) 공식 제품안내', url: 'https://lk.co.kr/ko/catalogue/items/damdbm-series-sh-type' });
+        links.push({ label: 'LK SHDAM 설계검사자료 (인증서·외형도·전기도면)', url: 'https://lk.co.kr/ko/inspections?model_code=SHDAM' });
+      } else if (/DBL|1_dadb6/i.test(c + s)) {
+        links.push({ label: 'LK DA·DB 시리즈 공식 제품안내', url: 'https://lk.co.kr/ko/catalogue/da%E3%86%8Ddb-%EC%8B%9C%EB%A6%AC%EC%A6%88' });
+        links.push({ label: 'LK DAD 더블레일 설계검사자료 (인증서·외형도·전기도면)', url: 'https://lk.co.kr/ko/inspections?model_code=DAD' });
+      } else if (/MOT|1_dadb3/i.test(c + s)) {
+        links.push({ label: 'LK DAM·DBM 모노레일 공식 제품안내', url: 'https://lk.co.kr/ko/catalogue/items/dadb-series-damdbm-type' });
+        links.push({ label: 'LK DAM 모노레일 전동 설계검사자료', url: 'https://lk.co.kr/ko/inspections?model_code=DAM' });
+      } else if (/MAN|1_dadb2/i.test(c + s)) {
+        links.push({ label: 'LK DAM·DBM 모노레일 공식 제품안내', url: 'https://lk.co.kr/ko/catalogue/items/dadb-series-damdbm-type' });
+        links.push({ label: 'LK DAP 모노레일 수동 설계검사자료', url: 'https://lk.co.kr/ko/inspections?model_code=DAP' });
+      } else {
+        links.push({ label: 'LK DA·DB 정치식 공식 제품안내', url: 'https://lk.co.kr/ko/catalogue/items/dadb-series-dadb-type' });
+        const tonMap = { 'LK-DA005': '05T', 'LK-DA010': '1T', 'LK-DA020': '2TW', 'LK-DA030': '3T', 'LK-DA050': '5T', 'LK-DA075': '7_5T' };
+        const tonParam = tonMap[c] ? `&ton_code=${tonMap[c]}` : '';
+        links.push({ label: 'LK DA 설계검사자료 (인증서·외형도·전기도면·강도계산)', url: `https://lk.co.kr/ko/inspections?model_code=DA${tonParam}` });
+      }
+      links.push({ label: 'LK 제품인증자료 (ISO·CE 인증서)', url: 'https://lk.co.kr/ko/boards/certifications' });
+      return links;
+    }
+
     // 6. 미니·특수·건축구조 윈치
     if (/^(DU-|KIO-|YT-|FY-|KW-|AT-|NS-)/i.test(code) && !/K$/i.test(code) || slug.startsWith('winch/mini/') || slug.startsWith('winch/special/') || slug.startsWith('winch/structure/')) {
       const brandLabel = code.startsWith('DU-') ? 'DUKE (대만 Chi Zong Machine 정품)'
@@ -742,7 +780,7 @@
         youtube: [],
         youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(code + ' 미니윈치 양중')}`,
         gallery: [item.img],
-        links: extraLink.length ? extraLink : [{ label: '오라테크 미니·특수윈치 목록', url: 'http://www.orawinch.co.kr/products/winch/mini/list-r1.htm' }]
+        links: (/X-?WINCH/i.test(code) || slug.includes('x-winch')) ? [...buildLkOfficialLinks(code, slug), ...extraLink] : (extraLink.length ? extraLink : [{ label: '오라테크 미니·특수윈치 목록', url: 'http://www.orawinch.co.kr/products/winch/mini/list-r1.htm' }])
       };
     }
 
@@ -777,14 +815,14 @@
     }
 
     // 8. 전동 호이스트 (DUKE, LK, 극동 KD, LG/삼성, 쇼크레스타, 부품)
-    if (item.cat === '호이스트' || /^LK-DA/i.test(code) || slug.startsWith('hoist/')) {
+    if (item.cat === '호이스트' || /^LK-/i.test(code) || slug.startsWith('hoist/')) {
       const isShock = code === 'SHOCK-STAR';
       return {
         maker: isShock ? '쇼크레스타 (호이스트·크레인 소프트스타터)'
           : slug.includes('/kd/') ? '극동호이스트 (KUKDONG 산업용 정품)'
           : slug.includes('/lgm/') ? 'LGM 산업용 전동 호이스트'
           : slug.includes('/ss/') ? 'SS / 삼성 산업용 전동 호이스트'
-          : (code.startsWith('LK-') ? 'LK 산업용 전동 체인호이스트' : 'DUKE / 오라테크 전동 호이스트'),
+          : ((code.startsWith('LK-') || slug.includes('/lk/')) ? '(주)엘케이 LK 산업용 전동 체인호이스트 (국산 정품)' : 'DUKE / 오라테크 전동 호이스트'),
         origin: '한국 / 대만 산업용 규격',
         tagline: isShock
           ? '호이스트·크레인 기동 충격 및 화물 흔들림(스웨이) 원천 차단 소프트스타트 제어기'
@@ -810,7 +848,7 @@
         youtube: [],
         youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent('전동 호이스트 ' + code)}`,
         gallery: [item.img],
-        links: extraLink.length ? extraLink : [{ label: '오라테크 호이스트 카탈로그', url: 'http://www.orawinch.co.kr/products/hoist/lk/list-r1.htm' }]
+        links: (code.startsWith('LK-') || slug.includes('/lk/')) ? [...buildLkOfficialLinks(code, slug), ...extraLink] : (extraLink.length ? extraLink : [{ label: '오라테크 호이스트 카탈로그', url: 'http://www.orawinch.co.kr/products/hoist/lk/list-r1.htm' }])
       };
     }
 
@@ -1287,7 +1325,8 @@
       const isTwoCol = maxCols <= 2;
       const rowsHtml = tbl.map((row, rIdx) => {
         const isHead = rIdx === 0;
-        const cells = row.map((cell, cIdx) => {
+        const paddedRow = Array.from({ length: maxCols }, (_, idx) => (Array.isArray(row) && idx < row.length) ? row[idx] : '-');
+        const cells = paddedRow.map((cell, cIdx) => {
           const val = esc(cleanSpecCell(cell) || '-');
           const hiStyle = (cIdx === hiCol && hiCol >= 0) ? 'background:#EDF2F7;color:#1B365D;font-weight:800;' : '';
           if (isHead) return `<th style="${hiStyle}text-align:${isTwoCol && cIdx === 0 ? 'left' : 'center'};">${val}</th>`;
@@ -1597,11 +1636,17 @@
 
         ${(() => {
           const extLinks = (profile.links || []).filter(lk => lk && lk.url && !/orawinch\.co\.kr/i.test(lk.url) && !/기존/.test(lk.label || ''));
-          return extLinks.length ? `
+          const pdfLinks = (Array.isArray(it.oraPdfs) ? it.oraPdfs : []).map((p, idx) => {
+            if (typeof p === 'string') return { label: `공식 카탈로그·도면 PDF #${idx + 1}`, url: p };
+            if (p && p.url) return { label: p.label || `공식 카탈로그·도면 PDF #${idx + 1}`, url: p.url };
+            return null;
+          }).filter(Boolean);
+          const allRefs = [...extLinks, ...pdfLinks];
+          return allRefs.length ? `
           <div class="pdp-rich-section">
-            <div class="pdp-sec-head"><span>제조사 참고 링크</span></div>
+            <div class="pdp-sec-head"><span>제조사 공식 페이지 · 설계검사자료 · 카탈로그 PDF</span></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              ${extLinks.map(lk => `<a href="${esc(lk.url)}" target="_blank" rel="noopener" class="pdp-ref-pill">${esc(lk.label)} ↗</a>`).join('')}
+              ${allRefs.map(lk => `<a href="${esc(lk.url)}" target="_blank" rel="noopener" class="pdp-ref-pill">${esc(lk.label)} ↗</a>`).join('')}
             </div>
           </div>
         ` : '';
