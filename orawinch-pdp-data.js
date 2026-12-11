@@ -1232,10 +1232,47 @@
   async function bootstrapFullOraCatalog() {
     if (typeof CATALOG_ITEMS === 'undefined' || !Array.isArray(CATALOG_ITEMS)) return;
     try {
-      const res = await fetch(`${getApiBase()}/ora_catalog_full.json`);
+      const [res, cfgRes] = await Promise.all([
+        fetch(`${getApiBase()}/ora_catalog_full.json`),
+        fetch(`${getApiBase()}/api/public/homepage-config`).catch(() => null)
+      ]);
       if (!res.ok) return;
-      const fullList = await res.json();
+      let fullList = await res.json();
       if (!Array.isArray(fullList) || !fullList.length) return;
+
+      let adminCfg = null;
+      if (cfgRes && cfgRes.ok) {
+        try { adminCfg = await cfgRes.json(); } catch (_) {}
+      }
+      const hiddenSet = new Set(((adminCfg && adminCfg.hiddenCodes) || []).map(x => String(x || '').toUpperCase()));
+      const deletedSet = new Set(((adminCfg && adminCfg.deletedCodes) || []).map(x => String(x || '').toUpperCase()));
+      if (adminCfg && adminCfg.siteConfig) {
+        const sc = adminCfg.siteConfig;
+        const bar = document.getElementById('oraSiteNoticeBar');
+        if (bar && sc.noticeEnabled && sc.noticeText) {
+          bar.textContent = sc.noticeText;
+          bar.style.display = 'block';
+        }
+        if (sc.heroTitle) {
+          const h1 = document.querySelector('.hero h1, #heroTitle, h1');
+          if (h1) h1.textContent = sc.heroTitle;
+        }
+        if (sc.heroSubtitle) {
+          const sub = document.querySelector('.hero-sub, .hero p');
+          if (sub) sub.textContent = sc.heroSubtitle;
+        }
+      }
+      // 숨김/삭제 처리된 제품 필터링 (fullList + 기존 큐레이션 목록)
+      fullList = fullList.filter(r => {
+        if (r.hidden) return false;
+        const c = String(r.code || '').toUpperCase();
+        const id = String(r.id || '').toUpperCase();
+        return !hiddenSet.has(c) && !hiddenSet.has(id) && !deletedSet.has(c) && !deletedSet.has(id);
+      });
+      for (let i = CATALOG_ITEMS.length - 1; i >= 0; i--) {
+        const c = String(CATALOG_ITEMS[i].code || '').toUpperCase();
+        if (hiddenSet.has(c) || deletedSet.has(c)) CATALOG_ITEMS.splice(i, 1);
+      }
 
       const baseAsset = getAssetBase();
       const matchedRecordIds = new Set();
@@ -1592,20 +1629,28 @@
       <div class="pdp-ed-wrap">
         <!-- SECTION 01: 규격 에디토리얼 히어로 -->
         <div class="pdp-ed-top">
-          <div>
+          <div class="pdp-hero-left">
             <div class="pdp-hero-stage" style="cursor:zoom-in;" title="클릭 시 원본 확대" onclick="const m=document.getElementById('pdpHeroMainImg');openOraImgZoom(m.dataset.rawSrc||m.src, '${esc(it.code)} 대표 사진', window.__CURRENT_PDP_ZOOM_GALLERY, Number(m.dataset.zoomIdx||0))">
               <img id="pdpHeroMainImg" src="${esc(heroZoomItems[0].src)}" data-raw-src="${esc(heroZoomItems[0].src)}" data-zoom-idx="${heroZoomItems[0].zoomIdx}" alt="${esc(it.code)}" onerror="this.src='${baseAsset}DU-250.jpg'" />
               <span class="pdp-zoom-pill" style="bottom:10px;right:10px;">클릭 확대</span>
             </div>
             ${heroZoomItems.length > 1 ? `
               <div class="pdp-thumb-strip">
-                ${heroZoomItems.slice(0, 8).map((g, idx) => `
+                ${heroZoomItems.slice(0, 6).map((g, idx) => `
                   <button type="button" class="pdp-thumb-btn ${idx === 0 ? 'active' : ''}" onclick="switchPdpMainImg('${esc(g.src)}', this, ${g.zoomIdx})">
                     <img src="${esc(g.src)}" alt="상세컷 ${idx + 1}" onerror="this.style.display='none'" />
                   </button>
                 `).join('')}
               </div>
             ` : ''}
+            <div class="pdp-hero-trust-card">
+              <div class="pdp-hero-trust-row">✓ 오라테크 공식 검수 · 국내 직영 A/S · 부품 상시 보유</div>
+              <div class="pdp-hero-trust-sub">현장 하중·전원(단상/삼상/DC)·양정 조건을 알려주시면 담당 엔지니어가 최적 사양을 무료로 검토해 드립니다. (직통 1600-5157)</div>
+              <div class="pdp-hero-trust-actions">
+                <button type="button" class="pdp-hero-trust-btn" onclick="const m=document.getElementById('pdpHeroMainImg');openOraImgZoom(m.dataset.rawSrc||m.src, '${esc(it.code)} 대표 사진', window.__CURRENT_PDP_ZOOM_GALLERY, Number(m.dataset.zoomIdx||0))">🔍 원본 사진·도면 크게 보기 (${heroZoomItems.length}장)</button>
+                ${it.oraMakerUrl ? `<a class="pdp-hero-trust-btn" href="${esc(it.oraMakerUrl)}" target="_blank" rel="noopener noreferrer">제조사 공식 자료 ↗</a>` : ''}
+              </div>
+            </div>
           </div>
 
           <div style="display:flex;flex-direction:column;justify-content:space-between;">

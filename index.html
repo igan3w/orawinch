@@ -1132,15 +1132,24 @@
       font-family: var(--mono); font-size: 14.5px; font-weight: 800; letter-spacing: 0.05em;
       color: #1155B0; text-transform: uppercase; margin-bottom: 6px;
     }
-    .pdp-ed-top { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid #DCE6F2; }
+    .pdp-ed-top { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 30px; padding-bottom: 32px; border-bottom: 1px solid #DCE6F2; align-items: stretch; }
+    .pdp-hero-left { display: flex; flex-direction: column; gap: 14px; height: 100%; }
     .pdp-main-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 24px; margin-bottom: 20px; }
     .pdp-opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 16px; }
     .prod-img-wrap, .prod-body { cursor: pointer; }
     .prod-card:hover { border-color: var(--cobalt); transform: translateY(-2px); box-shadow: var(--shadow-md); transition: all 0.18s ease; }
-    .pdp-hero-stage { position: relative; border: 1px solid #DCE6F2; border-radius: 6px; padding: 24px; text-align: center; background: #F5F9FF; min-height: 290px; display: flex; align-items: center; justify-content: center; }
-    .pdp-hero-stage img { max-width: 100%; max-height: 280px; object-fit: contain; }
-    .pdp-thumb-strip { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
-    .pdp-thumb-btn { width: 64px; height: 54px; padding: 3px; border: 1px solid #DCE6F2; border-radius: 4px; background: #F5F9FF; cursor: pointer; overflow: hidden; }
+    .pdp-hero-stage { position: relative; border: 1.5px solid #DCE6F2; border-radius: 10px; padding: 18px; text-align: center; background: #FFFFFF; flex: 1; min-height: 340px; max-height: 440px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px rgba(15,23,42,0.02); }
+    .pdp-hero-stage img { width: 90%; height: 90%; max-width: 100%; max-height: 390px; object-fit: contain; }
+    .pdp-thumb-strip { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pdp-thumb-btn { width: 72px; height: 60px; padding: 3px; border: 1.5px solid #DCE6F2; border-radius: 6px; background: #FFFFFF; cursor: pointer; overflow: hidden; transition: border-color 0.15s; }
+    .pdp-thumb-btn.active, .pdp-thumb-btn:hover { border-color: #1155B0; }
+    .pdp-hero-trust-card { background: #F5F9FF; border: 1px solid #D5E4F7; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; color: #1E293B; }
+    .pdp-hero-trust-row { display: flex; align-items: center; gap: 8px; font-weight: 700; color: #0F3A75; }
+    .pdp-hero-trust-sub { font-size: 13.5px; color: #475569; line-height: 1.5; }
+    .pdp-hero-trust-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+    .pdp-hero-trust-btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 6px; font-size: 13.5px; font-weight: 800; border: 1px solid #BFDBFE; background: #FFFFFF; color: #1155B0; cursor: pointer; text-decoration: none; }
+    .pdp-hero-trust-btn:hover { background: #EFF6FF; }
+    #oraSiteNoticeBar { display: none; background: #0B2A55; color: #FFFFFF; text-align: center; padding: 10px 16px; font-size: 15px; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,0.15); }
     .pdp-thumb-btn.active, .pdp-thumb-btn:hover { border-color: #0E448A; border-width: 2px; }
     .pdp-thumb-btn img { width: 100%; height: 100%; object-fit: contain; }
     .pdp-ed-kpi-strip {
@@ -2138,6 +2147,7 @@
   </style>
 </head>
 <body>
+  <div id="oraSiteNoticeBar"></div>
 
   <!-- 1. PRECISION CORPORATE UTILITY STRIP -->
   <div class="utility-bar">
@@ -5230,7 +5240,7 @@
       }
     });
   </script>
-  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261211_5';document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261211_6';document.body.appendChild(s);})();</script>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {
