@@ -1943,6 +1943,36 @@
         font-size: 10.5px !important;
       }
     }
+
+    /* 시니어·현장 고가독성 개선: 숫자 사선(0) 제거, 본문 대비·굵기·크기 강화 */
+    :root {
+      --mono: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      --ink: #09101D;
+      --ink-body: #111827;
+      --ink-muted: #334155;
+    }
+    body {
+      color: #111827;
+      font-weight: 500;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+    .mono, .prod-code, .prod-cap-clean .v, .pdp-ed-kpi-val, .stage-code, .stage-cap-tag {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif !important;
+      font-variant-numeric: tabular-nums;
+    }
+    .prod-code { font-size: 19.5px !important; font-weight: 900 !important; color: #09101D !important; }
+    .prod-series { font-size: 14px !important; font-weight: 600 !important; color: #334155 !important; }
+    .prod-cap-clean .k { font-size: 13px !important; font-weight: 800 !important; color: #1E293B !important; }
+    .prod-cap-clean .v { font-size: 14.5px !important; font-weight: 900 !important; color: #0E448A !important; }
+    .pdp-ed-title { color: #09101D !important; font-weight: 900 !important; }
+    .pdp-ed-tagline, .pdp-ed-series { color: #1E293B !important; font-weight: 600 !important; font-size: 15.5px !important; line-height: 1.6 !important; }
+    .pdp-ed-kpi-lbl { color: #334155 !important; font-size: 13px !important; font-weight: 800 !important; }
+    .pdp-ed-kpi-val { color: #09101D !important; font-size: 16px !important; font-weight: 800 !important; }
+    .pdp-table { font-size: 14.5px !important; color: #111827 !important; }
+    .pdp-table th { background: #EBF2FC !important; color: #0B1F42 !important; font-weight: 800 !important; padding: 10px 11px !important; }
+    .pdp-table td { color: #111827 !important; font-weight: 600 !important; padding: 10px 11px !important; line-height: 1.55 !important; }
+    .pdp-table tbody tr:nth-child(even) td { background: #F8FAFC; }
   </style>
 </head>
 <body>
@@ -3201,8 +3231,8 @@
         img: ASSET_BASE + 'official/elec_fu_3p.jpg',
         cadImg: ASSET_BASE + 'duke_cwg_dim.jpg',
         models: [
-          ['FU-300B', '300Kg', 'Ø7mm × 40m', '속도 14~20m/min / 단상220V·삼상겸용 / 모터 2.0HP×4P / 자중 40Kg', 780000, ASSET_BASE + 'official/elec_fu_1p.jpg'],
-          ['FU-500B', '500Kg', 'Ø8mm × 50m', '속도 18~24m/min / 단상220V·삼상겸용 / 모터 2.5HP×4P / 자중 57Kg', 1150000, ASSET_BASE + 'official/elec_fu_1p.jpg'],
+          ['FU-300B', '300Kg', 'Ø7mm × 40m', '속도 14~20m/min / 단상220V·삼상겸용 / 모터 2.0HP×4P / 자중 40Kg', 780000, ASSET_BASE + 'official/elec_fu_300b.jpg'],
+          ['FU-500B', '500Kg', 'Ø8mm × 50m', '속도 18~24m/min / 단상220V·삼상겸용 / 모터 2.5HP×4P / 자중 57Kg', 1150000, ASSET_BASE + 'official/elec_fu_300b.jpg'],
           ['FU-1060', '1,000Kg (1톤)', 'Ø10mm × 60m', '속도 18~24m/min / 삼상 220/380V / 모터 5.0HP×6P / 자중 220Kg', 2600000, ASSET_BASE + 'official/elec_fu_3p.jpg'],
           ['FU-1100', '1,100Kg', 'Ø12mm × 100m', '속도 13~20m/min / 삼상 220/380V / 모터 7.5HP×4P / 자중 290Kg', 3100000, ASSET_BASE + 'official/elec_fu_3p.jpg'],
           ['FU-2000', '2,000Kg (2톤)', 'Ø16mm × 100m', '속도 11~18m/min / 삼상 220/380V / 모터 7.5HP×4P / 자중 450Kg', 4800000, ASSET_BASE + 'official/elec_fu_3p.jpg'],

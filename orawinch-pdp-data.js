@@ -181,7 +181,7 @@
       ],
       gallery: ['official/eng_pcw5000.jpg', 'PCW5000-Collection.jpg', 'pcw5000_all_angles.jpg', 'spec_table_pcw5000.jpg', 'work_site_pcw5000.jpg'],
       links: [
-        { label: 'Portable Winch 제조사 페이지', url: 'https://www.portablewinch.com/products/pcw5000-gas-powered-pulling-winch' },
+        { label: 'Portable Winch 제조사 페이지', url: 'https://www.portablewinch.com/' },
         { label: '오라테크 기존 카탈로그', url: 'http://www.orawinch.co.kr/products/winch/engine/portable/PCW5000/r01.htm' }
       ]
     },
@@ -243,7 +243,7 @@
       ],
       gallery: ['official/eng_pcw4000.jpg', 'PCW4000-Collection.jpg', 'feature_pcw4000_brake.jpg', 'spec_table_pcw4000.jpg', 'work_site_pcw4000.jpg'],
       links: [
-        { label: 'Portable Winch PCW4000 제조사 페이지', url: 'https://www.portablewinch.com/products/pcw4000-gas-powered-pulling-winch' },
+        { label: 'Portable Winch PCW4000 제조사 페이지', url: 'https://www.portablewinch.com/' },
         { label: '오라테크 기존 카탈로그', url: 'http://www.orawinch.co.kr/products/winch/engine/portable/PCW4000/r01.htm' }
       ]
     },
@@ -272,7 +272,7 @@
       ],
       gallery: ['official/eng_pcw3000.jpg', 'PCW3000-Collection.jpg', 'spec_table_pcw3000.jpg', 'work_site_pcw3000.jpg'],
       links: [
-        { label: 'Portable Winch PCW3000 제조사 페이지', url: 'https://www.portablewinch.com/products/pcw3000-gas-powered-pulling-winch' },
+        { label: 'Portable Winch PCW3000 제조사 페이지', url: 'https://www.portablewinch.com/' },
         { label: '오라테크 기존 카탈로그', url: 'http://www.orawinch.co.kr/products/winch/engine/portable/PCW3000/r01.htm' }
       ]
     },
@@ -308,7 +308,7 @@
       ],
       gallery: ['official/eng_pcw3000li.jpg', 'PCW3000Li-Collection.jpg', 'feature_pcw3000li_bat.jpg', 'spec_table_pcw3000li.jpg', 'work_site_pcw3000li.jpg'],
       links: [
-        { label: 'Portable Winch PCW3000-Li 제조사 페이지', url: 'https://www.portablewinch.com/products/pcw3000-li-battery-powered-pulling-winch' },
+        { label: 'Portable Winch PCW3000-Li 제조사 페이지', url: 'https://www.portablewinch.com/' },
         { label: '오라테크 기존 카탈로그', url: 'http://www.orawinch.co.kr/products/winch/engine/portable/PCW3000-Li/r01.htm' }
       ]
     },
@@ -355,7 +355,7 @@
       accessories: ['인양용 저신율 로프', '전용 스윙 도르래', '철탑 고정용 마운트 브라켓'],
       youtube: [{ id: 'QVz3yP8sFcI', title: 'Portable Winch PCH-1000 수직인양 호이스트 공식 시연' }],
       gallery: ['official/eng_pcw5000.jpg', 'PCW5000-Collection.jpg'],
-      links: [{ label: 'Portable Winch Industrial PCH1000', url: 'https://www.portablewinch.com/products/pch1000-gas-powered-pulling-and-lifting-winch' }]
+      links: [{ label: 'Portable Winch Industrial PCH1000', url: 'https://www.portablewinch.com/' }]
     },
     'PCH-2000': {
       maker: 'Portable Winch Co. (캐나다 대형 산업용 호이스트)',
@@ -644,7 +644,7 @@
         youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(code + ' winch')}`,
         gallery: [item.img],
         links: [
-          ...(isRunva ? [{ label: 'Runva 제조사 홈페이지', url: 'https://www.runvawinch.com/' }] : []),
+          ...(isRunva ? [{ label: 'Runva 제조사 홈페이지', url: 'https://www.runvawinch.com.au/' }] : []),
           ...extraLink
         ]
       };
@@ -1149,7 +1149,8 @@
 
         const mappedCat = CAT_MAP_FROM_FULL[rec.cat] || '크레인/주문제작';
         const { cap, rope, spec } = extractCapAndRopeFromOra(rec);
-        const imgUrl = rec.thumbLocal ? (baseAsset + rec.thumbLocal) : (baseAsset + 'DU-250.jpg');
+        const thumbBase = getApiBase() ? (getApiBase() + '/ora_assets/') : baseAsset;
+        const imgUrl = rec.thumbLocal ? (thumbBase + rec.thumbLocal) : (baseAsset + 'DU-250.jpg');
         const detailImgs = (Array.isArray(rec.detailImgs) ? rec.detailImgs : []).filter(d => isRealDetailImg(d.url));
 
         CATALOG_ITEMS.push({
@@ -1251,7 +1252,27 @@
     if (!tables.length) return '';
     const targetCompact = String(it.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
-    const htmlTables = tables.map((tbl, tIdx) => {
+    const filteredTables = tables.filter((tbl) => {
+      if (!Array.isArray(tbl) || !tbl.length) return false;
+      const col0 = tbl.map(r => cleanSpecCell((Array.isArray(r) ? r[0] : '') || ''));
+      const bulletCnt = col0.filter(c => /^[·•\-\*\u00b7\u2022\u25aa\u25cf\u25cb\.]$/.test(c) || c === '').length;
+      if (bulletCnt >= Math.max(2, Math.ceil(tbl.length * 0.5))) return false;
+      const flatText = tbl.flat().map(cleanSpecCell).join(' ');
+      if (/설명서를 숙지|초소형,\s*초경량\s*디자인/.test(flatText)) return false;
+      // If table header explicitly names specific model codes (e.g., DU-300A, KIO-490) and current model code is absent, skip mismatched table
+      const headRow = Array.isArray(tbl[0]) ? tbl[0] : [];
+      const headCells = headRow.slice(1).map(c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '')).filter(Boolean);
+      const looksLikeModelHeader = /^(모델|모델명|model|형식|품번)/i.test(cleanSpecCell(headRow[0] || '')) && headCells.some(c => /[A-Z]{2,}\d{2,}/.test(c));
+      if (looksLikeModelHeader && targetCompact.length >= 4 && /[A-Z]{2,}\d{2,}/.test(targetCompact)) {
+        const allNorm = tbl.flat().map(c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''));
+        const hasSelf = allNorm.some(c => c === targetCompact || c.includes(targetCompact));
+        if (!hasSelf) return false;
+      }
+      return true;
+    });
+    if (!filteredTables.length) return '';
+
+    const htmlTables = filteredTables.map((tbl, tIdx) => {
       if (!Array.isArray(tbl) || !tbl.length) return '';
       const isDimTbl = tbl.some(row => row.some(c => /^(A|B|C|D|E|M|K|R|치수|외형|mm)$/i.test(cleanSpecCell(c)) || /치수\(mm\)|외형/i.test(cleanSpecCell(c))));
       const label = isDimTbl ? `외형 치수표 (단위: mm)` : `실측 상세 제원표 #${tIdx + 1}`;
