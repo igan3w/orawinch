@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.orawinch.com/sitemap.xml
+
+Sitemap: https://igan3w.github.io/orawinch/sitemap.xml

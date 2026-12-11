@@ -29,6 +29,9 @@
     if (/^https?:\/\/(www\.)?orawinch\.co\.kr\//i.test(s)) {
       return `${getApiBase()}/api/orawinch-img?u=${encodeURIComponent(s)}`;
     }
+    if (!/^https?:\/\//i.test(s) && !s.startsWith('/') && !s.startsWith('./') && !s.startsWith('data:')) {
+      return `${getAssetBase()}${s}`;
+    }
     return s;
   };
 
@@ -1406,7 +1409,11 @@
         if (pm && pm[1]) targetCode = decodeURIComponent(pm[1]);
       }
       if (!targetCode) {
-        const m = location.hash.match(/#model=([^&]+)/i);
+        const qp = new URLSearchParams(location.search).get('product') || new URLSearchParams(location.search).get('model');
+        if (qp) targetCode = qp.trim();
+      }
+      if (!targetCode) {
+        const m = location.hash.match(/#(?:product|model)=([^&]+)/i);
         if (m && m[1]) targetCode = decodeURIComponent(m[1]);
       }
       if (targetCode) {
@@ -1441,6 +1448,28 @@
     document.querySelectorAll('.pdp-yt-tab').forEach(b => b.classList.remove('active'));
     if (btnEl) btnEl.classList.add('active');
   };
+
+  window.copyProductDirectLink = function (code) {
+    const cleanCode = String(code || '').trim();
+    if (!cleanCode) return;
+    const base = `${location.origin}${location.pathname}`;
+    const url = `${base}#product=${encodeURIComponent(cleanCode)}`;
+    if (typeof window.copyTextWithToast === 'function') {
+      window.copyTextWithToast(url, `[${cleanCode}] 직통 링크가 복사되었습니다! 카톡·문자에 바로 붙여넣기 하세요.`);
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => alert(`[${cleanCode}] 직통 링크가 복사되었습니다.\n` + url));
+    } else {
+      prompt('아래 제품 직통 링크를 복사하세요:', url);
+    }
+  };
+
+  window.addEventListener('hashchange', function () {
+    const m = location.hash.match(/#(?:product|model)=([^&]+)/i);
+    if (m && m[1] && typeof window.openProductDetailByCode === 'function') {
+      const code = decodeURIComponent(m[1]).trim();
+      if (code) window.openProductDetailByCode(code);
+    }
+  });
 
   window.requestConsultFromPdp = function (code) {
     const opts = typeof getSelectedPdpOptions === 'function' ? getSelectedPdpOptions() : [];
@@ -1671,6 +1700,7 @@
               <div class="pdp-hero-trust-sub">현장 하중·전원(단상/삼상/DC)·양정 조건을 알려주시면 담당 엔지니어가 최적 사양을 무료로 검토해 드립니다. (직통 1600-5157)</div>
               <div class="pdp-hero-trust-actions">
                 <button type="button" class="pdp-hero-trust-btn" onclick="const m=document.getElementById('pdpHeroMainImg');openOraImgZoom(m.dataset.rawSrc||m.src, '${esc(it.code)} 대표 사진', window.__CURRENT_PDP_ZOOM_GALLERY, Number(m.dataset.zoomIdx||0))">🔍 원본 사진·도면 크게 보기 (${heroZoomItems.length}장)</button>
+                <button type="button" class="pdp-hero-trust-btn" onclick="copyProductDirectLink('${esc(it.code)}')">🔗 이 제품 링크 복사</button>
                 ${it.oraMakerUrl ? `<a class="pdp-hero-trust-btn" href="${esc(it.oraMakerUrl)}" target="_blank" rel="noopener noreferrer">제조사 공식 자료 ↗</a>` : ''}
               </div>
             </div>
@@ -1881,6 +1911,11 @@
       </div>
     `;
 
+    try {
+      if (it.code && location.protocol.startsWith('http')) {
+        history.replaceState(null, '', `${location.pathname}${location.search}#product=${encodeURIComponent(it.code)}`);
+      }
+    } catch (_) {}
     const modal = document.getElementById('pdpModal');
     if (modal) {
       if (typeof window.openModalById === 'function') window.openModalById('pdpModal');
