@@ -1862,6 +1862,10 @@
           </div>
         </div>
       </div>
+      <div class="pdp-mobile-cta-bar">
+        <a class="pdp-mobile-cta-call" href="tel:1600-5157">📞 1600-5157 전화</a>
+        <button type="button" class="pdp-mobile-cta-quote" onclick="requestConsultFromPdp('${esc(it.code)}')">📋 이 모델 견적 문의</button>
+      </div>
     `;
 
     const modal = document.getElementById('pdpModal');
