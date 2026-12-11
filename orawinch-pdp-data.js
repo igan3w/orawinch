@@ -1710,8 +1710,8 @@
                   <div class="pdp-ed-kpi-val" style="font-size:16px;font-weight:700;">${esc(profile.maker)}</div>
                 </div>
                 <div class="pdp-ed-kpi-cell">
-                  <div class="pdp-ed-kpi-lbl">원산지</div>
-                  <div class="pdp-ed-kpi-val" style="font-size:16px;font-weight:700;">${esc(profile.origin)}</div>
+                  <div class="pdp-ed-kpi-lbl">품목 구분</div>
+                  <div class="pdp-ed-kpi-val" style="font-size:16px;font-weight:700;">${esc(it.oraSubCat || it.cat)}</div>
                 </div>
               </div>
 
