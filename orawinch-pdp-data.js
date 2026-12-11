@@ -1006,6 +1006,8 @@
 
   function getDetailImgCaption(url, kind) {
     const fname = String(url || '').split('/').pop().split('?')[0].toLowerCase();
+    if (kind === 'cert' || /_cert\.(jpg|jpeg|png|webp)$/i.test(fname)) return '안전인증서 (공식 PDF)';
+    if (kind === 'dim' || /_dim\.(jpg|jpeg|png|webp)$/i.test(fname)) return '외형도 · 치수도면 (공식 PDF)';
     if (/block_tackle/i.test(fname)) return '도르래 배력 구성도';
     if (/accessories/i.test(fname)) return '호환 액세서리 구성';
     if (/user_guide/i.test(fname)) return '사용 가이드';

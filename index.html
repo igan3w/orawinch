@@ -1975,6 +1975,25 @@
     .pdp-table tbody tr:nth-child(even) td { background: #F8FAFC; }
 
     /* === 어르신·고객 맞춤형 고가독성 & 대형 제품 상세 팝업 패치 === */
+    .pdp-detail-img-box {
+      height: 220px !important;
+      padding: 10px !important;
+      background: #FFFFFF !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      overflow: hidden !important;
+    }
+    .pdp-detail-img-box img {
+      max-width: 100% !important;
+      max-height: 100% !important;
+      width: auto !important;
+      height: auto !important;
+      object-fit: contain !important;
+      object-position: center center !important;
+      clip-path: none !important;
+      transform: none !important;
+    }
     #pdpModal .modal-box {
       max-width: 1260px !important;
       width: 96vw !important;
@@ -4105,14 +4124,14 @@
       ['vtal', 'v-tal', '브이탈', '브이딸'],
       ['max', '맥스'],
       ['til', 'tirfor', '슈퍼틸', '틸', '티르포', '틸포', '루퍼'],
-      ['daesan', '대산'],
+      ['daesan', 'daesaninotec', '대산', '대산이노텍', 'ds'],
       ['dutton', '더튼', '덧튼', '더튼레인슨'],
       ['walrus', '월러스', '왈러스', '월루스'],
       ['nvt', '엔브이티', '엔비티'],
       ['nvh', '엔브이에이치', '엔비에이치'],
       ['bison', '바이슨', '바이손'],
       ['yak', '야크'],
-      ['lk', '엘케이'],
+      ['lk', '엘케이', 'lk호이스트'],
       ['kd', 'kukdong', '극동'],
       ['shockstar', 'shock-star', '쇼크스타', '쇼크레스타', '소프트스타트'],
       ['pml', '피엠엘', '영구자석', '마그네틱', '자석리프터'],
@@ -4164,7 +4183,8 @@
       [/^KW[-\d]/i, 'kumamoto 쿠마모토'],
       [/^AT[-\d]/i, 'akita 아키타'],
       [/^NS[-\d]/i, 'nagasaki 나가사키'],
-      [/^LK[-\d]/i, 'lk 엘케이'],
+      [/^LK[-A-Z0-9]/i, 'lk 엘케이 lk호이스트'],
+      [/^DS[-A-Z0-9]/i, 'daesan daesaninotec 대산 대산이노텍'],
       [/^KD[-\d]/i, 'kd 극동'],
       [/^VC[-\d]/i, 'vtal v-tal 브이탈'],
       [/^LX[-\d]/i, 'max 맥스 쌍용'],
@@ -4212,7 +4232,7 @@
       for (const [re, hint] of CATALOG_CODE_BRAND_HINTS) {
         if (re.test(code)) brandHints += ' ' + hint;
       }
-      const raw = `${code} ${it.series || ''} ${it.cap || ''} ${it.rope || ''} ${it.spec || ''} ${it.cat || ''} ${it.searchAlias || ''} ${brandHints}`.toLowerCase();
+      const raw = `${code} ${it.name || ''} ${it.series || ''} ${it.cap || ''} ${it.rope || ''} ${it.spec || ''} ${it.cat || ''} ${it.oraSubCat || ''} ${it.searchAlias || ''} ${brandHints}`.toLowerCase();
       const compact = raw.replace(/[\s\-_,]/g, '');
       it._cachedHay = { raw, compact };
       it._cachedHayAlias = it.searchAlias || '';
@@ -5172,7 +5192,7 @@
       }
     });
   </script>
-  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261211_1';document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261211_2';document.body.appendChild(s);})();</script>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {
