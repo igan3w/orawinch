@@ -147,6 +147,24 @@
       stage.addEventListener('scroll', () => {
         if (ZOOM_STATE.isTall && !ZOOM_STATE.tallFitAll) updateTallSliceIndicator();
       }, { passive: true });
+      // 모바일·태블릿 좌우 터치 스와이프로 이전/다음 상세 이미지 넘기기
+      let sx = 0, sy = 0, st = 0;
+      stage.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+        st = Date.now();
+      }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        if (ZOOM_STATE.gallery.length <= 1 || ZOOM_STATE.scale > 1.05) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        const dt = Date.now() - st;
+        if (dt < 650 && Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+          stepOraImgZoom(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
     }
     if (img) {
       img.onload = function () {
@@ -165,8 +183,13 @@
     if (cap) cap.textContent = item.caption || '제품 상세 · 제원 도면 원본';
     if (cnt) cnt.textContent = ZOOM_STATE.gallery.length > 1 ? `${ZOOM_STATE.index + 1} / ${ZOOM_STATE.gallery.length}` : '1 / 1';
     if (openOrig) openOrig.href = item.src;
-    if (prevBtn) prevBtn.style.display = ZOOM_STATE.gallery.length > 1 ? 'inline-flex' : 'none';
-    if (nextBtn) nextBtn.style.display = ZOOM_STATE.gallery.length > 1 ? 'inline-flex' : 'none';
+    const hasMulti = ZOOM_STATE.gallery.length > 1;
+    if (prevBtn) prevBtn.style.display = hasMulti ? 'inline-flex' : 'none';
+    if (nextBtn) nextBtn.style.display = hasMulti ? 'inline-flex' : 'none';
+    const sidePrev = document.getElementById('oraZoomSidePrev');
+    const sideNext = document.getElementById('oraZoomSideNext');
+    if (sidePrev) sidePrev.style.display = hasMulti ? 'flex' : 'none';
+    if (sideNext) sideNext.style.display = hasMulti ? 'flex' : 'none';
     applyZoomTransform();
     if (stage) { stage.scrollTop = 0; stage.scrollLeft = 0; }
   }

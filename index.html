@@ -1110,6 +1110,23 @@
       color: #F8FAFC; font-size: 15px; font-weight: 800; min-width: 84px; text-align: center;
       white-space: nowrap;
     }
+    .ora-zoom-side-arrow {
+      position: fixed; top: 50%; transform: translateY(-50%);
+      width: 52px; height: 76px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.72); color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      font-size: 34px; font-weight: 900; line-height: 1;
+      display: none; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 10045; transition: background 0.15s, transform 0.15s;
+      user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    .ora-zoom-side-arrow:hover { background: rgba(17, 85, 176, 0.92); transform: translateY(-50%) scale(1.06); }
+    .ora-zoom-side-arrow.prev { left: 14px; }
+    .ora-zoom-side-arrow.next { right: 14px; }
+    @media (max-width: 768px) {
+      .ora-zoom-side-arrow { width: 42px; height: 60px; font-size: 28px; left: 8px; }
+      .ora-zoom-side-arrow.next { left: auto; right: 8px; }
+    }
     .pdp-detail-img-box img.is-tall-sheet {
       object-fit: cover !important;
       object-position: top center !important;
@@ -2205,13 +2222,13 @@
     </div>
 
     <div id="mobileDrawer" class="mobile-drawer">
-      <button type="button" onclick="scrollToSec('sec-about');toggleMobileNav()">회사소개</button>
-      <button type="button" onclick="scrollToSec('sec-catalog');toggleMobileNav()">제품소개 (<span class="js-model-count">473</span>종)</button>
-      <button type="button" onclick="scrollToSec('sec-lab');toggleMobileNav()">사양·하중 계산</button>
-      <button type="button" onclick="scrollToSec('sec-cases');toggleMobileNav()">현장별 추천구성</button>
-      <button type="button" onclick="scrollToSec('sec-install-gallery');toggleMobileNav()">시공실적</button>
-      <button type="button" onclick="scrollToSec('sec-hq');toggleMobileNav()">위치·견적문의</button>
-      <button type="button" onclick="openCompareModal();toggleMobileNav()">모델 비교함</button>
+      <button type="button" onclick="closeMobileNav();scrollToSec('sec-about')">회사소개</button>
+      <button type="button" onclick="closeMobileNav();scrollToSec('sec-catalog')">제품소개 (<span class="js-model-count">473</span>종)</button>
+      <button type="button" onclick="closeMobileNav();scrollToSec('sec-lab')">사양·하중 계산</button>
+      <button type="button" onclick="closeMobileNav();scrollToSec('sec-cases')">현장별 추천구성</button>
+      <button type="button" onclick="closeMobileNav();scrollToSec('sec-install-gallery')">시공실적</button>
+      <button type="button" onclick="closeMobileNav();scrollToSec('sec-hq')">위치·견적문의</button>
+      <button type="button" onclick="closeMobileNav();openCompareModal()">모델 비교함</button>
     </div>
   </header>
 
@@ -3153,6 +3170,8 @@
         <button type="button" class="ora-zoom-btn" style="background:#DC2626;border-color:#DC2626;" onclick="closeOraImgZoom()">닫기</button>
       </div>
     </div>
+    <button type="button" id="oraZoomSidePrev" class="ora-zoom-side-arrow prev" aria-label="이전 이미지" onclick="event.stopPropagation();stepOraImgZoom(-1)">‹</button>
+    <button type="button" id="oraZoomSideNext" class="ora-zoom-side-arrow next" aria-label="다음 이미지" onclick="event.stopPropagation();stepOraImgZoom(1)">›</button>
     <div id="oraZoomStage" class="ora-zoom-stage" onclick="if(event.target===this) closeOraImgZoom()">
       <img id="oraZoomImg" src="" alt="확대 이미지" onclick="toggleOraImgZoomClick()" title="클릭하면 확대/축소됩니다" />
     </div>
@@ -3828,8 +3847,42 @@
       document.getElementById('stageQuoteBtn').onclick = () => prefillDivisionInquiry(`${it.code} 단가·재고·납기 상담 문의`);
     }
 
+    function closeMobileNav() { document.getElementById('mobileDrawer')?.classList.remove('open'); }
     function toggleMobileNav() { document.getElementById('mobileDrawer')?.classList.toggle('open'); }
+    function copyTextWithToast(text, msg) {
+      const done = () => {
+        let t = document.getElementById('oraCopyToast');
+        if (!t) {
+          t = document.createElement('div');
+          t.id = 'oraCopyToast';
+          t.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#0F172A;color:#fff;padding:11px 20px;border-radius:10px;font-size:15px;font-weight:700;z-index:10100;box-shadow:0 10px 26px rgba(0,0,0,0.35);';
+          document.body.appendChild(t);
+        }
+        t.textContent = msg || '복사되었습니다.';
+        t.style.display = 'block';
+        clearTimeout(window.__oraCopyT);
+        window.__oraCopyT = setTimeout(() => { t.style.display = 'none'; }, 2400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(String(text || '')).then(done).catch(() => {
+          const ta = document.createElement('textarea'); ta.value = String(text || '');
+          document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {}
+          ta.remove(); done();
+        });
+      } else {
+        const ta = document.createElement('textarea'); ta.value = String(text || '');
+        document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {}
+        ta.remove(); done();
+      }
+    }
+    document.addEventListener('click', function (ev) {
+      const dr = document.getElementById('mobileDrawer');
+      if (!dr || !dr.classList.contains('open')) return;
+      const hdr = document.querySelector('.site-header');
+      if (hdr && !hdr.contains(ev.target)) closeMobileNav();
+    });
     function scrollToSec(id) {
+      closeMobileNav();
       const target = document.getElementById(id);
       if (!target) return;
       const hdr = document.querySelector('.site-header');
@@ -5240,7 +5293,7 @@
       }
     });
   </script>
-  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261211_6';document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261211_7';document.body.appendChild(s);})();</script>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {
