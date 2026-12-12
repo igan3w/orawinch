@@ -2289,6 +2289,305 @@
     .vid-foot { padding: 0 14px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
     @media (max-width: 900px) { .vid-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 560px) { .vid-grid { grid-template-columns: 1fr; } }
+
+    /* ==================== 3-V2. PREMIUM VISUAL SHOWCASE HERO (MINIMAL TEXT + MARQUEE) ==================== */
+    .hero-showcase-v2 {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 0%, rgba(56, 189, 248, 0.20) 0%, rgba(15, 45, 92, 0) 70%),
+        radial-gradient(ellipse 55% 50% at 85% 100%, rgba(37, 99, 235, 0.22) 0%, rgba(6, 18, 36, 0) 70%),
+        linear-gradient(160deg, #051022 0%, #0A1E3E 48%, #0E2B57 100%);
+      padding: 34px 0 38px;
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .hero-showcase-v2::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+    .hsv2-top {
+      position: relative;
+      z-index: 2;
+      max-width: 1360px;
+      margin: 0 auto 26px;
+      padding: 0 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .hsv2-brand-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .hsv2-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.26em;
+      color: #7DD3FC;
+      text-transform: uppercase;
+    }
+    .hsv2-eyebrow::before {
+      content: '';
+      width: 22px;
+      height: 2px;
+      background: linear-gradient(90deg, #38BDF8, #60A5FA);
+      border-radius: 2px;
+    }
+    .hsv2-title {
+      margin: 0;
+      font-size: clamp(26px, 3.1vw, 40px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: #FFFFFF;
+      text-shadow: 0 4px 24px rgba(2, 10, 28, 0.45);
+    }
+    .hsv2-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hsv2-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: none;
+      background: #FFFFFF;
+      color: #0B254B;
+      font-size: 14.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(2, 10, 28, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hsv2-btn-primary:hover {
+      background: #EFF6FF;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.28);
+    }
+    .hsv2-btn-glass {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #F8FAFC;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .hsv2-btn-glass:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(125, 211, 252, 0.65);
+      transform: translateY(-2px);
+    }
+
+    /* Infinite Smooth Left-Scroll Marquee Stage */
+    .hsv2-marquee-outer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      overflow: hidden;
+      padding: 14px 0 22px;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5.5%, #000 94.5%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 5.5%, #000 94.5%, transparent 100%);
+    }
+    .hsv2-track {
+      display: flex;
+      gap: 22px;
+      width: max-content;
+      will-change: transform;
+      animation: oraHeroMarqueeScroll 46s linear infinite;
+    }
+    .hsv2-marquee-outer:hover .hsv2-track,
+    .hsv2-track.is-paused {
+      animation-play-state: paused;
+    }
+    @keyframes oraHeroMarqueeScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .hsv2-card {
+      position: relative;
+      flex: 0 0 286px;
+      width: 286px;
+      background: #FFFFFF;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow:
+        0 18px 42px rgba(2, 10, 28, 0.36),
+        0 0 0 1px rgba(255, 255, 255, 0.14);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .hsv2-card:hover {
+      transform: translateY(-10px);
+      box-shadow:
+        0 28px 56px rgba(2, 10, 28, 0.52),
+        0 0 0 2px rgba(96, 165, 250, 0.72);
+    }
+    .hsv2-card-img-box {
+      position: relative;
+      height: 244px;
+      background: radial-gradient(circle at 50% 48%, #FFFFFF 55%, #F4F7FB 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+    .hsv2-card-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      clip-path: inset(2px);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hsv2-card:hover .hsv2-card-img-box img {
+      transform: scale(1.07);
+    }
+    .hsv2-hover-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(11, 37, 75, 0.88);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+    .hsv2-card:hover .hsv2-hover-pill {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hsv2-card-cap {
+      padding: 14px 18px 16px;
+      background: #FFFFFF;
+      border-top: 1px solid #EEF2F7;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .hsv2-card-code {
+      font-size: 16.5px;
+      font-weight: 900;
+      color: #0B254B;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hsv2-card-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748B;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Slim Bottom Control Bar */
+    .hsv2-foot {
+      position: relative;
+      z-index: 2;
+      max-width: 1360px;
+      margin: 6px auto 0;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hsv2-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: rgba(203, 213, 225, 0.82);
+    }
+    .hsv2-pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38BDF8;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22);
+    }
+    .hsv2-ctrl-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hsv2-ctrl-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      background: rgba(255, 255, 255, 0.08);
+      color: #E2E8F0;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .hsv2-ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(125, 211, 252, 0.65);
+    }
+
+    @media (max-width: 768px) {
+      .hero-showcase-v2 { padding: 22px 0 26px; }
+      .hsv2-top { padding: 0 16px; margin-bottom: 16px; align-items: flex-start; gap: 12px; }
+      .hsv2-title { font-size: 24px; }
+      .hsv2-btn-primary, .hsv2-btn-glass { height: 38px; padding: 0 15px; font-size: 13.5px; }
+      .hsv2-marquee-outer {
+        padding: 8px 0 14px;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+      }
+      .hsv2-track { gap: 14px; animation-duration: 38s; }
+      .hsv2-card { flex: 0 0 218px; width: 218px; border-radius: 16px; }
+      .hsv2-card-img-box { height: 184px; padding: 14px; }
+      .hsv2-card-cap { padding: 11px 14px 13px; }
+      .hsv2-card-code { font-size: 15px; }
+      .hsv2-card-name { font-size: 12px; }
+      .hsv2-foot { padding: 0 16px; }
+    }
+
 </style>
 </head>
 <body>
@@ -2360,8 +2659,42 @@
     </div>
   </header>
 
-  <!-- 3. CINEMATIC ARCHITECTURAL HERO + INTERACTIVE FLAGSHIP STAGE -->
-  <section class="hero-section">
+  <!-- 3-V2. PREMIUM VISUAL SHOWCASE HERO (DEFAULT, TOGGLEABLE IN ADMIN) -->
+  <section id="heroShowcaseSection" class="hero-showcase-v2">
+    <div class="hsv2-top">
+      <div class="hsv2-brand-wrap">
+        <span class="hsv2-eyebrow">ORATECH</span>
+        <h1 class="hsv2-title">윈치 · 호이스트 · 리프트</h1>
+      </div>
+      <div class="hsv2-actions">
+        <button type="button" class="hsv2-btn-primary" onclick="scrollToSec('sec-catalog')">
+          <span>전체 제품 보기</span>
+          <svg class="svg-ico" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+        <a href="tel:1600-5157" class="hsv2-btn-glass">
+          <svg class="svg-ico" viewBox="0 0 24 24" style="width:15px;height:15px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>1600-5157</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hsv2-marquee-outer" id="hsv2MarqueeOuter">
+      <div class="hsv2-track" id="hsv2MarqueeTrack"></div>
+    </div>
+
+    <div class="hsv2-foot">
+      <span class="hsv2-indicator">
+        <span class="hsv2-pulse-dot"></span>
+        <span>주력 공급 장비 · 클릭 시 상세 제원</span>
+      </span>
+      <div class="hsv2-ctrl-btns">
+        <button type="button" class="hsv2-ctrl-btn" id="hsv2BtnPause" onclick="toggleHeroMarqueePause()" title="일시정지 / 재생" aria-label="일시정지 또는 재생">⏸</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CINEMATIC ARCHITECTURAL HERO + INTERACTIVE FLAGSHIP STAGE (CLASSIC ROLLBACK) -->
+  <section id="heroClassicSection" class="hero-section" style="display:none;">
     <div class="hero-inner">
       <div class="hero-grid">
         <div>
@@ -6437,13 +6770,101 @@
       if (e.key === 'Escape') stopAnyVideoPlayback();
     });
     renderVideoShowcase();
-    // 관리자 설정(showVideoShowcase === false) 시 즉시 숨김
+    // ==================== HERO STYLE SWITCHER & FLAGSHIP MARQUEE ====================
+    const HSV2_SEED_ITEMS = [
+      { code: 'PCW5000', name: '포터블 혼다 엔진 캡스턴 윈치', img: 'ora_assets/thumbs_hq/hq_58bdfb9e1a17.jpg' },
+      { code: 'PCW3000-LI', name: '82V 무선 배터리 캡스턴 윈치', img: 'ora_assets/thumbs_hq/hq_cb9563f6826d.jpg' },
+      { code: 'CP-STD', name: '컴-업 CP 시리즈 전동윈치', img: 'ora_assets/CP-250.jpg' },
+      { code: 'DU-1000K', name: '파워-업 고용량 단상 호이스트', img: 'ora_assets/DU-250.jpg' },
+      { code: 'VF150', name: '도크마 산림·벌목용 엔진윈치', img: 'ora_assets/thumbs_hq/hq_f76ed46441b2.jpg' },
+      { code: 'RKEX-6000U', name: 'Runva 차량용 DC 윈치', img: 'ora_assets/thumbs/winch_dc_runva_RKEX-6000U_83.jpg' },
+      { code: 'PCW4000', name: '포터블 자동브레이크 엔진윈치', img: 'ora_assets/thumbs_hq/hq_1a8933b7d49a.jpg' },
+      { code: 'KT_PLUG', name: 'KT 플러그 타입 전동윈치', img: 'ora_assets/thumbs_hq/hq_0b90306b3441.jpg' },
+      { code: 'LK-DA-0.5T', name: 'LK 전동 체인호이스트 DA', img: 'ora_assets/thumbs/lk_dadb.jpg' },
+      { code: 'DS-DL', name: '대산이노텍 스마트 체인호이스트', img: 'ora_assets/thumbs/ds-1650629388.png' },
+      { code: 'DS-DSN', name: '대산이노텍 체인블럭 DSN', img: 'ora_assets/thumbs/ds-1649831971.png' },
+      { code: 'VF155_AUT', name: '도크마 자동권취 엔진윈치', img: 'ora_assets/thumbs_hq/hq_4e3acc8cd995.jpg' }
+    ];
+
+    function applyHeroStyle(style) {
+      const urlHero = new URLSearchParams(location.search).get('hero');
+      const finalStyle = (urlHero === 'classic' || urlHero === 'showcase')
+        ? urlHero
+        : (style === 'classic' ? 'classic' : 'showcase');
+      const secShow = document.getElementById('heroShowcaseSection');
+      const secClas = document.getElementById('heroClassicSection');
+      if (secShow) secShow.style.display = (finalStyle === 'showcase') ? 'block' : 'none';
+      if (secClas) secClas.style.display = (finalStyle === 'classic') ? 'block' : 'none';
+    }
+
+    function toggleHeroMarqueePause() {
+      const track = document.getElementById('hsv2MarqueeTrack');
+      const btn = document.getElementById('hsv2BtnPause');
+      if (!track || !btn) return;
+      const paused = track.classList.toggle('is-paused');
+      btn.textContent = paused ? '▶' : '⏸';
+      btn.title = paused ? '자동 스크롤 재생' : '일시정지';
+    }
+
+    function buildHeroShowcaseMarquee(rawList) {
+      const track = document.getElementById('hsv2MarqueeTrack');
+      if (!track) return;
+      const seenImgs = new Set();
+      const cards = [];
+      for (const it of rawList) {
+        const img = String(it.img || '').trim();
+        if (!img || seenImgs.has(img)) continue;
+        seenImgs.add(img);
+        cards.push({
+          code: String(it.code || '').trim(),
+          name: String(it.name || it.series || '').replace(/\([^)]*\)/g, '').trim() || String(it.code || ''),
+          img
+        });
+        if (cards.length >= 18) break;
+      }
+      if (!cards.length) return;
+      const escH = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      const renderOneSet = () => cards.map(c => `
+        <div class="hsv2-card" onclick="openProductDetailByCode('${escH(c.code)}')" role="button" tabindex="0" aria-label="${escH(c.code)} ${escH(c.name)} 상세 보기">
+          <div class="hsv2-card-img-box">
+            <span class="hsv2-hover-pill">상세보기 ↗</span>
+            <img src="${escH(c.img)}" alt="${escH(c.code)}" loading="eager" onerror="this.src='ora_assets/DU-250.jpg'" />
+          </div>
+          <div class="hsv2-card-cap">
+            <div class="hsv2-card-code mono">${escH(c.code)}</div>
+            <div class="hsv2-card-name">${escH(c.name)}</div>
+          </div>
+        </div>
+      `).join('');
+      track.innerHTML = renderOneSet() + renderOneSet();
+      const dur = Math.max(32, Math.round(cards.length * 3.2));
+      track.style.animationDuration = dur + 's';
+    }
+
+    applyHeroStyle('showcase');
+    buildHeroShowcaseMarquee(HSV2_SEED_ITEMS);
+
+    (function syncFlagshipMarqueeWhenReady(attempt) {
+      if (typeof CATALOG_ITEMS !== 'undefined' && Array.isArray(CATALOG_ITEMS) && CATALOG_ITEMS.length > 0) {
+        const flagships = CATALOG_ITEMS.filter(it => Number(it.priorityGroup || (it.featured ? 1 : 4)) === 1 && !it.hidden && it.img);
+        if (flagships.length >= 6) {
+          buildHeroShowcaseMarquee(flagships.map(it => ({ code: it.code, name: it.series || it.name || it.code, img: it.img })));
+        }
+        return;
+      }
+      if (attempt < 25) setTimeout(() => syncFlagshipMarqueeWhenReady(attempt + 1), 220);
+    })(0);
+
+    // 관리자 설정(heroStyle, showVideoShowcase) 즉시 반영
     fetch(((typeof API_BASE !== 'undefined' && API_BASE) ? API_BASE : 'https://oratech-manager.onrender.com') + '/api/public/homepage-config')
       .then(r => r.json())
       .then(d => {
-        if (d && d.siteConfig && d.siteConfig.showVideoShowcase === false) {
-          const sec = document.getElementById('sec-video-showcase');
-          if (sec) sec.style.display = 'none';
+        if (d && d.siteConfig) {
+          applyHeroStyle(d.siteConfig.heroStyle || 'showcase');
+          if (d.siteConfig.showVideoShowcase === false) {
+            const sec = document.getElementById('sec-video-showcase');
+            if (sec) sec.style.display = 'none';
+          }
         }
       }).catch(() => {});
   </script>
