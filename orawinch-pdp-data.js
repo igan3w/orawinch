@@ -1325,6 +1325,7 @@
           it.oraYoutubeIds = Array.isArray(rec.youtubeIds) ? rec.youtubeIds : [];
           it.oraTextHints = Array.isArray(rec.textHints) ? rec.textHints : [];
           it.oraPdfs = Array.isArray(rec.pdfs) ? rec.pdfs : [];
+            if (rec.makerTabs) it.oraMakerTabs = rec.makerTabs;
           it.oraFeatures = Array.isArray(rec.features) ? rec.features : [];
           it.oraMakerUrl = rec.makerUrl || rec.jhRefUrl || '';
           it.priorityGroup = Number(rec.priorityGroup || (rec.featured ? 1 : 4));
@@ -1399,6 +1400,7 @@
           oraYoutubeIds: Array.isArray(rec.youtubeIds) ? rec.youtubeIds : [],
           oraTextHints: Array.isArray(rec.textHints) ? rec.textHints : [],
           oraPdfs: Array.isArray(rec.pdfs) ? rec.pdfs : [],
+          oraMakerTabs: rec.makerTabs || null,
           oraFeatures: Array.isArray(rec.features) ? rec.features : [],
           oraMakerUrl: rec.makerUrl || rec.jhRefUrl || '',
           searchAlias: (buildSearchAliases(uniqueCode, rec.name, rec.subCat) + (rec.searchAlias ? (' ' + rec.searchAlias) : '')).trim()
@@ -1506,8 +1508,123 @@
     }
   };
 
-  // 원본 HTML 제원표/치수표(mm) 렌더러 (규격화된 에디토리얼 기술표)
-  function renderOraSpecTablesHtml(it, esc) {
+  // 제조사 공식 기술자료 탭 전환 핸들러 (제원 / 퍼포먼스 / 악세서리 / 패키지 / 다운로드)
+  window.switchPdpMakerTab = function (btn, tabKey) {
+    const wrap = btn && btn.closest('.pdp-maker-tabs-wrap');
+    if (!wrap) return;
+    wrap.querySelectorAll('.pdp-maker-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    wrap.querySelectorAll('.pdp-maker-tab-panel').forEach(p => {
+      p.style.display = (p.dataset.tab === tabKey) ? 'block' : 'none';
+    });
+  };
+
+  // 제조사 공식 자료 탭 렌더러 (Specifications · Performance · Accessories · Package · Download)
+  function renderMakerOfficialTabsHtml(it, esc) {
+    const mt = it && it.oraMakerTabs;
+    if (!mt || typeof mt !== 'object') return '';
+    const hasSpecs = Array.isArray(mt.specs) && mt.specs.length > 0;
+    const hasPerf = mt.performance && Array.isArray(mt.performance.rows) && mt.performance.rows.length > 0;
+    const hasAcc = (Array.isArray(mt.accessoriesStd) && mt.accessoriesStd.length > 0) || (Array.isArray(mt.accessoriesOpt) && mt.accessoriesOpt.length > 0);
+    const hasPkg = Array.isArray(mt.packageInfo) && mt.packageInfo.length > 0;
+    const hasMan = Array.isArray(mt.manuals) && mt.manuals.length > 0;
+    if (!hasSpecs && !hasPerf && !hasAcc && !hasPkg && !hasMan) return '';
+
+    const tabs = [];
+    if (hasSpecs) tabs.push({ key: 'specs', label: '공식 제원 (Specs)' });
+    if (hasPerf) tabs.push({ key: 'perf', label: '퍼포먼스 (Performance)' });
+    if (hasAcc) tabs.push({ key: 'acc', label: '기본·옵션 악세서리' });
+    if (hasPkg) tabs.push({ key: 'pkg', label: '포장·중량 (Package)' });
+    if (hasMan) tabs.push({ key: 'man', label: `매뉴얼 PDF (${mt.manuals.length})` });
+    const firstKey = tabs[0].key;
+
+    return `
+      <div class="pdp-rich-section pdp-maker-tabs-wrap">
+        <div class="pdp-sec-head">
+          <span><span class="pdp-sec-num">02-B</span>제조사 공식 기술자료 탭 · ${esc(mt.makerName || '공식 제조사')}</span>
+          ${mt.officialUrl ? `<a href="${esc(mt.officialUrl)}" target="_blank" rel="noopener noreferrer" class="pdp-ext-link">제조사 원문 보기 ↗</a>` : ''}
+        </div>
+        <div class="pdp-maker-tab-bar" role="tablist">
+          ${tabs.map(t => `<button type="button" role="tab" class="pdp-maker-tab-btn ${t.key === firstKey ? 'active' : ''}" onclick="switchPdpMakerTab(this, '${t.key}')">${esc(t.label)}</button>`).join('')}
+        </div>
+        ${hasSpecs ? `
+          <div class="pdp-maker-tab-panel" data-tab="specs" style="display:${firstKey === 'specs' ? 'block' : 'none'};">
+            <div class="pdp-table-scroll">
+              <table class="pdp-ed-table pdp-ed-table--2col">
+                <tbody>${mt.specs.map(([k, v]) => `<tr><th>${esc(k)}</th><td style="font-weight:600;">${esc(v)}</td></tr>`).join('')}</tbody>
+              </table>
+            </div>
+          </div>
+        ` : ''}
+        ${hasPerf ? `
+          <div class="pdp-maker-tab-panel" data-tab="perf" style="display:${firstKey === 'perf' ? 'block' : 'none'};">
+            ${mt.performance.note ? `<div class="pdp-maker-note">ℹ️ ${esc(mt.performance.note)}</div>` : ''}
+            <div class="pdp-table-scroll">
+              <table class="pdp-ed-table pdp-ed-table--multi">
+                <thead><tr>${(mt.performance.headers || []).map(h => `<th style="text-align:center;">${esc(h)}</th>`).join('')}</tr></thead>
+                <tbody>${mt.performance.rows.map(r => `<tr>${r.map((c, ci) => ci === 0 ? `<th style="background:#F7F7F5;text-align:left;">${esc(c)}</th>` : `<td class="mono" style="text-align:center;font-weight:700;">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+              </table>
+            </div>
+          </div>
+        ` : ''}
+        ${hasAcc ? `
+          <div class="pdp-maker-tab-panel" data-tab="acc" style="display:${firstKey === 'acc' ? 'block' : 'none'};">
+            <div class="pdp-two-col">
+              <div class="pdp-ed-col-box">
+                <div style="font-size:15px;font-weight:800;color:#093268;margin-bottom:10px;">기본 포함 구성품 (Standard)</div>
+                <ul class="pdp-bullet-list">${(mt.accessoriesStd || []).map((a, i) => `<li><span class="pdp-bullet-num">0${i + 1}</span><span>${esc(a)}</span></li>`).join('')}</ul>
+              </div>
+              <div class="pdp-ed-col-box muted">
+                <div style="font-size:15px;font-weight:800;color:#141414;margin-bottom:10px;">선택 옵션 악세서리 (Optional)</div>
+                <ul class="pdp-bullet-list">${(mt.accessoriesOpt || []).map((a, i) => `<li><span class="pdp-bullet-num" style="color:#71717A;">0${i + 1}</span><span>${esc(a)}</span></li>`).join('')}</ul>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+        ${hasPkg ? `
+          <div class="pdp-maker-tab-panel" data-tab="pkg" style="display:${firstKey === 'pkg' ? 'block' : 'none'};">
+            <div class="pdp-table-scroll">
+              <table class="pdp-ed-table pdp-ed-table--2col">
+                <tbody>${mt.packageInfo.map(([k, v]) => `<tr><th>${esc(k)}</th><td class="mono" style="font-weight:600;">${esc(v)}</td></tr>`).join('')}</tbody>
+              </table>
+            </div>
+          </div>
+        ` : ''}
+        ${hasMan ? `
+          <div class="pdp-maker-tab-panel" data-tab="man" style="display:${firstKey === 'man' ? 'block' : 'none'};">
+            <div style="display:flex;flex-wrap:wrap;gap:10px;padding:6px 0;">
+              ${mt.manuals.map(m => `<a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer" class="pdp-ref-pill ${/\.pdf$/i.test(m.url) ? 'pdp-ref-pill--pdf' : ''}">${/\.pdf$/i.test(m.url) ? '📄' : '🔗'} ${esc(m.label)} ↗</a>`).join('')}
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  // 알파벳 치수 기호(A, B, C, D, E, R, K, M 등) 한글 병기 매핑
+  function annotateDimSymbol(rawText, tbl) {
+    const t = cleanSpecCell(rawText);
+    const m = t.match(/^([A-Z])(\(mm\))?$/);
+    if (!m) return t;
+    const ch = m[1];
+    const flatTokens = new Set(tbl.flat().map(x => cleanSpecCell(x).replace(/\(mm\)$/i, '').trim()));
+    const isPwStyle = flatTokens.has('F') && flatTokens.has('G') && flatTokens.has('H') && flatTokens.has('I');
+    const isDuStyle = flatTokens.has('H') && !flatTokens.has('E') && !flatTokens.has('M');
+    const isWinchStd = flatTokens.has('K') || flatTokens.has('M') || flatTokens.has('R');
+    let kor = '';
+    if (isPwStyle) {
+      kor = ({ A: '전폭', B: '전고', C: '하부내측', D: '하부외측', E: '전장', F: '드럼폭', G: '드럼직경', H: '측면내측', I: '측면외측' })[ch] || '';
+    } else if (isWinchStd) {
+      kor = ({ A: '전폭', B: '전고', C: '전장', D: '볼트간격·가로', E: '볼트간격·세로', I: '플랜지경', K: '드럼직경', M: '드럼폭', R: '볼트홀' })[ch] || '';
+    } else if (isDuStyle) {
+      kor = ({ A: '전폭', B: '깊이', C: '전장', D: '취부간격', H: '전고' })[ch] || '';
+    } else {
+      kor = ({ A: '가로(폭)', B: '세로(높이)', C: '길이(깊이)', D: '간격', E: '외폭' })[ch] || '';
+    }
+    return kor ? `${ch} (${kor})` : t;
+  }
+
+  // 원본 HTML 제원표/치수표(mm) 렌더러 (규격화된 에디토리얼 기술표 + 외형 치수 도면 자동 연동)
+  function renderOraSpecTablesHtml(it, esc, detailZoomItems) {
     const tables = Array.isArray(it.oraSpecTables) ? it.oraSpecTables : [];
     if (!tables.length) return '';
     const targetCompact = String(it.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -1532,37 +1649,76 @@
     });
     if (!filteredTables.length) return '';
 
+    // 외형 치수 도면(CAD) 탐색: detailZoomItems 중 kind==='spec' 우선
+    const specDiagrams = Array.isArray(detailZoomItems)
+      ? detailZoomItems.filter(d => d.kind === 'spec' || /도면|치수|cad/i.test(d.label || ''))
+      : [];
+    const primaryCad = specDiagrams[0] || null;
+    let cadShownOnce = false;
+
     const htmlTables = filteredTables.map((tbl, tIdx) => {
       if (!Array.isArray(tbl) || !tbl.length) return '';
-      const isDimTbl = tbl.some(row => row.some(c => /^(A|B|C|D|E|M|K|R|치수|외형|mm)$/i.test(cleanSpecCell(c)) || /치수\(mm\)|외형/i.test(cleanSpecCell(c))));
+      const headLetters = (Array.isArray(tbl[0]) ? tbl[0] : []).filter(c => /^[A-Z](\(mm\))?$/.test(cleanSpecCell(c))).length;
+      const col0Letters = tbl.map(r => cleanSpecCell((Array.isArray(r) ? r[0] : '') || '')).filter(c => /^[A-Z](\(mm\))?$/.test(c)).length;
+      const hasLetterDim = headLetters >= 3 || col0Letters >= 3;
+      const isDimTbl = hasLetterDim || tbl.some(row => row.some(c => /^(A|B|C|D|E|M|K|R|치수|외형|mm)$/i.test(cleanSpecCell(c)) || /치수\(mm\)|외형/i.test(cleanSpecCell(c))));
       const label = isDimTbl ? `외형 치수표 (단위: mm)` : `실측 상세 제원표 #${tIdx + 1}`;
       let hiCol = -1;
+      let hiRow = -1;
       if (tbl[0] && Array.isArray(tbl[0])) {
         tbl[0].forEach((c, cIdx) => {
           const cc = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
           if (cc && cc === targetCompact) hiCol = cIdx;
         });
       }
+      if (hiCol < 0 && targetCompact.length >= 4) {
+        tbl.forEach((r, rIdx) => {
+          if (rIdx === 0 || !Array.isArray(r)) return;
+          const cc = String(r[0] || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+          if (cc && cc === targetCompact) hiRow = rIdx;
+        });
+      }
       const maxCols = Math.max(...tbl.map(r => Array.isArray(r) ? r.length : 0));
       const isTwoCol = maxCols <= 2;
       const rowsHtml = tbl.map((row, rIdx) => {
         const isHead = rIdx === 0;
+        const isHiRow = (rIdx === hiRow && hiRow > 0);
         const paddedRow = Array.from({ length: maxCols }, (_, idx) => (Array.isArray(row) && idx < row.length) ? row[idx] : '-');
         const cells = paddedRow.map((cell, cIdx) => {
-          const val = esc(cleanSpecCell(cell) || '-');
-          const hiStyle = (cIdx === hiCol && hiCol >= 0) ? 'background:#EDF2F7;color:#1B365D;font-weight:800;' : '';
+          let cellText = cleanSpecCell(cell) || '-';
+          if (hasLetterDim && (isHead || cIdx === 0)) {
+            cellText = annotateDimSymbol(cellText, tbl);
+          }
+          const val = esc(cellText);
+          const hiStyle = ((cIdx === hiCol && hiCol >= 0) || isHiRow) ? 'background:#EDF2F7;color:#1B365D;font-weight:800;' : '';
           if (isHead) return `<th style="${hiStyle}text-align:${isTwoCol && cIdx === 0 ? 'left' : 'center'};">${val}</th>`;
-          if (cIdx === 0) return `<th style="background:#F7F7F5;text-align:left;">${val}</th>`;
+          if (cIdx === 0) return `<th style="background:${isHiRow ? '#E2ECFA' : '#F7F7F5'};text-align:left;${isHiRow ? 'color:#093268;font-weight:800;' : ''}">${val}</th>`;
           return `<td class="${isTwoCol ? '' : 'mono'}" style="text-align:${isTwoCol ? 'left' : 'center'};${hiStyle}">${val}</td>`;
         }).join('');
         return `<tr>${cells}</tr>`;
       }).join('');
+
+      let cadInlineHtml = '';
+      if (hasLetterDim && primaryCad && !cadShownOnce) {
+        cadShownOnce = true;
+        cadInlineHtml = `
+          <div class="pdp-dim-cad-box" onclick="openOraImgZoom('${esc(primaryCad.src)}', '${esc(it.code)} 외형 치수 도면', window.__CURRENT_PDP_ZOOM_GALLERY, ${primaryCad.zoomIdx})">
+            <div class="pdp-dim-cad-hdr">
+              <span>📐 외형 치수 기준 도면 (아래 표의 알파벳 기호 A·B·C... 위치 참고)</span>
+              <span class="pdp-dim-cad-zoom">클릭하여 크게 보기 🔍</span>
+            </div>
+            <img src="${esc(primaryCad.src)}" alt="${esc(it.code)} 외형 치수 도면" loading="lazy" onerror="this.closest('.pdp-dim-cad-box').style.display='none'" />
+          </div>
+        `;
+      }
+
       return `
-        <div style="margin-bottom:${tIdx < tables.length - 1 ? '16px' : '0'};">
+        <div style="margin-bottom:${tIdx < filteredTables.length - 1 ? '18px' : '0'};">
           <div style="font-size:14px;font-weight:700;color:#3F3F46;margin-bottom:7px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
             <span>${label}</span>
-            ${hiCol >= 0 ? `<span style="font-size:12px;background:#F7F7F5;border:1px solid #D4D4D8;color:#1B365D;padding:2px 7px;border-radius:2px;">${esc(it.code)} 해당 열</span>` : ''}
+            ${(hiCol >= 0 || hiRow > 0) ? `<span style="font-size:12px;background:#F7F7F5;border:1px solid #D4D4D8;color:#1B365D;padding:2px 7px;border-radius:2px;">${esc(it.code)} 해당 규격</span>` : ''}
           </div>
+          ${cadInlineHtml}
           ${!isTwoCol ? `<div class="pdp-scroll-hint">← 표를 좌우로 밀어 전체 제원을 확인하세요 →</div>` : ''}
           <div class="pdp-table-scroll">
             <table class="pdp-ed-table ${isTwoCol ? 'pdp-ed-table--2col' : 'pdp-ed-table--multi'}">${rowsHtml}</table>
@@ -1698,7 +1854,8 @@
       `
       : '';
 
-    const oraSpecHtml = renderOraSpecTablesHtml(it, esc);
+    const oraSpecHtml = renderOraSpecTablesHtml(it, esc, detailZoomItems);
+    const makerTabsHtml = renderMakerOfficialTabsHtml(it, esc);
 
     const bodyEl = document.getElementById('pdpModalBody');
     if (!bodyEl) return;
@@ -1841,11 +1998,14 @@
           </div>
         </div>
 
+        <!-- SECTION 02-B: 제조사 공식 기술자료 탭 (제원·퍼포먼스·악세서리·패키지·PDF) -->
+        ${makerTabsHtml}
+
         <!-- SECTION 03: 실측 제원표 · 외형 치수표(mm) -->
         ${oraSpecHtml}
 
-        <!-- 드럼 권취 층수별 유효 견인력 & 도르래 배력표 -->
-        ${(typeof parseKg === 'function' && parseKg(it.cap) > 0 && /윈치/.test(it.cat)) ? `
+        <!-- 드럼 권취 층수별 유효 견인력 & 도르래 배력표 (제조사 공식 퍼포먼스 표가 없을 때만 표시) -->
+        ${(typeof parseKg === 'function' && parseKg(it.cap) > 0 && /윈치/.test(it.cat) && !(it.oraMakerTabs && it.oraMakerTabs.performance && it.oraMakerTabs.performance.rows && it.oraMakerTabs.performance.rows.length)) ? `
           <div class="pdp-rich-section">
             <div class="pdp-sec-head"><span><span class="pdp-sec-num">03-B</span>드럼 권취 층수별 유효 견인력 및 도르래 배력표</span></div>
             <div class="pdp-scroll-hint">← 표를 좌우로 밀어 전체 항목을 확인하세요 →</div>

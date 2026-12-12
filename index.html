@@ -1176,7 +1176,18 @@
     .prod-img-wrap, .prod-body { cursor: pointer; }
     .prod-card:hover { border-color: var(--cobalt); transform: translateY(-2px); box-shadow: var(--shadow-md); transition: all 0.18s ease; }
     .pdp-hero-stage { position: relative; border: 1.5px solid #DCE6F2; border-radius: 10px; padding: 18px; text-align: center; background: #FFFFFF; flex: 1; min-height: 340px; max-height: 440px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px rgba(15,23,42,0.02); }
-    .pdp-hero-stage img { width: 90%; height: 90%; max-width: 100%; max-height: 390px; object-fit: contain; }
+    .pdp-hero-stage img { width: 90%; height: 90%; max-width: 100%; max-height: 390px; object-fit: contain; clip-path: inset(2px); }
+    .prod-img-wrap img, .pdp-thumb-btn img, .ora-ac-thumb { clip-path: inset(2px); }
+    .pdp-dim-cad-box { background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 12px 14px 14px; margin-bottom: 12px; cursor: zoom-in; transition: border-color .15s, box-shadow .15s; }
+    .pdp-dim-cad-box:hover { border-color: #1155B0; box-shadow: 0 4px 14px rgba(17,85,176,0.08); }
+    .pdp-dim-cad-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13.5px; font-weight: 800; color: #093268; margin-bottom: 10px; }
+    .pdp-dim-cad-zoom { font-size: 12.5px; font-weight: 700; color: #1155B0; background: #EFF6FF; border: 1px solid #BFDBFE; padding: 2px 8px; border-radius: 999px; }
+    .pdp-dim-cad-box img { display: block; max-width: 100%; max-height: 280px; margin: 0 auto; object-fit: contain; }
+    .pdp-maker-tab-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; border-bottom: 1.5px solid #DCE6F2; padding-bottom: 10px; }
+    .pdp-maker-tab-btn { padding: 7px 14px; border-radius: 6px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #334155; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .15s; }
+    .pdp-maker-tab-btn:hover { border-color: #1155B0; color: #093268; background: #EFF6FF; }
+    .pdp-maker-tab-btn.active { background: #093268; color: #FFFFFF; border-color: #093268; }
+    .pdp-maker-note { font-size: 13.5px; color: #1E3A5F; background: #F0F6FF; border: 1px solid #BFDBFE; border-radius: 6px; padding: 9px 12px; margin-bottom: 10px; line-height: 1.55; font-weight: 600; }
     .pdp-thumb-strip { display: flex; gap: 8px; flex-wrap: wrap; }
     .pdp-thumb-btn { width: 72px; height: 60px; padding: 3px; border: 1.5px solid #DCE6F2; border-radius: 6px; background: #FFFFFF; cursor: pointer; overflow: hidden; transition: border-color 0.15s; }
     .pdp-thumb-btn.active, .pdp-thumb-btn:hover { border-color: #1155B0; }
@@ -4346,8 +4357,8 @@
       STATE.minReqKg = 0;
       const inp = document.getElementById('catalogSearchInput');
       if (inp) inp.value = '';
-      const sortSel = document.getElementById('catalogSortSelect');
-      if (sortSel) sortSel.value = 'default';
+      const sortSel = document.getElementById('catalogSortSel');
+      if (sortSel) sortSel.value = 'DEFAULT';
     }
     function selectMainCategory(mainId) {
       STATE.cat = mainId;
@@ -4584,13 +4595,7 @@
         : [];
       const tokenVariantGroups = rawTokens.map(expandSearchTokenVariants);
 
-      let res = CATALOG_ITEMS.filter(it => {
-        if ((STATE.direction === 'LIFT' || sortMode === 'LIFT_ONLY') && !it.liftSafe) return false;
-        const tx = resolveItemTaxonomy(it);
-        if (STATE.cat !== 'ALL' && tx.main !== STATE.cat) return false;
-        if (STATE.subCat !== 'ALL' && tx.sub !== STATE.subCat) return false;
-        if (!matchCap(it, STATE.cap)) return false;
-        if (STATE.minReqKg > 0 && parseKg(it.cap) < STATE.minReqKg) return false;
+      function matchTokens(it) {
         if (!tokenVariantGroups.length) return true;
         const hay = getItemSearchHaystack(it);
         return tokenVariantGroups.every(variants =>
@@ -4600,10 +4605,62 @@
             return vc.length >= 2 && hay.compact.includes(vc);
           })
         );
+      }
+      function scoreSearchItem(it) {
+        if (!kwRaw) return 0;
+        const codeL = String(it.code || '').toLowerCase();
+        const subL = String(it.oraSubCat || '').toLowerCase();
+        const catL = String(it.cat || '').toLowerCase();
+        const serL = String(it.series || '').toLowerCase();
+        const capL = String(it.cap || '').toLowerCase();
+        let sc = 0;
+        if (codeL === kwRaw) sc += 260;
+        else if (codeL.startsWith(kwRaw)) sc += 180;
+        else if (codeL.includes(kwRaw)) sc += 120;
+        if (subL === kwRaw) sc += 170;
+        else if (subL.includes(kwRaw)) sc += 140;
+        if (serL.includes(kwRaw)) sc += 110;
+        if (catL.includes(kwRaw)) sc += 90;
+        if (capL.includes(kwRaw)) sc += 40;
+        for (const t of rawTokens) {
+          if (codeL.includes(t)) sc += 45;
+          if (subL.includes(t)) sc += 55;
+          if (serL.includes(t)) sc += 40;
+          if (catL.includes(t)) sc += 30;
+        }
+        return sc;
+      }
+      let res = CATALOG_ITEMS.filter(it => {
+        if ((STATE.direction === 'LIFT' || sortMode === 'LIFT_ONLY') && !it.liftSafe) return false;
+        const tx = resolveItemTaxonomy(it);
+        if (STATE.cat !== 'ALL' && tx.main !== STATE.cat) return false;
+        if (STATE.subCat !== 'ALL' && tx.sub !== STATE.subCat) return false;
+        if (!matchCap(it, STATE.cap)) return false;
+        if (STATE.minReqKg > 0 && parseKg(it.cap) < STATE.minReqKg) return false;
+        return matchTokens(it);
       });
+      // 검색어 입력 시 현재 선택된 카테고리 탭에 결과가 0건이면 자동으로 전체 카탈로그에서 재검색
+      if (kwRaw && !res.length && (STATE.cat !== 'ALL' || STATE.subCat !== 'ALL')) {
+        const broadRes = CATALOG_ITEMS.filter(it => {
+          if ((STATE.direction === 'LIFT' || sortMode === 'LIFT_ONLY') && !it.liftSafe) return false;
+          if (!matchCap(it, STATE.cap)) return false;
+          if (STATE.minReqKg > 0 && parseKg(it.cap) < STATE.minReqKg) return false;
+          return matchTokens(it);
+        });
+        if (broadRes.length) {
+          STATE.cat = 'ALL';
+          STATE.subCat = 'ALL';
+          if (typeof renderFilterBars === 'function') renderFilterBars();
+          res = broadRes;
+        }
+      }
       if (sortMode === 'CAP_ASC') res = [...res].sort((a, b) => parseKg(a.cap) - parseKg(b.cap));
       else if (sortMode === 'CAP_DESC') res = [...res].sort((a, b) => parseKg(b.cap) - parseKg(a.cap));
       else res = [...res].sort((a, b) => {
+        if (kwRaw) {
+          const sr = scoreSearchItem(b) - scoreSearchItem(a);
+          if (sr !== 0) return sr;
+        }
         const pgA = Number(a.priorityGroup || (a.featured ? 1 : 4));
         const pgB = Number(b.priorityGroup || (b.featured ? 1 : 4));
         if (pgA !== pgB) return pgA - pgB;
@@ -4900,7 +4957,7 @@
 
     function buildLayerPullTable(item) {
       const baseKg = parseKg(item.cap);
-      if (item.cat === '엔진윈치' && item.code.startsWith('PCW')) {
+      if (/^PCW/i.test(String(item.code || ''))) {
         return `<table class="eng-table" style="border:1px solid var(--line);margin-top:8px;">
           <thead><tr><th>구동 방식</th><th>직선 견인력 (1:1)</th><th>활차 1개 (2:1 배력)</th><th>활차 2개 (3.5~4배력)</th><th>유효 로프 거리</th></tr></thead>
           <tbody><tr><td class="mono"><b>캡스턴 마찰 드럼</b></td><td class="mono" style="color:var(--signal);font-weight:800;">${baseKg.toLocaleString()} kgf (감쇠 0%)</td><td class="mono"><b>${(baseKg*2).toLocaleString()} kgf</b></td><td class="mono"><b>${Math.round(baseKg*3.5).toLocaleString()} kgf</b></td><td><b>무제한 거리 일정 파워</b></td></tr></tbody>
@@ -5951,7 +6008,7 @@
         if (cat && typeof filterByCategory === 'function') {
           setTimeout(() => {
             filterByCategory(cat);
-            const grid = document.getElementById('catalogGrid');
+            const grid = document.getElementById('catalogContainer');
             const cnt = grid ? grid.querySelectorAll('.prod-card, .gal-card, tr').length : 0;
             showLandingBar(cat, cnt);
           }, 300);
@@ -5963,7 +6020,7 @@
               inp.value = q;
               if (typeof renderCatalog === 'function') renderCatalog();
               else inp.dispatchEvent(new Event('input'));
-              const grid = document.getElementById('catalogGrid');
+              const grid = document.getElementById('catalogContainer');
               cnt = grid ? grid.querySelectorAll('.prod-card, .gal-card').length : 0;
               if (!cnt && grid && grid.textContent.includes('검색 결과가 없습니다')) {
                 inp.value = '';
@@ -6057,12 +6114,30 @@
           const scored = [];
           for (const it of CATALOG_ITEMS) {
             const codeL = String(it.code || '').toLowerCase();
-            const hay = `${codeL} ${String(it.series||'').toLowerCase()} ${String(it.oraSubCat||it.cat||'').toLowerCase()} ${String(it.cap||'').toLowerCase()} ${String(it.searchAlias||'').toLowerCase()}`;
+            const subL = String(it.oraSubCat || '').toLowerCase();
+            const catL = String(it.cat || '').toLowerCase();
+            const serL = String(it.series || '').toLowerCase();
+            const capL = String(it.cap || '').toLowerCase();
+            const aliasL = String(it.searchAlias || '').toLowerCase();
+            const hay = `${codeL} ${serL} ${subL} ${catL} ${capL} ${aliasL}`;
             if (tokens.every(t => hay.includes(t))) {
               let score = 0;
-              if (codeL === kw) score += 100;
-              else if (codeL.startsWith(kw)) score += 60;
-              else if (codeL.includes(kw)) score += 30;
+              if (codeL === kw) score += 260;
+              else if (codeL.startsWith(kw)) score += 180;
+              else if (codeL.includes(kw)) score += 120;
+              if (subL === kw) score += 170;
+              else if (subL.includes(kw)) score += 140;
+              if (serL.includes(kw)) score += 110;
+              if (catL.includes(kw)) score += 90;
+              if (capL.includes(kw)) score += 40;
+              if (aliasL.includes(kw)) score += 15;
+              for (const t of tokens) {
+                if (subL.includes(t)) score += 50;
+                if (serL.includes(t)) score += 35;
+                if (codeL.includes(t)) score += 40;
+              }
+              const pg = Number(it.priorityGroup || (it.featured ? 1 : 4));
+              score += Math.max(0, (5 - pg) * 2);
               scored.push({ it, score });
             }
           }
@@ -6096,21 +6171,44 @@
         inp.addEventListener('input', () => render(inp.value));
         inp.addEventListener('focus', () => { if (inp.value.trim()) render(inp.value); });
         inp.addEventListener('keydown', (e) => {
-          if (box.style.display !== 'block' || !currentMatches.length) return;
-          const items = box.querySelectorAll('.ora-ac-item');
-          if (e.key === 'ArrowDown') {
+          const isOpen = (box.style.display === 'block' && currentMatches.length > 0);
+          const items = isOpen ? box.querySelectorAll('.ora-ac-item') : [];
+          if (e.key === 'ArrowDown' && isOpen) {
             e.preventDefault();
             activeIdx = (activeIdx + 1) % items.length;
             items.forEach((el, i) => el.classList.toggle('active', i === activeIdx));
-          } else if (e.key === 'ArrowUp') {
+          } else if (e.key === 'ArrowUp' && isOpen) {
             e.preventDefault();
             activeIdx = (activeIdx - 1 + items.length) % items.length;
             items.forEach((el, i) => el.classList.toggle('active', i === activeIdx));
-          } else if (e.key === 'Enter' && activeIdx >= 0) {
+          } else if (e.key === 'Enter') {
             e.preventDefault();
-            const it = currentMatches[activeIdx];
+            if (isOpen && activeIdx >= 0 && currentMatches[activeIdx]) {
+              const it = currentMatches[activeIdx];
+              closeBox();
+              if (typeof window.openProductDetailByCode === 'function') window.openProductDetailByCode(it.code);
+              return;
+            }
+            // 드롭다운에서 화살표로 항목을 고르지 않고 바로 엔터를 누른 경우 -> 전체 제품군에서 즉시 검색 실행
             closeBox();
-            if (it && typeof window.openProductDetailByCode === 'function') window.openProductDetailByCode(it.code);
+            const qVal = String(inp.value || '').trim();
+            const catInp = document.getElementById('catalogSearchInput');
+            if (catInp && catInp !== inp) catInp.value = qVal;
+            if (typeof STATE !== 'undefined') {
+              STATE.cat = 'ALL';
+              STATE.subCat = 'ALL';
+              STATE.cap = 'ALL';
+              STATE.direction = 'ALL';
+              STATE.minReqKg = 0;
+            }
+            if (typeof renderFilterBars === 'function') renderFilterBars();
+            if (typeof renderCatalog === 'function') renderCatalog();
+            if (inputId === 'heroQuickSearchInput' && typeof scrollToSec === 'function') {
+              scrollToSec('sec-catalog');
+            } else {
+              const cc = document.getElementById('catalogContainer');
+              if (cc) cc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
           } else if (e.key === 'Escape') {
             closeBox();
           }
@@ -6229,7 +6327,7 @@
       document.addEventListener('click', (e) => {
         const a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
         if (a) {
-          const pdpCode = document.getElementById('pdpCodeBadge')?.textContent?.trim() || 'general';
+          const pdpCode = (window.CURRENT_PDP_ITEM && window.CURRENT_PDP_ITEM.code) || 'general';
           window.trackOraEvent('tel', pdpCode);
           if (window.fireAllAdConversions) window.fireAllAdConversions('call', 1);
           return;
@@ -6259,7 +6357,7 @@
               const kw = (inp.value || '').trim();
               if (kw.length >= 2 && kw !== __lastTrackedKw) {
                 __lastTrackedKw = kw;
-                const grid = document.getElementById('catalogGrid');
+                const grid = document.getElementById('catalogContainer');
                 const cnt = grid ? grid.querySelectorAll('.prod-card, .gal-card, tbody tr').length : 0;
                 const isZero = cnt === 0 || (grid && grid.textContent.includes('검색 결과가 없습니다'));
                 window.trackOraEvent('search', kw, '', { resultCount: isZero ? 0 : cnt });

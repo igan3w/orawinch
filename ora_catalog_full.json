@@ -58,16 +58,135 @@
       "G11G6L1B_o4"
     ],
     "pdfs": [
-      "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/Spec_sheets_EN_PCW5000.pdf?v=1679587307",
-      "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/44-0175-R03_WEB.pdf?v=1679668239",
-      "https://cdn.shopify.com/s/files/1/0478/1267/3695/files/GXH50_MAN_EN_FR_ES.pdf?v=1606338945"
+      {
+        "label": "공식 자료 PDF",
+        "url": "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/Spec_sheets_EN_PCW5000.pdf?v=1679587307"
+      },
+      {
+        "label": "공식 자료 PDF",
+        "url": "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/44-0175-R03_WEB.pdf?v=1679668239"
+      },
+      {
+        "label": "공식 자료 PDF",
+        "url": "https://cdn.shopify.com/s/files/1/0478/1267/3695/files/GXH50_MAN_EN_FR_ES.pdf?v=1606338945"
+      },
+      {
+        "label": "PCW3000 / PCW5000 / PCW5000-HS 공식 사용설명서 (PDF)",
+        "url": "https://assets.northerntool.com/products/111/documents/manuals/111929.pdf"
+      },
+      {
+        "label": "PCW5000 공식 기술 제원서 (Spec Sheet PDF)",
+        "url": "https://www.htc.co.nz/wp-content/uploads/PCW5000.pdf"
+      },
+      {
+        "label": "Portable Winch 전체 제품 카탈로그 (PDF)",
+        "url": "https://www.andlkft.hu/media/cikkek/katalogusok/PORTABLE-WINCH-CATALOGUE-ENG-2021-compressed.pdf"
+      }
     ],
     "searchAlias": "PORTABLE Winch",
     "erpSales1yCount": 40,
     "erpSales1yAmount": 68568000,
     "featured": true,
     "priorityGroup": 1,
-    "sortOrder": 1
+    "sortOrder": 1,
+    "makerTabs": {
+      "makerName": "Portable Winch Co. (캐나다 공식)",
+      "officialUrl": "https://www.portablewinch.com/collections/manuals-and-instructions",
+      "specs": [
+        [
+          "엔진 사양",
+          "혼다(Honda) GXH-50 4행정 공랭식 가솔린 (1.6 kW / 2.1 HP @ 7,000 RPM)"
+        ],
+        [
+          "구동 / 감속비",
+          "직결식 알루미늄 합금 3단 스퍼기어 (오일배스 윤활) · 감속비 110:1 (HS: 53:1)"
+        ],
+        [
+          "직선 견인력 (감쇠 0%)",
+          "표준 드럼 Ø57mm: 직선 1,000 kg (2:1 배력 2,000 kg) / 옵션 Ø85mm: 725 kg"
+        ],
+        [
+          "견인 속도",
+          "표준 드럼 Ø57mm: 12.2 m/min (40 ft/min) / 옵션 Ø85mm: 18 m/min (60 ft/min)"
+        ],
+        [
+          "브레이크 / 안전장치",
+          "역회전 방지 롤러 클러치 베어링 (수평·경사 견인 전용)"
+        ],
+        [
+          "권장 로프",
+          "저신율 더블브레이드 폴리에스터 로프 Ø10~13 mm (권장 Ø12 mm · 길이 무제한)"
+        ]
+      ],
+      "performance": {
+        "note": "캡스턴 마찰 드럼 방식이므로 로프 길이가 100m, 200m로 길어져도 견인력 감쇠가 0%로 일정합니다.",
+        "headers": [
+          "드럼 / 배력 구성",
+          "단선 (1:1)",
+          "활차 1개 (2:1)",
+          "복활차 (4:1~5:1)",
+          "견인 속도"
+        ],
+        "rows": [
+          [
+            "표준 드럼 (Ø57mm)",
+            "1,000 kg",
+            "2,000 kg",
+            "최대 4,000~5,000 kg",
+            "12.2 m/min"
+          ],
+          [
+            "고속 옵션 드럼 (Ø85mm)",
+            "725 kg",
+            "1,450 kg",
+            "최대 2,900~3,600 kg",
+            "18.0 m/min"
+          ]
+        ]
+      },
+      "accessoriesStd": [
+        "Ø57 mm 표준 캡스턴 드럼 기본 장착",
+        "라운드 폴리에스터 앵커 슬링 (2.5 m / 8 ft)"
+      ],
+      "accessoriesOpt": [
+        "전용 성형 운반 케이스 PCA-0100 (PCW5000 / 5000-HS 공용)",
+        "더블브레이드 폴리에스터 로프 PCA-1203M (Ø10~12mm × 100m)",
+        "스내치 활차(도르래) · 스틸 오벌 카라비너 PCA-1276 · 벌목 콘(Skidding Cone)"
+      ],
+      "packageInfo": [
+        [
+          "본체 중량",
+          "16 kg (35 lb)"
+        ],
+        [
+          "본체 치수",
+          "371 × 366 × 366 mm (14-5/8\" × 14-3/8\" × 14-3/8\")"
+        ],
+        [
+          "제조사 보증",
+          "상업용 1년 / 개인용 5년 (혼다 엔진 국제 보증)"
+        ]
+      ],
+      "manuals": [
+        {
+          "label": "Portable Winch 공식 매뉴얼 자료실",
+          "url": "https://www.portablewinch.com/collections/manuals-and-instructions"
+        },
+        {
+          "label": "PCW3000 / PCW5000 / PCW5000-HS 공식 사용설명서 (PDF)",
+          "url": "https://assets.northerntool.com/products/111/documents/manuals/111929.pdf"
+        },
+        {
+          "label": "PCW5000 공식 기술 제원서 (Spec Sheet PDF)",
+          "url": "https://www.htc.co.nz/wp-content/uploads/PCW5000.pdf"
+        },
+        {
+          "label": "Portable Winch 전체 제품 카탈로그 (PDF)",
+          "url": "https://www.andlkft.hu/media/cikkek/katalogusok/PORTABLE-WINCH-CATALOGUE-ENG-2021-compressed.pdf"
+        }
+      ]
+    },
+    "makerUrl": "https://www.portablewinch.com/collections/manuals-and-instructions"
   },
   {
     "id": "ORA-005",
@@ -201,9 +320,18 @@
     "youtubeIds": [
       "K3mia-U-zLk"
     ],
-    "pdfs": [],
+    "pdfs": [
+      {
+        "label": "CP-250 공식 사용설명서 (Operation Manual PDF)",
+        "url": "https://comeupwinch.com/userfiles/files/manual-ac/P62512XW150-2(151250).pdf"
+      },
+      {
+        "label": "CP-200 공식 사용설명서 (Operation Manual PDF)",
+        "url": "https://www.comeupwinch.com/userfiles/files/manual-ac/P62512XP000-7(152363,152349,152222,125456).pdf"
+      }
+    ],
     "makerUrl": "https://sylift.net/product/209",
-    "searchAlias": "쌍용리프트 SYLIFT CP",
+    "searchAlias": "쌍용 SYLIFT CP",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 전동윈치 CP 시리즈"
     ],
@@ -211,7 +339,148 @@
     "erpSales1yAmount": 4412800,
     "featured": true,
     "priorityGroup": 1,
-    "sortOrder": 2
+    "sortOrder": 2,
+    "makerTabs": {
+      "makerName": "COMEUP Winch (대만 컴업 공식)",
+      "officialUrl": "https://www.comeupwinch.com/products-view.php?ID=6",
+      "specs": [
+        [
+          "정격 인양 하중 (최상층 기준)",
+          "CP-200: 200kg / CP-250: 250kg / CP-300: 300kg (드럼 최상층 5층 기준)"
+        ],
+        [
+          "권상 속도 (50Hz 기준)",
+          "10 ~ 15 m/min (60Hz 선택 시 속도 +20%, 정격하중 -20%)"
+        ],
+        [
+          "사용 전원",
+          "단상 AC 110V / 220V / 230V / 240V"
+        ],
+        [
+          "모터 사양 (IP44)",
+          "CP-200: 0.6kW×4P / CP-250: 0.75kW×4P / CP-300: 1.1kW×4P 유도전동기"
+        ],
+        [
+          "감속비 / 최대 양정",
+          "43:1 / 최대 29 m"
+        ],
+        [
+          "브레이크 방식",
+          "전자 스프링 작동식 페일세이프 브레이크 (Electromagnetic)"
+        ],
+        [
+          "와이어로프 규격",
+          "Ø6 mm × 30 m (파단하중 2,010 kg)"
+        ],
+        [
+          "드럼 규격",
+          "드럼 폭 110 mm / 드럼 직경 Ø94 mm / 플랜지 직경 Ø154 mm"
+        ],
+        [
+          "설치 볼트 간격",
+          "142 mm × 142 mm / 142 mm × 94 mm"
+        ]
+      ],
+      "performance": {
+        "note": "COMEUP 공식 50Hz 기준 · 정격하중은 드럼 최상층(5층) 기준이며, 1층에서는 최대 370kg(CP-250) / 444kg(CP-300)까지 인양 가능합니다. 안전을 위해 드럼에 로프 최소 5회 이상 잔류 필수.",
+        "headers": [
+          "권취 층수",
+          "CP-200 하중(kg)",
+          "CP-250 하중(kg)",
+          "CP-300 하중(kg)",
+          "권상 속도(m/min)",
+          "누적 로프(m)"
+        ],
+        "rows": [
+          [
+            "1층 (최하층)",
+            "296",
+            "370",
+            "444",
+            "10.0",
+            "5.4"
+          ],
+          [
+            "2층",
+            "264",
+            "330",
+            "396",
+            "11.3",
+            "11.5"
+          ],
+          [
+            "3층",
+            "239",
+            "298",
+            "358",
+            "12.5",
+            "18.3"
+          ],
+          [
+            "4층",
+            "218",
+            "272",
+            "326",
+            "13.8",
+            "25.7"
+          ],
+          [
+            "5층 (최상층·정격)",
+            "200",
+            "250",
+            "300",
+            "15.0",
+            "30.0"
+          ]
+        ]
+      },
+      "accessoriesStd": [
+        "와이어로프 Ø6 mm × 30 m",
+        "중량 후크 (Weight hook, CHW-0031)",
+        "전원 리드선 (1.5mm² × 3C × 3m + 산업용 플러그)",
+        "유선 리모컨 펜던트 스위치 HOB-213 (코드 1.25mm² × 5C × 3m)"
+      ],
+      "accessoriesOpt": [
+        "비상정지(ES) 펜던트 스위치 PB-331 (1.25mm² × 5C × 3m)",
+        "저전압(24V) 제어박스 LV-320 + 비상정지 스위치 PB-306 (1.25mm² × 3C × 3m)"
+      ],
+      "packageInfo": [
+        [
+          "순중량 (표준형)",
+          "CP-250: 34 kg / CP-300: 38 kg"
+        ],
+        [
+          "총중량 (포장 포함)",
+          "CP-250: 36.5 kg / CP-300: 40 kg"
+        ],
+        [
+          "본체 치수 (L×D×H)",
+          "CP-250: 548×210×241 mm / CP-300: 576×210×241 mm"
+        ],
+        [
+          "포장 박스 (L×D×H)",
+          "CP-250: 630×285×285 mm / CP-300: 650×290×295 mm"
+        ]
+      ],
+      "manuals": [
+        {
+          "label": "COMEUP CP-250 공식 제품 페이지 (제원·도면·매뉴얼)",
+          "url": "https://www.comeupwinch.com/products-view.php?ID=6"
+        },
+        {
+          "label": "COMEUP CP-300 공식 제품 페이지",
+          "url": "https://comeupwinch.com/products-view.php?ID=7"
+        },
+        {
+          "label": "CP-250 공식 사용설명서 (Operation Manual PDF)",
+          "url": "https://comeupwinch.com/userfiles/files/manual-ac/P62512XW150-2(151250).pdf"
+        },
+        {
+          "label": "CP-200 공식 사용설명서 (Operation Manual PDF)",
+          "url": "https://www.comeupwinch.com/userfiles/files/manual-ac/P62512XP000-7(152363,152349,152222,125456).pdf"
+        }
+      ]
+    }
   },
   {
     "id": "ORA-189",
@@ -278,7 +547,7 @@
       "http://jhlift.or.kr/download/k/KCS_HOIST_DU_1000K.pdf"
     ],
     "makerUrl": "https://sylift.net/product/249",
-    "searchAlias": "쌍용리프트 SYLIFT",
+    "searchAlias": "쌍용 SYLIFT",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 단상 미니 호이스트 DU-KS 시리즈"
     ],
@@ -384,9 +653,18 @@
     "youtubeIds": [
       "K3mia-U-zLk"
     ],
-    "pdfs": [],
+    "pdfs": [
+      {
+        "label": "CP-250 공식 사용설명서 (Operation Manual PDF)",
+        "url": "https://comeupwinch.com/userfiles/files/manual-ac/P62512XW150-2(151250).pdf"
+      },
+      {
+        "label": "CP-200 공식 사용설명서 (Operation Manual PDF)",
+        "url": "https://www.comeupwinch.com/userfiles/files/manual-ac/P62512XP000-7(152363,152349,152222,125456).pdf"
+      }
+    ],
     "makerUrl": "https://sylift.net/product/209",
-    "searchAlias": "쌍용리프트 SYLIFT CP",
+    "searchAlias": "쌍용 SYLIFT CP",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 전동윈치 CP 시리즈"
     ],
@@ -394,7 +672,148 @@
     "erpSales1yAmount": 723000,
     "featured": true,
     "priorityGroup": 1,
-    "sortOrder": 4
+    "sortOrder": 4,
+    "makerTabs": {
+      "makerName": "COMEUP Winch (대만 컴업 공식)",
+      "officialUrl": "https://www.comeupwinch.com/products-view.php?ID=6",
+      "specs": [
+        [
+          "정격 인양 하중 (최상층 기준)",
+          "CP-200: 200kg / CP-250: 250kg / CP-300: 300kg (드럼 최상층 5층 기준)"
+        ],
+        [
+          "권상 속도 (50Hz 기준)",
+          "10 ~ 15 m/min (60Hz 선택 시 속도 +20%, 정격하중 -20%)"
+        ],
+        [
+          "사용 전원",
+          "단상 AC 110V / 220V / 230V / 240V"
+        ],
+        [
+          "모터 사양 (IP44)",
+          "CP-200: 0.6kW×4P / CP-250: 0.75kW×4P / CP-300: 1.1kW×4P 유도전동기"
+        ],
+        [
+          "감속비 / 최대 양정",
+          "43:1 / 최대 29 m"
+        ],
+        [
+          "브레이크 방식",
+          "전자 스프링 작동식 페일세이프 브레이크 (Electromagnetic)"
+        ],
+        [
+          "와이어로프 규격",
+          "Ø6 mm × 30 m (파단하중 2,010 kg)"
+        ],
+        [
+          "드럼 규격",
+          "드럼 폭 110 mm / 드럼 직경 Ø94 mm / 플랜지 직경 Ø154 mm"
+        ],
+        [
+          "설치 볼트 간격",
+          "142 mm × 142 mm / 142 mm × 94 mm"
+        ]
+      ],
+      "performance": {
+        "note": "COMEUP 공식 50Hz 기준 · 정격하중은 드럼 최상층(5층) 기준이며, 1층에서는 최대 370kg(CP-250) / 444kg(CP-300)까지 인양 가능합니다. 안전을 위해 드럼에 로프 최소 5회 이상 잔류 필수.",
+        "headers": [
+          "권취 층수",
+          "CP-200 하중(kg)",
+          "CP-250 하중(kg)",
+          "CP-300 하중(kg)",
+          "권상 속도(m/min)",
+          "누적 로프(m)"
+        ],
+        "rows": [
+          [
+            "1층 (최하층)",
+            "296",
+            "370",
+            "444",
+            "10.0",
+            "5.4"
+          ],
+          [
+            "2층",
+            "264",
+            "330",
+            "396",
+            "11.3",
+            "11.5"
+          ],
+          [
+            "3층",
+            "239",
+            "298",
+            "358",
+            "12.5",
+            "18.3"
+          ],
+          [
+            "4층",
+            "218",
+            "272",
+            "326",
+            "13.8",
+            "25.7"
+          ],
+          [
+            "5층 (최상층·정격)",
+            "200",
+            "250",
+            "300",
+            "15.0",
+            "30.0"
+          ]
+        ]
+      },
+      "accessoriesStd": [
+        "와이어로프 Ø6 mm × 30 m",
+        "중량 후크 (Weight hook, CHW-0031)",
+        "전원 리드선 (1.5mm² × 3C × 3m + 산업용 플러그)",
+        "유선 리모컨 펜던트 스위치 HOB-213 (코드 1.25mm² × 5C × 3m)"
+      ],
+      "accessoriesOpt": [
+        "비상정지(ES) 펜던트 스위치 PB-331 (1.25mm² × 5C × 3m)",
+        "저전압(24V) 제어박스 LV-320 + 비상정지 스위치 PB-306 (1.25mm² × 3C × 3m)"
+      ],
+      "packageInfo": [
+        [
+          "순중량 (표준형)",
+          "CP-250: 34 kg / CP-300: 38 kg"
+        ],
+        [
+          "총중량 (포장 포함)",
+          "CP-250: 36.5 kg / CP-300: 40 kg"
+        ],
+        [
+          "본체 치수 (L×D×H)",
+          "CP-250: 548×210×241 mm / CP-300: 576×210×241 mm"
+        ],
+        [
+          "포장 박스 (L×D×H)",
+          "CP-250: 630×285×285 mm / CP-300: 650×290×295 mm"
+        ]
+      ],
+      "manuals": [
+        {
+          "label": "COMEUP CP-250 공식 제품 페이지 (제원·도면·매뉴얼)",
+          "url": "https://www.comeupwinch.com/products-view.php?ID=6"
+        },
+        {
+          "label": "COMEUP CP-300 공식 제품 페이지",
+          "url": "https://comeupwinch.com/products-view.php?ID=7"
+        },
+        {
+          "label": "CP-250 공식 사용설명서 (Operation Manual PDF)",
+          "url": "https://comeupwinch.com/userfiles/files/manual-ac/P62512XW150-2(151250).pdf"
+        },
+        {
+          "label": "CP-200 공식 사용설명서 (Operation Manual PDF)",
+          "url": "https://www.comeupwinch.com/userfiles/files/manual-ac/P62512XP000-7(152363,152349,152222,125456).pdf"
+        }
+      ]
+    }
   },
   {
     "id": "ORA-084",
@@ -503,16 +922,104 @@
       "WWln_Z0RFj4"
     ],
     "pdfs": [
-      "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/Spec_sheets_EN_PCW3000.pdf?v=1674833168",
-      "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/44-0270-R02-WEB.pdf?v=1651861719",
-      "https://cdn.shopify.com/s/files/1/0478/1267/3695/files/GX50_MAN_EN_FR_ES.pdf?v=1606339101"
+      {
+        "label": "공식 자료 PDF",
+        "url": "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/Spec_sheets_EN_PCW3000.pdf?v=1674833168"
+      },
+      {
+        "label": "공식 자료 PDF",
+        "url": "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/44-0270-R02-WEB.pdf?v=1651861719"
+      },
+      {
+        "label": "공식 자료 PDF",
+        "url": "https://cdn.shopify.com/s/files/1/0478/1267/3695/files/GX50_MAN_EN_FR_ES.pdf?v=1606339101"
+      },
+      {
+        "label": "PCW3000 / PCW5000 공식 사용설명서 (PDF)",
+        "url": "https://assets.northerntool.com/products/111/documents/manuals/111929.pdf"
+      }
     ],
     "searchAlias": "PORTABLE Winch",
     "erpSales1yCount": 2,
     "erpSales1yAmount": 130000,
     "featured": true,
     "priorityGroup": 1,
-    "sortOrder": 6
+    "sortOrder": 6,
+    "makerTabs": {
+      "makerName": "Portable Winch Co. (캐나다 공식)",
+      "officialUrl": "https://www.portablewinch.com/collections/manuals-and-instructions",
+      "specs": [
+        [
+          "엔진 사양",
+          "혼다(Honda) GX-35 4행정 전방위(360°) 가솔린 엔진 (1.0 kW)"
+        ],
+        [
+          "직선 견인력 (감쇠 0%)",
+          "직선 700 kg (1,600 lb) / 2:1 배력 1,400 kg (3,200 lb)"
+        ],
+        [
+          "견인 속도 / 감속비",
+          "10 m/min (33 ft/min) / 감속비 200:1"
+        ],
+        [
+          "권장 로프",
+          "저신율 더블브레이드 폴리에스터 로프 Ø10~12 mm (길이 무제한)"
+        ],
+        [
+          "본체 중량",
+          "9.5 kg (20 lb) 초경량 배낭 휴대형"
+        ]
+      ],
+      "performance": {
+        "note": "360도 어느 각도에서도 시동·운전 가능한 혼다 GX-35 엔진 탑재. 캡스턴 드럼 방식으로 거리 제한 없이 일정한 견인력 유지.",
+        "headers": [
+          "배력 구성",
+          "단선 (1:1)",
+          "활차 1개 (2:1)",
+          "복활차 (4:1)",
+          "견인 속도"
+        ],
+        "rows": [
+          [
+            "PCW3000 표준",
+            "700 kg",
+            "1,400 kg",
+            "최대 2,800 kg",
+            "10.0 m/min"
+          ]
+        ]
+      },
+      "accessoriesStd": [
+        "표준 캡스턴 드럼",
+        "폴리에스터 앵커 슬링"
+      ],
+      "accessoriesOpt": [
+        "전용 운반 케이스 PCA-0102 / PCA-0107",
+        "배낭형 캐리어 프레임",
+        "더블브레이드 로프 PCA-1203M"
+      ],
+      "packageInfo": [
+        [
+          "본체 중량",
+          "9.5 kg (20 lb)"
+        ],
+        [
+          "본체 치수",
+          "350 × 289 × 261 mm"
+        ]
+      ],
+      "manuals": [
+        {
+          "label": "Portable Winch 공식 매뉴얼 자료실",
+          "url": "https://www.portablewinch.com/collections/manuals-and-instructions"
+        },
+        {
+          "label": "PCW3000 / PCW5000 공식 사용설명서 (PDF)",
+          "url": "https://assets.northerntool.com/products/111/documents/manuals/111929.pdf"
+        }
+      ]
+    },
+    "makerUrl": "https://www.portablewinch.com/collections/manuals-and-instructions"
   },
   {
     "id": "ORA-054",
@@ -571,15 +1078,96 @@
       "tQOPYnXXaBA"
     ],
     "pdfs": [
-      "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/Spec_sheets_EN_PCW3000-Li.pdf?v=1674833168",
-      "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/44-0188-R03-WEB_5c6a846f-8673-42ef-99e2-42dd883730ee.pdf?v=1674226534"
+      {
+        "label": "공식 자료 PDF",
+        "url": "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/Spec_sheets_EN_PCW3000-Li.pdf?v=1674833168"
+      },
+      {
+        "label": "공식 자료 PDF",
+        "url": "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/44-0188-R03-WEB_5c6a846f-8673-42ef-99e2-42dd883730ee.pdf?v=1674226534"
+      },
+      {
+        "label": "Portable Winch 전체 카탈로그 (PDF)",
+        "url": "https://www.andlkft.hu/media/cikkek/katalogusok/PORTABLE-WINCH-CATALOGUE-ENG-2021-compressed.pdf"
+      }
     ],
     "searchAlias": "PORTABLE Winch",
     "erpSales1yCount": 2,
     "erpSales1yAmount": 130000,
     "featured": true,
     "priorityGroup": 1,
-    "sortOrder": 7
+    "sortOrder": 7,
+    "makerTabs": {
+      "makerName": "Portable Winch Co. (캐나다 공식)",
+      "officialUrl": "https://www.portablewinch.com/collections/manuals-and-instructions",
+      "specs": [
+        [
+          "구동 전원",
+          "80/82V 리튬이온 배터리 (2Ah ~ 6Ah 호환 · 실내/외 무매연·저소음)"
+        ],
+        [
+          "직선 견인력 (감쇠 0%)",
+          "직선 1,000 kg (2,200 lb) / 2:1 배력 2,000 kg (복활차 최대 5,000 kg)"
+        ],
+        [
+          "3단 속도 제어",
+          "1단 8.1 m/min · 2단 10.0 m/min · 3단 11.6 m/min"
+        ],
+        [
+          "감속비 / 보호등급",
+          "200:1 / CE 및 IPX3 방수 인증"
+        ],
+        [
+          "본체 중량",
+          "9.5 kg (20 lb · 배터리 별도)"
+        ]
+      ],
+      "performance": {
+        "note": "원터치 버튼 시동 및 3단 속도 조절 지원. 실내 작업, 터널, 산림 보호구역 등 배기가스·소음 제한 현장에 최적화.",
+        "headers": [
+          "배력 구성",
+          "단선 (1:1)",
+          "활차 1개 (2:1)",
+          "복활차 (5:1)",
+          "속도 (3단)"
+        ],
+        "rows": [
+          [
+            "PCW3000-Li",
+            "1,000 kg",
+            "2,000 kg",
+            "최대 5,000 kg",
+            "8.1 / 10.0 / 11.6 m/min"
+          ]
+        ]
+      },
+      "accessoriesStd": [
+        "표준 캡스턴 드럼",
+        "폴리에스터 앵커 슬링"
+      ],
+      "accessoriesOpt": [
+        "82V 리튬이온 배터리 & 급속충전기",
+        "전용 운반 케이스 PCA-0107",
+        "더블브레이드 로프 PCA-1203M"
+      ],
+      "packageInfo": [
+        [
+          "본체 중량",
+          "9.5 kg (배터리·충전기 별도)"
+        ]
+      ],
+      "manuals": [
+        {
+          "label": "Portable Winch PCW3000-Li 공식 매뉴얼 자료실",
+          "url": "https://www.portablewinch.com/collections/manuals-and-instructions"
+        },
+        {
+          "label": "Portable Winch 전체 카탈로그 (PDF)",
+          "url": "https://www.andlkft.hu/media/cikkek/katalogusok/PORTABLE-WINCH-CATALOGUE-ENG-2021-compressed.pdf"
+        }
+      ]
+    },
+    "makerUrl": "https://www.portablewinch.com/collections/manuals-and-instructions"
   },
   {
     "id": "ORA-202",
@@ -628,7 +1216,7 @@
     ],
     "pdfs": [],
     "makerUrl": "https://sylift.net/product/277",
-    "searchAlias": "쌍용리프트 SYLIFT",
+    "searchAlias": "쌍용 SYLIFT",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 엘레펀트 체인블럭 C-21시리즈"
     ],
@@ -1171,7 +1759,7 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=20&cate_no=30&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=20&cate_no=30&display_group=1",
-    "searchAlias": "종혁 종혁산업 종혁리프트 파워-업 고급형 전동윈치 FU-1060~FU-10000",
+    "searchAlias": "종혁 종혁산업 파워-업 고급형 전동윈치 FU-1060~FU-10000",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": true,
@@ -1362,7 +1950,7 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=179&cate_no=30&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=19&cate_no=30&display_group=1",
-    "searchAlias": "종혁 종혁산업 종혁리프트 파워-업 FU타입 전동윈치(단상/삼상) FU-1050B/FU-3050B",
+    "searchAlias": "종혁 종혁산업 파워-업 FU타입 전동윈치(단상/삼상) FU-1050B/FU-3050B",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": true,
@@ -1425,16 +2013,100 @@
       "w5pyUcJUp38"
     ],
     "pdfs": [
-      "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/Spec_sheets_EN_PCW4000.pdf?v=1674833167",
-      "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/44-0270-R02-WEB.pdf?v=1651861719",
-      "https://cdn.shopify.com/s/files/1/0478/1267/3695/files/GX50_MAN_EN_FR_ES.pdf?v=1606339101"
+      {
+        "label": "공식 자료 PDF",
+        "url": "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/Spec_sheets_EN_PCW4000.pdf?v=1674833167"
+      },
+      {
+        "label": "공식 자료 PDF",
+        "url": "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/44-0270-R02-WEB.pdf?v=1651861719"
+      },
+      {
+        "label": "공식 자료 PDF",
+        "url": "https://cdn.shopify.com/s/files/1/0478/1267/3695/files/GX50_MAN_EN_FR_ES.pdf?v=1606339101"
+      },
+      {
+        "label": "Portable Winch 전체 카탈로그 (PDF)",
+        "url": "https://www.andlkft.hu/media/cikkek/katalogusok/PORTABLE-WINCH-CATALOGUE-ENG-2021-compressed.pdf"
+      }
     ],
     "searchAlias": "PORTABLE Winch",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": true,
     "priorityGroup": 1,
-    "sortOrder": 12
+    "sortOrder": 12,
+    "makerTabs": {
+      "makerName": "Portable Winch Co. (캐나다 공식)",
+      "officialUrl": "https://www.portablewinch.com/collections/manuals-and-instructions",
+      "specs": [
+        [
+          "엔진 사양",
+          "혼다(Honda) GX-50 4행정 360° 전방위 가솔린 엔진 (1.47 kW)"
+        ],
+        [
+          "직선 견인력 (감쇠 0%)",
+          "직선 1,000 kg (2,200 lb) / 2:1 배력 2,000 kg (4,400 lb)"
+        ],
+        [
+          "견인 속도 / 감속비",
+          "13.4 m/min (44 ft/min) / 감속비 200:1"
+        ],
+        [
+          "핵심 안전장치",
+          "원심 클러치 + 자동 로프 고정 시스템(Quick Attach PCS 브레이크)"
+        ],
+        [
+          "본체 중량",
+          "12 kg (26.5 lb)"
+        ]
+      ],
+      "performance": {
+        "note": "엔진 공회전 시 드럼이 멈추는 원심 클러치와 로프 자동 고정(PCS) 기능이 결합되어 경사지 작업 안전성이 뛰어납니다.",
+        "headers": [
+          "배력 구성",
+          "단선 (1:1)",
+          "활차 1개 (2:1)",
+          "복활차 (4:1)",
+          "견인 속도"
+        ],
+        "rows": [
+          [
+            "PCW4000 표준",
+            "1,000 kg",
+            "2,000 kg",
+            "최대 4,000 kg",
+            "13.4 m/min"
+          ]
+        ]
+      },
+      "accessoriesStd": [
+        "PCS 자동 로프 고정 장치",
+        "폴리에스터 앵커 슬링"
+      ],
+      "accessoriesOpt": [
+        "전용 운반 케이스 PCA-0107",
+        "더블브레이드 로프 PCA-1203M",
+        "스내치 활차"
+      ],
+      "packageInfo": [
+        [
+          "본체 중량",
+          "12 kg (26.5 lb)"
+        ]
+      ],
+      "manuals": [
+        {
+          "label": "Portable Winch 공식 매뉴얼 자료실",
+          "url": "https://www.portablewinch.com/collections/manuals-and-instructions"
+        },
+        {
+          "label": "Portable Winch 전체 카탈로그 (PDF)",
+          "url": "https://www.andlkft.hu/media/cikkek/katalogusok/PORTABLE-WINCH-CATALOGUE-ENG-2021-compressed.pdf"
+        }
+      ]
+    },
+    "makerUrl": "https://www.portablewinch.com/collections/manuals-and-instructions"
   },
   {
     "id": "ORA-056",
@@ -1631,7 +2303,84 @@
     "erpSales1yAmount": 0,
     "featured": true,
     "priorityGroup": 1,
-    "sortOrder": 15
+    "sortOrder": 15,
+    "makerTabs": {
+      "makerName": "DOCMA S.r.l. (이탈리아 도크마 공식)",
+      "officialUrl": "https://www.docma.it/",
+      "specs": [
+        [
+          "엔진 사양",
+          "독일 Solo by AL-KO 50.8cc (54.2cc) 2행정 가솔린 엔진 (2.58 HP)"
+        ],
+        [
+          "직선 / 2배력 견인력",
+          "직선 1,420 kg / 도르래 2배력 2,840 kg"
+        ],
+        [
+          "권취 속도",
+          "20 m/min (최대 22 m/min)"
+        ],
+        [
+          "와이어로프 드럼 용량",
+          "아연도금 스틸 와이어 Ø5 mm × 80 m 또는 Ø6 mm × 60 m"
+        ],
+        [
+          "브레이크 / 원산지",
+          "자동 안전 브레이크 (조작 레버 해제 시 자동 고정) · 이탈리아 제조"
+        ]
+      ],
+      "performance": {
+        "note": "내장 드럼 일체형 산림·벌목 전용 엔진윈치. 자동 브레이크가 기본 적용되어 경사지 원목 견인 시 역주행을 방지합니다.",
+        "headers": [
+          "구성",
+          "직선 견인 (1:1)",
+          "도르래 배력 (2:1)",
+          "권취 속도",
+          "로프 규격"
+        ],
+        "rows": [
+          [
+            "VF150 (수동 정렬)",
+            "1,420 kg",
+            "2,840 kg",
+            "20 m/min",
+            "Ø5mm×80m / Ø6mm×60m"
+          ],
+          [
+            "VF150 Automatic (자동 정렬)",
+            "1,420 kg",
+            "2,840 kg",
+            "20 m/min",
+            "Ø5mm×80m / Ø6mm×60m"
+          ]
+        ]
+      },
+      "accessoriesStd": [
+        "Ø5 mm × 80 m 스틸 와이어로프 + 안전 후크 (310005)"
+      ],
+      "accessoriesOpt": [
+        "26 kN 스틸 활차(도르래 310011)",
+        "2톤 링 슬링 4m (310002)",
+        "산림용 초커 체인 · 다기능 썰매(Sled)"
+      ],
+      "packageInfo": [
+        [
+          "본체 중량 / 치수",
+          "23~27.5 kg / 550~590 × 360~390 × 360 mm"
+        ],
+        [
+          "포장 중량 / 박스",
+          "약 32 kg / 640 × 440 × 390 mm"
+        ]
+      ],
+      "manuals": [
+        {
+          "label": "DOCMA 이탈리아 공식 홈페이지",
+          "url": "https://www.docma.it/"
+        }
+      ]
+    },
+    "makerUrl": "https://www.docma.it/"
   },
   {
     "id": "ORA-061",
@@ -2844,7 +3593,7 @@
     ],
     "pdfs": [],
     "makerUrl": "https://sylift.net/product/249",
-    "searchAlias": "쌍용리프트 SYLIFT",
+    "searchAlias": "쌍용 SYLIFT",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 단상 미니 호이스트 DU-KS 시리즈"
     ],
@@ -3031,7 +3780,7 @@
     ],
     "pdfs": [],
     "makerUrl": "https://sylift.net/product/250",
-    "searchAlias": "쌍용리프트 SYLIFT",
+    "searchAlias": "쌍용 SYLIFT",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 단상 미니 호이스트 DU 시리즈"
     ],
@@ -3148,7 +3897,7 @@
     "name": "케이블플러 HC-3500",
     "cat": "산업용 전동윈치",
     "subCat": "전동윈치",
-    "cap": "500kg",
+    "cap": "상세 제원 참조",
     "spec": "종혁산업 전동윈치 공식 모델",
     "maker": "종혁산업 (JONG HYUK)",
     "makerUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=22&cate_no=30&display_group=1",
@@ -3184,13 +3933,12 @@
       "공식 제품 특장점·상세 포인트 이미지 6종 수록"
     ],
     "youtubeIds": [],
-    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 전동윈치 케이블플러 HC-3500",
+    "searchAlias": "종혁 종혁산업 노블 전동윈치 케이블플러 HC-3500",
     "erpSales1yCount": 1,
     "erpSales1yAmount": 3460000,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 30,
-    "specSummary": "정격하중 500kg"
+    "sortOrder": 30
   },
   {
     "id": "JH-124",
@@ -20689,7 +21437,7 @@
       "공식 제품 특장점·상세 포인트 이미지 12종 수록"
     ],
     "youtubeIds": [],
-    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 미니윈치 초고속 미니윈치 TY-100",
+    "searchAlias": "종혁 종혁산업 노블 미니윈치 초고속 TY-100",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
@@ -20729,7 +21477,7 @@
       "공식 제품 특장점·상세 포인트 이미지 4종 수록"
     ],
     "youtubeIds": [],
-    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 미니윈치 가정용 미니윈치 PA-300A/PA-500A/PA-800A",
+    "searchAlias": "종혁 종혁산업 노블 미니윈치 가정용 PA-300A/PA-500A/PA-800A",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
@@ -20769,7 +21517,7 @@
       "공식 제품 특장점·상세 포인트 이미지 4종 수록"
     ],
     "youtubeIds": [],
-    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 미니윈치 가정용 미니윈치 PA-500A-MT",
+    "searchAlias": "종혁 종혁산업 노블 미니윈치 가정용 PA-500A-MT",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
@@ -20801,7 +21549,7 @@
       "공식 제품 특장점·상세 포인트 이미지 1종 수록"
     ],
     "youtubeIds": [],
-    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 전동윈치 표준형 삼상 제작윈치 500kg 3마력",
+    "searchAlias": "종혁 종혁산업 노블 전동윈치 표준형 삼상 제작윈치 500kg 3마력",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
@@ -20833,7 +21581,7 @@
       "공식 제품 특장점·상세 포인트 이미지 1종 수록"
     ],
     "youtubeIds": [],
-    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 전동윈치 고급형 삼상 제작윈치 1000kg 5마력",
+    "searchAlias": "종혁 종혁산업 노블 전동윈치 고급형 삼상 제작윈치 1000kg 5마력",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
@@ -20865,7 +21613,7 @@
       "공식 제품 특장점·상세 포인트 이미지 1종 수록"
     ],
     "youtubeIds": [],
-    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 전동윈치 표준형 삼상 화물승강기 500kg 3마력",
+    "searchAlias": "종혁 종혁산업 노블 전동윈치 표준형 삼상 화물승강기 500kg 3마력",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
@@ -20897,7 +21645,7 @@
       "공식 제품 특장점·상세 포인트 이미지 1종 수록"
     ],
     "youtubeIds": [],
-    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 전동윈치 삼상 전동기 모터 브레이크 타입",
+    "searchAlias": "종혁 종혁산업 노블 전동윈치 삼상 전동기 모터 브레이크 타입",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
@@ -20956,7 +21704,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT MAX 체인블럭 CB 시리즈",
+    "searchAlias": "쌍용 SYLIFT MAX 체인블럭 CB 시리즈",
     "youtubeIds": [
       "XFX4jJB8EWk"
     ],
@@ -20968,9 +21716,7 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 238,
-    "cap": "001톤",
-    "specSummary": "정격하중 001톤"
+    "sortOrder": 238
   },
   {
     "id": "SY-276",
@@ -20994,7 +21740,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 삼각 크레인헤드(체인블럭 삼발이)",
+    "searchAlias": "쌍용 SYLIFT 삼각 크레인헤드(체인블럭 삼발이)",
     "youtubeIds": [
       "gZ3UBFxwC2M"
     ],
@@ -21006,9 +21752,7 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 239,
-    "cap": "1톤",
-    "specSummary": "정격하중 1톤"
+    "sortOrder": 239
   },
   {
     "id": "SY-275",
@@ -21032,7 +21776,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 미니 알루미늄 체인블럭",
+    "searchAlias": "쌍용 SYLIFT 미니 알루미늄 체인블럭",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 미니 알루미늄 체인블럭",
@@ -21066,7 +21810,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 휴대용 드릴 체인블럭",
+    "searchAlias": "쌍용 SYLIFT 휴대용 드릴 체인블럭",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 휴대용 드릴 체인블럭",
@@ -21100,7 +21844,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 삼각 크레인 헤드(삼발이)",
+    "searchAlias": "쌍용 SYLIFT 삼각 크레인 헤드(삼발이)",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 삼각 크레인 헤드(삼발이)",
@@ -21134,7 +21878,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 휴대용 삼발이 크레인",
+    "searchAlias": "쌍용 SYLIFT 휴대용 삼발이 크레인",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 휴대용 삼발이 크레인",
@@ -21144,9 +21888,7 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 243,
-    "cap": "1톤",
-    "specSummary": "정격하중 1톤"
+    "sortOrder": 243
   },
   {
     "id": "SY-271",
@@ -21170,7 +21912,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 일체형 로우 헤드 SHK",
+    "searchAlias": "쌍용 SYLIFT 일체형 로우 헤드 SHK",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 일체형 로우 헤드 SHK",
@@ -21269,7 +22011,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 이동식 갠트리 크레인(수동 전용)",
+    "searchAlias": "쌍용 SYLIFT 이동식 갠트리 크레인(수동 전용)",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 이동식 갠트리 크레인(수동 전용)",
@@ -21303,7 +22045,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 접이식 알루미늄 갠트리크레인",
+    "searchAlias": "쌍용 SYLIFT 접이식 알루미늄 갠트리크레인",
     "youtubeIds": [
       "Wr0Ir7TOkoE"
     ],
@@ -21315,7 +22057,9 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 246
+    "sortOrder": 246,
+    "cap": "34kg",
+    "specSummary": "정격하중 34kg"
   },
   {
     "id": "SY-268",
@@ -21339,7 +22083,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT SHB 로우헤드룸 일체형 체인블럭 / GCL-T/GCT-T일체형 체인블럭",
+    "searchAlias": "쌍용 SYLIFT SHB 로우헤드룸 일체형 체인블럭 / GCL-T/GCT-T일체형",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: SHB 로우헤드룸 일체형 체인블럭 / GCL-T/GCT-T일체형 체인블럭",
@@ -21373,7 +22117,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 마린트로리 SDX / 터닝로우 헤드룸 일체형 체인블럭 SHTX",
+    "searchAlias": "쌍용 SYLIFT 마린트로리 SDX / 터닝로우 헤드룸 일체형 체인블럭 SHTX",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 마린트로리 SDX / 터닝로우 헤드룸 일체형 체인블럭 SHTX",
@@ -21407,7 +22151,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 스테인레스 체인블럭 ST-C 시리즈",
+    "searchAlias": "쌍용 SYLIFT 스테인레스 체인블럭 ST-C 시리즈",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 스테인레스 체인블럭 ST-C 시리즈",
@@ -21441,7 +22185,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 마린 부식방지 체인블럭 AC-C 시리즈",
+    "searchAlias": "쌍용 SYLIFT 마린 부식방지 체인블럭 AC-C 시리즈",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 마린 부식방지 체인블럭 AC-C 시리즈",
@@ -21475,7 +22219,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 방폭체인블럭 EX-C 시리즈",
+    "searchAlias": "쌍용 SYLIFT 방폭체인블럭 EX-C 시리즈",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 방폭체인블럭 EX-C 시리즈",
@@ -21519,7 +22263,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 단상 미니 호이스트 SH 시리즈",
+    "searchAlias": "쌍용 SYLIFT 단상 미니 호이스트 SH 시리즈",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 단상 미니 호이스트 SH 시리즈",
@@ -21529,9 +22273,7 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 252,
-    "cap": "1톤",
-    "specSummary": "정격하중 1톤"
+    "sortOrder": 252
   },
   {
     "id": "SY-248",
@@ -21555,7 +22297,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 엘레펀트 단상 체인호이스트 AH시리즈",
+    "searchAlias": "쌍용 SYLIFT 엘레펀트 단상 체인호이스트 AH시리즈",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 엘레펀트 단상 체인호이스트 AH시리즈",
@@ -21604,7 +22346,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 단상 가정용호이스트 PAT시리즈",
+    "searchAlias": "쌍용 SYLIFT 단상 가정용호이스트 PAT시리즈",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 단상 가정용호이스트 PAT시리즈",
@@ -21638,7 +22380,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 단상호이스트 무선리모컨",
+    "searchAlias": "쌍용 SYLIFT 단상호이스트 무선리모컨",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 단상호이스트 무선리모컨",
@@ -21752,7 +22494,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 이동식 갠트리 크레인(전동 전용)",
+    "searchAlias": "쌍용 SYLIFT 이동식 갠트리 크레인(전동 전용)",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 이동식 갠트리 크레인(전동 전용)",
@@ -21786,7 +22528,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 단상 유럽형 미니호이스트 CK 시리즈",
+    "searchAlias": "쌍용 SYLIFT 단상 유럽형 미니호이스트 CK 시리즈",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 단상 유럽형 미니호이스트 CK 시리즈",
@@ -21820,7 +22562,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 엘레펀트 초소형 호이스트 BH시리즈",
+    "searchAlias": "쌍용 SYLIFT 엘레펀트 초소형 호이스트 BH시리즈",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 엘레펀트 초소형 호이스트 BH시리즈",
@@ -21854,7 +22596,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 삼상 2점식 호이스트(S타입)",
+    "searchAlias": "쌍용 SYLIFT 삼상 2점식 호이스트(S타입)",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 삼상 2점식 호이스트(S타입)",
@@ -21888,7 +22630,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 삼상 전동 호이스트",
+    "searchAlias": "쌍용 SYLIFT 삼상 전동 호이스트",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 삼상 전동 호이스트",
@@ -21922,7 +22664,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 삼상 전동 호이스트",
+    "searchAlias": "쌍용 SYLIFT 삼상 전동 호이스트",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 삼상 전동 호이스트",
@@ -21956,7 +22698,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 삼상 호이스트 무선 리모컨",
+    "searchAlias": "쌍용 SYLIFT 삼상 호이스트 무선 리모컨",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 삼상 호이스트 무선 리모컨",
@@ -21990,7 +22732,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 무선 리모컨 큐피드",
+    "searchAlias": "쌍용 SYLIFT 무선 리모컨 큐피드",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 무선 리모컨 큐피드",
@@ -22024,7 +22766,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 삼상 2SPEED 전동 호이스트",
+    "searchAlias": "쌍용 SYLIFT 삼상 2SPEED 전동 호이스트",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 삼상 2SPEED 전동 호이스트",
@@ -22058,7 +22800,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 삼상 4점식 호이스트(S타입)",
+    "searchAlias": "쌍용 SYLIFT 삼상 4점식 호이스트(S타입)",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 삼상 4점식 호이스트(S타입)",
@@ -22092,7 +22834,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 풍력 발전소용 삼상 호이스트",
+    "searchAlias": "쌍용 SYLIFT 풍력 발전소용 삼상 호이스트",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 풍력 발전소용 삼상 호이스트",
@@ -22126,7 +22868,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT MAX 레바블럭 LX 시리즈",
+    "searchAlias": "쌍용 SYLIFT MAX 레바블럭 LX 시리즈",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: MAX 레바블럭 LX 시리즈",
@@ -22160,7 +22902,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 레바블럭",
+    "searchAlias": "쌍용 SYLIFT 레바블럭",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 레바블럭",
@@ -22194,7 +22936,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 엘레펀트 레바블럭 YA 시리즈",
+    "searchAlias": "쌍용 SYLIFT 엘레펀트 레바블럭 YA 시리즈",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 엘레펀트 레바블럭 YA 시리즈",
@@ -22204,7 +22946,9 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 269
+    "sortOrder": 269,
+    "cap": "30kg",
+    "specSummary": "정격하중 30kg"
   },
   {
     "id": "SY-282",
@@ -22228,7 +22972,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 마린 부식방지 레바블럭 AC-L 시리즈",
+    "searchAlias": "쌍용 SYLIFT 마린 부식방지 레바블럭 AC-L 시리즈",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 마린 부식방지 레바블럭 AC-L 시리즈",
@@ -22262,7 +23006,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 방폭레바블럭 EX-L 시리즈",
+    "searchAlias": "쌍용 SYLIFT 방폭레바블럭 EX-L 시리즈",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 방폭레바블럭 EX-L 시리즈",
@@ -22296,7 +23040,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 미니 알루미늄 레바블럭",
+    "searchAlias": "쌍용 SYLIFT 미니 알루미늄 레바블럭",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 미니 알루미늄 레바블럭",
@@ -22330,7 +23074,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 엘레펀트 초소형 레바블럭 Y2 시리즈",
+    "searchAlias": "쌍용 SYLIFT 엘레펀트 초소형 레바블럭 Y2 시리즈",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 엘레펀트 초소형 레바블럭 Y2 시리즈",
@@ -22340,7 +23084,9 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 273
+    "sortOrder": 273,
+    "cap": "105kg",
+    "specSummary": "정격하중 105kg"
   },
   {
     "id": "SY-324",
@@ -22374,7 +23120,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 윈치용 매뉴얼 트로리",
+    "searchAlias": "쌍용 SYLIFT 윈치용 매뉴얼 트로리",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 윈치용 매뉴얼 트로리",
@@ -22408,7 +23154,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 빔 클램프(트로리 고정형)",
+    "searchAlias": "쌍용 SYLIFT 빔 클램프(트로리 고정형)",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 빔 클램프(트로리 고정형)",
@@ -22442,7 +23188,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 스테인레스 트로리 ST-시리즈",
+    "searchAlias": "쌍용 SYLIFT 스테인레스 트로리 ST-시리즈",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 스테인레스 트로리 ST-시리즈",
@@ -22476,7 +23222,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 부식방지트로리 AC-시리즈",
+    "searchAlias": "쌍용 SYLIFT 부식방지트로리 AC-시리즈",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 부식방지트로리 AC-시리즈",
@@ -22510,7 +23256,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 방폭 트로리 EX 시리즈",
+    "searchAlias": "쌍용 SYLIFT 방폭 트로리 EX 시리즈",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 방폭 트로리 EX 시리즈",
@@ -22544,7 +23290,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 플레인 트로리 JPT(나사 타입)",
+    "searchAlias": "쌍용 SYLIFT 플레인 트로리 JPT(나사 타입)",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 플레인 트로리 JPT(나사 타입)",
@@ -22554,9 +23300,7 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 279,
-    "cap": "2톤",
-    "specSummary": "정격하중 2톤"
+    "sortOrder": 279
   },
   {
     "id": "SY-286",
@@ -22580,7 +23324,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 플레인 트로리 KPT(얇은 와샤 타입)",
+    "searchAlias": "쌍용 SYLIFT 플레인 트로리 KPT(얇은 와샤 타입)",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 플레인 트로리 KPT(얇은 와샤 타입)",
@@ -22590,9 +23334,7 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 280,
-    "cap": "2톤",
-    "specSummary": "정격하중 2톤"
+    "sortOrder": 280
   },
   {
     "id": "SY-205",
@@ -22656,7 +23398,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 윈치카트 GC-300",
+    "searchAlias": "쌍용 SYLIFT 윈치카트 GC-300",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 윈치카트 GC-300",
@@ -22690,7 +23432,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 전동윈치 무선리모컨",
+    "searchAlias": "쌍용 SYLIFT 전동윈치 무선리모컨",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 전동윈치 무선리모컨",
@@ -22739,7 +23481,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 엔진 로프 윈치",
+    "searchAlias": "쌍용 SYLIFT 엔진 로프 윈치",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 엔진 로프 윈치",
@@ -22775,7 +23517,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 컴업 전동 윈치용 크레인",
+    "searchAlias": "쌍용 SYLIFT 컴업 전동 윈치용 크레인",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 컴업 전동 윈치용 크레인",
@@ -22809,7 +23551,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 케이블 윈치",
+    "searchAlias": "쌍용 SYLIFT 케이블 윈치",
     "youtubeIds": [
       "Nxk3viiiyWk"
     ],
@@ -22845,7 +23587,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 승강기용 윈치",
+    "searchAlias": "쌍용 SYLIFT 승강기용 윈치",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 승강기용 윈치",
@@ -22879,7 +23621,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 윈치카트(유리구르마)",
+    "searchAlias": "쌍용 SYLIFT 윈치카트(유리구르마)",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 윈치카트(유리구르마)",
@@ -22915,7 +23657,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT TY 시리즈 미니 전동윈치",
+    "searchAlias": "쌍용 SYLIFT TY 시리즈 미니 전동윈치",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: TY 시리즈 미니 전동윈치",
@@ -22925,7 +23667,9 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 288
+    "sortOrder": 288,
+    "cap": "80kg",
+    "specSummary": "정격하중 80kg · 220V"
   },
   {
     "id": "SY-213",
@@ -22949,7 +23693,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 미니윈치 무선리모컨",
+    "searchAlias": "쌍용 SYLIFT 미니윈치 무선리모컨",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 미니윈치 무선리모컨",
@@ -22983,7 +23727,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용리프트 쌍용 SYLIFT 미니윈치 붐대(크레인)",
+    "searchAlias": "쌍용 SYLIFT 미니윈치 붐대(크레인)",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 미니윈치 붐대(크레인)",
@@ -23807,9 +24551,14 @@
     ],
     "textHints": [],
     "youtubeIds": [],
-    "pdfs": [],
+    "pdfs": [
+      {
+        "label": "CWG-10077 공식 사용설명서 (Operation Manual PDF)",
+        "url": "https://comeupwinch.com/userfiles/files/manual-ac/P62512WP030-4(150658).pdf"
+      }
+    ],
     "makerUrl": "https://sylift.net/product/207",
-    "searchAlias": "쌍용리프트 SYLIFT CWG",
+    "searchAlias": "쌍용 SYLIFT CWG",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 고성능 전동 윈치 CWG 시리즈"
     ],
@@ -23817,7 +24566,100 @@
     "erpSales1yAmount": 6645000,
     "featured": false,
     "priorityGroup": 3,
-    "sortOrder": 319
+    "sortOrder": 319,
+    "makerTabs": {
+      "makerName": "COMEUP Winch (대만 컴업 공식)",
+      "officialUrl": "https://comeupwinch.com/products-view.php?ID=12",
+      "specs": [
+        [
+          "정격 인양 하중 (최상층 기준)",
+          "CWG-10077: 300 kg (단상) / CWG-10151: 500 kg (단상)"
+        ],
+        [
+          "권상 속도 (50Hz 기준)",
+          "CWG-10077: 12 ~ 19 m/min"
+        ],
+        [
+          "모터 / 브레이크",
+          "IP44 유도전동기 / 전자 스프링 작동식 페일세이프 브레이크"
+        ],
+        [
+          "와이어로프 규격",
+          "CWG-10077: Ø6 mm × 60 m (파단하중 2,010 kg)"
+        ],
+        [
+          "특징",
+          "주강 풋 마운팅, 강철 베이스 플레이트 기본 장착, 저소음 유성기어"
+        ]
+      ],
+      "performance": {
+        "note": "CWG-10077 공식 기준 · 평지 견인 2,500kg, 10%(6°) 1,340kg, 20%(11°) 970kg, 40%(22°) 620kg, 60%(31°) 490kg, 80%(39°) 410kg.",
+        "headers": [
+          "권취 층수",
+          "CWG-10077 하중(kg)",
+          "비고"
+        ],
+        "rows": [
+          [
+            "1층 (최하층)",
+            "467",
+            "최대 출력층 (12 m/min)"
+          ],
+          [
+            "2층",
+            "420",
+            "중간층"
+          ],
+          [
+            "3층",
+            "382",
+            "중간층"
+          ],
+          [
+            "최상층 (정격)",
+            "300",
+            "공식 정격하중 (19 m/min)"
+          ]
+        ]
+      },
+      "accessoriesStd": [
+        "와이어로프 Ø6 mm × 60 m",
+        "중량 후크 CHW-0031",
+        "펜던트 스위치 HOB-213 (3.5mm² × 5C × 3m)"
+      ],
+      "accessoriesOpt": [
+        "비상정지 펜던트 스위치 PB-331",
+        "저전압(24V) 제어박스 LV-320 + PB-306"
+      ],
+      "packageInfo": [
+        [
+          "순중량 / 총중량 (CWG-10077)",
+          "42 kg / 44 kg"
+        ],
+        [
+          "본체 치수 (L×D×H)",
+          "624 × 252 × 300 mm"
+        ],
+        [
+          "포장 박스 (L×D×H)",
+          "700 × 280 × 375 mm"
+        ]
+      ],
+      "manuals": [
+        {
+          "label": "COMEUP CWG-10077 공식 제품 페이지",
+          "url": "https://comeupwinch.com/products-view.php?ID=12"
+        },
+        {
+          "label": "COMEUP CWG-10151 공식 제품 페이지",
+          "url": "https://www.comeupwinch.com/products-view.php?ID=14"
+        },
+        {
+          "label": "CWG-10077 공식 사용설명서 (Operation Manual PDF)",
+          "url": "https://comeupwinch.com/userfiles/files/manual-ac/P62512WP030-4(150658).pdf"
+        }
+      ]
+    }
   },
   {
     "id": "ORA-015",
@@ -24008,7 +24850,7 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=25&cate_no=30&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=25&cate_no=30&display_group=1",
-    "searchAlias": "종혁 종혁산업 종혁리프트 가벼운 윈치(직결형) PW-205/PW-210/PW-305 PW-310/PW-310L/PW-2535 PW-2040",
+    "searchAlias": "종혁 종혁산업 가벼운 윈치(직결형) PW-205/PW-210/PW-305 PW-310/PW-310L/PW-2535 PW-2040",
     "erpSales1yCount": 5,
     "erpSales1yAmount": 2780000,
     "featured": false,
@@ -24022,7 +24864,7 @@
     "subCat": "수동윈치",
     "cat": "DC·유압·수동윈치",
     "slug": "winch/manual/jh",
-    "cap": "900kg",
+    "cap": "545kg",
     "liftSafe": true,
     "specSummary": "모 델 명: 용량 (lb/kg)~방 식 · JH-600: 600/272~한방향 라체트 방식 · JH-850: 850/385~양방향 라체트 방식 · JH-1200: 1200/545~5 x 22",
     "thumbLocal": "thumbs_hq/hq_ab7892770c01.jpg",
@@ -24328,7 +25170,7 @@
       "http://jhlift.or.kr/download/k/KCS_HOIST_DU_2000K.pdf"
     ],
     "makerUrl": "https://sylift.net/product/249",
-    "searchAlias": "쌍용리프트 SYLIFT",
+    "searchAlias": "쌍용 SYLIFT",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 단상 미니 호이스트 DU-KS 시리즈"
     ],
@@ -24844,7 +25686,7 @@
     "youtubeIds": [],
     "pdfs": [],
     "makerUrl": "https://sylift.net/product/207",
-    "searchAlias": "쌍용리프트 SYLIFT CWG",
+    "searchAlias": "쌍용 SYLIFT CWG",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 고성능 전동 윈치 CWG 시리즈"
     ],
@@ -24852,7 +25694,92 @@
     "erpSales1yAmount": 1060000,
     "featured": false,
     "priorityGroup": 3,
-    "sortOrder": 327
+    "sortOrder": 327,
+    "makerTabs": {
+      "makerName": "COMEUP Winch (대만 컴업 공식)",
+      "officialUrl": "https://www.comeupwinch.com/products-view.php?ID=16",
+      "specs": [
+        [
+          "사용 전원",
+          "삼상 AC 220V / 380V / 415V / 440V"
+        ],
+        [
+          "정격 인양 하중 (최상층 기준)",
+          "CWG-30375 ~ CWG-31500(3,500kg) ~ CWG-34000(5,000kg)"
+        ],
+        [
+          "모터 보호등급 / 안전장치",
+          "IP54 유도전동기 · 과부하 방지 정격하중 리미터 · 24V 저전압 제어박스 기본 장착"
+        ],
+        [
+          "와이어로프 규격",
+          "CWG-31500: Ø18 mm × 150 m / CWG-34000: Ø22.4 mm × 200 m"
+        ],
+        [
+          "감속비 / 최대 양정",
+          "CWG-31500: 192:1 / CWG-34000: 197:1 (최대 양정 192 m)"
+        ]
+      ],
+      "performance": {
+        "note": "CWG-31500 공식 평지 견인력 최대 29,170kg (10% 경사 15,630kg · 20% 11,340kg · 40% 7,250kg · 60% 5,660kg · 80% 4,840kg).",
+        "headers": [
+          "모델",
+          "최상층 정격(kg)",
+          "권상속도(50Hz)",
+          "와이어로프",
+          "순중량(kg)"
+        ],
+        "rows": [
+          [
+            "CWG-31500",
+            "3,500",
+            "5.8~8.0 m/min (Opt A)",
+            "Ø18 mm × 150 m",
+            "930"
+          ],
+          [
+            "CWG-34000",
+            "5,000",
+            "8.0~12.2 m/min (Opt A)",
+            "Ø22.4 mm × 200 m",
+            "1,380"
+          ]
+        ]
+      },
+      "accessoriesStd": [
+        "안전래치 후크 부착 와이어로프",
+        "24V 저전압 제어박스 LV-320 + 펜던트 스위치 CPB-161",
+        "강철 베이스 플레이트 기본 장착"
+      ],
+      "accessoriesOpt": [
+        "비상정지(ES) 펜던트 스위치 PB-306",
+        "상·하한 리미트 스위치 / 논로테이팅 와이어로프"
+      ],
+      "packageInfo": [
+        [
+          "CWG-31500 중량 / 박스",
+          "순중량 930 kg (총 1,000 kg) / 1,590×840×1,090 mm"
+        ],
+        [
+          "CWG-34000 중량 / 박스",
+          "순중량 1,380 kg (총 1,465 kg) / 2,040×840×1,170 mm"
+        ]
+      ],
+      "manuals": [
+        {
+          "label": "COMEUP CWG-30375 공식 제품 페이지",
+          "url": "https://www.comeupwinch.com/products-view.php?ID=16"
+        },
+        {
+          "label": "COMEUP CWG-31500 공식 제품 페이지",
+          "url": "https://www.comeupwinch.com/products-view.php?ID=19"
+        },
+        {
+          "label": "COMEUP CWG-34000 공식 제품 페이지",
+          "url": "https://comeupwinch.com/products-view.php?ID=20"
+        }
+      ]
+    }
   },
   {
     "id": "ORA-109",
@@ -25091,7 +26018,7 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail011.html?product_no=10&cate_no=29&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail011.html?product_no=10&cate_no=29&display_group=1",
-    "searchAlias": "종혁 종혁산업 종혁리프트 토요 미니윈치 AV-260/AV-300/AV-360/AV-500 AV-360A/AV-500A/KV-500 KV-500 3WAY 조작방식 무선/유선/본체조작",
+    "searchAlias": "종혁 종혁산업 토요 미니윈치 AV-260/AV-300/AV-360/AV-500 AV-360A/AV-500A/KV-500 KV-500 3WAY 조작방식 무선/유선/본체조작",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
@@ -25586,7 +26513,7 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=21&cate_no=30&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=21&cate_no=30&display_group=1",
-    "searchAlias": "종혁 종혁산업 종혁리프트 파워-업 기본형 전동윈치 GG200B~500B/GG3003B~5003BS",
+    "searchAlias": "종혁 종혁산업 파워-업 기본형 전동윈치 GG200B~500B/GG3003B~5003BS",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
@@ -25805,7 +26732,7 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=24&cate_no=30&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=24&cate_no=30&display_group=1",
-    "searchAlias": "종혁 종혁산업 종혁리프트 파워-업 표준형 전동윈치 PU-200B~500B/PU3003B~5003B",
+    "searchAlias": "종혁 종혁산업 파워-업 표준형 전동윈치 PU-200B~500B/PU3003B~5003B",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
@@ -25944,9 +26871,14 @@
     "youtubeIds": [
       "K3mia-U-zLk"
     ],
-    "pdfs": [],
+    "pdfs": [
+      {
+        "label": "CP-500 공식 사용설명서 (Operation Manual PDF)",
+        "url": "https://comeupwinch.com/userfiles/files/manual-ac/P62512WZ100-14(155120_155123_931330_155119_157600_152123_157610_153025).pdf"
+      }
+    ],
     "makerUrl": "https://sylift.net/product/209",
-    "searchAlias": "쌍용리프트 SYLIFT CP",
+    "searchAlias": "쌍용 SYLIFT CP",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 전동윈치 CP 시리즈"
     ],
@@ -25954,7 +26886,129 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 336
+    "sortOrder": 336,
+    "makerTabs": {
+      "makerName": "COMEUP Winch (대만 컴업 공식)",
+      "officialUrl": "https://comeupwinch.com/products-view.php?ID=8",
+      "specs": [
+        [
+          "정격 인양 하중 (최상층 기준)",
+          "CP-500 / CP-500T: 500 kg · CP-750T: 750 kg (최상층 5층 기준)"
+        ],
+        [
+          "권상 속도 (50Hz / 60Hz)",
+          "CP-500: 10~15 m/min (60Hz: 12~18 m/min) / CP-500T: 12~18 m/min"
+        ],
+        [
+          "사용 전원",
+          "CP-500: 단상 200~240V / CP-500T·750T: 삼상 220/380/415/440V"
+        ],
+        [
+          "모터 사양",
+          "CP-500/500T: IP44 1.8kW×4P / CP-750T: IP54 2.2kW×4P"
+        ],
+        [
+          "감속비 / 최대 양정",
+          "CP-500: 48:1 (58m) / CP-500T: 42:1 (58m) / CP-750T: 58:1 (58m)"
+        ],
+        [
+          "와이어로프 규격",
+          "CP-500/500T: Ø7 mm × 60 m (파단하중 2,700kg) / CP-750T: Ø9 mm × 60 m"
+        ],
+        [
+          "설치 볼트 간격",
+          "CP-500/500T: 267×156 mm, 267×72 mm / CP-750T: 300×400 mm"
+        ]
+      ],
+      "performance": {
+        "note": "COMEUP 공식 실측 데이터 (CP-500/CP-500T 기준). 경사 견인 시 평지 최대 4,170kg, 10%(6°) 2,230kg, 20%(11°) 1,620kg, 40%(22°) 1,040kg, 60%(31°) 810kg, 80%(39°) 690kg 견인 가능.",
+        "headers": [
+          "권취 층수",
+          "CP-500/500T 하중(kg)",
+          "속도 50Hz(m/min)",
+          "속도 60Hz(m/min)",
+          "누적 로프(m)"
+        ],
+        "rows": [
+          [
+            "1층 (최하층)",
+            "757",
+            "10.0",
+            "12.0",
+            "10"
+          ],
+          [
+            "2층",
+            "671",
+            "11.6",
+            "13.8",
+            "22"
+          ],
+          [
+            "3층",
+            "602",
+            "12.9",
+            "15.4",
+            "35"
+          ],
+          [
+            "4층",
+            "546",
+            "14.2",
+            "17.0",
+            "50"
+          ],
+          [
+            "5층 (최상층·정격)",
+            "500",
+            "15.0",
+            "18.0",
+            "60"
+          ]
+        ]
+      },
+      "accessoriesStd": [
+        "와이어로프 Ø7 mm × 60 m (CP-500/500T)",
+        "중량 후크 (Weight hook, CHW-0005)",
+        "유선 펜던트 스위치 HOB-213 (3.5mm² × 5C × 6m)"
+      ],
+      "accessoriesOpt": [
+        "비상정지(ES) 펜던트 스위치 PB-331 (3.5mm² × 5C × 6m)",
+        "저전압(24V) 제어박스 LV-320 + 비상정지 스위치 PB-306 (1.25mm² × 3C × 3m)"
+      ],
+      "packageInfo": [
+        [
+          "순중량 / 총중량 (CP-500)",
+          "55 kg / 62 kg"
+        ],
+        [
+          "본체 치수 (L×D×H)",
+          "728 × 260 × 299 mm"
+        ],
+        [
+          "포장 박스 (L×D×H)",
+          "750 × 300 × 380 mm"
+        ]
+      ],
+      "manuals": [
+        {
+          "label": "COMEUP CP-500 공식 제품 페이지",
+          "url": "https://comeupwinch.com/products-view.php?ID=8"
+        },
+        {
+          "label": "COMEUP CP-500T(삼상) 공식 제품 페이지",
+          "url": "https://comeupwinch.com/products-view.php?ID=9"
+        },
+        {
+          "label": "COMEUP CP-750T 공식 제품 페이지",
+          "url": "https://comeupwinch.com/products-view.php?ID=10"
+        },
+        {
+          "label": "CP-500 공식 사용설명서 (Operation Manual PDF)",
+          "url": "https://comeupwinch.com/userfiles/files/manual-ac/P62512WZ100-14(155120_155123_931330_155119_157600_152123_157610_153025).pdf"
+        }
+      ]
+    }
   },
   {
     "id": "ORA-007",
@@ -26421,7 +27475,7 @@
     "youtubeIds": [],
     "pdfs": [],
     "makerUrl": "https://sylift.net/product/208",
-    "searchAlias": "쌍용리프트 SYLIFT",
+    "searchAlias": "쌍용 SYLIFT",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 가벼운 윈치 GXR 시리즈(마그네트 제어)"
     ],
@@ -26582,7 +27636,7 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=25&cate_no=30&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=25&cate_no=30&display_group=1",
-    "searchAlias": "종혁 종혁산업 종혁리프트 가벼운 윈치(직결형) PW-205/PW-210/PW-305 PW-310/PW-310L/PW-2535 PW-2040",
+    "searchAlias": "종혁 종혁산업 가벼운 윈치(직결형) PW-205/PW-210/PW-305 PW-310/PW-310L/PW-2535 PW-2040",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
@@ -26686,7 +27740,7 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=18&cate_no=30&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=18&cate_no=30&display_group=1",
-    "searchAlias": "종혁 종혁산업 종혁리프트 저소음승강기(엘리베이터용) CY-500S",
+    "searchAlias": "종혁 종혁산업 저소음승강기(엘리베이터용) CY-500S",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
@@ -26700,7 +27754,7 @@
     "subCat": "전동윈치",
     "cat": "산업용 전동윈치",
     "slug": "winch/electric/CEP",
-    "cap": "상세 제원표 참조",
+    "cap": "1,000kg",
     "liftSafe": true,
     "specSummary": "전동윈치 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "https://sylift.net/data/file/product/9bd6503979b738769ee0cf8abfa54b24_HIJ0Pdb8_d0c846e024e1363500c99710c0a644a37683ad0a.jpg",
@@ -26734,7 +27788,7 @@
     "youtubeIds": [],
     "pdfs": [],
     "makerUrl": "https://sylift.net/product/198",
-    "searchAlias": "쌍용리프트 SYLIFT",
+    "searchAlias": "쌍용 SYLIFT",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 복식드럼 CEP 시리즈"
     ],
@@ -26844,7 +27898,7 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=27&cate_no=30&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=27&cate_no=30&display_group=1",
-    "searchAlias": "종혁 종혁산업 종혁리프트 초소형 저속윈치(대용량) SB-600S",
+    "searchAlias": "종혁 종혁산업 초소형 저속윈치(대용량) SB-600S",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
@@ -26858,7 +27912,7 @@
     "subCat": "전동윈치",
     "cat": "산업용 전동윈치",
     "slug": "winch/electric/SL",
-    "cap": "상세 제원표 참조",
+    "cap": "50kg",
     "liftSafe": true,
     "specSummary": "전동윈치 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_14bc2f23866a.jpg",
@@ -27134,7 +28188,7 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail011.html?product_no=9&cate_no=29&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail011.html?product_no=9&cate_no=29&display_group=1",
-    "searchAlias": "종혁 종혁산업 종혁리프트 아키타 미니윈치 AT-80/AT-200/AT-280",
+    "searchAlias": "종혁 종혁산업 아키타 미니윈치 AT-80/AT-200/AT-280",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
@@ -27278,7 +28332,7 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail011.html?product_no=15&cate_no=29&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail011.html?product_no=15&cate_no=29&display_group=1",
-    "searchAlias": "종혁 종혁산업 종혁리프트 토요야마 미니윈치 TY-80/TY-230/TY-300",
+    "searchAlias": "종혁 종혁산업 토요야마 미니윈치 TY-80/TY-230/TY-300",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
@@ -27939,7 +28993,7 @@
     "youtubeIds": [],
     "pdfs": [],
     "makerUrl": "https://sylift.net/product/216",
-    "searchAlias": "쌍용리프트 SYLIFT",
+    "searchAlias": "쌍용 SYLIFT",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: SKY 시리즈 미니 전동윈치"
     ],
@@ -28088,7 +29142,7 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail011.html?product_no=13&cate_no=29&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail011.html?product_no=13&cate_no=29&display_group=1",
-    "searchAlias": "종혁 종혁산업 종혁리프트 SK 미니윈치 SK-250/SK-300 KS-250/KS-300 KS제품 3WAY 조작방식 무선/유선/본체조작",
+    "searchAlias": "종혁 종혁산업 SK 미니윈치 SK-250/SK-300 KS-250/KS-300 KS제품 3WAY 조작방식 무선/유선/본체조작",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
@@ -28406,7 +29460,7 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail011.html?product_no=14&cate_no=29&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail011.html?product_no=14&cate_no=29&display_group=1",
-    "searchAlias": "종혁 종혁산업 종혁리프트 슈퍼 미니윈치 SR-250/SR-300/SR-300A KR-250/KR-300 KR제품 3WAY 조작방식 무선/유선/본체조작",
+    "searchAlias": "종혁 종혁산업 슈퍼 미니윈치 SR-250/SR-300/SR-300A KR-250/KR-300 KR제품 3WAY 조작방식 무선/유선/본체조작",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
@@ -29136,7 +30190,7 @@
     "subCat": "특수윈치",
     "cat": "미니·특수윈치",
     "slug": "winch/special/ultramini",
-    "cap": "상세 제원표 참조",
+    "cap": "500kg",
     "liftSafe": true,
     "specSummary": "특수윈치 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_7c3c9f6fca10.jpg",
@@ -29369,7 +30423,7 @@
     "youtubeIds": [],
     "pdfs": [],
     "makerUrl": "https://sylift.net/product/197",
-    "searchAlias": "쌍용리프트 SYLIFT",
+    "searchAlias": "쌍용 SYLIFT",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 풍력발전 윈치(삼상)"
     ],
@@ -29467,7 +30521,84 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 371
+    "sortOrder": 371,
+    "makerTabs": {
+      "makerName": "DOCMA S.r.l. (이탈리아 도크마 공식)",
+      "officialUrl": "https://www.docma.it/",
+      "specs": [
+        [
+          "엔진 사양",
+          "독일 Solo by AL-KO 50.8cc (54.2cc) 2행정 가솔린 엔진 (2.58 HP)"
+        ],
+        [
+          "직선 / 2배력 견인력",
+          "직선 1,420 kg / 도르래 2배력 2,840 kg"
+        ],
+        [
+          "권취 속도",
+          "20 m/min (최대 22 m/min)"
+        ],
+        [
+          "와이어로프 드럼 용량",
+          "아연도금 스틸 와이어 Ø5 mm × 80 m 또는 Ø6 mm × 60 m"
+        ],
+        [
+          "브레이크 / 원산지",
+          "자동 안전 브레이크 (조작 레버 해제 시 자동 고정) · 이탈리아 제조"
+        ]
+      ],
+      "performance": {
+        "note": "내장 드럼 일체형 산림·벌목 전용 엔진윈치. 자동 브레이크가 기본 적용되어 경사지 원목 견인 시 역주행을 방지합니다.",
+        "headers": [
+          "구성",
+          "직선 견인 (1:1)",
+          "도르래 배력 (2:1)",
+          "권취 속도",
+          "로프 규격"
+        ],
+        "rows": [
+          [
+            "VF150 (수동 정렬)",
+            "1,420 kg",
+            "2,840 kg",
+            "20 m/min",
+            "Ø5mm×80m / Ø6mm×60m"
+          ],
+          [
+            "VF150 Automatic (자동 정렬)",
+            "1,420 kg",
+            "2,840 kg",
+            "20 m/min",
+            "Ø5mm×80m / Ø6mm×60m"
+          ]
+        ]
+      },
+      "accessoriesStd": [
+        "Ø5 mm × 80 m 스틸 와이어로프 + 안전 후크 (310005)"
+      ],
+      "accessoriesOpt": [
+        "26 kN 스틸 활차(도르래 310011)",
+        "2톤 링 슬링 4m (310002)",
+        "산림용 초커 체인 · 다기능 썰매(Sled)"
+      ],
+      "packageInfo": [
+        [
+          "본체 중량 / 치수",
+          "23~27.5 kg / 550~590 × 360~390 × 360 mm"
+        ],
+        [
+          "포장 중량 / 박스",
+          "약 32 kg / 640 × 440 × 390 mm"
+        ]
+      ],
+      "manuals": [
+        {
+          "label": "DOCMA 이탈리아 공식 홈페이지",
+          "url": "https://www.docma.it/"
+        }
+      ]
+    },
+    "makerUrl": "https://www.docma.it/"
   },
   {
     "id": "ORA-064",
@@ -29889,7 +31020,7 @@
     "subCat": "수동윈치",
     "cat": "DC·유압·수동윈치",
     "slug": "winch/manual/sy_rhw",
-    "cap": "상세 제원표 참조",
+    "cap": "545kg",
     "liftSafe": true,
     "specSummary": "수동윈치 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_bc5f30829954.jpg",
@@ -29969,7 +31100,7 @@
     "subCat": "수동윈치",
     "cat": "DC·유압·수동윈치",
     "slug": "winch/manual/sy_rbw1200",
-    "cap": "상세 제원표 참조",
+    "cap": "545kg",
     "liftSafe": true,
     "specSummary": "수동윈치 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_e78d0671e330.jpg",
@@ -30001,7 +31132,7 @@
     "subCat": "수동윈치",
     "cat": "DC·유압·수동윈치",
     "slug": "winch/manual/gr2d1",
-    "cap": "상세 제원표 참조",
+    "cap": "545kg",
     "liftSafe": true,
     "specSummary": "수동윈치 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_d27149db9368.jpg",
@@ -31247,7 +32378,7 @@
     "subCat": "유압윈치",
     "cat": "DC·유압·수동윈치",
     "slug": "winch/hydraulic/HV-8-10",
-    "cap": "상세 제원표 참조",
+    "cap": "3,630kg",
     "liftSafe": false,
     "specSummary": "유압윈치 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_d53b79db4aeb.jpg",
@@ -31291,7 +32422,7 @@
     "subCat": "유압윈치",
     "cat": "DC·유압·수동윈치",
     "slug": "winch/hydraulic/HV-12-15",
-    "cap": "상세 제원표 참조",
+    "cap": "5,440kg",
     "liftSafe": false,
     "specSummary": "유압윈치 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_bae88253f620.jpg",
@@ -31339,7 +32470,7 @@
     "subCat": "유압윈치",
     "cat": "DC·유압·수동윈치",
     "slug": "winch/hydraulic/HV-20000-30000",
-    "cap": "상세 제원표 참조",
+    "cap": "13,610kg",
     "liftSafe": false,
     "specSummary": "유압윈치 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_eaeab4e03215.jpg",
@@ -31715,7 +32846,7 @@
     "subCat": "유압윈치",
     "cat": "DC·유압·수동윈치",
     "slug": "winch/hydraulic/runva/RKHX-22000YD",
-    "cap": "상세 제원표 참조",
+    "cap": "108kg",
     "liftSafe": false,
     "specSummary": "유압윈치 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs/runva_clean_ORA-114.jpg",
@@ -31865,7 +32996,7 @@
     "subCat": "건축/구조윈치",
     "cat": "미니·특수윈치",
     "slug": "http://www.orawinch.co.kr//products/winch/structure/TC-600K",
-    "cap": "상세 제원표 참조",
+    "cap": "490kg",
     "liftSafe": true,
     "specSummary": "건축/구조윈치 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_c4a93a147161.jpg",
@@ -32275,7 +33406,7 @@
     "subCat": "호이스트(극동)",
     "cat": "전동 호이스트",
     "slug": "hoist/kd/hoist2",
-    "cap": "상세 제원표 참조",
+    "cap": "2.0톤",
     "liftSafe": true,
     "specSummary": "호이스트(극동) 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_ef9b86c4d123.jpg",
@@ -32312,7 +33443,7 @@
     "subCat": "호이스트(극동)",
     "cat": "전동 호이스트",
     "slug": "hoist/kd/hoist3",
-    "cap": "상세 제원표 참조",
+    "cap": "1.0톤",
     "liftSafe": true,
     "specSummary": "호이스트(극동) 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_41b9db818094.jpg",
@@ -33194,7 +34325,7 @@
     ],
     "pdfs": [],
     "makerUrl": "https://sylift.net/product/250",
-    "searchAlias": "쌍용리프트 SYLIFT",
+    "searchAlias": "쌍용 SYLIFT",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 단상 미니 호이스트 DU 시리즈"
     ],
@@ -33281,7 +34412,7 @@
     "youtubeIds": [],
     "pdfs": [],
     "makerUrl": "https://sylift.net/product/243",
-    "searchAlias": "쌍용리프트 SYLIFT",
+    "searchAlias": "쌍용 SYLIFT",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 단상 역상 호이스트(무대장치용)"
     ],
@@ -33333,7 +34464,7 @@
     "youtubeIds": [],
     "pdfs": [],
     "makerUrl": "https://sylift.net/product/243",
-    "searchAlias": "쌍용리프트 SYLIFT",
+    "searchAlias": "쌍용 SYLIFT",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 단상 역상 호이스트(무대장치용)"
     ],
@@ -33398,7 +34529,7 @@
     "subCat": "단상호이스트",
     "cat": "전동 호이스트",
     "slug": "hoist/sphase/kito_ed3",
-    "cap": "상세 제원표 참조",
+    "cap": "100kg",
     "liftSafe": true,
     "specSummary": "단상호이스트 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_7a9ad68f5bc2.jpg",
@@ -33528,7 +34659,7 @@
       "http://jhlift.or.kr/download/k/KCS_HOIST_DU_902K.pdf"
     ],
     "makerUrl": "https://sylift.net/product/249",
-    "searchAlias": "쌍용리프트 SYLIFT",
+    "searchAlias": "쌍용 SYLIFT",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 단상 미니 호이스트 DU-KS 시리즈"
     ],
@@ -35592,7 +36723,7 @@
     "subCat": "와이어로프윈치",
     "cat": "수동하역·도르래",
     "slug": "manual/wr_winch/s_series",
-    "cap": "1.5톤",
+    "cap": "상세 제원표 참조",
     "liftSafe": true,
     "specSummary": "와이어로프윈치 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_61a9b97bf91d.jpg",
@@ -35701,7 +36832,7 @@
     "subCat": "트로리",
     "cat": "수동하역·도르래",
     "slug": "manual/trolley/jh",
-    "cap": "10톤",
+    "cap": "상세 제원표 참조",
     "liftSafe": true,
     "specSummary": "트로리 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "https://sylift.net/data/file/product/9bd6503979b738769ee0cf8abfa54b24_DxYRLblX_c520b862d61acba76712a3968d67f2ae9c18e372.jpg",
@@ -35739,7 +36870,7 @@
     "youtubeIds": [],
     "pdfs": [],
     "makerUrl": "https://sylift.net/product/294",
-    "searchAlias": "쌍용리프트 SYLIFT JH",
+    "searchAlias": "쌍용 SYLIFT JH",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 플레인 트로리 PT 시리즈"
     ],
@@ -35756,7 +36887,7 @@
     "subCat": "트로리",
     "cat": "수동하역·도르래",
     "slug": "manual/trolley/jh",
-    "cap": "10톤",
+    "cap": "상세 제원표 참조",
     "liftSafe": true,
     "specSummary": "트로리 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "https://sylift.net/data/file/product/9bd6503979b738769ee0cf8abfa54b24_eDwOTAdE_dc1269c4c260b46376403537d8ed0f79eb335944.jpg",
@@ -35794,7 +36925,7 @@
     "youtubeIds": [],
     "pdfs": [],
     "makerUrl": "https://sylift.net/product/293",
-    "searchAlias": "쌍용리프트 SYLIFT JH",
+    "searchAlias": "쌍용 SYLIFT JH",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 기어 트로리 GT 시리즈"
     ],
@@ -36559,7 +37690,7 @@
     "subCat": "클램프",
     "cat": "수동하역·도르래",
     "slug": "manual/clamp/HLC",
-    "cap": "1톤",
+    "cap": "상세 제원표 참조",
     "liftSafe": true,
     "specSummary": "클램프 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_7af7d82d6ee7.jpg",
@@ -36632,7 +37763,7 @@
     "subCat": "클램프",
     "cat": "수동하역·도르래",
     "slug": "manual/clamp/BC",
-    "cap": "1톤",
+    "cap": "상세 제원표 참조",
     "liftSafe": true,
     "specSummary": "클램프 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_55d97198d7d4.jpg",
@@ -36922,7 +38053,7 @@
     "subCat": "도비/롤러",
     "cat": "수동하역·도르래",
     "slug": "manual/dobi/ct",
-    "cap": "6톤",
+    "cap": "상세 제원표 참조",
     "liftSafe": true,
     "specSummary": "도비/롤러 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_0e3193af065a.jpg",
@@ -36974,7 +38105,7 @@
     "subCat": "도비/롤러",
     "cat": "수동하역·도르래",
     "slug": "manual/dobi/cta",
-    "cap": "6톤",
+    "cap": "상세 제원표 참조",
     "liftSafe": true,
     "specSummary": "도비/롤러 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_f3d650400e5f.jpg",
@@ -37138,7 +38269,7 @@
     "subCat": "도비/롤러",
     "cat": "수동하역·도르래",
     "slug": "manual/dobi/mhc",
-    "cap": "2.5톤",
+    "cap": "상세 제원표 참조",
     "liftSafe": true,
     "specSummary": "도비/롤러 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_20def57e58be.jpg",
@@ -37206,7 +38337,7 @@
     "subCat": "도비/롤러",
     "cat": "수동하역·도르래",
     "slug": "manual/dobi/hc-space",
-    "cap": "4톤",
+    "cap": "상세 제원표 참조",
     "liftSafe": true,
     "specSummary": "도비/롤러 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs/manual_dobi_hc-space_259.jpg",
@@ -37290,7 +38421,7 @@
     "subCat": "체인타이다운",
     "cat": "수동하역·도르래",
     "slug": "chain_tiedown",
-    "cap": "1.6톤",
+    "cap": "상세 제원표 참조",
     "liftSafe": true,
     "specSummary": "체인타이다운 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs/chain_tiedown_261.jpg",
@@ -37795,7 +38926,7 @@
     "subCat": "영구자석리프터",
     "cat": "수동하역·도르래",
     "slug": "magnetic_lift",
-    "cap": "상세 제원표 참조",
+    "cap": "600kg",
     "liftSafe": true,
     "specSummary": "영구자석리프터 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs/magnetic_lift_272.jpg",
@@ -38423,7 +39554,7 @@
     "subCat": "핸드파레트",
     "cat": "운반·유압·리프트",
     "slug": "lift/sy_hd_pallet/11",
-    "cap": "상세 제원표 참조",
+    "cap": "95kg",
     "liftSafe": false,
     "specSummary": "핸드파레트 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_41e11d3b55d7.jpg",
@@ -38611,7 +39742,7 @@
     "subCat": "핸드파레트",
     "cat": "운반·유압·리프트",
     "slug": "lift/sy_hd_pallet/15",
-    "cap": "2톤",
+    "cap": "상세 제원표 참조",
     "liftSafe": false,
     "specSummary": "핸드파레트 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_f1a77eaa33b9.jpg",
@@ -40041,7 +41172,7 @@
     "subCat": "유압스태커",
     "cat": "운반·유압·리프트",
     "slug": "lift/sy_stacker/10",
-    "cap": "상세 제원표 참조",
+    "cap": "600kg",
     "liftSafe": true,
     "specSummary": "유압스태커 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_d5d61fb17a9a.jpg",
@@ -40121,7 +41252,7 @@
     "subCat": "유압스태커",
     "cat": "운반·유압·리프트",
     "slug": "lift/sy_stacker/12",
-    "cap": "상세 제원표 참조",
+    "cap": "450kg",
     "liftSafe": true,
     "specSummary": "유압스태커 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_bf93b27d1cc3.jpg",
@@ -40165,7 +41296,7 @@
     "subCat": "유압스태커",
     "cat": "운반·유압·리프트",
     "slug": "lift/sy_stacker/13",
-    "cap": "상세 제원표 참조",
+    "cap": "200kg",
     "liftSafe": true,
     "specSummary": "유압스태커 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_213ae28cd75f.jpg",
@@ -42000,7 +43131,7 @@
     "subCat": "고소작업대",
     "cat": "운반·유압·리프트",
     "slug": "lift/sy_work/06",
-    "cap": "40.3kg",
+    "cap": "150kg",
     "liftSafe": true,
     "specSummary": "고소작업대 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_2668c0a0285f.jpg",
@@ -42040,7 +43171,7 @@
     "subCat": "고소작업대",
     "cat": "운반·유압·리프트",
     "slug": "lift/sy_work/07",
-    "cap": "상세 제원표 참조",
+    "cap": "200kg",
     "liftSafe": true,
     "specSummary": "고소작업대 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_47ac0da70dae.jpg",
@@ -42080,7 +43211,7 @@
     "subCat": "고소작업대",
     "cat": "운반·유압·리프트",
     "slug": "lift/sy_work/08",
-    "cap": "상세 제원표 참조",
+    "cap": "240kg",
     "liftSafe": true,
     "specSummary": "고소작업대 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_b4229c2bdbce.jpg",
@@ -42120,7 +43251,7 @@
     "subCat": "고소작업대",
     "cat": "운반·유압·리프트",
     "slug": "lift/sy_work/09",
-    "cap": "상세 제원표 참조",
+    "cap": "230kg",
     "liftSafe": true,
     "specSummary": "고소작업대 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_c78e30fbc214.jpg",
@@ -42160,7 +43291,7 @@
     "subCat": "고소작업대",
     "cat": "운반·유압·리프트",
     "slug": "lift/sy_work/10",
-    "cap": "상세 제원표 참조",
+    "cap": "230kg",
     "liftSafe": true,
     "specSummary": "고소작업대 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_60de4ab3a685.jpg",
@@ -42200,7 +43331,7 @@
     "subCat": "고소작업대",
     "cat": "운반·유압·리프트",
     "slug": "lift/sy_work/11",
-    "cap": "상세 제원표 참조",
+    "cap": "450kg",
     "liftSafe": true,
     "specSummary": "고소작업대 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_a5c9e0f7a5df.jpg",
@@ -42240,7 +43371,7 @@
     "subCat": "고소작업대",
     "cat": "운반·유압·리프트",
     "slug": "lift/sy_work/12",
-    "cap": "상세 제원표 참조",
+    "cap": "320kg",
     "liftSafe": true,
     "specSummary": "고소작업대 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_2f9106f59ba5.jpg",
@@ -42280,7 +43411,7 @@
     "subCat": "고소작업대",
     "cat": "운반·유압·리프트",
     "slug": "lift/sy_work/13",
-    "cap": "상세 제원표 참조",
+    "cap": "320kg",
     "liftSafe": true,
     "specSummary": "고소작업대 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_644662a0926b.jpg",
@@ -42720,7 +43851,7 @@
     "subCat": "차량용리프트",
     "cat": "운반·유압·리프트",
     "slug": "lift/sy_vehicle/05",
-    "cap": "300kg",
+    "cap": "400kg",
     "liftSafe": true,
     "specSummary": "차량용리프트 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_45af9533ce4e.jpg",
@@ -42752,7 +43883,7 @@
     "subCat": "차량용리프트",
     "cat": "운반·유압·리프트",
     "slug": "lift/sy_vehicle/06",
-    "cap": "180kg",
+    "cap": "160kg",
     "liftSafe": true,
     "specSummary": "차량용리프트 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_68a477270336.jpg",
@@ -42796,7 +43927,7 @@
     "subCat": "차량용리프트",
     "cat": "운반·유압·리프트",
     "slug": "lift/sy_vehicle/07",
-    "cap": "1.5톤",
+    "cap": "191kg",
     "liftSafe": true,
     "specSummary": "차량용리프트 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_4109149fc272.jpg",
@@ -42840,7 +43971,7 @@
     "subCat": "차량용리프트",
     "cat": "운반·유압·리프트",
     "slug": "lift/sy_vehicle/08",
-    "cap": "250kg",
+    "cap": "500kg",
     "liftSafe": true,
     "specSummary": "차량용리프트 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_c8586cacd9c7.jpg",
@@ -42876,7 +44007,7 @@
     "subCat": "차량용리프트",
     "cat": "운반·유압·리프트",
     "slug": "lift/sy_vehicle/09",
-    "cap": "500kg",
+    "cap": "250kg",
     "liftSafe": true,
     "specSummary": "차량용리프트 정품 라인업 · 상세 치수 도면 및 기술 제원표 확인",
     "thumbLocal": "thumbs_hq/hq_9fc5f6215527.jpg",
