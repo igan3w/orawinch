@@ -943,7 +943,7 @@
           : slug.includes('/kd/') ? '극동호이스트 (KUKDONG 산업용 정품)'
           : slug.includes('/lgm/') ? 'LGM 산업용 전동 호이스트'
           : slug.includes('/ss/') ? 'SS / 삼성 산업용 전동 호이스트'
-          : ((code.startsWith('DS-') || slug.startsWith('daesan/')) ? '대산이노텍 (DAESAN INOTEC · 대한민국 정품)' : ((code.startsWith('LK-') || slug.includes('/lk/')) ? '(주)엘케이 LK 산업용 전동 체인호이스트 (국산 정품)' : ((item.oraSubCat === '호이스트(쌍용)' || slug.startsWith('sy_') || /sylift\.net/i.test(String(item.oraMakerUrl || ''))) ? '쌍용리프트 (SYLIFT · 오라테크 공식 취급)' : 'DUKE / 오라테크 전동 호이스트'))),
+          : ((code.startsWith('DS-') || slug.startsWith('daesan/')) ? '대산이노텍 (DAESAN INOTEC · 대한민국 정품)' : ((code.startsWith('LK-') || slug.includes('/lk/')) ? '(주)엘케이 LK 산업용 전동 체인호이스트 (국산 정품)' : ((item.oraSubCat === '호이스트(쌍용)' || slug.startsWith('sy_') || /sylift\.net/i.test(String(item.oraMakerUrl || ''))) ? '쌍용리프트 (SYLIFT)' : 'DUKE / 오라테크 전동 호이스트'))),
         origin: '한국 / 대만 산업용 규격',
         tagline: isShock
           ? '호이스트·크레인 기동 충격 및 화물 흔들림(스웨이) 원천 차단 소프트스타트 제어기'
@@ -1032,7 +1032,7 @@
         maker: isDutton ? 'Dutton-Lainson (미국 네브래스카 1886년 설립 정품)'
           : isSts ? '후지야마 / 올스테인리스(SUS304) 방청 수동윈치'
           : isPca ? 'Portable Winch Co. (캐나다 순정 정품 액세서리)'
-          : '쌍용타이거 / 오라테크 오토브레이크 수동 핸드윈치',
+          : '쌍용타이거 (오토브레이크 수동 핸드윈치)',
         origin: isDutton ? '미국 (Made in USA)' : isPca ? '캐나다 정품' : '대만 / 한국 산업 정품',
         tagline: isSts
           ? '부식·염분·습기 완벽 차단! 수산·식품공장·양계장·정수장 전용 올스텐(SUS304) 오토브레이크 윈치'
@@ -1077,7 +1077,7 @@
     const isTable = slug.includes('table');
     const isDrum = slug.includes('drum');
     return {
-      maker: (/^ih_/i.test(slug) || /inhwaiom\.com/i.test(String(item.oraMakerUrl || ''))) ? '런바코리아 (인화아이오엠 정품)' : ((/^jh_/i.test(slug) || /jhlift\.or\.kr/i.test(String(item.oraMakerUrl || ''))) ? '(주)종혁산업 (JONG HYUK · 리프트 전문 정품)' : (isScissor ? 'DINGLI / 쌍용리프트 (고소작업대 정품)' : '쌍용리프트 (오라테크 운반·하역 유압장비)')),
+      maker: (/^ih_/i.test(slug) || /inhwaiom\.com/i.test(String(item.oraMakerUrl || ''))) ? '런바코리아 (인화아이오엠 정품)' : ((/^jh_/i.test(slug) || /jhlift\.or\.kr/i.test(String(item.oraMakerUrl || ''))) ? '(주)종혁산업 (JONG HYUK · 리프트 전문 정품)' : (isScissor ? 'DINGLI / 쌍용리프트 (고소작업대 정품)' : '쌍용리프트')),
       origin: '한국 / 글로벌 산업용 규격',
       tagline: isScissor
         ? '실내외 천장 배관·전기·소방 공사 필수 — 24V 전동 자주식 시저스·수직 고소작업대'
@@ -1443,6 +1443,14 @@
   window.switchPdpMainImg = function (src, thumbEl, idx) {
     const main = document.getElementById('pdpHeroMainImg');
     if (main) {
+      main.dataset.jhCleaned = '';
+      if (/jhlift\.or\.kr/i.test(String(src || ''))) {
+        main.crossOrigin = 'anonymous';
+        main.onload = function () { window.cleanJhLogoOnImg && window.cleanJhLogoOnImg(main); };
+      } else {
+        main.removeAttribute('crossorigin');
+        main.onload = null;
+      }
       main.src = src;
       main.dataset.rawSrc = src;
       if (typeof idx === 'number') main.dataset.zoomIdx = String(idx);
@@ -1692,7 +1700,7 @@
         <div class="pdp-ed-top">
           <div class="pdp-hero-left">
             <div class="pdp-hero-stage" style="cursor:zoom-in;" title="클릭 시 원본 확대" onclick="const m=document.getElementById('pdpHeroMainImg');openOraImgZoom(m.dataset.rawSrc||m.src, '${esc(it.code)} 대표 사진', window.__CURRENT_PDP_ZOOM_GALLERY, Number(m.dataset.zoomIdx||0))">
-              <img id="pdpHeroMainImg" src="${esc(heroZoomItems[0].src)}" data-raw-src="${esc(heroZoomItems[0].src)}" data-zoom-idx="${heroZoomItems[0].zoomIdx}" alt="${esc(it.code)}" onerror="this.src='${baseAsset}DU-250.jpg'" />
+              <img id="pdpHeroMainImg" src="${esc(heroZoomItems[0].src)}" data-raw-src="${esc(heroZoomItems[0].src)}" data-zoom-idx="${heroZoomItems[0].zoomIdx}" alt="${esc(it.code)}" ${/jhlift\.or\.kr/i.test(String(heroZoomItems[0].src || '')) ? 'crossorigin="anonymous" onload="window.cleanJhLogoOnImg && window.cleanJhLogoOnImg(this)"' : ''} onerror="window.handleOraImgError && window.handleOraImgError(this)" />
               <span class="pdp-zoom-pill" style="bottom:10px;right:10px;">클릭 확대</span>
             </div>
             ${heroZoomItems.length > 1 ? `
@@ -1710,6 +1718,7 @@
               <div class="pdp-hero-trust-actions">
                 <button type="button" class="pdp-hero-trust-btn" onclick="const m=document.getElementById('pdpHeroMainImg');openOraImgZoom(m.dataset.rawSrc||m.src, '${esc(it.code)} 대표 사진', window.__CURRENT_PDP_ZOOM_GALLERY, Number(m.dataset.zoomIdx||0))">🔍 원본 사진·도면 크게 보기 (${heroZoomItems.length}장)</button>
                 <button type="button" class="pdp-hero-trust-btn" onclick="copyProductDirectLink('${esc(it.code)}')">🔗 이 제품 링크 복사</button>
+                <button type="button" class="pdp-hero-trust-btn" onclick="printProductSpecSheet('${esc(it.code)}')">📄 제품 제원서(PDF)</button>
                 ${it.oraMakerUrl ? `<a class="pdp-hero-trust-btn" href="${esc(it.oraMakerUrl)}" target="_blank" rel="noopener noreferrer">제조사 공식 자료 ↗</a>` : ''}
               </div>
             </div>
@@ -1938,4 +1947,81 @@
 
   // 페이지 로드 즉시 380종 전체 카탈로그 병합 실행
   bootstrapFullOraCatalog();
+
+  // ==================== #2 제품 제원서(PDF) 1페이지 출력 ====================
+  window.printProductSpecSheet = function (code) {
+    try {
+      const it = (typeof CATALOG_ITEMS !== 'undefined' ? CATALOG_ITEMS : []).find(x => String(x.code || '').toUpperCase() === String(code || '').toUpperCase());
+      if (!it) { alert('제품 정보를 찾을 수 없습니다.'); return; }
+      const heroEl = document.getElementById('pdpHeroMainImg');
+      const imgSrc = (heroEl && heroEl.src) ? heroEl.src : (it.img || '');
+      const cleanName = String(it.oraName || it.series || it.code).replace(/^\[[^\]]+\]\s*/, '');
+      const makerEl = document.querySelector('.pdp-ed-kpi-strip .pdp-ed-kpi-cell:nth-child(3) .pdp-ed-kpi-val');
+      const makerTxt = makerEl ? makerEl.textContent.trim() : (it.maker || '오라테크 취급 정품');
+      const feats = Array.isArray(it.oraTextHints) && it.oraTextHints.length ? it.oraTextHints.slice(0, 8) : [];
+      const dt = new Date().toLocaleDateString('ko-KR');
+      const url = 'https://igan3w.github.io/orawinch/?product=' + encodeURIComponent(it.code);
+      const html = `<!doctype html><html lang="ko"><head><meta charset="UTF-8"><title>${esc(it.code)} 제품 제원서 — 오라테크</title>
+        <style>
+          @page { size: A4; margin: 14mm; }
+          body { font-family: 'Pretendard','Malgun Gothic',sans-serif; color:#0F172A; margin:0; padding:0; line-height:1.5; }
+          .hdr { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid #0B2A5B; padding-bottom:10px; margin-bottom:18px; }
+          .brand { font-size:22px; font-weight:900; color:#0B2A5B; }
+          .sub { font-size:12px; color:#475569; margin-top:2px; }
+          .meta { text-align:right; font-size:12px; color:#475569; }
+          .hero { display:grid; grid-template-columns: 240px 1fr; gap:20px; align-items:center; margin-bottom:18px; }
+          .photo { border:1px solid #CBD5E1; border-radius:10px; padding:12px; text-align:center; background:#fff; }
+          .photo img { max-width:100%; max-height:210px; object-fit:contain; }
+          .code { font-size:26px; font-weight:900; color:#0B2A5B; margin:0 0 6px; }
+          .name { font-size:16px; font-weight:700; color:#1E293B; margin:0 0 12px; }
+          table { width:100%; border-collapse:collapse; margin-bottom:16px; font-size:13.5px; }
+          th, td { border:1px solid #CBD5E1; padding:8px 10px; text-align:left; }
+          th { background:#F1F5F9; width:130px; font-weight:800; color:#0B2A5B; }
+          .box { background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; padding:12px 14px; margin-bottom:16px; }
+          .box h3 { margin:0 0 8px; font-size:14.5px; color:#0B2A5B; }
+          .box ul { margin:0; padding-left:18px; font-size:13px; color:#334155; }
+          .ftr { border-top:1.5px solid #CBD5E1; padding-top:10px; margin-top:20px; display:flex; justify-content:space-between; font-size:12px; color:#475569; }
+          @media print { .no-print { display:none; } }
+        </style></head><body>
+        <div class="no-print" style="background:#0B2A5B;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <span>📄 A4 1페이지 제품 제원서 — 인쇄 대화상자에서 <b>PDF로 저장</b>을 선택하세요.</span>
+          <button onclick="window.print()" style="background:#fff;color:#0B2A5B;border:none;padding:6px 14px;border-radius:6px;font-weight:800;cursor:pointer;">🖨️ 인쇄 / PDF 저장</button>
+        </div>
+        <div class="hdr">
+          <div><div class="brand">오라테크 (ORATECH) 제품 제원서</div><div class="sub">윈치 · 호이스트 · 리프트 · 크레인 수입·공급·정비 전문기업</div></div>
+          <div class="meta">발행일: ${dt}<br>직통상담: <b>1600-5157</b></div>
+        </div>
+        <div class="hero">
+          <div class="photo"><img src="${imgSrc}" alt="${esc(it.code)}" /></div>
+          <div>
+            <div class="code">${esc(it.code)}</div>
+            <div class="name">${esc(cleanName)}</div>
+            <table>
+              <tr><th>품목 구분</th><td>${esc(it.oraSubCat || it.cat)}</td></tr>
+              <tr><th>정격 하중</th><td><b>${esc(it.cap || '상세 제원표 참조')}</b></td></tr>
+              <tr><th>로프 / 체인</th><td>${esc(it.rope || '상세 도면·제원 참조')}</td></tr>
+              <tr><th>제조사</th><td>${esc(makerTxt)}</td></tr>
+            </table>
+          </div>
+        </div>
+        ${it.spec ? `<div class="box"><h3>📋 주요 사양 요약</h3><div style="font-size:13.5px;color:#334155;">${esc(it.spec)}</div></div>` : ''}
+        ${feats.length ? `<div class="box"><h3>✅ 주요 특징 및 적용 포인트</h3><ul>${feats.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
+        <div class="box"><h3>📞 현장 맞춤 견적 · 기술 검토 안내</h3>
+          <div style="font-size:13px;color:#334155;">현장 하중·전원(단상 220V / 삼상 380V / DC)·양정 조건을 알려주시면 담당 엔지니어가 최적 사양과 납기를 무료로 검토해 드립니다.<br>온라인 상세보기: ${url}</div>
+        </div>
+        <div class="ftr">
+          <span>상호: 오라테크 | 사업자등록번호: 104-05-66181 | 대표전화: 1600-5157</span>
+          <span>www.orawinch.com</span>
+        </div>
+        <script>setTimeout(function(){ window.print(); }, 450);<\/script>
+      </body></html>`;
+      const w = window.open('', '_blank', 'width=900,height=1050');
+      if (!w) { alert('팝업 차단을 해제한 뒤 다시 눌러주세요.'); return; }
+      w.document.open();
+      w.document.write(html);
+      w.document.close();
+    } catch (e) {
+      alert('제원서 생성 오류: ' + e.message);
+    }
+  };
 })();

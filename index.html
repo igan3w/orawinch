@@ -2230,7 +2230,55 @@
     .ora-ac-code { font-weight: 900; color: #093268; font-size: 15.5px; }
     .ora-ac-name { font-size: 14px; color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
     .ora-ac-meta { font-size: 12.5px; color: #0E448A; font-weight: 700; white-space: nowrap; flex-shrink: 0; background: #EFF6FF; padding: 3px 8px; border-radius: 999px; }
-  </style>
+  
+    /* #4 모바일 하단 고정 원터치 상담 바 */
+    #oraMobileDock {
+      display: none;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 95;
+      background: rgba(11,42,91,0.97); backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255,255,255,0.16);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -4px 18px rgba(0,0,0,0.22);
+      gap: 8px;
+    }
+    #oraMobileDock a, #oraMobileDock button {
+      flex: 1; height: 44px; border-radius: 9px; border: none;
+      font-size: 13.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      text-decoration: none;
+    }
+    #oraMobileDock .md-call { background: #16A34A; color: #fff; }
+    #oraMobileDock .md-quote { background: #F59E0B; color: #0F172A; }
+    #oraMobileDock .md-cat { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+    body.modal-open #oraMobileDock { display: none !important; }
+    @media (max-width: 768px) {
+      #oraMobileDock { display: flex; }
+      body { padding-bottom: 68px; }
+    }
+
+    /* #8 동영상 쇼케이스 섹션 (롤백 가능) */
+    .vid-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .vid-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 12px;
+      overflow: hidden; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column;
+    }
+    .vid-card:hover { border-color: var(--cobalt); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .vid-thumb { position: relative; aspect-ratio: 16 / 9; background: #0F172A; overflow: hidden; }
+    .vid-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: 0.92; transition: transform 0.25s; }
+    .vid-card:hover .vid-thumb img { transform: scale(1.04); opacity: 1; }
+    .vid-play-btn {
+      position: absolute; inset: 0; margin: auto; width: 54px; height: 54px;
+      border-radius: 50%; background: rgba(220,38,38,0.92); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+    .vid-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .vid-tag { font-size: 12px; font-weight: 800; color: var(--cobalt); }
+    .vid-title { font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+    .vid-foot { padding: 0 14px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
+    @media (max-width: 900px) { .vid-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .vid-grid { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
   <div id="oraSiteNoticeBar"></div>
@@ -2953,6 +3001,41 @@
 
   <!-- 10. HEADQUARTERS, DIRECTIONS & LIVE B2B INQUIRY -->
   <!-- 8.5 INSTALLATION PORTFOLIO GALLERY -->
+  <!-- VIDEO_SHOWCASE_START -->
+  <section class="sec concrete" id="sec-video-showcase" style="border-top:1px solid var(--line);">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">현장 작동 · 납품 동영상 쇼케이스</h2>
+        </div>
+        <p class="sec-desc">
+          엔진·배터리 캡스턴 윈치, 전동윈치, 산림 벌목 장비의 실제 현장 구동 영상을 바로 확인하세요.
+          영상을 클릭하면 크게 재생되며 해당 장비 제원표도 바로 보실 수 있습니다.
+        </p>
+      </div>
+      <div class="vid-grid" id="videoShowcaseGrid"></div>
+    </div>
+  </section>
+
+  <div id="videoShowcaseModal" class="modal-backdrop" onclick="if(event.target===this) closeVideoShowcaseModal()">
+    <div class="modal-box" style="max-width:860px;">
+      <div class="modal-hdr">
+        <span class="title" id="vsModalTitle">현장 작동 영상</span>
+        <button type="button" class="modal-close" onclick="closeVideoShowcaseModal()">닫기</button>
+      </div>
+      <div class="modal-body" style="padding:16px;">
+        <div style="position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;">
+          <iframe id="vsModalIframe" src="" style="width:100%;height:100%;border:0;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+          <button type="button" class="btn-primary-corp" style="height:42px;padding:0 18px;" id="vsModalDetailBtn" onclick="">📋 이 장비 제원·도면 보기</button>
+          <a href="tel:1600-5157" class="hdr-pill-btn" style="height:42px;padding:0 16px;text-decoration:none;border-color:var(--cobalt);color:var(--cobalt);">📞 직통 상담 1600-5157</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- VIDEO_SHOWCASE_END -->
+
   <section class="sec" id="sec-install-gallery" style="border-top:1px solid var(--line);">
     <div class="container">
       <div class="sec-head">
@@ -3487,10 +3570,10 @@
           if (!n) return [236, 237, 239];
           return [Math.round(r/n), Math.round(g/n), Math.round(b/n)];
         };
-        const topBg = sampleAvg(w * 0.56, h * 0.03, w * 0.34, h * 0.08);
+        const topBg = sampleAvg(w * 0.65, h * 0.03, w * 0.30, h * 0.08);
         const botBg = sampleAvg(w * 0.03, h * 0.27, w * 0.16, h * 0.08);
-        const maskW = Math.round(w * 0.45);
-        const maskH = Math.round(h * 0.245);
+        const maskW = Math.round(w * 0.58);
+        const maskH = Math.round(h * 0.255);
         const grad = ctx.createLinearGradient(0, 0, 0, maskH);
         grad.addColorStop(0, `rgb(${topBg[0]},${topBg[1]},${topBg[2]})`);
         grad.addColorStop(1, `rgb(${botBg[0]},${botBg[1]},${botBg[2]})`);
@@ -5755,7 +5838,7 @@
       }
     });
   </script>
-  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261212_2';document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261212_3';document.body.appendChild(s);})();</script>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {
@@ -5932,6 +6015,102 @@
         attachAc('heroQuickSearchInput'); attachAc('catalogSearchInput');
       }
     })();
+  </script>
+
+  <!-- #4 모바일 하단 고정 원터치 상담 바 -->
+  <nav id="oraMobileDock" aria-label="모바일 빠른 상담 바">
+    <a href="tel:1600-5157" class="md-call" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)">📞 1600-5157</a>
+    <button type="button" class="md-quote" onclick="scrollToSec('sec-hq')">📝 간편 견적</button>
+    <button type="button" class="md-cat" onclick="scrollToSec('sec-catalog');setTimeout(()=>document.getElementById('catalogSearchInput')?.focus(),400)">📦 제품 검색</button>
+  </nav>
+
+  <script>
+    // ==================== #10 방문자 인기 검색어·조회수 통계 트래커 ====================
+    (function () {
+      const ANALYTICS_URL = (typeof API_BASE !== 'undefined' && API_BASE ? API_BASE : 'https://oratech-manager.onrender.com') + '/api/public/analytics/event';
+      window.trackOraEvent = function (type, key, name) {
+        try {
+          if (!key) return;
+          const payload = JSON.stringify({ type, key: String(key).trim(), name: String(name || '').trim() });
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(ANALYTICS_URL, new Blob([payload], { type: 'application/json' }));
+          } else {
+            fetch(ANALYTICS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
+          }
+        } catch (_) {}
+      };
+      let __srchTimer = null;
+      let __lastTrackedKw = '';
+      window.addEventListener('DOMContentLoaded', () => {
+        const inp = document.getElementById('catalogSearchInput');
+        if (inp) {
+          inp.addEventListener('input', () => {
+            clearTimeout(__srchTimer);
+            __srchTimer = setTimeout(() => {
+              const kw = (inp.value || '').trim();
+              if (kw.length >= 2 && kw !== __lastTrackedKw) {
+                __lastTrackedKw = kw;
+                window.trackOraEvent('search', kw);
+              }
+            }, 1200);
+          });
+        }
+      });
+    })();
+
+    // ==================== #8 동영상 쇼케이스 (롤백·1클릭 숨김 지원) ====================
+    const ORA_VIDEO_SHOWCASE = [
+      { yt: 'CaUqnMWspI0', code: 'PCW5000', tag: '엔진 캡스턴 윈치', title: '포터블 혼다 엔진 윈치 PCW5000 현장 작동' },
+      { yt: 'kZb9gdurwpA', code: 'PCW3000-LI', tag: '82V 무선 배터리', title: '무매연 82V 배터리 윈치 PCW3000-LI 시연' },
+      { yt: 'K3mia-U-zLk', code: 'CP-STD', tag: '산업용 전동윈치', title: '컴업(COMEUP) 전동윈치 CP 시리즈 구동 영상' },
+      { yt: 'nK4ZDNODo70', code: 'VF150', tag: '산림·벌목 윈치', title: '도크마(DOCMA) 산림용 엔진윈치 VF150 작업' },
+      { yt: 'Ga3i_zCDUcs', code: 'PCW4000', tag: '자동브레이크 윈치', title: '자동브레이크 탑재 엔진 윈치 PCW4000 실전' },
+      { yt: 'Og7ohQypHgw', code: 'APW6000', tag: '대용량 엔진윈치', title: '포터블 대용량 엔진윈치 APW6000 견인 시연' }
+    ];
+    function renderVideoShowcase() {
+      const grid = document.getElementById('videoShowcaseGrid');
+      if (!grid) return;
+      grid.innerHTML = ORA_VIDEO_SHOWCASE.map((v, i) => `
+        <div class="vid-card" onclick="openVideoShowcaseModal(${i})">
+          <div class="vid-thumb">
+            <img src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt="${escapeHtmlOra(v.title)}" loading="lazy" />
+            <div class="vid-play-btn">▶</div>
+          </div>
+          <div class="vid-body">
+            <span class="vid-tag">${escapeHtmlOra(v.tag)} · ${escapeHtmlOra(v.code)}</span>
+            <div class="vid-title">${escapeHtmlOra(v.title)}</div>
+          </div>
+          <div class="vid-foot">
+            <span>▶ 영상 재생하기</span>
+            <span style="color:var(--cobalt);font-weight:800;">제원 연동 ↗</span>
+          </div>
+        </div>
+      `).join('');
+    }
+    function openVideoShowcaseModal(idx) {
+      const v = ORA_VIDEO_SHOWCASE[idx];
+      if (!v) return;
+      document.getElementById('vsModalTitle').textContent = `${v.title} (${v.code})`;
+      document.getElementById('vsModalIframe').src = `https://www.youtube.com/embed/${v.yt}?autoplay=1&rel=0`;
+      const btn = document.getElementById('vsModalDetailBtn');
+      if (btn) btn.onclick = () => { closeVideoShowcaseModal(); openProductDetailByCode(v.code); };
+      openModalById('videoShowcaseModal');
+    }
+    function closeVideoShowcaseModal() {
+      const ifr = document.getElementById('vsModalIframe');
+      if (ifr) ifr.src = '';
+      closeModalById('videoShowcaseModal');
+    }
+    renderVideoShowcase();
+    // 관리자 설정(showVideoShowcase === false) 시 즉시 숨김
+    fetch(((typeof API_BASE !== 'undefined' && API_BASE) ? API_BASE : 'https://oratech-manager.onrender.com') + '/api/public/homepage-config')
+      .then(r => r.json())
+      .then(d => {
+        if (d && d.siteConfig && d.siteConfig.showVideoShowcase === false) {
+          const sec = document.getElementById('sec-video-showcase');
+          if (sec) sec.style.display = 'none';
+        }
+      }).catch(() => {});
   </script>
 </body>
 </html>
