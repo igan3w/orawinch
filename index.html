@@ -460,7 +460,7 @@
     .kpi-txt { font-size: 14.5px; color: #DBEAFE; margin-top: 3px; }
 
     /* ==================== SHARED SECTION ARCHITECTURE ==================== */
-    .sec { padding: 84px 0; border-bottom: 1px solid var(--line); }
+    .sec { padding: 36px 0 64px; border-bottom: 1px solid var(--line); }
     .sec.concrete { background: var(--concrete); }
     .sec.dark {
       background: linear-gradient(155deg, #0D448A 0%, #155CB5 55%, #1A6BD2 100%);
@@ -1313,7 +1313,7 @@
       .hdr-pill-btn.catalog-btn svg { display: none; }
       .mobile-menu-btn { height: 36px; padding: 0 10px; font-size: 13.5px; }
       .container, .hero-inner { padding-left: 16px; padding-right: 16px; }
-      .sec { padding: 54px 0; }
+      .sec { padding: 24px 0 44px; }
       #sec-catalog { padding-top: 14px; padding-bottom: 48px; }
       #sec-catalog .sec-head { margin-bottom: 10px; }
       .hero-inner { padding-top: 34px; }
@@ -1683,7 +1683,7 @@
       .hdr-pill-btn.catalog-btn svg { display: none; }
       .mobile-menu-btn { height: 36px; padding: 0 10px; font-size: 13.5px; }
       .container, .hero-inner { padding-left: 16px; padding-right: 16px; }
-      .sec { padding: 54px 0; }
+      .sec { padding: 24px 0 44px; }
       #sec-catalog { padding-top: 14px; padding-bottom: 48px; }
       #sec-catalog .sec-head { margin-bottom: 10px; }
       .hero-inner { padding-top: 34px; }
@@ -3006,11 +3006,11 @@
     <div class="container">
       <div class="sec-head">
         <div>
-          <h2 class="sec-title">현장 작동 · 납품 동영상 쇼케이스</h2>
+          <h2 class="sec-title">제품 동영상</h2>
         </div>
         <p class="sec-desc">
-          엔진·배터리 캡스턴 윈치, 전동윈치, 산림 벌목 장비의 실제 현장 구동 영상을 바로 확인하세요.
-          영상을 클릭하면 크게 재생되며 해당 장비 제원표도 바로 보실 수 있습니다.
+          주요 윈치·리프트 장비의 실제 현장 구동 영상을 확인하세요.<br>
+          영상을 누르면 크게 재생되며 해당 장비 제원도 바로 볼 수 있습니다.
         </p>
       </div>
       <div class="vid-grid" id="videoShowcaseGrid"></div>
@@ -4103,7 +4103,7 @@
       const target = document.getElementById(id);
       if (!target) return;
       const hdr = document.querySelector('.site-header');
-      const offset = (hdr ? hdr.getBoundingClientRect().height : 72) + (id === 'sec-catalog' ? 0 : 12);
+      const offset = (hdr ? hdr.getBoundingClientRect().height : 72);
       const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
       window.scrollTo({ top, behavior: 'smooth' });
     }
@@ -5838,7 +5838,7 @@
       }
     });
   </script>
-  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261212_3';document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261212_4';document.body.appendChild(s);})();</script>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {

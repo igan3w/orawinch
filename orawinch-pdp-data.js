@@ -1951,6 +1951,7 @@
   // ==================== #2 제품 제원서(PDF) 1페이지 출력 ====================
   window.printProductSpecSheet = function (code) {
     try {
+      const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
       const it = (typeof CATALOG_ITEMS !== 'undefined' ? CATALOG_ITEMS : []).find(x => String(x.code || '').toUpperCase() === String(code || '').toUpperCase());
       if (!it) { alert('제품 정보를 찾을 수 없습니다.'); return; }
       const heroEl = document.getElementById('pdpHeroMainImg');
