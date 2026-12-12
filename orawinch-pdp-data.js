@@ -24,9 +24,15 @@
   }
 
   // orawinch.co.kr 원본 HTTP 이미지를 안전 HTTPS 프록시로 변환
+  window.ORA_NO_IMG_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="#F1F5F9"/><text x="200" y="148" text-anchor="middle" fill="#64748B" font-family="sans-serif" font-size="16" font-weight="700">오라테크 제품 이미지 준비중</text><text x="200" y="174" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-size="13">문의 1600-5157</text></svg>');
+
   window.proxyOraImg = function (url) {
     if (!url) return '';
     const s = String(url).trim();
+    if (/^https?:\/\/(www\.)?jhlift\.or\.kr\/web\/product\/big\//i.test(s)) {
+      const api = getApiBase() || 'https://oratech-manager.onrender.com';
+      return api + '/api/orawinch-img?u=' + encodeURIComponent(s);
+    }
     if (/^https?:\/\/(www\.)?orawinch\.co\.kr\//i.test(s)) {
       return `${getApiBase()}/api/orawinch-img?u=${encodeURIComponent(s)}`;
     }
@@ -1357,8 +1363,9 @@
         const mappedCat = CAT_MAP_FROM_FULL[rec.cat] || '크레인/주문제작';
         const { cap, rope, spec } = extractCapAndRopeFromOra(rec);
         const thumbBase = getApiBase() ? (getApiBase() + '/ora_assets/') : baseAsset;
-        const imgUrl = rec.thumbLocal ? (/^https?:\/\//i.test(rec.thumbLocal) ? window.proxyOraImg(rec.thumbLocal) : (thumbBase + rec.thumbLocal)) : (baseAsset + 'DU-250.jpg');
-        const detailImgs = (Array.isArray(rec.detailImgs) ? rec.detailImgs : []).filter(d => isRealDetailImg(d.url));
+        const detailImgs = (Array.isArray(rec.detailImgs) ? rec.detailImgs : []).map(d => (typeof d === 'string' ? { url: d, kind: 'detail' } : d)).filter(d => d && isRealDetailImg(d.url));
+        const rawThumb = String(rec.thumbLocal || rec.thumb || (detailImgs[0] && detailImgs[0].url) || '').trim();
+        const imgUrl = rawThumb ? (/^https?:\/\//i.test(rawThumb) ? window.proxyOraImg(rawThumb) : (thumbBase + rawThumb)) : window.ORA_NO_IMG_SVG;
 
         CATALOG_ITEMS.push({
           cat: mappedCat,

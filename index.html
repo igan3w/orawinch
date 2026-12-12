@@ -1988,15 +1988,18 @@
       max-height: 215px;
     }
 
-    /* 중분류 탭 각잡힌 균일 그리드 정렬 (PC) */
+    /* 중분류 탭 텍스트 길이에 맞춘 깔끔한 플렉스 정렬 (PC) */
     .subcat-tabs.show {
-      display: grid !important;
-      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)) !important;
-      gap: 6px !important;
-      align-items: stretch !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 7px !important;
+      align-items: center !important;
     }
     .sc-tab {
-      width: 100%;
+      width: auto !important;
+      flex: 0 0 auto !important;
+      white-space: nowrap !important;
+      padding: 7px 14px !important;
       justify-content: center;
       text-align: center;
       border-radius: 8px !important;
@@ -2026,13 +2029,15 @@
         padding: 3.5px 7px !important;
       }
       .subcat-tabs.show {
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 5px !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
       }
       .sc-tab {
-        padding: 7px 3px !important;
-        font-size: 11.5px !important;
-        border-radius: 7px !important;
+        width: auto !important;
+        padding: 6px 11px !important;
+        font-size: 12.5px !important;
+        border-radius: 999px !important;
         gap: 2.5px !important;
         letter-spacing: -0.035em;
       }
@@ -3445,7 +3450,70 @@
         __oraSyncModalLock();
       }
     });
-    function safeHttpsImg(u) { return u || (ASSET_BASE + 'DU-250.jpg'); }
+    const ORA_NO_IMG_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="#F1F5F9"/><text x="200" y="148" text-anchor="middle" fill="#64748B" font-family="sans-serif" font-size="16" font-weight="700">오라테크 제품 이미지 준비중</text><text x="200" y="174" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-size="13">문의 1600-5157</text></svg>');
+    window.ORA_NO_IMG_SVG = ORA_NO_IMG_SVG;
+    function safeHttpsImg(u) { return u || ORA_NO_IMG_SVG; }
+    window.handleOraImgError = function(el) {
+      if (!el || el.dataset.oraErrHandled === '1') return;
+      el.dataset.oraErrHandled = '1';
+      el.src = ORA_NO_IMG_SVG;
+    };
+    window.__JH_CLEAN_CACHE = window.__JH_CLEAN_CACHE || {};
+    window.cleanJhLogoOnImg = function(img) {
+      try {
+        if (!img || img.dataset.jhCleaned === '1') return;
+        const src = String(img.getAttribute('src') || img.src || '');
+        if (!/jhlift\.or\.kr(?:%2F|\/)web(?:%2F|\/)product(?:%2F|\/)big/i.test(src)) return;
+        if (window.__JH_CLEAN_CACHE[src]) {
+          img.dataset.jhCleaned = '1';
+          img.src = window.__JH_CLEAN_CACHE[src];
+          return;
+        }
+        const w = img.naturalWidth, h = img.naturalHeight;
+        if (!w || !h || w < 100 || h < 100) return;
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        const ctx = cv.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        // Sample studio background color around top-right & mid-left outside the top-left logo box
+        const sampleAvg = (sx, sy, sw, sh) => {
+          const d = ctx.getImageData(Math.max(0, Math.floor(sx)), Math.max(0, Math.floor(sy)), Math.max(1, Math.floor(sw)), Math.max(1, Math.floor(sh))).data;
+          let r = 0, g = 0, b = 0, n = 0;
+          for (let i = 0; i < d.length; i += 4) {
+            if (d[i] > 180 && d[i+1] > 180 && d[i+2] > 180) {
+              r += d[i]; g += d[i+1]; b += d[i+2]; n++;
+            }
+          }
+          if (!n) return [236, 237, 239];
+          return [Math.round(r/n), Math.round(g/n), Math.round(b/n)];
+        };
+        const topBg = sampleAvg(w * 0.56, h * 0.03, w * 0.34, h * 0.08);
+        const botBg = sampleAvg(w * 0.03, h * 0.27, w * 0.16, h * 0.08);
+        const maskW = Math.round(w * 0.45);
+        const maskH = Math.round(h * 0.245);
+        const grad = ctx.createLinearGradient(0, 0, 0, maskH);
+        grad.addColorStop(0, `rgb(${topBg[0]},${topBg[1]},${topBg[2]})`);
+        grad.addColorStop(1, `rgb(${botBg[0]},${botBg[1]},${botBg[2]})`);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, maskW, maskH);
+        // Soft feather on right edge of mask
+        const rGrad = ctx.createLinearGradient(maskW, 0, maskW + 16, 0);
+        rGrad.addColorStop(0, `rgba(${topBg[0]},${topBg[1]},${topBg[2]},1)`);
+        rGrad.addColorStop(1, `rgba(${topBg[0]},${topBg[1]},${topBg[2]},0)`);
+        ctx.fillStyle = rGrad;
+        ctx.fillRect(maskW, 0, 16, maskH);
+        // Soft feather on bottom edge of mask
+        const bGrad = ctx.createLinearGradient(0, maskH, 0, maskH + 14);
+        bGrad.addColorStop(0, `rgba(${botBg[0]},${botBg[1]},${botBg[2]},1)`);
+        bGrad.addColorStop(1, `rgba(${botBg[0]},${botBg[1]},${botBg[2]},0)`);
+        ctx.fillStyle = bGrad;
+        ctx.fillRect(0, maskH, maskW, 14);
+        const cleaned = cv.toDataURL('image/jpeg', 0.92);
+        window.__JH_CLEAN_CACHE[src] = cleaned;
+        img.dataset.jhCleaned = '1';
+        img.src = cleaned;
+      } catch (_) {}
+    };
 
     // ==================== MASTER 132-MODEL DATABASE (orawinch.co.kr 정품 사진 1:1 재매칭 완료) ====================
     const SPLIT_SERIES_GROUPS = [
@@ -4530,7 +4598,7 @@
           const cntBadge = g.items.length > 1 ? `<span class="gal-cnt-badge">${g.items.length}종</span>` : '';
           return `<div class="gal-card" onclick="openProductDetailByCode('${repCode}')">
             <div class="gal-img-box">
-              <img src="${escapeHtmlOra(g.rep.img)}" alt="${escapeHtmlOra(g.title)}" loading="lazy" onerror="this.src='${ASSET_BASE}DU-250.jpg'" />
+              <img src="${escapeHtmlOra(g.rep.img)}" alt="${escapeHtmlOra(g.title)}" loading="lazy" onerror="window.handleOraImgError(this)" />
               ${cntBadge}
             </div>
             <div class="gal-info">
@@ -4555,7 +4623,7 @@
               <button type="button" class="btn-cmp-mini ${inCmp ? 'active' : ''}" onclick="toggleCompareModel('${safeCode}',event)">${inCmp ? '✓ 비교중' : '+ 비교'}</button>
             </div>
             <div class="prod-img-wrap" onclick="openProductDetailByCode('${safeCode}')">
-              <img src="${escapeHtmlOra(it.img)}" alt="${safeCode}" loading="lazy" onerror="this.src='${ASSET_BASE}DU-250.jpg'" />
+              <img src="${escapeHtmlOra(it.img)}" alt="${safeCode}" loading="lazy" ${/jhlift\.or\.kr/i.test(String(it.img||'')) ? 'crossorigin="anonymous" onload="window.cleanJhLogoOnImg(this)"' : ''} onerror="window.handleOraImgError(this)" />
             </div>
             <div class="prod-body" onclick="openProductDetailByCode('${safeCode}')">
               ${(tx.main === '주문제작' || tx.main === '무대설치용장비') && cleanSeries
@@ -4755,7 +4823,7 @@
       document.getElementById('pdpModalBody').innerHTML = `
         <div class="pdp-main-grid">
           <div style="border:1px solid var(--line);border-radius:8px;padding:22px;text-align:center;background:#fff;">
-            <img src="${escapeHtmlOra(it.img)}" alt="${escapeHtmlOra(it.code)}" style="max-width:100%;max-height:260px;object-fit:contain;" onerror="this.src='${ASSET_BASE}DU-250.jpg'" />
+            <img src="${escapeHtmlOra(it.img)}" alt="${escapeHtmlOra(it.code)}" style="max-width:100%;max-height:260px;object-fit:contain;" onerror="window.handleOraImgError(this)" />
           </div>
           <div style="border:1px solid var(--line-strong);border-radius:8px;padding:22px;background:#fff;">
             <h2 class="mono" style="font-size:30px;font-weight:800;color:var(--ink);">${escapeHtmlOra(it.code)}</h2>
@@ -5687,7 +5755,7 @@
       }
     });
   </script>
-  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261212_1';document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261212_2';document.body.appendChild(s);})();</script>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {
