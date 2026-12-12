@@ -2583,215 +2583,273 @@
       border-color: rgba(255, 255, 255, 0.72);
     }
 
-    /* === 5 ROYAL BLUE DESIGN VARIANTS (SAME PALETTE, 5 DISTINCT LAYOUT/CARD DESIGNS) === */
+    /* === 5 PREMIUM ROYAL BLUE HERO DESIGNS (REBUILT FROM SCRATCH) === */
 
-    /* Design 1: Arch Gallery Showroom (우아한 아치형 프레임 + 중앙 정렬 쇼룸) */
-    .hero-showcase-v2[data-theme="royal-arch"] .hsv2-title {
-      font-weight: 800;
-      letter-spacing: 0.04em;
+    /* 시안 1: 스튜디오 포디엄 (유리 받침대 + 미니멀 플로팅 캡슐) */
+    .hero-showcase-v2[data-theme="studio-stage"] {
+      background:
+        radial-gradient(ellipse 65% 45% at 50% 0%, rgba(147, 197, 253, 0.34) 0%, transparent 70%),
+        radial-gradient(ellipse 80% 50% at 50% 100%, rgba(7, 30, 72, 0.55) 0%, transparent 70%),
+        linear-gradient(160deg, #092F68 0%, #104FA0 52%, #1A6BD2 100%);
     }
-    .hero-showcase-v2[data-theme="royal-arch"] .hsv2-card {
-      flex: 0 0 292px;
-      width: 292px;
-      padding: 8px;
-      border-radius: 150px 150px 26px 26px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.10) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.42);
-      box-shadow: 0 22px 46px rgba(6, 26, 66, 0.30);
+    .hero-showcase-v2[data-theme="studio-stage"] .hsv2-title {
+      font-size: clamp(32px, 3.8vw, 48px);
+      letter-spacing: -0.04em;
     }
-    .hero-showcase-v2[data-theme="royal-arch"] .hsv2-card-inner {
-      border-radius: 142px 142px 20px 20px;
+    .hero-showcase-v2[data-theme="studio-stage"] .hsv2-track { gap: 26px; }
+    .hero-showcase-v2[data-theme="studio-stage"] .hsv2-card {
+      flex: 0 0 304px;
+      width: 304px;
+      padding: 0;
+      border-radius: 28px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+    .hero-showcase-v2[data-theme="studio-stage"] .hsv2-card-inner {
+      background: transparent;
+      border-radius: 28px;
+      overflow: visible;
+      gap: 12px;
+    }
+    .hero-showcase-v2[data-theme="studio-stage"] .hsv2-card-img-box {
+      height: 274px;
+      border-radius: 28px;
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 64%, #EAF2FE 100%);
+      box-shadow: 0 24px 48px rgba(4, 20, 54, 0.36), inset 0 1px 0 #FFFFFF;
+      padding: 40px 22px 18px;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+    }
+    .hero-showcase-v2[data-theme="studio-stage"] .hsv2-card:hover { transform: none; }
+    .hero-showcase-v2[data-theme="studio-stage"] .hsv2-card:hover .hsv2-card-img-box {
+      transform: translateY(-10px);
+      box-shadow: 0 32px 60px rgba(4, 20, 54, 0.48), 0 0 0 2px rgba(186, 230, 253, 0.75);
+    }
+    .hero-showcase-v2[data-theme="studio-stage"] .hsv2-card-meta {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 18px;
+      padding: 12px 18px;
       text-align: center;
-    }
-    .hero-showcase-v2[data-theme="royal-arch"] .hsv2-card-img-box {
-      height: 256px;
-      padding: 46px 24px 12px;
-      background: radial-gradient(circle at 50% 48%, #FFFFFF 52%, #E6F0FD 100%);
-    }
-    .hero-showcase-v2[data-theme="royal-arch"] .hsv2-cat-chip {
-      left: 50%;
-      transform: translateX(-50%);
-      top: 14px;
-      background: #0B2A5B;
-      color: #FFFFFF;
-      border-color: #0B2A5B;
-      padding: 3px 12px;
-    }
-    .hero-showcase-v2[data-theme="royal-arch"] .hsv2-hover-pill { display: none; }
-    .hero-showcase-v2[data-theme="royal-arch"] .hsv2-card-meta {
       align-items: center;
-      text-align: center;
-      padding: 14px 18px 18px;
     }
+    .hero-showcase-v2[data-theme="studio-stage"] .hsv2-card-code { color: #FFFFFF; font-size: 17px; }
+    .hero-showcase-v2[data-theme="studio-stage"] .hsv2-card-name { color: #DBEAFE; font-size: 13px; }
 
-    /* Design 2: Wide Cinematic Horizontal Card (가로 2단 분할 와이드 카탈로그 카드) */
-    .hero-showcase-v2[data-theme="royal-wide"] .hsv2-card {
-      flex: 0 0 432px;
-      width: 432px;
-      padding: 7px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.30) 0%, rgba(147, 197, 253, 0.14) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.36);
+    /* 시안 2: 파노라마 리듬 (교차 높이 물결 웨이브) */
+    .hero-showcase-v2[data-theme="dual-wave"] .hsv2-marquee-outer {
+      padding: 34px 0 42px;
     }
-    .hero-showcase-v2[data-theme="royal-wide"] .hsv2-card-inner {
-      flex-direction: row;
-      align-items: stretch;
-      border-radius: 16px;
-      height: 224px;
-    }
-    .hero-showcase-v2[data-theme="royal-wide"] .hsv2-card-img-box {
-      flex: 0 0 218px;
-      width: 218px;
-      height: 100%;
-      padding: 36px 14px 14px;
-      border-right: 1px solid #E2E8F0;
-    }
-    .hero-showcase-v2[data-theme="royal-wide"] .hsv2-card-meta {
-      flex: 1;
-      justify-content: center;
-      padding: 18px 18px 18px 20px;
-      gap: 7px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFF 100%);
-    }
-    .hero-showcase-v2[data-theme="royal-wide"] .hsv2-card-code {
-      font-size: 20px;
-      color: #0A3876;
-    }
-    .hero-showcase-v2[data-theme="royal-wide"] .hsv2-card-name {
-      white-space: normal;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      line-height: 1.45;
-      font-size: 14px;
-    }
-
-    /* Design 3: 3D Floating Pure Studio Card (프레임 없는 순백 3D 입체 플로팅 + 상단 포인트 바) */
-    .hero-showcase-v2[data-theme="royal-float"] .hsv2-card {
-      flex: 0 0 308px;
-      width: 308px;
+    .hero-showcase-v2[data-theme="dual-wave"] .hsv2-track { gap: 22px; align-items: center; }
+    .hero-showcase-v2[data-theme="dual-wave"] .hsv2-card {
+      flex: 0 0 296px;
+      width: 296px;
       padding: 0;
       border-radius: 26px;
       background: #FFFFFF;
-      border: none;
-      box-shadow: 0 26px 54px rgba(5, 22, 58, 0.38), 0 6px 16px rgba(5, 22, 58, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 22px 44px rgba(6, 26, 68, 0.30);
       overflow: hidden;
     }
-    .hero-showcase-v2[data-theme="royal-float"] .hsv2-card::before {
+    .hero-showcase-v2[data-theme="dual-wave"] .hsv2-card:nth-child(odd) {
+      transform: translateY(-15px);
+    }
+    .hero-showcase-v2[data-theme="dual-wave"] .hsv2-card:nth-child(even) {
+      transform: translateY(15px);
+    }
+    .hero-showcase-v2[data-theme="dual-wave"] .hsv2-card:hover {
+      transform: translateY(-22px) scale(1.02);
+      box-shadow: 0 32px 62px rgba(6, 26, 68, 0.45);
+    }
+    .hero-showcase-v2[data-theme="dual-wave"] .hsv2-card-inner { border-radius: 26px; }
+    .hero-showcase-v2[data-theme="dual-wave"] .hsv2-card-img-box {
+      height: 248px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F8FE 100%);
+      padding: 38px 18px 12px;
+    }
+    .hero-showcase-v2[data-theme="dual-wave"] .hsv2-card-meta {
+      padding: 14px 18px 18px;
+      border-top: 1px solid #EEF2F7;
+      position: relative;
+    }
+    .hero-showcase-v2[data-theme="dual-wave"] .hsv2-card-meta::after {
       content: '';
       position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, #38BDF8 0%, #2563EB 50%, #0A3876 100%);
-      z-index: 6;
-    }
-    .hero-showcase-v2[data-theme="royal-float"] .hsv2-card:hover {
-      transform: translateY(-13px) rotate(-0.8deg);
-      box-shadow: 0 34px 68px rgba(5, 22, 58, 0.50);
-    }
-    .hero-showcase-v2[data-theme="royal-float"] .hsv2-card-inner {
-      border-radius: 26px;
-    }
-    .hero-showcase-v2[data-theme="royal-float"] .hsv2-card-img-box {
-      height: 272px;
-      background: #FFFFFF;
-      padding: 46px 20px 14px;
-    }
-    .hero-showcase-v2[data-theme="royal-float"] .hsv2-card-meta {
-      background: #F8FAFC;
-      border-top: 1px solid #E2E8F0;
-      padding: 15px 20px 18px;
+      bottom: 0; left: 18px; right: 18px;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: linear-gradient(90deg, #0A3876, #38BDF8);
+      opacity: 0.75;
     }
 
-    /* Design 4: Editorial Magazine + Deep Navy Caption (좌측 에디토리얼 타이틀 + 하단 딥네이비 캡션) */
-    .hero-showcase-v2[data-theme="royal-editorial"] .hsv2-top {
-      max-width: 1320px;
-      width: 100%;
-      flex-direction: row;
-      align-items: flex-end;
-      justify-content: space-between;
-      text-align: left;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-    }
-    .hero-showcase-v2[data-theme="royal-editorial"] .hsv2-card {
-      flex: 0 0 320px;
-      width: 320px;
+    /* 시안 3: 시네마 포스터 룩북 (세로 대형 비주얼 + 하단 글래스 오버레이) */
+    .hero-showcase-v2[data-theme="cinema-poster"] .hsv2-track { gap: 20px; }
+    .hero-showcase-v2[data-theme="cinema-poster"] .hsv2-card {
+      flex: 0 0 278px;
+      width: 278px;
+      height: 372px;
       padding: 0;
-      border-radius: 20px;
-      background: #08244D;
-      border: 1.5px solid rgba(255, 255, 255, 0.28);
-      overflow: hidden;
-      box-shadow: 0 20px 44px rgba(5, 20, 52, 0.34);
-    }
-    .hero-showcase-v2[data-theme="royal-editorial"] .hsv2-card-inner {
-      border-radius: 18px;
-      background: #08244D;
-    }
-    .hero-showcase-v2[data-theme="royal-editorial"] .hsv2-card-img-box {
-      height: 264px;
+      border-radius: 24px;
       background: #FFFFFF;
-      border-radius: 0 0 18px 18px;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 24px 50px rgba(5, 22, 58, 0.34);
+      overflow: hidden;
     }
-    .hero-showcase-v2[data-theme="royal-editorial"] .hsv2-card-meta {
+    .hero-showcase-v2[data-theme="cinema-poster"] .hsv2-card-inner {
+      position: relative;
+      height: 100%;
+      border-radius: 22px;
+      background: radial-gradient(circle at 50% 40%, #FFFFFF 55%, #E8F1FD 100%);
+    }
+    .hero-showcase-v2[data-theme="cinema-poster"] .hsv2-card-img-box {
+      height: 100%;
+      padding: 46px 18px 96px;
       background: transparent;
-      padding: 15px 18px 17px;
     }
-    .hero-showcase-v2[data-theme="royal-editorial"] .hsv2-card-code {
+    .hero-showcase-v2[data-theme="cinema-poster"] .hsv2-card-meta {
+      position: absolute;
+      left: 10px; right: 10px; bottom: 10px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: rgba(10, 44, 98, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 24px rgba(5, 20, 52, 0.28);
+    }
+    .hero-showcase-v2[data-theme="cinema-poster"] .hsv2-card-code {
       color: #FFFFFF;
-      font-size: 18px;
+      font-size: 17px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .hero-showcase-v2[data-theme="royal-editorial"] .hsv2-card-name {
-      color: #BFDBFE;
+    .hero-showcase-v2[data-theme="cinema-poster"] .hsv2-card-code::after {
+      content: '↗';
+      font-size: 14px;
+      color: #7DD3FC;
+      font-weight: 700;
+    }
+    .hero-showcase-v2[data-theme="cinema-poster"] .hsv2-card-name { color: #CBD5E1; font-size: 12.5px; }
+
+    /* 시안 4: 스위스 미니멀 카탈로그 (절제된 헤어라인 + 정밀기계 브랜드 감성) */
+    .hero-showcase-v2[data-theme="swiss-catalog"] {
+      background: linear-gradient(180deg, #09326B 0%, #0E4B96 60%, #1560BE 100%);
+    }
+    .hero-showcase-v2[data-theme="swiss-catalog"]::before { opacity: 0.35; }
+    .hero-showcase-v2[data-theme="swiss-catalog"] .hsv2-top {
+      max-width: 1360px;
+      width: 100%;
+      align-items: flex-start;
+      text-align: left;
+      padding: 0 36px;
+      margin-bottom: 20px;
+    }
+    .hero-showcase-v2[data-theme="swiss-catalog"] .hsv2-title {
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+    .hero-showcase-v2[data-theme="swiss-catalog"] .hsv2-track { gap: 14px; }
+    .hero-showcase-v2[data-theme="swiss-catalog"] .hsv2-card {
+      flex: 0 0 310px;
+      width: 310px;
+      padding: 0;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 28px rgba(5, 22, 56, 0.22);
+      overflow: hidden;
+    }
+    .hero-showcase-v2[data-theme="swiss-catalog"] .hsv2-card-inner {
+      flex-direction: column-reverse;
+      border-radius: 12px;
+    }
+    .hero-showcase-v2[data-theme="swiss-catalog"] .hsv2-card-meta {
+      padding: 18px 20px 12px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #EEF2F7;
+    }
+    .hero-showcase-v2[data-theme="swiss-catalog"] .hsv2-card-code {
+      font-size: 20px;
+      font-weight: 900;
+      color: #0A3876;
+      letter-spacing: -0.02em;
+    }
+    .hero-showcase-v2[data-theme="swiss-catalog"] .hsv2-card-name {
+      font-size: 13px;
+      color: #64748B;
+      margin-top: 2px;
+    }
+    .hero-showcase-v2[data-theme="swiss-catalog"] .hsv2-card-img-box {
+      height: 242px;
+      padding: 16px 20px 20px;
+      background: #FAFCFF;
+    }
+    .hero-showcase-v2[data-theme="swiss-catalog"] .hsv2-cat-chip {
+      top: auto;
+      bottom: 12px;
+      left: 16px;
+      border-radius: 6px;
+      background: #F1F5F9;
+      border-color: #E2E8F0;
+      color: #334155;
+      font-size: 11px;
     }
 
-    /* Design 5: Technical Blueprint Showroom (설계도 그리드 + 각진 엔지니어링 글로우 프레임) */
-    .hero-showcase-v2[data-theme="royal-blueprint"]::before {
-      background-image:
-        linear-gradient(rgba(186, 230, 253, 0.13) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(186, 230, 253, 0.13) 1px, transparent 1px);
-      background-size: 28px 28px;
+    /* 시안 5: 플래그십 대형 쇼케이스 (와이드 빅카드 + 실버 글래스 헤더) */
+    .hero-showcase-v2[data-theme="spotlight-deck"] {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(96, 165, 250, 0.36) 0%, transparent 56%),
+        linear-gradient(145deg, #072859 0%, #0E4A98 50%, #1B6FD8 100%);
     }
-    .hero-showcase-v2[data-theme="royal-blueprint"] .hsv2-card {
-      flex: 0 0 318px;
-      width: 318px;
-      padding: 6px;
-      border-radius: 10px;
-      background: rgba(12, 46, 102, 0.55);
-      border: 1.5px solid rgba(125, 211, 252, 0.55);
-      box-shadow: 0 16px 36px rgba(5, 24, 62, 0.35), 0 0 0 1px rgba(186, 230, 253, 0.18) inset;
+    .hero-showcase-v2[data-theme="spotlight-deck"] .hsv2-track { gap: 24px; }
+    .hero-showcase-v2[data-theme="spotlight-deck"] .hsv2-card {
+      flex: 0 0 368px;
+      width: 368px;
+      padding: 10px;
+      border-radius: 30px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+      box-shadow: 0 28px 58px rgba(4, 18, 48, 0.38);
     }
-    .hero-showcase-v2[data-theme="royal-blueprint"] .hsv2-card:hover {
-      border-color: #7DD3FC;
-      box-shadow: 0 22px 46px rgba(5, 24, 62, 0.48), 0 0 20px rgba(56, 189, 248, 0.35);
+    .hero-showcase-v2[data-theme="spotlight-deck"] .hsv2-card-inner {
+      border-radius: 22px;
+      background: #FFFFFF;
     }
-    .hero-showcase-v2[data-theme="royal-blueprint"] .hsv2-card-inner {
-      border-radius: 6px;
+    .hero-showcase-v2[data-theme="spotlight-deck"] .hsv2-card-img-box {
+      height: 292px;
+      padding: 46px 26px 16px;
+      background: radial-gradient(circle at 50% 50%, #FFFFFF 58%, #EDF4FE 100%);
     }
-    .hero-showcase-v2[data-theme="royal-blueprint"] .hsv2-cat-chip {
-      border-radius: 4px;
-      background: #0A3876;
-      color: #E0F2FE;
-      border-color: #38BDF8;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: 0.02em;
+    .hero-showcase-v2[data-theme="spotlight-deck"] .hsv2-card-meta {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 22px 18px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border-top: 1px solid #E2E8F0;
     }
-    .hero-showcase-v2[data-theme="royal-blueprint"] .hsv2-card-meta {
-      border-top: 2px solid #0A3876;
-      background: #F8FBFF;
-    }
-    .hero-showcase-v2[data-theme="royal-blueprint"] .hsv2-card-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: 0.02em;
+    .hero-showcase-v2[data-theme="spotlight-deck"] .hsv2-card-code {
+      font-size: 19px;
       color: #0A3876;
+      white-space: nowrap;
+    }
+    .hero-showcase-v2[data-theme="spotlight-deck"] .hsv2-card-name {
+      font-size: 13.5px;
+      text-align: right;
+      color: #475569;
     }
 
     @media (max-width: 768px) {
-      .hero-showcase-v2[data-theme="royal-wide"] .hsv2-card { flex: 0 0 320px; width: 320px; }
-      .hero-showcase-v2[data-theme="royal-wide"] .hsv2-card-inner { height: 186px; }
-      .hero-showcase-v2[data-theme="royal-wide"] .hsv2-card-img-box { flex: 0 0 154px; width: 154px; }
-      .hero-showcase-v2[data-theme="royal-arch"] .hsv2-card { flex: 0 0 246px; width: 246px; }
-      .hero-showcase-v2[data-theme="royal-editorial"] .hsv2-top { justify-content: center; text-align: center; }
+      .hero-showcase-v2[data-theme="dual-wave"] .hsv2-card:nth-child(odd),
+      .hero-showcase-v2[data-theme="dual-wave"] .hsv2-card:nth-child(even) { transform: none; }
+      .hero-showcase-v2[data-theme="spotlight-deck"] .hsv2-card { flex: 0 0 286px; width: 286px; }
+      .hero-showcase-v2[data-theme="spotlight-deck"] .hsv2-card-img-box { height: 224px; }
+      .hero-showcase-v2[data-theme="cinema-poster"] .hsv2-card { flex: 0 0 246px; width: 246px; height: 320px; }
+      .hero-showcase-v2[data-theme="swiss-catalog"] .hsv2-top { align-items: center; text-align: center; padding: 0 16px; }
     }
 
     @media (max-width: 768px) {
@@ -7011,7 +7069,7 @@
       { code: 'VF155_AUT', name: '도크마 자동권취 엔진윈치', cat: '산림윈치', img: 'official/eng_vf155.jpg' }
     ];
 
-    const VALID_HERO_STYLES = ['showcase', 'royal-arch', 'royal-wide', 'royal-float', 'royal-editorial', 'royal-blueprint', 'classic'];
+    const VALID_HERO_STYLES = ['showcase', 'studio-stage', 'dual-wave', 'cinema-poster', 'swiss-catalog', 'spotlight-deck', 'classic'];
     function applyHeroStyle(style) {
       const urlHero = new URLSearchParams(location.search).get('hero');
       const candidate = VALID_HERO_STYLES.includes(urlHero) ? urlHero : (VALID_HERO_STYLES.includes(style) ? style : 'showcase');
