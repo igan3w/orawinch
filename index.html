@@ -4433,6 +4433,7 @@
       });
       if (sortMode === 'CAP_ASC') res = [...res].sort((a, b) => parseKg(a.cap) - parseKg(b.cap));
       else if (sortMode === 'CAP_DESC') res = [...res].sort((a, b) => parseKg(b.cap) - parseKg(a.cap));
+      else res = [...res].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
       return res;
     }
 
@@ -4550,7 +4551,7 @@
         return `<div class="prod-card">
           <div>
             <div class="prod-top">
-              <span class="prod-cat">${escapeHtmlOra(tx.sub || it.cat)}</span>
+              <span class="prod-cat">${escapeHtmlOra(tx.sub || it.cat)}${it.featured ? `<span style="background:#FEF3C7;color:#B45309;font-size:11px;font-weight:800;padding:1px 6px;border-radius:999px;margin-left:5px;">★추천</span>` : ``}</span>
               <button type="button" class="btn-cmp-mini ${inCmp ? 'active' : ''}" onclick="toggleCompareModel('${safeCode}',event)">${inCmp ? '✓ 비교중' : '+ 비교'}</button>
             </div>
             <div class="prod-img-wrap" onclick="openProductDetailByCode('${safeCode}')">
@@ -5235,68 +5236,376 @@
 
     // ==================== 현장 제작·시공 실적 갤러리 ====================
     const INSTALL_GALLERY_DATA = [
+  {
+    "id": "hoist_crane",
+    "label": "호이스트크레인",
+    "inquiryLabel": "호이스트크레인 (오버헤드/지브/겐트리) 제작·시공 문의",
+    "items": [
       {
-        id: 'hoist_crane',
-        label: '호이스트크레인',
-        inquiryLabel: '호이스트크레인 (오버헤드/지브/겐트리) 제작·시공 문의',
-        items: [
-          { img: 'gallery/hoist_crane_01.jpg', cap: '공장 오버헤드 크레인 거더 제작·조립 현장' },
-          { img: 'gallery/hoist_crane_02.jpg', cap: '공장 천장 호이스트크레인 설치 완료' },
-          { img: 'gallery/hoist_crane_03.jpg', cap: '작업장 안전표지 전동 호이스트크레인 시공' },
-          { img: 'gallery/hoist_crane_04.jpg', cap: '야외 철골 구조물 겐트리 크레인 설치' },
-          { img: 'gallery/hoist_crane_05.jpg', cap: '실내 천장형 단상·삼상 호이스트 레일 시공' },
-          { img: 'gallery/hoist_crane_06.jpg', cap: '야외 대형 스팬 크레인 호이스트 듀얼 설치' },
-          { img: 'gallery/hoist_crane_07.jpg', cap: '대형 공장동 오버헤드 크레인 일괄 시공' },
-          { img: 'gallery/hoist_crane_08.jpg', cap: '작업장 벽부·기둥형 지브크레인(Jib Crane) 설치' }
-        ]
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_01_hc_g_001_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #01"
       },
       {
-        id: 'stage',
-        label: '극장·강당 무대설비',
-        inquiryLabel: '극장·강당 무대설비 (무대모터·트러스·바텐) 제작·시공 문의',
-        items: [
-          { img: 'gallery/stage_01.jpg', cap: '극장·공연장 무대 상부 승강 장치 시공' },
-          { img: 'gallery/stage_02.jpg', cap: '강당 조명·음향 바텐 호이스트 설치 현장' },
-          { img: 'gallery/stage_03.jpg', cap: '무대 상부 트러스 및 체인모터 정밀 배선' },
-          { img: 'gallery/stage_04.jpg', cap: '공연장 다중 무대모터 일괄 납품·검수' },
-          { img: 'gallery/stage_05.jpg', cap: '강당 무대 장치 와이어·활차 시스템 시공' },
-          { img: 'gallery/stage_06.jpg', cap: '무대 제어 콘솔 및 안전 인터록 세팅' },
-          { img: 'gallery/stage_07.jpg', cap: '야외·실내 대형 트러스 리깅 구조물 설치' },
-          { img: 'gallery/stage_08.jpg', cap: '극장 무대 승강 설비 시운전 완료' }
-        ]
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_02_hc_g_002_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #02"
       },
       {
-        id: 'cargo',
-        label: '화물승강기',
-        inquiryLabel: '산업용 화물승강기 (수직반송기·리프트) 제작·시공 문의',
-        items: [
-          { img: 'gallery/cargo_01.jpg', cap: '공장·물류창고 수직 화물승강기 제작·설치' },
-          { img: 'gallery/cargo_02.jpg', cap: '작업장 층간 자재 운반용 화물승강기 시공' },
-          { img: 'gallery/cargo_03.jpg', cap: '안전도어·인터록 적용 화물용 리프트 설치' },
-          { img: 'gallery/cargo_04.jpg', cap: '협소 공간 맞춤형 화물승강기 철골 프레임 시공' },
-          { img: 'gallery/cargo_05.jpg', cap: '고하중 산업용 화물승강기 구동부 설치' },
-          { img: 'gallery/cargo_06.jpg', cap: '현장 맞춤 화물승강기 마감 및 시운전' }
-        ]
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_03_hc_g_003_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #03"
       },
       {
-        id: 'dumbwt',
-        label: '덤웨이터',
-        inquiryLabel: '업소·기관용 덤웨이터 (소형 화물승강기) 제작·시공 문의',
-        items: [
-          { img: 'gallery/dumbwt_01.jpg', cap: '스테인리스(SUS) 위생형 덤웨이터 설치 완료' },
-          { img: 'gallery/dumbwt_02.jpg', cap: '식당·급식실 층간 운반용 덤웨이터 시공' },
-          { img: 'gallery/dumbwt_03.jpg', cap: '업소·병원용 저소음 덤웨이터 도어 마감' },
-          { img: 'gallery/dumbwt_04.jpg', cap: '협소 현장 맞춤 덤웨이터 승강로 시공' },
-          { img: 'gallery/dumbwt_05.jpg', cap: '다층 건물 덤웨이터 호출 스위치·제어반 설치' },
-          { img: 'gallery/dumbwt_06.jpg', cap: '덤웨이터 출입구 안전장치 점검 완료' }
-        ]
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_04_hc_g_004_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #04"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_05_hc_g_005_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #05"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_06_hc_g_006_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #06"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_07_hc_g_007_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #07"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_08_hc_g_008_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #08"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_09_hc_g_009_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #09"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_10_hc_g_010_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #10"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_11_hc_g_011_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #11"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_12_hc_g_012_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #12"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_13_hc_g_013_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #13"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_14_hc_g_014_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #14"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_15_hc_g_015_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #15"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_16_hc_g_016_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #16"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_17_hc_g_017_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #17"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_18_hc_g_018_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #18"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_19_hc_g_019_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #19"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_20_hc_g_020_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #20"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_21_hc_g_021_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #21"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_22_hc_g_022_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #22"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_23_hc_g_023_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #23"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_24_hc_g_024_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #24"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_25_hc_g_025_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #25"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_26_hc_g_026_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #26"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/hoist_crane_27_hc_g_027_b.jpg",
+        "cap": "호이스트·크레인 현장 제작·시공 #27"
       }
-    ];
+    ]
+  },
+  {
+    "id": "stage",
+    "label": "극장·강당 무대설비",
+    "inquiryLabel": "극장·강당 무대설비 (무대모터·트러스·바텐) 제작·시공 문의",
+    "items": [
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_01_stg_g_001_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #01"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_02_stg_g_003_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #02"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_03_stg_g_004_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #03"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_04_stg_g_005_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #04"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_05_stg_g_006_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #05"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_06_stg_g_007_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #06"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_07_stg_g_008_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #07"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_08_stg_g_009_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #08"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_09_stg_g_010_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #09"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_10_stg_g_011_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #10"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_11_stg_g_012_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #11"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_12_stg_g_013_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #12"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_13_stg_g_014_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #13"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_14_stg_g_015_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #14"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_15_stg_g_016_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #15"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_16_stg_g_017_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #16"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_17_stg_g_018_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #17"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_18_stg_g_019_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #18"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_19_stg_g_020_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #19"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_20_stg_g_021_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #20"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_21_stg_g_022_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #21"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_22_stg_g_023_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #22"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_23_stg_g_024_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #23"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_24_stg_g_025_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #24"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_25_stg_g_026_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #25"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_26_stg_g_027_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #26"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_27_stg_g_028_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #27"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_28_stg_g_029_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #28"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_29_stg_g_030_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #29"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_30_stg_g_031_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #30"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_31_stg_g_032_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #31"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/stage_32_stg_g_033_b.jpg",
+        "cap": "극장·강당 무대설비 시공 #32"
+      }
+    ]
+  },
+  {
+    "id": "cargo",
+    "label": "화물승강기",
+    "inquiryLabel": "산업용 화물승강기 (수직반송기·리프트) 제작·시공 문의",
+    "items": [
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/cargo_01_cg_g_001_b.jpg",
+        "cap": "산업용 화물승강기 제작·시공 #01"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/cargo_02_cg_g_002_b.jpg",
+        "cap": "산업용 화물승강기 제작·시공 #02"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/cargo_03_cg_g_003_b.jpg",
+        "cap": "산업용 화물승강기 제작·시공 #03"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/cargo_04_cg_g_004_b.jpg",
+        "cap": "산업용 화물승강기 제작·시공 #04"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/cargo_05_cg_g_005_b.jpg",
+        "cap": "산업용 화물승강기 제작·시공 #05"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/cargo_06_cg_g_006_b.jpg",
+        "cap": "산업용 화물승강기 제작·시공 #06"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/cargo_07_cg_g_007_b.jpg",
+        "cap": "산업용 화물승강기 제작·시공 #07"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/cargo_08_cg_g_008_b.jpg",
+        "cap": "산업용 화물승강기 제작·시공 #08"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/cargo_09_cg_g_009_b.jpg",
+        "cap": "산업용 화물승강기 제작·시공 #09"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/cargo_10_cg_g_010_b.jpg",
+        "cap": "산업용 화물승강기 제작·시공 #10"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/cargo_11_cg_g_011_b.jpg",
+        "cap": "산업용 화물승강기 제작·시공 #11"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/cargo_12_cg_g_012_b.jpg",
+        "cap": "산업용 화물승강기 제작·시공 #12"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/cargo_13_cg_g_013_b.jpg",
+        "cap": "산업용 화물승강기 제작·시공 #13"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/cargo_14_cg_g_014_b.jpg",
+        "cap": "산업용 화물승강기 제작·시공 #14"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/cargo_15_cg_g_015_b.jpg",
+        "cap": "산업용 화물승강기 제작·시공 #15"
+      }
+    ]
+  },
+  {
+    "id": "dumbwt",
+    "label": "덤웨이터",
+    "inquiryLabel": "업소·기관용 덤웨이터 (소형 화물승강기) 제작·시공 문의",
+    "items": [
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/dumbwt_01_dw_g_001_b.jpg",
+        "cap": "덤웨이터 제작·시공 #01"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/dumbwt_02_dw_g_002_b.jpg",
+        "cap": "덤웨이터 제작·시공 #02"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/dumbwt_03_dw_g_003_b.jpg",
+        "cap": "덤웨이터 제작·시공 #03"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/dumbwt_04_dw_g_004_b.jpg",
+        "cap": "덤웨이터 제작·시공 #04"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/dumbwt_05_dw_g_005_b.jpg",
+        "cap": "덤웨이터 제작·시공 #05"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/dumbwt_06_dw_g_006_b.jpg",
+        "cap": "덤웨이터 제작·시공 #06"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/dumbwt_07_dw_g_007_b.jpg",
+        "cap": "덤웨이터 제작·시공 #07"
+      },
+      {
+        "img": "https://oratech-manager.onrender.com/ora_assets/gallery_hq/dumbwt_08_dw_g_008_b.jpg",
+        "cap": "덤웨이터 제작·시공 #08"
+      }
+    ]
+  }
+];
     let IG_ACTIVE_CAT = 'hoist_crane';
     let IG_MODAL_IDX = 0;
-
-    function selectInstallGalleryCat(catId) {
-      IG_ACTIVE_CAT = catId;
+    let IG_EXPANDED = false;
+    function resolveIgSrc(src) {
+      return /^https?:\/\//i.test(src) ? src : (ASSET_BASE + src);
+    }
+    function selectInstallGalleryCat(id) {
+      IG_ACTIVE_CAT = id;
+      IG_EXPANDED = false;
+      renderInstallGallery();
+    }
+    function toggleInstallGalleryExpand() {
+      IG_EXPANDED = !IG_EXPANDED;
       renderInstallGallery();
     }
     function renderInstallGallery() {
@@ -5307,19 +5616,32 @@
         `<button type="button" class="ig-tab ${IG_ACTIVE_CAT === g.id ? 'active' : ''}" onclick="selectInstallGalleryCat('${g.id}')">${g.label}<span class="cnt">${g.items.length}</span></button>`
       ).join('');
       const grp = INSTALL_GALLERY_DATA.find(g => g.id === IG_ACTIVE_CAT) || INSTALL_GALLERY_DATA[0];
-      gridEl.innerHTML = grp.items.map((it, idx) =>
+      const shown = IG_EXPANDED ? grp.items : grp.items.slice(0, 8);
+      gridEl.innerHTML = shown.map((it, idx) =>
         `<div class="ig-card" onclick="openInstallGalleryModal(${idx})">
-          <img src="${ASSET_BASE}${it.img}" alt="${escapeHtmlOra(it.cap)}" loading="lazy" />
+          <img src="${resolveIgSrc(it.img)}" alt="${escapeHtmlOra(it.cap)}" loading="lazy" />
           <div class="ig-cap">${escapeHtmlOra(it.cap)}</div>
         </div>`
       ).join('');
+      let moreEl = document.getElementById('igMoreBtnWrap');
+      if (!moreEl) {
+        moreEl = document.createElement('div');
+        moreEl.id = 'igMoreBtnWrap';
+        moreEl.style.cssText = 'text-align:center;margin-top:18px;';
+        gridEl.parentNode.insertBefore(moreEl, gridEl.nextSibling);
+      }
+      if (grp.items.length > 8) {
+        moreEl.innerHTML = `<button type="button" class="view-btn" style="height:42px;padding:0 22px;font-size:15px;font-weight:800;" onclick="toggleInstallGalleryExpand()">${IG_EXPANDED ? '시공 사진 접기 ▴' : `${grp.label} 전체 ${grp.items.length}장 모두 보기 ▾`}</button>`;
+      } else {
+        moreEl.innerHTML = '';
+      }
     }
     function openInstallGalleryModal(idx) {
       const grp = INSTALL_GALLERY_DATA.find(g => g.id === IG_ACTIVE_CAT) || INSTALL_GALLERY_DATA[0];
       IG_MODAL_IDX = ((idx % grp.items.length) + grp.items.length) % grp.items.length;
       const item = grp.items[IG_MODAL_IDX];
       document.getElementById('igModalTitle').textContent = `${grp.label} 시공 실적 (${IG_MODAL_IDX + 1} / ${grp.items.length})`;
-      document.getElementById('igModalImg').src = ASSET_BASE + item.img;
+      document.getElementById('igModalImg').src = resolveIgSrc(item.img);
       document.getElementById('igModalCatBadge').textContent = grp.label;
       document.getElementById('igModalCaption').textContent = item.cap;
       openModalById('installGalleryModal');
@@ -5365,7 +5687,7 @@
       }
     });
   </script>
-  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261211_9';document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261212_1';document.body.appendChild(s);})();</script>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {

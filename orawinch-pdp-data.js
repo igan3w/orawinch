@@ -1364,6 +1364,7 @@
           cat: mappedCat,
           series: `[${rec.subCat || rec.cat}] ${rec.name || uniqueCode}`,
           liftSafe: Boolean(rec.liftSafe),
+          featured: Boolean(rec.featured),
           code: uniqueCode,
           cap,
           rope,
