@@ -2583,39 +2583,15 @@
       border-color: rgba(255, 255, 255, 0.72);
     }
 
-    /* === 5 SIGNATURE ACCENT EDITIONS (CURRENT ROYAL BLUE GLASS + REFINED POINT) === */
-
-    /* 포인트 1 (accent-gold): 샴페인 골드 라인 포인트 */
-    .hero-showcase-v2[data-theme="accent-gold"] .hsv2-title::after {
-      content: '';
-      display: block;
-      width: 56px;
-      height: 3px;
-      margin: 12px auto 0;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #FEF08A, #F59E0B, #FEF08A);
+    /* === BASE DEFAULT UPGRADE: AURORA GLOW (5) + ICE CYAN NEON (2) === */
+    .hero-showcase-v2 {
+      background:
+        radial-gradient(ellipse 55% 60% at 18% 20%, rgba(56, 189, 248, 0.42) 0%, transparent 62%),
+        radial-gradient(ellipse 50% 55% at 84% 78%, rgba(99, 102, 241, 0.36) 0%, transparent 60%),
+        radial-gradient(circle at 52% 10%, rgba(186, 230, 253, 0.30) 0%, transparent 45%),
+        linear-gradient(135deg, #082B62 0%, #0F4AA0 48%, #1D6FE0 100%);
     }
-    .hero-showcase-v2[data-theme="accent-gold"] .hsv2-card {
-      border-color: rgba(253, 224, 71, 0.42);
-      box-shadow: 0 18px 40px rgba(7, 30, 72, 0.28), inset 0 2px 0 rgba(254, 240, 138, 0.65);
-    }
-    .hero-showcase-v2[data-theme="accent-gold"] .hsv2-card:hover {
-      border-color: #FDE047;
-      box-shadow: 0 26px 52px rgba(7, 30, 72, 0.40), 0 0 22px rgba(250, 204, 21, 0.26);
-    }
-    .hero-showcase-v2[data-theme="accent-gold"] .hsv2-cat-chip {
-      background: #FEFCE8;
-      border-color: #FDE047;
-      color: #A16207;
-    }
-    .hero-showcase-v2[data-theme="accent-gold"] .hsv2-btn-primary {
-      background: linear-gradient(135deg, #FEF08A 0%, #F59E0B 100%);
-      color: #0B2A5B;
-      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.34);
-    }
-
-    /* 포인트 2 (accent-cyan): 아이스 시안 네온 글로우 포인트 */
-    .hero-showcase-v2[data-theme="accent-cyan"] .hsv2-title::after {
+    .hero-showcase-v2 .hsv2-title::after {
       content: '';
       display: block;
       width: 68px;
@@ -2625,80 +2601,140 @@
       background: linear-gradient(90deg, transparent, #38BDF8, #BAE6FD, #38BDF8, transparent);
       box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
     }
-    .hero-showcase-v2[data-theme="accent-cyan"] .hsv2-card {
+    .hero-showcase-v2 .hsv2-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.36) 0%, rgba(186, 230, 253, 0.14) 50%, rgba(255, 255, 255, 0.10) 100%);
       border: 1.5px solid rgba(125, 211, 252, 0.58);
-      box-shadow: 0 18px 40px rgba(7, 30, 72, 0.28), 0 0 18px rgba(56, 189, 248, 0.22);
+      box-shadow: 0 20px 44px rgba(6, 26, 68, 0.30), 0 0 18px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.65);
     }
-    .hero-showcase-v2[data-theme="accent-cyan"] .hsv2-card:hover {
+    .hero-showcase-v2 .hsv2-card:hover {
       border-color: #7DD3FC;
-      box-shadow: 0 26px 52px rgba(7, 30, 72, 0.40), 0 0 28px rgba(56, 189, 248, 0.48);
+      box-shadow: 0 26px 54px rgba(7, 30, 72, 0.42), 0 0 28px rgba(56, 189, 248, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
-    .hero-showcase-v2[data-theme="accent-cyan"] .hsv2-cat-chip {
+    .hero-showcase-v2 .hsv2-cat-chip {
       background: #E0F2FE;
       border-color: #38BDF8;
       color: #0369A1;
     }
+    .hero-showcase-v2 .hsv2-card-cap {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F0F7FF 100%);
+    }
 
-    /* 포인트 3 (accent-navybar): 하단 딥네이비 명판 포인트 */
-    .hero-showcase-v2[data-theme="accent-navybar"] .hsv2-card-inner {
+    /* === 5 AURORA + CYAN EDITIONS (1 MERGED 2+3+5 + 4 RECOMMENDED VARIATIONS) === */
+
+    /* 시안 1 (aurora-navybar): 포인트 2 + 3 + 5 합본 (오로라 + 시안 글로우 + 딥네이비 명판) */
+    .hero-showcase-v2[data-theme="aurora-navybar"] .hsv2-card-inner {
       background: #082654;
     }
-    .hero-showcase-v2[data-theme="accent-navybar"] .hsv2-card-img-box {
+    .hero-showcase-v2[data-theme="aurora-navybar"] .hsv2-card-img-box {
       border-radius: 0 0 16px 16px;
     }
-    .hero-showcase-v2[data-theme="accent-navybar"] .hsv2-card-cap {
-      background: #082654;
+    .hero-showcase-v2[data-theme="aurora-navybar"] .hsv2-card-cap {
+      background: linear-gradient(180deg, #092B60 0%, #061D44 100%);
       border-top: none;
       padding: 14px 18px 16px;
     }
-    .hero-showcase-v2[data-theme="accent-navybar"] .hsv2-card-code {
+    .hero-showcase-v2[data-theme="aurora-navybar"] .hsv2-card-code {
       color: #FFFFFF;
       letter-spacing: 0.01em;
     }
-    .hero-showcase-v2[data-theme="accent-navybar"] .hsv2-card-name {
+    .hero-showcase-v2[data-theme="aurora-navybar"] .hsv2-card-name {
       color: #93C5FD;
     }
 
-    /* 포인트 4 (accent-signal): 시그널 오렌지 원포인트 */
-    .hero-showcase-v2[data-theme="accent-signal"] .hsv2-title::after {
+    /* 시안 2 (aurora-shimmer): 오로라 + 시안 + 프리즘 글래스 셔머 (유리 반사광 포인트) */
+    .hero-showcase-v2[data-theme="aurora-shimmer"] .hsv2-card {
+      overflow: hidden;
+    }
+    .hero-showcase-v2[data-theme="aurora-shimmer"] .hsv2-card::after {
       content: '';
-      display: block;
-      width: 48px;
-      height: 3.5px;
-      margin: 12px auto 0;
-      border-radius: 999px;
-      background: #F97316;
-      box-shadow: 0 0 12px rgba(249, 115, 22, 0.65);
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.42) 48%, rgba(186, 230, 253, 0.25) 54%, transparent 74%);
+      transform: translateX(-120%);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 6;
     }
-    .hero-showcase-v2[data-theme="accent-signal"] .hsv2-cat-chip {
-      background: #FFF7ED;
-      border-color: #FDBA74;
-      color: #C2410C;
+    .hero-showcase-v2[data-theme="aurora-shimmer"] .hsv2-card:hover::after {
+      transform: translateX(120%);
     }
-    .hero-showcase-v2[data-theme="accent-signal"] .hsv2-card:hover {
-      border-color: rgba(251, 146, 60, 0.85);
-    }
-    .hero-showcase-v2[data-theme="accent-signal"] .hsv2-btn-primary {
-      background: linear-gradient(135deg, #FB923C 0%, #EA580C 100%);
-      color: #FFFFFF;
-      box-shadow: 0 10px 26px rgba(234, 88, 12, 0.36);
+    .hero-showcase-v2[data-theme="aurora-shimmer"] .hsv2-card-cap {
+      border-top: 2px solid transparent;
+      border-image: linear-gradient(90deg, #38BDF8, #1D6FE0, #7DD3FC) 1;
+      background: linear-gradient(180deg, #FFFFFF 0%, #EBF5FF 100%);
     }
 
-    /* 포인트 5 (accent-aurora): 오로라 광채 배경 + 상단 하이라이트 포인트 */
-    .hero-showcase-v2[data-theme="accent-aurora"] {
+    /* 시안 3 (aurora-pillbar): 오로라 + 시안 + 딥블루 모델명 캡슐 포인트 */
+    .hero-showcase-v2[data-theme="aurora-pillbar"] .hsv2-card-cap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 13px 16px 15px;
+    }
+    .hero-showcase-v2[data-theme="aurora-pillbar"] .hsv2-card-code {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0A3876 0%, #1659B8 100%);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      box-shadow: 0 4px 12px rgba(10, 56, 118, 0.25);
+    }
+    .hero-showcase-v2[data-theme="aurora-pillbar"] .hsv2-card-name {
+      color: #1E293B;
+      font-weight: 600;
+    }
+    .hero-showcase-v2[data-theme="aurora-pillbar"] .hsv2-cat-chip {
+      background: rgba(10, 56, 118, 0.86);
+      border-color: rgba(125, 211, 252, 0.55);
+      color: #E0F2FE;
+    }
+
+    /* 시안 4 (aurora-deep): 미드나잇 오로라 + 하이콘트라스트 아이스 글로우 */
+    .hero-showcase-v2[data-theme="aurora-deep"] {
       background:
-        radial-gradient(ellipse 55% 60% at 18% 20%, rgba(56, 189, 248, 0.42) 0%, transparent 62%),
-        radial-gradient(ellipse 50% 55% at 84% 78%, rgba(99, 102, 241, 0.36) 0%, transparent 60%),
-        radial-gradient(circle at 52% 10%, rgba(186, 230, 253, 0.30) 0%, transparent 45%),
-        linear-gradient(135deg, #082B62 0%, #0F4AA0 48%, #1D6FE0 100%);
+        radial-gradient(ellipse 58% 60% at 16% 18%, rgba(56, 189, 248, 0.34) 0%, transparent 62%),
+        radial-gradient(ellipse 52% 55% at 85% 80%, rgba(99, 102, 241, 0.32) 0%, transparent 60%),
+        linear-gradient(135deg, #04183B 0%, #0A3274 50%, #1252B4 100%);
     }
-    .hero-showcase-v2[data-theme="accent-aurora"] .hsv2-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.36) 0%, rgba(186, 230, 253, 0.14) 50%, rgba(255, 255, 255, 0.10) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.44);
-      box-shadow: 0 20px 44px rgba(6, 26, 68, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    .hero-showcase-v2[data-theme="aurora-deep"] .hsv2-card {
+      border-color: rgba(56, 189, 248, 0.72);
+      box-shadow: 0 22px 48px rgba(2, 12, 34, 0.48), 0 0 24px rgba(56, 189, 248, 0.28);
     }
-    .hero-showcase-v2[data-theme="accent-aurora"] .hsv2-card-cap {
-      background: linear-gradient(180deg, #FFFFFF 0%, #F0F7FF 100%);
+    .hero-showcase-v2[data-theme="aurora-deep"] .hsv2-card-inner {
+      background: #061E48;
+    }
+    .hero-showcase-v2[data-theme="aurora-deep"] .hsv2-card-img-box {
+      border-radius: 0 0 16px 16px;
+    }
+    .hero-showcase-v2[data-theme="aurora-deep"] .hsv2-card-cap {
+      background: #061E48;
+      border-top: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .hero-showcase-v2[data-theme="aurora-deep"] .hsv2-card-code { color: #E0F2FE; }
+    .hero-showcase-v2[data-theme="aurora-deep"] .hsv2-card-name { color: #93C5FD; }
+
+    /* 시안 5 (aurora-spotlight): 오로라 + 시안 + 스튜디오 링 백라이트 + 하단 시안 바 */
+    .hero-showcase-v2[data-theme="aurora-spotlight"] .hsv2-card-img-box {
+      background:
+        radial-gradient(circle at 50% 50%, #FFFFFF 36%, #E0F2FE 68%, #F8FBFF 100%);
+    }
+    .hero-showcase-v2[data-theme="aurora-spotlight"] .hsv2-card-cap {
+      position: relative;
+      padding-bottom: 18px;
+    }
+    .hero-showcase-v2[data-theme="aurora-spotlight"] .hsv2-card-cap::after {
+      content: '';
+      position: absolute;
+      left: 16px; right: 16px; bottom: 0;
+      height: 3.5px;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(90deg, #0A3876, #38BDF8, #0A3876);
+    }
+    .hero-showcase-v2[data-theme="aurora-spotlight"] .hsv2-btn-primary {
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35), 0 12px 28px rgba(7, 30, 72, 0.30);
     }
 
     @media (max-width: 768px) {
@@ -6918,7 +6954,7 @@
       { code: 'VF155_AUT', name: '도크마 자동권취 엔진윈치', cat: '산림윈치', img: 'official/eng_vf155.jpg' }
     ];
 
-    const VALID_HERO_STYLES = ['showcase', 'accent-gold', 'accent-cyan', 'accent-navybar', 'accent-signal', 'accent-aurora', 'classic'];
+    const VALID_HERO_STYLES = ['showcase', 'aurora-navybar', 'aurora-shimmer', 'aurora-pillbar', 'aurora-deep', 'aurora-spotlight', 'classic'];
     function applyHeroStyle(style) {
       const urlHero = new URLSearchParams(location.search).get('hero');
       const candidate = VALID_HERO_STYLES.includes(urlHero) ? urlHero : (VALID_HERO_STYLES.includes(style) ? style : 'showcase');
