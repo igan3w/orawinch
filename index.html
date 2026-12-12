@@ -189,7 +189,7 @@
     .gnb-nav { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; }
     .gnb-link {
       background: transparent; border: none; color: var(--ink-body);
-      font-size: 17px; font-weight: 800; padding: 10px 18px; border-radius: 9px;
+      font-size: 19.5px; font-weight: 800; padding: 10px 20px; border-radius: 9px;
       cursor: pointer; transition: color 0.15s, background 0.15s; white-space: nowrap; letter-spacing: -0.02em;
     }
     .gnb-link:hover { color: var(--cobalt); background: var(--cobalt-soft); }
@@ -1302,7 +1302,7 @@
     @media (max-width: 1260px) {
       .brand-meta, .brand-div { display: none; }
       .gnb-nav { gap: 4px; }
-      .gnb-link { font-size: 15.5px; padding: 8px 12px; }
+      .gnb-link { font-size: 17.5px; padding: 8px 14px; }
       .header-inner { padding: 0 18px; gap: 10px; }
     }
     @media (max-width: 1120px) {
@@ -1672,7 +1672,7 @@
     @media (max-width: 1260px) {
       .brand-meta, .brand-div { display: none; }
       .gnb-nav { gap: 4px; }
-      .gnb-link { font-size: 15.5px; padding: 8px 12px; }
+      .gnb-link { font-size: 17.5px; padding: 8px 14px; }
       .header-inner { padding: 0 18px; gap: 10px; }
     }
     @media (max-width: 1120px) {
@@ -2435,7 +2435,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 42px 18px 14px;
       overflow: hidden;
     }
     .hsv2-card-img-box img {
@@ -2452,20 +2452,24 @@
     }
     .hsv2-cat-chip {
       position: absolute;
-      top: 11px;
-      left: 11px;
-      padding: 4px 10px;
+      top: 10px;
+      left: 12px;
+      z-index: 5;
+      padding: 4px 11px;
       border-radius: 999px;
       background: #EFF6FF;
+      border: 1px solid #BFDBFE;
       color: #1D4ED8;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
       letter-spacing: -0.01em;
+      pointer-events: none;
     }
     .hsv2-hover-pill {
       position: absolute;
-      top: 11px;
-      right: 11px;
+      top: 10px;
+      right: 12px;
+      z-index: 5;
       padding: 4px 10px;
       border-radius: 999px;
       background: #0F3D82;
@@ -2591,7 +2595,7 @@
       .hsv2-track { gap: 14px; animation-duration: 38s; }
       .hsv2-card { flex: 0 0 248px; width: 248px; padding: 6px; border-radius: 20px; }
       .hsv2-card-inner { border-radius: 15px; }
-      .hsv2-card-img-box { height: 204px; padding: 14px; }
+      .hsv2-card-img-box { height: 204px; padding: 36px 14px 12px; }
       .hsv2-card-cap { padding: 11px 13px 13px; }
       .hsv2-card-code { font-size: 15px; }
       .hsv2-card-name { font-size: 12px; }
@@ -4390,7 +4394,7 @@
 
     // ==================== HERO FLAGSHIP INTERACTIVE STAGE ====================
     function selectHeroStage(code, idx = 0) {
-      const it = CATALOG_ITEMS.find(x => x.code === code) || CATALOG_ITEMS[0];
+      const it = (typeof window.findOraCatalogItemByCode === 'function' ? window.findOraCatalogItemByCode(code) : null) || CATALOG_ITEMS.find(x => x.code === code) || CATALOG_ITEMS[0];
       if (!it) return;
       document.querySelectorAll('#stageSelectorTabs .stage-tab').forEach(t => t.classList.toggle('active', t.dataset.stageCode === it.code));
       const idxEl = document.getElementById('stageIndexTag'); if (idxEl) idxEl.textContent = `0${idx + 1} / 04`;
@@ -6862,23 +6866,51 @@
     applyHeroStyle('showcase');
     buildHeroShowcaseMarquee(HSV2_SEED_ITEMS);
 
-    (function syncFlagshipMarqueeWhenReady(attempt) {
-      if (typeof CATALOG_ITEMS !== 'undefined' && Array.isArray(CATALOG_ITEMS) && CATALOG_ITEMS.length > 0) {
-        const flagships = CATALOG_ITEMS.filter(it => Number(it.priorityGroup || (it.featured ? 1 : 4)) === 1 && !it.hidden && it.img);
-        if (flagships.length >= 6) {
-          buildHeroShowcaseMarquee(flagships.map(it => ({ code: it.code, name: it.series || it.name || it.code, cat: it.cat || '', img: it.img })));
+    let ADMIN_HERO_SHOWCASE_CODES = null;
+
+    function refreshHeroShowcaseFromCatalog() {
+      if (typeof CATALOG_ITEMS === 'undefined' || !Array.isArray(CATALOG_ITEMS) || !CATALOG_ITEMS.length) return false;
+      // 1) If admin explicitly configured heroShowcaseCodes, honor exact list & order
+      if (Array.isArray(ADMIN_HERO_SHOWCASE_CODES) && ADMIN_HERO_SHOWCASE_CODES.length > 0) {
+        const customList = [];
+        for (const rawC of ADMIN_HERO_SHOWCASE_CODES) {
+          const hit = (typeof window.findOraCatalogItemByCode === 'function')
+            ? window.findOraCatalogItemByCode(rawC)
+            : CATALOG_ITEMS.find(x => String(x.code || '').toUpperCase() === String(rawC).toUpperCase());
+          if (hit && hit.img) {
+            customList.push({ code: hit.code, name: hit.series || hit.name || hit.code, cat: hit.cat || '', img: hit.img });
+          }
         }
-        return;
+        if (customList.length > 0) {
+          buildHeroShowcaseMarquee(customList);
+          return true;
+        }
       }
-      if (attempt < 25) setTimeout(() => syncFlagshipMarqueeWhenReady(attempt + 1), 220);
+      // 2) Default: Priority-1 flagship items from live CATALOG_ITEMS (exact codes -> 100% accurate click open)
+      const flagships = CATALOG_ITEMS.filter(it => Number(it.priorityGroup || (it.featured ? 1 : 4)) === 1 && !it.hidden && it.img);
+      if (flagships.length >= 6) {
+        buildHeroShowcaseMarquee(flagships.map(it => ({ code: it.code, name: it.series || it.name || it.code, cat: it.cat || '', img: it.img })));
+        return true;
+      }
+      return false;
+    }
+
+    window.addEventListener('oraCatalogReady', () => { refreshHeroShowcaseFromCatalog(); });
+    (function pollHeroCatalogReady(attempt) {
+      if (refreshHeroShowcaseFromCatalog()) return;
+      if (attempt < 30) setTimeout(() => pollHeroCatalogReady(attempt + 1), 220);
     })(0);
 
-    // 관리자 설정(heroStyle, showVideoShowcase) 즉시 반영
+    // 관리자 설정(heroStyle, heroShowcaseCodes, showVideoShowcase) 즉시 반영
     fetch(((typeof API_BASE !== 'undefined' && API_BASE) ? API_BASE : 'https://oratech-manager.onrender.com') + '/api/public/homepage-config')
       .then(r => r.json())
       .then(d => {
         if (d && d.siteConfig) {
           applyHeroStyle(d.siteConfig.heroStyle || 'showcase');
+          if (Array.isArray(d.siteConfig.heroShowcaseCodes) && d.siteConfig.heroShowcaseCodes.length > 0) {
+            ADMIN_HERO_SHOWCASE_CODES = d.siteConfig.heroShowcaseCodes;
+            refreshHeroShowcaseFromCatalog();
+          }
           if (d.siteConfig.showVideoShowcase === false) {
             const sec = document.getElementById('sec-video-showcase');
             if (sec) sec.style.display = 'none';

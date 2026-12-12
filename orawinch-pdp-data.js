@@ -1315,6 +1315,7 @@
         const rec = findMatchingOraRecordForCurated(it, fullList);
         if (rec) {
           it.oraId = rec.id;
+          it.oraCode = rec.code || '';
           it.oraSlug = rec.slug;
           it.oraSubCat = rec.subCat || '';
           it.oraName = rec.name || '';
@@ -1413,6 +1414,7 @@
       });
       if (typeof renderFilterBars === 'function') renderFilterBars();
       if (typeof renderCatalog === 'function') renderCatalog();
+      try { window.dispatchEvent(new CustomEvent('oraCatalogReady')); } catch (_) {}
       if (typeof updateFinderPreviewCount === 'function') updateFinderPreviewCount();
       if (typeof calcFieldPhysics === 'function') calcFieldPhysics();
 
@@ -1741,9 +1743,36 @@
   }
 
   // ==================== 규격화된 에디토리얼 제품 상세페이지(PDP) 렌더링 ====================
+  window.findOraCatalogItemByCode = function (code) {
+    if (typeof CATALOG_ITEMS === 'undefined' || !CATALOG_ITEMS.length) return null;
+    const rawC = String(code || '').trim();
+    if (!rawC) return null;
+    const upC = rawC.toUpperCase();
+    const normC = upC.replace(/[-_\s]/g, '');
+    return (
+      CATALOG_ITEMS.find(x => x.code === rawC) ||
+      CATALOG_ITEMS.find(x => String(x.code || '').toUpperCase() === upC) ||
+      CATALOG_ITEMS.find(x => String(x.code || '').replace(/[-_\s]/g, '').toUpperCase() === normC) ||
+      CATALOG_ITEMS.find(x => String(x.oraCode || '').toUpperCase() === upC) ||
+      CATALOG_ITEMS.find(x => String(x.oraCode || '').replace(/[-_\s]/g, '').toUpperCase() === normC) ||
+      CATALOG_ITEMS.find(x => String(x.oraId || '').toUpperCase() === upC) ||
+      null
+    );
+  };
+
   window.renderEnhancedProductDetailModal = function (code) {
     if (typeof CATALOG_ITEMS === 'undefined' || !CATALOG_ITEMS.length) return;
-    const it = CATALOG_ITEMS.find(x => x.code === code) || CATALOG_ITEMS[0];
+    const rawC = String(code || '').trim();
+    const upC = rawC.toUpperCase();
+    const normC = upC.replace(/[-_\s]/g, '');
+    const it =
+      CATALOG_ITEMS.find(x => x.code === rawC) ||
+      CATALOG_ITEMS.find(x => String(x.code || '').toUpperCase() === upC) ||
+      CATALOG_ITEMS.find(x => String(x.code || '').replace(/[-_\s]/g, '').toUpperCase() === normC) ||
+      CATALOG_ITEMS.find(x => String(x.oraCode || '').toUpperCase() === upC) ||
+      CATALOG_ITEMS.find(x => String(x.oraCode || '').replace(/[-_\s]/g, '').toUpperCase() === normC) ||
+      CATALOG_ITEMS.find(x => String(x.oraId || '').toUpperCase() === upC) ||
+      CATALOG_ITEMS[0];
     if (!it) return;
     if (typeof window !== 'undefined') window.CURRENT_PDP_ITEM = it;
     try { CURRENT_PDP_ITEM = it; } catch (_) {}
