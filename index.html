@@ -2290,198 +2290,184 @@
     @media (max-width: 900px) { .vid-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 560px) { .vid-grid { grid-template-columns: 1fr; } }
 
-    /* ==================== 3-V2. PREMIUM VISUAL SHOWCASE HERO (MINIMAL TEXT + MARQUEE) ==================== */
+    /* ==================== 3-V2. PREMIUM ROYAL BLUE VISUAL SHOWCASE HERO ==================== */
     .hero-showcase-v2 {
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 70% 60% at 50% 0%, rgba(56, 189, 248, 0.20) 0%, rgba(15, 45, 92, 0) 70%),
-        radial-gradient(ellipse 55% 50% at 85% 100%, rgba(37, 99, 235, 0.22) 0%, rgba(6, 18, 36, 0) 70%),
-        linear-gradient(160deg, #051022 0%, #0A1E3E 48%, #0E2B57 100%);
-      padding: 34px 0 38px;
+        radial-gradient(circle at 82% 14%, rgba(125, 211, 252, 0.36) 0%, transparent 46%),
+        radial-gradient(circle at 14% 88%, rgba(56, 189, 248, 0.24) 0%, transparent 48%),
+        linear-gradient(135deg, #0A3876 0%, #1050A0 50%, #1A6BD2 100%);
+      padding: 36px 0 38px;
       color: #FFFFFF;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.20);
     }
     .hero-showcase-v2::before {
       content: '';
       position: absolute;
       inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-      background-size: 28px 28px;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 56px 56px;
       pointer-events: none;
-      opacity: 0.65;
     }
     .hsv2-top {
       position: relative;
       z-index: 2;
       max-width: 1360px;
-      margin: 0 auto 26px;
+      margin: 0 auto 24px;
       padding: 0 28px;
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .hsv2-brand-wrap {
-      display: flex;
       flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
     }
-    .hsv2-eyebrow {
+    .hsv2-pill-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: 11.5px;
       font-weight: 800;
-      letter-spacing: 0.26em;
-      color: #7DD3FC;
+      letter-spacing: 0.22em;
+      color: #E0F2FE;
       text-transform: uppercase;
     }
-    .hsv2-eyebrow::before {
-      content: '';
-      width: 22px;
-      height: 2px;
-      background: linear-gradient(90deg, #38BDF8, #60A5FA);
-      border-radius: 2px;
+    .hsv2-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #7DD3FC;
+      box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.32);
     }
     .hsv2-title {
       margin: 0;
-      font-size: clamp(26px, 3.1vw, 40px);
+      font-size: clamp(26px, 3.2vw, 42px);
       font-weight: 900;
       letter-spacing: -0.03em;
       line-height: 1.15;
       color: #FFFFFF;
-      text-shadow: 0 4px 24px rgba(2, 10, 28, 0.45);
-    }
-    .hsv2-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .hsv2-btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      height: 44px;
-      padding: 0 22px;
-      border-radius: 999px;
-      border: none;
-      background: #FFFFFF;
-      color: #0B254B;
-      font-size: 14.5px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(2, 10, 28, 0.28);
-      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-    }
-    .hsv2-btn-primary:hover {
-      background: #EFF6FF;
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.28);
-    }
-    .hsv2-btn-glass {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      height: 44px;
-      padding: 0 20px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: #F8FAFC;
-      font-size: 14.5px;
-      font-weight: 800;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-    }
-    .hsv2-btn-glass:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(125, 211, 252, 0.65);
-      transform: translateY(-2px);
+      text-shadow: 0 4px 20px rgba(7, 30, 72, 0.28);
     }
 
-    /* Infinite Smooth Left-Scroll Marquee Stage */
+    /* Infinite Smooth Left-Scroll Marquee Stage (NO mask-image -> 100% mobile safe) */
     .hsv2-marquee-outer {
       position: relative;
       z-index: 2;
       width: 100%;
       overflow: hidden;
-      padding: 14px 0 22px;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5.5%, #000 94.5%, transparent 100%);
-      mask-image: linear-gradient(90deg, transparent 0%, #000 5.5%, #000 94.5%, transparent 100%);
+      padding: 16px 0 24px;
+    }
+    .hsv2-marquee-outer::before,
+    .hsv2-marquee-outer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 72px;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .hsv2-marquee-outer::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(10, 56, 118, 0.92) 0%, rgba(10, 56, 118, 0) 100%);
+    }
+    .hsv2-marquee-outer::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(26, 107, 210, 0.92) 0%, rgba(26, 107, 210, 0) 100%);
     }
     .hsv2-track {
       display: flex;
-      gap: 22px;
+      gap: 20px;
       width: max-content;
-      will-change: transform;
-      animation: oraHeroMarqueeScroll 46s linear infinite;
+      animation: oraHeroMarqueeScroll 48s linear infinite;
     }
     .hsv2-marquee-outer:hover .hsv2-track,
     .hsv2-track.is-paused {
       animation-play-state: paused;
     }
     @keyframes oraHeroMarqueeScroll {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-50%, 0, 0); }
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
+
+    /* Double-Layer Frosted Glass + Pure White Studio Product Card */
     .hsv2-card {
       position: relative;
-      flex: 0 0 286px;
-      width: 286px;
-      background: #FFFFFF;
-      border-radius: 20px;
-      overflow: hidden;
+      flex: 0 0 284px;
+      width: 284px;
+      padding: 7px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.10) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      box-shadow: 0 18px 40px rgba(7, 30, 72, 0.24);
       cursor: pointer;
-      box-shadow:
-        0 18px 42px rgba(2, 10, 28, 0.36),
-        0 0 0 1px rgba(255, 255, 255, 0.14);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s ease;
-      display: flex;
-      flex-direction: column;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
     }
     .hsv2-card:hover {
-      transform: translateY(-10px);
-      box-shadow:
-        0 28px 56px rgba(2, 10, 28, 0.52),
-        0 0 0 2px rgba(96, 165, 250, 0.72);
+      transform: translateY(-9px);
+      border-color: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 26px 52px rgba(7, 30, 72, 0.38);
+    }
+    .hsv2-card-inner {
+      background: #FFFFFF;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
     }
     .hsv2-card-img-box {
       position: relative;
-      height: 244px;
-      background: radial-gradient(circle at 50% 48%, #FFFFFF 55%, #F4F7FB 100%);
+      height: 224px;
+      background: radial-gradient(circle at 50% 48%, #FFFFFF 60%, #F1F6FD 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
       overflow: hidden;
     }
     .hsv2-card-img-box img {
       max-width: 100%;
       max-height: 100%;
+      width: auto;
+      height: auto;
       object-fit: contain;
       clip-path: inset(2px);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .hsv2-card:hover .hsv2-card-img-box img {
-      transform: scale(1.07);
+      transform: scale(1.08);
+    }
+    .hsv2-cat-chip {
+      position: absolute;
+      top: 11px;
+      left: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
     }
     .hsv2-hover-pill {
       position: absolute;
-      top: 12px;
-      right: 12px;
-      padding: 5px 11px;
+      top: 11px;
+      right: 11px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(11, 37, 75, 0.88);
+      background: #0F3D82;
       color: #FFFFFF;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: -0.01em;
       opacity: 0;
       transform: translateY(-4px);
       transition: opacity 0.25s ease, transform 0.25s ease;
@@ -2492,9 +2478,9 @@
       transform: translateY(0);
     }
     .hsv2-card-cap {
-      padding: 14px 18px 16px;
+      padding: 13px 16px 15px;
       background: #FFFFFF;
-      border-top: 1px solid #EEF2F7;
+      border-top: 1px solid #EEF4FC;
       display: flex;
       flex-direction: column;
       gap: 3px;
@@ -2502,14 +2488,14 @@
     .hsv2-card-code {
       font-size: 16.5px;
       font-weight: 900;
-      color: #0B254B;
+      color: #0B2D63;
       letter-spacing: -0.02em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .hsv2-card-name {
-      font-size: 13px;
+      font-size: 12.8px;
       font-weight: 600;
       color: #64748B;
       white-space: nowrap;
@@ -2517,45 +2503,68 @@
       text-overflow: ellipsis;
     }
 
-    /* Slim Bottom Control Bar */
+    /* Clean Bottom Action + Control Bar */
     .hsv2-foot {
       position: relative;
       z-index: 2;
       max-width: 1360px;
-      margin: 6px auto 0;
+      margin: 4px auto 0;
       padding: 0 28px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 12px;
+      flex-wrap: wrap;
     }
-    .hsv2-indicator {
+    .hsv2-btn-primary {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: rgba(203, 213, 225, 0.82);
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: none;
+      background: #FFFFFF;
+      color: #0B3574;
+      font-size: 14.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(7, 30, 72, 0.24);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
-    .hsv2-pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #38BDF8;
-      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22);
+    .hsv2-btn-primary:hover {
+      background: #F0F7FF;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(7, 30, 72, 0.32);
     }
-    .hsv2-ctrl-btns {
-      display: flex;
+    .hsv2-btn-glass {
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .hsv2-btn-glass:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.72);
+      transform: translateY(-2px);
     }
     .hsv2-ctrl-btn {
-      width: 34px;
-      height: 34px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      background: rgba(255, 255, 255, 0.08);
-      color: #E2E8F0;
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
@@ -2565,29 +2574,27 @@
       transition: background 0.2s ease, border-color 0.2s ease;
     }
     .hsv2-ctrl-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
-      border-color: rgba(125, 211, 252, 0.65);
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.72);
     }
 
     @media (max-width: 768px) {
       .hero-showcase-v2 { padding: 22px 0 26px; }
-      .hsv2-top { padding: 0 16px; margin-bottom: 16px; align-items: flex-start; gap: 12px; }
+      .hsv2-top { padding: 0 16px; margin-bottom: 14px; gap: 7px; }
       .hsv2-title { font-size: 24px; }
-      .hsv2-btn-primary, .hsv2-btn-glass { height: 38px; padding: 0 15px; font-size: 13.5px; }
-      .hsv2-marquee-outer {
-        padding: 8px 0 14px;
-        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
-        mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
-      }
+      .hsv2-marquee-outer { padding: 10px 0 16px; }
+      .hsv2-marquee-outer::before, .hsv2-marquee-outer::after { width: 22px; }
       .hsv2-track { gap: 14px; animation-duration: 38s; }
-      .hsv2-card { flex: 0 0 218px; width: 218px; border-radius: 16px; }
-      .hsv2-card-img-box { height: 184px; padding: 14px; }
-      .hsv2-card-cap { padding: 11px 14px 13px; }
+      .hsv2-card { flex: 0 0 226px; width: 226px; padding: 5px; border-radius: 20px; }
+      .hsv2-card-inner { border-radius: 15px; }
+      .hsv2-card-img-box { height: 176px; padding: 14px; }
+      .hsv2-card-cap { padding: 11px 13px 13px; }
       .hsv2-card-code { font-size: 15px; }
       .hsv2-card-name { font-size: 12px; }
-      .hsv2-foot { padding: 0 16px; }
+      .hsv2-foot { padding: 0 16px; gap: 8px; }
+      .hsv2-btn-primary, .hsv2-btn-glass { height: 40px; padding: 0 16px; font-size: 13.5px; }
+      .hsv2-ctrl-btn { width: 38px; height: 38px; }
     }
-
 </style>
 </head>
 <body>
@@ -2662,20 +2669,8 @@
   <!-- 3-V2. PREMIUM VISUAL SHOWCASE HERO (DEFAULT, TOGGLEABLE IN ADMIN) -->
   <section id="heroShowcaseSection" class="hero-showcase-v2">
     <div class="hsv2-top">
-      <div class="hsv2-brand-wrap">
-        <span class="hsv2-eyebrow">ORATECH</span>
-        <h1 class="hsv2-title">윈치 · 호이스트 · 리프트</h1>
-      </div>
-      <div class="hsv2-actions">
-        <button type="button" class="hsv2-btn-primary" onclick="scrollToSec('sec-catalog')">
-          <span>전체 제품 보기</span>
-          <svg class="svg-ico" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </button>
-        <a href="tel:1600-5157" class="hsv2-btn-glass">
-          <svg class="svg-ico" viewBox="0 0 24 24" style="width:15px;height:15px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <span>1600-5157</span>
-        </a>
-      </div>
+      <span class="hsv2-pill-badge"><span class="hsv2-pill-dot"></span>ORATECH</span>
+      <h1 class="hsv2-title">윈치 · 호이스트 · 리프트</h1>
     </div>
 
     <div class="hsv2-marquee-outer" id="hsv2MarqueeOuter">
@@ -2683,13 +2678,15 @@
     </div>
 
     <div class="hsv2-foot">
-      <span class="hsv2-indicator">
-        <span class="hsv2-pulse-dot"></span>
-        <span>주력 공급 장비 · 클릭 시 상세 제원</span>
-      </span>
-      <div class="hsv2-ctrl-btns">
-        <button type="button" class="hsv2-ctrl-btn" id="hsv2BtnPause" onclick="toggleHeroMarqueePause()" title="일시정지 / 재생" aria-label="일시정지 또는 재생">⏸</button>
-      </div>
+      <button type="button" class="hsv2-btn-primary" onclick="scrollToSec('sec-catalog')">
+        <span>전체 제품 보기</span>
+        <svg class="svg-ico" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+      <a href="tel:1600-5157" class="hsv2-btn-glass">
+        <svg class="svg-ico" viewBox="0 0 24 24" style="width:15px;height:15px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>1600-5157</span>
+      </a>
+      <button type="button" class="hsv2-ctrl-btn" id="hsv2BtnPause" onclick="toggleHeroMarqueePause()" title="일시정지 / 재생" aria-label="일시정지 또는 재생">⏸</button>
     </div>
   </section>
 
@@ -6771,19 +6768,32 @@
     });
     renderVideoShowcase();
     // ==================== HERO STYLE SWITCHER & FLAGSHIP MARQUEE ====================
+    function resolveHeroAssetUrl(raw) {
+      const u = String(raw || '').trim();
+      if (!u) return '';
+      if (/^https?:\/\//i.test(u) || u.startsWith('data:')) return u;
+      // On Render (/orawinch/ or /orawinch.html), serve from root /ora_assets/
+      // On GitHub Pages (/orawinch/), relative ora_assets/ resolves to /orawinch/ora_assets/
+      const isGhPages = /github\.io$/i.test(location.hostname);
+      const clean = u.replace(/^\/+/, '').replace(/^ora_assets\//, '');
+      return isGhPages ? ('ora_assets/' + clean) : ('/ora_assets/' + clean);
+    }
+
     const HSV2_SEED_ITEMS = [
-      { code: 'PCW5000', name: '포터블 혼다 엔진 캡스턴 윈치', img: 'ora_assets/thumbs_hq/hq_58bdfb9e1a17.jpg' },
-      { code: 'PCW3000-LI', name: '82V 무선 배터리 캡스턴 윈치', img: 'ora_assets/thumbs_hq/hq_cb9563f6826d.jpg' },
-      { code: 'CP-STD', name: '컴-업 CP 시리즈 전동윈치', img: 'ora_assets/CP-250.jpg' },
-      { code: 'DU-1000K', name: '파워-업 고용량 단상 호이스트', img: 'ora_assets/DU-250.jpg' },
-      { code: 'VF150', name: '도크마 산림·벌목용 엔진윈치', img: 'ora_assets/thumbs_hq/hq_f76ed46441b2.jpg' },
-      { code: 'RKEX-6000U', name: 'Runva 차량용 DC 윈치', img: 'ora_assets/thumbs/winch_dc_runva_RKEX-6000U_83.jpg' },
-      { code: 'PCW4000', name: '포터블 자동브레이크 엔진윈치', img: 'ora_assets/thumbs_hq/hq_1a8933b7d49a.jpg' },
-      { code: 'KT_PLUG', name: 'KT 플러그 타입 전동윈치', img: 'ora_assets/thumbs_hq/hq_0b90306b3441.jpg' },
-      { code: 'LK-DA-0.5T', name: 'LK 전동 체인호이스트 DA', img: 'ora_assets/thumbs/lk_dadb.jpg' },
-      { code: 'DS-DL', name: '대산이노텍 스마트 체인호이스트', img: 'ora_assets/thumbs/ds-1650629388.png' },
-      { code: 'DS-DSN', name: '대산이노텍 체인블럭 DSN', img: 'ora_assets/thumbs/ds-1649831971.png' },
-      { code: 'VF155_AUT', name: '도크마 자동권취 엔진윈치', img: 'ora_assets/thumbs_hq/hq_4e3acc8cd995.jpg' }
+      { code: 'PCW5000', name: '혼다 4행정 엔진 캡스턴 윈치', cat: '엔진윈치', img: 'official/eng_pcw5000.jpg' },
+      { code: 'PCW3000-LI', name: '82V 무선 배터리 캡스턴 윈치', cat: '배터리윈치', img: 'official/eng_pcw3000li.jpg' },
+      { code: 'CP-STD', name: '컴-업 CP 시리즈 전동윈치', cat: '전동윈치', img: 'official/elec_cp_e.jpg' },
+      { code: 'DU-1000K', name: '파워-업 고용량 단상 호이스트', cat: '호이스트', img: 'official/hoist_du_1000k.jpg' },
+      { code: 'VF150', name: '도크마 산림·벌목용 엔진윈치', cat: '산림윈치', img: 'official/eng_vf150.jpg' },
+      { code: 'RKEX-6000U', name: 'Runva 차량용 DC 윈치', cat: 'DC윈치', img: 'thumbs/winch_dc_runva_RKEX-6000U_83.jpg' },
+      { code: 'PCW4000', name: '자동브레이크 엔진 캡스턴 윈치', cat: '엔진윈치', img: 'official/eng_pcw4000.jpg' },
+      { code: 'KT_PLUG', name: 'KT 플러그 타입 전동윈치', cat: '전동윈치', img: 'official/elec_kt_plug.jpg' },
+      { code: 'FU-3P', name: '파워-업 삼상 고급형 전동윈치', cat: '전동윈치', img: 'official/elec_fu_3p.jpg' },
+      { code: 'LK-DA-0.5T', name: 'LK 전동 체인호이스트 DA', cat: '호이스트', img: 'official/hoist_lk_da.jpg' },
+      { code: 'DS-DL', name: '대산이노텍 스마트 체인호이스트', cat: '호이스트', img: 'thumbs/ds-1650629388.png' },
+      { code: 'DS-DSN', name: '대산이노텍 체인블럭 DSN', cat: '수동하역', img: 'thumbs/ds-1649831971.png' },
+      { code: 'CP-HOOK', name: '컴-업 CP 후크 타입 윈치', cat: '전동윈치', img: 'official/elec_cp_hook.jpg' },
+      { code: 'VF155_AUT', name: '도크마 자동권취 엔진윈치', cat: '산림윈치', img: 'official/eng_vf155.jpg' }
     ];
 
     function applyHeroStyle(style) {
@@ -6806,38 +6816,58 @@
       btn.title = paused ? '자동 스크롤 재생' : '일시정지';
     }
 
+    function shortCatLabel(c) {
+      const s = String(c || '');
+      if (s.includes('엔진') || s.includes('배터리')) return '엔진·배터리';
+      if (s.includes('전동윈치')) return '전동윈치';
+      if (s.includes('호이스트')) return '호이스트';
+      if (s.includes('DC') || s.includes('차량')) return 'DC윈치';
+      if (s.includes('수동')) return '수동하역';
+      if (s.includes('리프트') || s.includes('운반')) return '리프트';
+      if (s.includes('미니')) return '미니윈치';
+      return s.slice(0, 6) || '주력장비';
+    }
+
     function buildHeroShowcaseMarquee(rawList) {
       const track = document.getElementById('hsv2MarqueeTrack');
       if (!track) return;
       const seenImgs = new Set();
+      const seenCodes = new Set();
       const cards = [];
       for (const it of rawList) {
-        const img = String(it.img || '').trim();
-        if (!img || seenImgs.has(img)) continue;
-        seenImgs.add(img);
+        const code = String(it.code || '').trim();
+        const resolved = resolveHeroAssetUrl(it.img);
+        if (!code || !resolved || seenCodes.has(code) || seenImgs.has(resolved)) continue;
+        seenCodes.add(code);
+        seenImgs.add(resolved);
         cards.push({
-          code: String(it.code || '').trim(),
-          name: String(it.name || it.series || '').replace(/\([^)]*\)/g, '').trim() || String(it.code || ''),
-          img
+          code,
+          name: String(it.name || it.series || '').replace(/\([^)]*\)/g, '').trim() || code,
+          cat: shortCatLabel(it.cat),
+          img: resolved
         });
-        if (cards.length >= 18) break;
+        if (cards.length >= 16) break;
       }
       if (!cards.length) return;
       const escH = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      const fallbackUrl = resolveHeroAssetUrl('official/eng_pcw5000.jpg');
       const renderOneSet = () => cards.map(c => `
         <div class="hsv2-card" onclick="openProductDetailByCode('${escH(c.code)}')" role="button" tabindex="0" aria-label="${escH(c.code)} ${escH(c.name)} 상세 보기">
-          <div class="hsv2-card-img-box">
-            <span class="hsv2-hover-pill">상세보기 ↗</span>
-            <img src="${escH(c.img)}" alt="${escH(c.code)}" loading="eager" onerror="this.src='ora_assets/DU-250.jpg'" />
-          </div>
-          <div class="hsv2-card-cap">
-            <div class="hsv2-card-code mono">${escH(c.code)}</div>
-            <div class="hsv2-card-name">${escH(c.name)}</div>
+          <div class="hsv2-card-inner">
+            <div class="hsv2-card-img-box">
+              <span class="hsv2-cat-chip">${escH(c.cat)}</span>
+              <span class="hsv2-hover-pill">상세보기 ↗</span>
+              <img src="${escH(c.img)}" alt="${escH(c.code)}" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${escH(fallbackUrl)}'" />
+            </div>
+            <div class="hsv2-card-cap">
+              <div class="hsv2-card-code mono">${escH(c.code)}</div>
+              <div class="hsv2-card-name">${escH(c.name)}</div>
+            </div>
           </div>
         </div>
       `).join('');
       track.innerHTML = renderOneSet() + renderOneSet();
-      const dur = Math.max(32, Math.round(cards.length * 3.2));
+      const dur = Math.max(34, Math.round(cards.length * 3.1));
       track.style.animationDuration = dur + 's';
     }
 
@@ -6848,7 +6878,7 @@
       if (typeof CATALOG_ITEMS !== 'undefined' && Array.isArray(CATALOG_ITEMS) && CATALOG_ITEMS.length > 0) {
         const flagships = CATALOG_ITEMS.filter(it => Number(it.priorityGroup || (it.featured ? 1 : 4)) === 1 && !it.hidden && it.img);
         if (flagships.length >= 6) {
-          buildHeroShowcaseMarquee(flagships.map(it => ({ code: it.code, name: it.series || it.name || it.code, img: it.img })));
+          buildHeroShowcaseMarquee(flagships.map(it => ({ code: it.code, name: it.series || it.name || it.code, cat: it.cat || '', img: it.img })));
         }
         return;
       }
