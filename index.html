@@ -3765,9 +3765,9 @@
       let main = '주문제작';
       let sub = rawSub || '주문제작';
 
-      if (/무대/.test(rawName) || /무대/.test(rawSub)) {
+      if (/무대/.test(rawSub) || /무대/.test(rawCat)) {
         main = '무대설치용장비';
-        sub = '무대모터·호이스트';
+        sub = /무대/.test(rawSub) ? rawSub : '무대모터·호이스트';
       } else if (rawSub) {
         if (['체인블럭','레바블럭','와이어로프윈치','트로리','클램프','도비/롤러','도르래/활차','영구자석리프터','삼각대','케이블바이스','체인타이다운'].includes(rawSub)) {
           main = '수동제품'; sub = rawSub;
@@ -3779,8 +3779,10 @@
           main = '호이스트'; sub = rawSub;
         } else if (rawSub === '크레인') {
           main = '크레인'; sub = '크레인';
-        } else if (['핸드파레트','유압스태커','테이블리프트','드럼리프트','고소작업대','공조리프트','차량용리프트'].includes(rawSub)) {
+        } else if (['핸드파레트','전동핸드파레트','유압스태커','포크리프트','리치포크리프트','오더피커','테이블리프트','드럼리프트','고소작업대','공조리프트','차량용리프트','엔진리프트','팜잭/하이리프트'].includes(rawSub) || /운반·유압·리프트/.test(rawCat) || /리프트|파레트|스태커|오더피커/.test(rawSub)) {
           main = '운반·하역유압'; sub = rawSub;
+        } else if (rawSub.startsWith('주문제작')) {
+          main = '주문제작'; sub = rawSub;
         } else {
           main = '주문제작'; sub = rawSub;
         }
@@ -4555,8 +4557,11 @@
               <img src="${escapeHtmlOra(it.img)}" alt="${safeCode}" loading="lazy" onerror="this.src='${ASSET_BASE}DU-250.jpg'" />
             </div>
             <div class="prod-body" onclick="openProductDetailByCode('${safeCode}')">
-              <div class="prod-code">${safeCode}</div>
-              <div class="prod-series" title="${escapeHtmlOra(cleanSeries)}">${escapeHtmlOra(cleanSeries)}</div>
+              ${(tx.main === '주문제작' || tx.main === '무대설치용장비') && cleanSeries
+                ? `<div class="prod-code" style="font-size:15.5px;line-height:1.32;letter-spacing:-0.02em;" title="${escapeHtmlOra(cleanSeries)}">${escapeHtmlOra(cleanSeries)}</div>
+              <div class="prod-series" title="${escapeHtmlOra(tx.sub + ' · ' + it.code)}">${escapeHtmlOra(tx.sub)} · ${safeCode}</div>`
+                : `<div class="prod-code">${safeCode}</div>
+              <div class="prod-series" title="${escapeHtmlOra(cleanSeries)}">${escapeHtmlOra(cleanSeries)}</div>`}
               <div class="prod-cap-clean">
                 <span class="k">정격하중</span>
                 <span class="v">${escapeHtmlOra(it.cap)}</span>
@@ -5360,7 +5365,7 @@
       }
     });
   </script>
-  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261211_8';document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261211_9';document.body.appendChild(s);})();</script>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {

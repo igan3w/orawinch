@@ -12,7 +12,8 @@
     '수동하역·도르래': '수동하역제품',
     '운반·유압·리프트': '운반하역유압',
     '크레인 설비': '크레인/주문제작',
-    '주문제작·특수납품': '크레인/주문제작'
+    '주문제작·특수납품': '크레인/주문제작',
+    '무대설치용장비': '무대설치용장비'
   };
 
   function getApiBase() {
@@ -1710,7 +1711,8 @@
             <div>
               <div class="pdp-ed-eyebrow">${esc(it.cat)} · ${(() => {
                 const sub = String(it.oraSubCat || '');
-                if (it.cat === '크레인/주문제작' || sub === '주문제작') return sub === '크레인' ? '산업용 크레인·호이스트 설비' : '현장 맞춤형 주문제작';
+                if (it.cat === '무대설치용장비' || /무대/.test(sub)) return '공연장·극장·강당 무대 전용 설비';
+                if (it.cat === '크레인/주문제작' || sub.startsWith('주문제작')) return sub === '크레인' ? '산업용 크레인·호이스트 설비' : '현장 맞춤형 주문제작';
                 if (it.cat === '운반하역유압' || it.cat === '운반·유압·리프트') {
                   if (/파레트/.test(sub)) return '파레트 운반·하역 장비';
                   if (/팜잭/.test(sub)) return '차량·현장 리프팅 잭';
@@ -1722,7 +1724,9 @@
                 }
                 return it.liftSafe ? '수직 인양 가능 (브레이크 내장)' : '수평·경사 견인 전용';
               })()}</div>
-              <h2 class="mono" style="font-size:36px;font-weight:900;color:#093268;margin:0 0 8px 0;letter-spacing:-0.03em;">${esc(it.code)}</h2>
+              ${(String(it.oraSubCat || '').startsWith('주문제작') || it.cat === '무대설치용장비') && (it.oraName || it.series)
+                ? `<h2 style="font-size:27px;font-weight:900;color:#093268;margin:0 0 8px 0;letter-spacing:-0.03em;line-height:1.28;">${esc(String(it.oraName || it.series).replace(/^\[[^\]]+\]\s*/, ''))}</h2>`
+                : `<h2 class="mono" style="font-size:36px;font-weight:900;color:#093268;margin:0 0 8px 0;letter-spacing:-0.03em;">${esc(it.code)}</h2>`}
               <div style="font-size:18.5px;font-weight:700;color:#0E448A;line-height:1.58;margin-bottom:6px;">${esc(profile.tagline)}</div>
               <div style="font-size:16.5px;color:#5B6B82;">${esc(it.series)}</div>
 
