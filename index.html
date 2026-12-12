@@ -10,9 +10,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="오라테크" />
   <meta name="theme-color" content="#0F4C81" />
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" href="./favicon.ico?v=ora2" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=ora2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=ora2" />
   <!-- ORA_PWA_META_END -->
   <meta name="description" content="운반하역기계 제작·공급 전문기업 오라테크(ORATECH). 캐나다 포터블 엔진·배터리 윈치, 220V/380V 전동윈치, 호이스트, 크레인, 유압·무대설비 전 모델 정밀 제원 및 직영 A/S." />
   <meta name="robots" content="index, follow" />
@@ -2583,6 +2583,163 @@
       border-color: rgba(255, 255, 255, 0.72);
     }
 
+    /* === 5 ADDITIONAL MARQUEE HERO THEMES (ADMIN SELECTABLE) === */
+    /* Theme 1: Obsidian Gold Luxury */
+    .hero-showcase-v2[data-theme="obsidian"] {
+      background:
+        radial-gradient(circle at 80% 18%, rgba(245, 158, 11, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 18% 85%, rgba(59, 130, 246, 0.16) 0%, transparent 48%),
+        linear-gradient(135deg, #070B14 0%, #111827 52%, #1E293B 100%);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.28);
+    }
+    .hero-showcase-v2[data-theme="obsidian"] .hsv2-title {
+      background: linear-gradient(90deg, #FFFFFF 0%, #FEF3C7 55%, #F59E0B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none;
+    }
+    .hero-showcase-v2[data-theme="obsidian"] .hsv2-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(253, 230, 138, 0.25);
+    }
+    .hero-showcase-v2[data-theme="obsidian"] .hsv2-card-cat {
+      background: #111827;
+      color: #FDE68A;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    .hero-showcase-v2[data-theme="obsidian"] .hsv2-btn-primary {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #0F172A;
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.32);
+    }
+
+    /* Theme 2: White Porcelain Minimal */
+    .hero-showcase-v2[data-theme="porcelain"] {
+      background:
+        radial-gradient(circle at 85% 12%, rgba(59, 130, 246, 0.10) 0%, transparent 44%),
+        radial-gradient(circle at 12% 85%, rgba(14, 165, 233, 0.08) 0%, transparent 44%),
+        linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 58%, #EEF2F7 100%);
+      color: #0F172A;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .hero-showcase-v2[data-theme="porcelain"]::before {
+      background-image:
+        linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+    }
+    .hero-showcase-v2[data-theme="porcelain"] .hsv2-title {
+      color: #0B2A5B;
+      text-shadow: none;
+    }
+    .hero-showcase-v2[data-theme="porcelain"] .hsv2-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.09);
+    }
+    .hero-showcase-v2[data-theme="porcelain"] .hsv2-card-inner {
+      background: #FFFFFF;
+    }
+    .hero-showcase-v2[data-theme="porcelain"] .hsv2-card-cat {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+    .hero-showcase-v2[data-theme="porcelain"] .hsv2-btn-primary {
+      background: #0F4C81;
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(15, 76, 129, 0.24);
+    }
+    .hero-showcase-v2[data-theme="porcelain"] .hsv2-btn-ghost,
+    .hero-showcase-v2[data-theme="porcelain"] .hsv2-btn-pause {
+      background: #FFFFFF;
+      color: #0F172A;
+      border: 1.5px solid #CBD5E1;
+    }
+
+    /* Theme 3: Industrial Steel & Signal Orange */
+    .hero-showcase-v2[data-theme="steel"] {
+      background:
+        radial-gradient(circle at 82% 16%, rgba(249, 115, 22, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 15% 88%, rgba(148, 163, 184, 0.20) 0%, transparent 46%),
+        linear-gradient(135deg, #1E293B 0%, #334155 55%, #0F172A 100%);
+      border-bottom: 3px solid #F97316;
+    }
+    .hero-showcase-v2[data-theme="steel"] .hsv2-title {
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+    }
+    .hero-showcase-v2[data-theme="steel"] .hsv2-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(249, 115, 22, 0.42);
+      border-radius: 18px;
+      box-shadow: 0 22px 44px rgba(15, 23, 42, 0.38);
+    }
+    .hero-showcase-v2[data-theme="steel"] .hsv2-card-cat {
+      background: #EA580C;
+      color: #FFFFFF;
+      border: none;
+    }
+    .hero-showcase-v2[data-theme="steel"] .hsv2-btn-primary {
+      background: #F97316;
+      color: #FFFFFF;
+      box-shadow: 0 12px 26px rgba(249, 115, 22, 0.36);
+    }
+
+    /* Theme 4: Deep Emerald Tech */
+    .hero-showcase-v2[data-theme="emerald"] {
+      background:
+        radial-gradient(circle at 80% 15%, rgba(52, 211, 153, 0.30) 0%, transparent 46%),
+        radial-gradient(circle at 16% 86%, rgba(45, 212, 191, 0.22) 0%, transparent 48%),
+        linear-gradient(135deg, #042F2E 0%, #0F5132 48%, #0D9488 100%);
+      border-bottom: 1px solid rgba(110, 231, 183, 0.30);
+    }
+    .hero-showcase-v2[data-theme="emerald"] .hsv2-card {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(167, 243, 208, 0.38);
+      box-shadow: 0 22px 46px rgba(4, 47, 46, 0.35);
+    }
+    .hero-showcase-v2[data-theme="emerald"] .hsv2-card-cat {
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+    }
+    .hero-showcase-v2[data-theme="emerald"] .hsv2-btn-primary {
+      background: #FFFFFF;
+      color: #065F46;
+    }
+
+    /* Theme 5: Cobalt Sunrise Two-Tone Magazine */
+    .hero-showcase-v2[data-theme="cobalt-split"] {
+      background:
+        linear-gradient(180deg, #0B2A5B 0%, #164E9B 44%, #EFF6FF 44.2%, #FFFFFF 100%);
+      border-bottom: 1px solid #DBEAFE;
+    }
+    .hero-showcase-v2[data-theme="cobalt-split"] .hsv2-title {
+      color: #FFFFFF;
+    }
+    .hero-showcase-v2[data-theme="cobalt-split"] .hsv2-card {
+      background: #FFFFFF;
+      border: 1.5px solid #BFDBFE;
+      box-shadow: 0 24px 48px rgba(11, 42, 91, 0.16);
+    }
+    .hero-showcase-v2[data-theme="cobalt-split"] .hsv2-card-cat {
+      background: #0B2A5B;
+      color: #FFFFFF;
+      border: none;
+    }
+    .hero-showcase-v2[data-theme="cobalt-split"] .hsv2-btn-primary {
+      background: #0B2A5B;
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(11, 42, 91, 0.25);
+    }
+    .hero-showcase-v2[data-theme="cobalt-split"] .hsv2-btn-ghost,
+    .hero-showcase-v2[data-theme="cobalt-split"] .hsv2-btn-pause {
+      background: #FFFFFF;
+      color: #0B2A5B;
+      border: 1.5px solid #93C5FD;
+    }
+
     @media (max-width: 768px) {
       .hero-showcase-v2 { padding: 28px 0 34px; min-height: auto; }
       .hsv2-top { padding: 0 16px; margin-bottom: 14px; gap: 7px; }
@@ -2658,7 +2815,6 @@
   <!-- 3-V2. PREMIUM VISUAL SHOWCASE HERO (DEFAULT, TOGGLEABLE IN ADMIN) -->
   <section id="heroShowcaseSection" class="hero-showcase-v2">
     <div class="hsv2-top">
-      <span class="hsv2-pill-badge"><span class="hsv2-pill-dot"></span>ORATECH</span>
       <h1 class="hsv2-title">윈치 · 호이스트 · 리프트</h1>
     </div>
 
@@ -4047,11 +4203,15 @@
           ['CP-500', '500Kg', 'Ø7mm × 60m', '속도 10~15m/min / 모터 1.8kW×4P / 단상 220V / 55Kg', 1250000, ASSET_BASE + 'official/elec_cp_h.jpg'],
           ['CP-500T', '500Kg', 'Ø7mm × 60m', '속도 10~15m/min / 모터 1.8kW×4P / 삼상 220/380V / 54Kg', 1280000, ASSET_BASE + 'official/elec_cp_h.jpg'],
           ['CP-900T', '900Kg', 'Ø10mm × 30m', '속도 12~16m/min / 모터 3.0kW×4P / 삼상 220/380V / 100Kg', 2150000, ASSET_BASE + 'official/elec_cp_h.jpg'],
-          ['CWG-300', '300Kg', 'Ø6mm × 30m', '컴업 중하중 윈치 / 단상·삼상 선택 / 1.5kW', 950000, ASSET_BASE + 'official/elec_cwg1.jpg'],
-          ['CWG-500', '500Kg', 'Ø7mm × 50m', '컴업 중하중 윈치 / 단상·삼상 선택', 1350000, ASSET_BASE + 'official/elec_cwg1.jpg'],
-          ['CWG-1000', '1,000Kg (1톤)', 'Ø10mm × 60m', '컴업 산업용 중량 윈치 / 삼상 220/380V', 2800000, ASSET_BASE + 'official/elec_cwg2.jpg'],
-          ['CWG-2000', '2,000Kg (2톤)', 'Ø14mm × 100m', '컴업 산업용 중량 윈치 / 삼상 220/380V', 5200000, ASSET_BASE + 'official/elec_cwg2.jpg'],
-          ['CWG-3000', '3,000Kg (3톤)', 'Ø16mm × 100m', '컴업 산업용 중량 윈치 / 삼상 220/380V', 7600000, ASSET_BASE + 'official/elec_cwg2.jpg']
+          ['CWG-10077', '300Kg', 'Ø7mm × 40m', '컴업 CWG 단상 220V 전동윈치 / 1.5kW×4P / 14~23m/min / 자중 42kg', 950000, ASSET_BASE + 'official/elec_cwg1.jpg'],
+          ['CWG-10151', '500Kg', 'Ø9mm × 60m', '컴업 CWG 단상 220V 전동윈치 / 1.5kW×4P / 18~23m/min / 자중 120kg', 1350000, ASSET_BASE + 'official/elec_cwg1.jpg'],
+          ['CWG-30075', '300Kg', 'Ø6mm × 30m', '컴업 CWG 삼상 220/380V 전동윈치 / 0.75kW×4P / 10~15m/min / 자중 31kg', 950000, ASSET_BASE + 'official/elec_cwg1.jpg'],
+          ['CWG-30151', '500Kg', 'Ø9mm × 60m', '컴업 CWG 삼상 220/380V 전동윈치 / 1.5kW×4P / 18~23m/min / 자중 120kg', 1350000, ASSET_BASE + 'official/elec_cwg1.jpg'],
+          ['CWG-30375', '1,000Kg (1톤)', 'Ø10mm × 60m', '컴업 CWG 삼상 220/380V 산업용 중량 윈치 (CWG30375)', 2800000, ASSET_BASE + 'official/elec_cwg2.jpg'],
+          ['CWG-30565', '1,100Kg', 'Ø12mm × 100m', '컴업 CWG 삼상 220/380V 산업용 중량 윈치 (CWG30565)', 3600000, ASSET_BASE + 'official/elec_cwg2.jpg'],
+          ['CWG-30750', '2,000Kg (2톤)', 'Ø16mm × 100m', '컴업 CWG 삼상 220/380V 산업용 중량 윈치 (CWG30750)', 5200000, ASSET_BASE + 'official/elec_cwg2.jpg'],
+          ['CWG-31500', '3,000Kg (3톤)', 'Ø18mm × 150m', '컴업 CWG 삼상 220/380V 산업용 중량 윈치 (CWG31500)', 7600000, ASSET_BASE + 'official/elec_cwg2.jpg'],
+          ['CWG-34000', '5,000Kg (5톤)', 'Ø22mm × 200m', '컴업 CWG 삼상 220/380V 초고하중 플랜트 윈치 (CWG34000)', 12500000, ASSET_BASE + 'official/elec_cwg2.jpg']
         ]
       },
       {
@@ -6797,15 +6957,22 @@
       { code: 'VF155_AUT', name: '도크마 자동권취 엔진윈치', cat: '산림윈치', img: 'official/eng_vf155.jpg' }
     ];
 
+    const VALID_HERO_STYLES = ['showcase', 'obsidian', 'porcelain', 'steel', 'emerald', 'cobalt-split', 'classic'];
     function applyHeroStyle(style) {
       const urlHero = new URLSearchParams(location.search).get('hero');
-      const finalStyle = (urlHero === 'classic' || urlHero === 'showcase')
-        ? urlHero
-        : (style === 'classic' ? 'classic' : 'showcase');
+      const candidate = VALID_HERO_STYLES.includes(urlHero) ? urlHero : (VALID_HERO_STYLES.includes(style) ? style : 'showcase');
       const secShow = document.getElementById('heroShowcaseSection');
       const secClas = document.getElementById('heroClassicSection');
-      if (secShow) secShow.style.display = (finalStyle === 'showcase') ? 'block' : 'none';
-      if (secClas) secClas.style.display = (finalStyle === 'classic') ? 'block' : 'none';
+      if (candidate === 'classic') {
+        if (secShow) secShow.style.display = 'none';
+        if (secClas) secClas.style.display = 'block';
+      } else {
+        if (secShow) {
+          secShow.style.display = 'flex';
+          secShow.dataset.theme = candidate;
+        }
+        if (secClas) secClas.style.display = 'none';
+      }
     }
 
     function toggleHeroMarqueePause() {

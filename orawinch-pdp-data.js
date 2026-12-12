@@ -1190,7 +1190,7 @@
       [/^FU-/i, 'CODE:FU-3P'],
       [/^CP-(500|750|900|1000)/i, 'CODE:CP-HD'],
       [/^CP-/i, 'CODE:CP-STD'],
-      [/^CWG-(300|500|10077|10151|30075|30151)/i, 'CODE:CWG-1P3P'],
+      [/^CWG-(300|500|10077|10151|30075|30151)$/i, 'CODE:CWG-1P3P'],
       [/^CWG-/i, 'CODE:CWG-3P'],
       [/^GXR-/i, 'winch/electric/GXR'],
       [/^GX-/i, 'winch/electric/GX'],
@@ -1302,7 +1302,7 @@
     if (typeof CATALOG_ITEMS === 'undefined' || !Array.isArray(CATALOG_ITEMS)) return;
     try {
       const [res, cfgRes] = await Promise.all([
-        fetch(`${getApiBase()}/ora_catalog_full.json`),
+        fetch(`${getApiBase()}/ora_catalog_full.json?v=20261212c`),
         fetch(`${getApiBase()}/api/public/homepage-config`).catch(() => null)
       ]);
       if (!res.ok) return;
