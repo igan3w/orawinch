@@ -3014,6 +3014,7 @@
         </p>
       </div>
       <div class="vid-grid" id="videoShowcaseGrid"></div>
+      <div id="videoShowcasePager" style="display:flex;justify-content:center;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap;"></div>
     </div>
   </section>
 
@@ -3027,9 +3028,15 @@
         <div style="position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;">
           <iframe id="vsModalIframe" src="" style="width:100%;height:100%;border:0;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
         </div>
-        <div style="margin-top:14px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
-          <button type="button" class="btn-primary-corp" style="height:42px;padding:0 18px;" id="vsModalDetailBtn" onclick="">📋 이 장비 제원·도면 보기</button>
-          <a href="tel:1600-5157" class="hdr-pill-btn" style="height:42px;padding:0 16px;text-decoration:none;border-color:var(--cobalt);color:var(--cobalt);">📞 직통 상담 1600-5157</a>
+        <div style="margin-top:14px;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="view-btn" style="height:40px;padding:0 14px;" onclick="stepVideoShowcase(-1)">◀ 이전 영상</button>
+            <button type="button" class="view-btn" style="height:40px;padding:0 14px;" onclick="stepVideoShowcase(1)">다음 영상 ▶</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-primary-corp" style="height:40px;padding:0 16px;" id="vsModalDetailBtn" onclick="">📋 이 장비 제원·도면 보기</button>
+            <a href="tel:1600-5157" class="hdr-pill-btn" style="height:40px;padding:0 14px;text-decoration:none;border-color:var(--cobalt);color:var(--cobalt);">📞 1600-5157</a>
+          </div>
         </div>
       </div>
     </div>
@@ -6059,19 +6066,25 @@
     })();
 
     // ==================== #8 동영상 쇼케이스 (롤백·1클릭 숨김 지원) ====================
-    const ORA_VIDEO_SHOWCASE = [
-      { yt: 'CaUqnMWspI0', code: 'PCW5000', tag: '엔진 캡스턴 윈치', title: '포터블 혼다 엔진 윈치 PCW5000 현장 작동' },
-      { yt: 'kZb9gdurwpA', code: 'PCW3000-LI', tag: '82V 무선 배터리', title: '무매연 82V 배터리 윈치 PCW3000-LI 시연' },
-      { yt: 'K3mia-U-zLk', code: 'CP-STD', tag: '산업용 전동윈치', title: '컴업(COMEUP) 전동윈치 CP 시리즈 구동 영상' },
-      { yt: 'nK4ZDNODo70', code: 'VF150', tag: '산림·벌목 윈치', title: '도크마(DOCMA) 산림용 엔진윈치 VF150 작업' },
-      { yt: 'Ga3i_zCDUcs', code: 'PCW4000', tag: '자동브레이크 윈치', title: '자동브레이크 탑재 엔진 윈치 PCW4000 실전' },
-      { yt: 'Og7ohQypHgw', code: 'APW6000', tag: '대용량 엔진윈치', title: '포터블 대용량 엔진윈치 APW6000 견인 시연' }
-    ];
+    const ORA_VIDEO_SHOWCASE = [{"yt": "K3mia-U-zLk", "code": "CP-STD", "tag": "전동윈치", "title": "컴-업 CP 시리즈 보급형 (CP-STD)"}, {"yt": "xdWxAJzQAzk", "code": "PCW3000", "tag": "엔진윈치", "title": "포터블 혼다 엔진 캡스턴 윈치 (PCW3000) #1"}, {"yt": "WWln_Z0RFj4", "code": "PCW3000", "tag": "엔진윈치", "title": "포터블 혼다 엔진 캡스턴 윈치 (PCW3000) #2"}, {"yt": "kZb9gdurwpA", "code": "PCW3000-LI", "tag": "엔진윈치", "title": "포터블 82V 무선 배터리 캡스턴 윈치 (PCW3000-LI) #1"}, {"yt": "tQOPYnXXaBA", "code": "PCW3000-LI", "tag": "엔진윈치", "title": "포터블 82V 무선 배터리 캡스턴 윈치 (PCW3000-LI) #2"}, {"yt": "Ga3i_zCDUcs", "code": "PCW4000", "tag": "엔진윈치", "title": "포터블 자동브레이크 엔진 윈치 (PCW4000) #1"}, {"yt": "12hSnHHZwBE", "code": "PCW4000", "tag": "엔진윈치", "title": "포터블 자동브레이크 엔진 윈치 (PCW4000) #2"}, {"yt": "w5pyUcJUp38", "code": "PCW4000", "tag": "엔진윈치", "title": "포터블 자동브레이크 엔진 윈치 (PCW4000) #3"}, {"yt": "DGCUMIVyy8o", "code": "PCW4500", "tag": "엔진윈치", "title": "포터블 고출력 엔진 캡스턴 윈치 (PCW4500)"}, {"yt": "CaUqnMWspI0", "code": "PCW5000", "tag": "엔진윈치", "title": "포터블 표준 엔진 캡스턴 윈치 (PCW5000) #1"}, {"yt": "Q0wqSxXSERo", "code": "PCW5000", "tag": "엔진윈치", "title": "포터블 표준 엔진 캡스턴 윈치 (PCW5000) #2"}, {"yt": "oPxkCsV3Mbg", "code": "PCW5000", "tag": "엔진윈치", "title": "포터블 표준 엔진 캡스턴 윈치 (PCW5000) #3"}, {"yt": "G11G6L1B_o4", "code": "PCW5000", "tag": "엔진윈치", "title": "포터블 표준 엔진 캡스턴 윈치 (PCW5000) #4"}, {"yt": "Og7ohQypHgw", "code": "APW6000", "tag": "엔진윈치", "title": "포터블 대용량 엔진 캡스턴 윈치 (APW6000)"}, {"yt": "nK4ZDNODo70", "code": "VF150", "tag": "엔진윈치", "title": "도크마 산림·벌목용 엔진윈치 (VF150)"}, {"yt": "GkfcErMgXTQ", "code": "VF155_AUT", "tag": "엔진윈치", "title": "도크마 고출력 자동권취 엔진윈치 (VF155 Automatic) (VF155_AUT)"}, {"yt": "gHo69G-EJhE", "code": "VF80_BOLT", "tag": "엔진윈치", "title": "도크마 경량 산림·견인용 엔진윈치 (VF80 Bolt) (VF80_BOLT) #1"}, {"yt": "_G2g6wIAokE", "code": "VF80_BOLT", "tag": "엔진윈치", "title": "도크마 경량 산림·견인용 엔진윈치 (VF80 Bolt) (VF80_BOLT) #2"}, {"yt": "RQv008kT8BM", "code": "VF80_BOLT", "tag": "엔진윈치", "title": "도크마 경량 산림·견인용 엔진윈치 (VF80 Bolt) (VF80_BOLT) #3"}, {"yt": "KtCIgEkPJMk", "code": "RKEP-3500U", "tag": "DC윈치", "title": "Runva 차량용 D.C.윈치 (RKEP-3500U)"}, {"yt": "qsVqd7j2Lo4", "code": "LK-DA-0.5T", "tag": "호이스트(LK)", "title": "LK 체인 호이스트 DA 0.5T 50M (LK-DA-0.5T)"}, {"yt": "TRFColP8y1E", "code": "DS-DSN", "tag": "체인블럭", "title": "대산이노텍 체인블럭 DSN 시리즈 (DS-DSN) #1"}, {"yt": "cuXeR-mNBD0", "code": "DS-DSN", "tag": "체인블럭", "title": "대산이노텍 체인블럭 DSN 시리즈 (DS-DSN) #2"}, {"yt": "QvI7BxsC9yY", "code": "DS-EXDSN", "tag": "체인블럭", "title": "대산이노텍 방폭 체인블럭 EXDSN 시리즈 (DS-EXDSN) #1"}, {"yt": "amdwSkFn1yQ", "code": "DS-NDF", "tag": "레바블럭", "title": "대산이노텍 레버호이스트 NDF 시리즈 (DS-NDF)"}, {"yt": "4KpNpJCVSlA", "code": "DS-NDM", "tag": "레바블럭", "title": "대산이노텍 레버호이스트 NDM 시리즈 (DS-NDM) #1"}, {"yt": "wyu7Zh48-Rg", "code": "DS-NDM", "tag": "레바블럭", "title": "대산이노텍 레버호이스트 NDM 시리즈 (DS-NDM) #2"}, {"yt": "JKdTmtYL-CQ", "code": "DS-D1", "tag": "레바블럭", "title": "대산이노텍 초소형 레버호이스트 D1 시리즈 (DS-D1)"}, {"yt": "gQ_vV5JmXAg", "code": "DS-DW", "tag": "와이어로프윈치", "title": "대산이노텍 수동 와이어로프윈치 DW 시리즈 (DS-DW)"}, {"yt": "WY0Yw5cs62A", "code": "DS-DL", "tag": "호이스트(대산)", "title": "대산이노텍 스마트형 전동 체인호이스트 DL / EDL (DS-DL) #1"}, {"yt": "Y5Ab2D7iJU8", "code": "DS-DL", "tag": "호이스트(대산)", "title": "대산이노텍 스마트형 전동 체인호이스트 DL / EDL (DS-DL) #2"}, {"yt": "KB1namughZw", "code": "DS-DST", "tag": "호이스트(대산)", "title": "대산이노텍 컴팩트형 전동 체인호이스트 DST / EDST (DS-DST) #1"}, {"yt": "UtAKQOaVkKs", "code": "DS-DST", "tag": "호이스트(대산)", "title": "대산이노텍 컴팩트형 전동 체인호이스트 DST / EDST (DS-DST) #2"}, {"yt": "eVlGzN6ZMJ0", "code": "DS-DSA", "tag": "호이스트(대산)", "title": "대산이노텍 강력형 전동 체인호이스트 DSA / EDSA (DS-DSA) #1"}, {"yt": "jMSDu-mXpGo", "code": "DS-DSA", "tag": "호이스트(대산)", "title": "대산이노텍 강력형 전동 체인호이스트 DSA / EDSA (DS-DSA) #2"}, {"yt": "sFb1fakOYQQ", "code": "DS-DSTF", "tag": "호이스트(대산)", "title": "대산이노텍 식품용 전동 체인호이스트 (E)DSTF(M) / (E)DSSF(M) (DS-DSTF)"}, {"yt": "Su0TXlA4L5o", "code": "DS-DSHUM", "tag": "호이스트(대산)", "title": "대산이노텍 울트라로우 전동 체인호이스트 DSHUM / EDSHUM (DS-DSHUM)"}, {"yt": "R80gic_6ipU", "code": "DU-KS", "tag": "호이스트(쌍용)", "title": "단상 미니 호이스트 DU-KS 시리즈"}, {"yt": "AvXu0NfxnnA", "code": "DU_SERIES", "tag": "호이스트(쌍용)", "title": "파워-업 단상 호이스트 (DU_SERIES)"}, {"yt": "mzquVYXDphQ", "code": "C-21", "tag": "체인블럭", "title": "엘레판트 체인블럭 C-21"}, {"yt": "7mWpf_lfDaI", "code": "AVANT-150", "tag": "전동핸드파레트", "title": "완전전동 핸드파레트(DC) AVANT(PWB)-150 (AVANT-150)"}, {"yt": "XFX4jJB8EWk", "code": "SY-278", "tag": "체인블럭", "title": "MAX 체인블럭 CB 시리즈 (SY-278)"}, {"yt": "gZ3UBFxwC2M", "code": "SY-276", "tag": "체인블럭", "title": "삼각 크레인헤드(체인블럭 삼발이) (SY-276)"}, {"yt": "Wr0Ir7TOkoE", "code": "SY-269", "tag": "체인블럭", "title": "접이식 알루미늄 갠트리크레인 (SY-269)"}, {"yt": "Nxk3viiiyWk", "code": "SY-201", "tag": "전동윈치", "title": "케이블 윈치 (SY-201)"}];
+    let VS_PAGE = 1;
+    const VS_PAGE_SIZE = 6;
+    let VS_MODAL_IDX = 0;
+
     function renderVideoShowcase() {
       const grid = document.getElementById('videoShowcaseGrid');
+      const pager = document.getElementById('videoShowcasePager');
       if (!grid) return;
-      grid.innerHTML = ORA_VIDEO_SHOWCASE.map((v, i) => `
-        <div class="vid-card" onclick="openVideoShowcaseModal(${i})">
+      const total = ORA_VIDEO_SHOWCASE.length;
+      const maxPage = Math.max(1, Math.ceil(total / VS_PAGE_SIZE));
+      if (VS_PAGE < 1) VS_PAGE = 1;
+      if (VS_PAGE > maxPage) VS_PAGE = maxPage;
+      const start = (VS_PAGE - 1) * VS_PAGE_SIZE;
+      const slice = ORA_VIDEO_SHOWCASE.slice(start, start + VS_PAGE_SIZE);
+      grid.innerHTML = slice.map((v, localIdx) => {
+        const gIdx = start + localIdx;
+        return `
+        <div class="vid-card" onclick="openVideoShowcaseModal(${gIdx})">
           <div class="vid-thumb">
             <img src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt="${escapeHtmlOra(v.title)}" loading="lazy" />
             <div class="vid-play-btn">▶</div>
@@ -6084,17 +6097,29 @@
             <span>▶ 영상 재생하기</span>
             <span style="color:var(--cobalt);font-weight:800;">제원 연동 ↗</span>
           </div>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
+      if (pager) {
+        pager.innerHTML = `
+          <button type="button" class="view-btn" style="height:40px;padding:0 16px;font-weight:800;" ${VS_PAGE <= 1 ? 'disabled' : ''} onclick="VS_PAGE--;renderVideoShowcase()">◀ 이전</button>
+          <span style="font-size:15px;font-weight:800;color:var(--ink);padding:0 8px;">${VS_PAGE} / ${maxPage} 페이지 <span style="color:var(--muted);font-weight:600;">(총 ${total}편)</span></span>
+          <button type="button" class="view-btn" style="height:40px;padding:0 16px;font-weight:800;" ${VS_PAGE >= maxPage ? 'disabled' : ''} onclick="VS_PAGE++;renderVideoShowcase()">다음 ▶</button>
+        `;
+      }
     }
     function openVideoShowcaseModal(idx) {
-      const v = ORA_VIDEO_SHOWCASE[idx];
-      if (!v) return;
-      document.getElementById('vsModalTitle').textContent = `${v.title} (${v.code})`;
+      const total = ORA_VIDEO_SHOWCASE.length;
+      if (!total) return;
+      VS_MODAL_IDX = ((idx % total) + total) % total;
+      const v = ORA_VIDEO_SHOWCASE[VS_MODAL_IDX];
+      document.getElementById('vsModalTitle').textContent = `${v.title} (${VS_MODAL_IDX + 1} / ${total})`;
       document.getElementById('vsModalIframe').src = `https://www.youtube.com/embed/${v.yt}?autoplay=1&rel=0`;
       const btn = document.getElementById('vsModalDetailBtn');
       if (btn) btn.onclick = () => { closeVideoShowcaseModal(); openProductDetailByCode(v.code); };
       openModalById('videoShowcaseModal');
+    }
+    function stepVideoShowcase(delta) {
+      openVideoShowcaseModal(VS_MODAL_IDX + delta);
     }
     function closeVideoShowcaseModal() {
       const ifr = document.getElementById('vsModalIframe');
