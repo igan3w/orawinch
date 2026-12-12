@@ -2865,6 +2865,18 @@
   <!-- 7. MASTER CATALOG -->
   <section class="sec concrete" id="sec-catalog">
     <div class="container">
+      <div id="oraKeywordLandingBar" style="display:none;margin-bottom:18px;padding:16px 20px;border-radius:14px;background:linear-gradient(135deg,#093268 0%,#0E448A 100%);color:#fff;box-shadow:0 8px 24px rgba(9,50,104,0.18);align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:240px;">
+          <div style="font-size:12.5px;font-weight:800;color:#93C5FD;letter-spacing:0.4px;margin-bottom:4px;">맞춤 검색 유입 안내 · 오라테크 공식 공급</div>
+          <div id="oraKwBarTitle" style="font-size:19px;font-weight:900;line-height:1.35;"></div>
+          <div id="oraKwBarSub" style="font-size:13.5px;color:#E2E8F0;margin-top:4px;">정품 검수·당일출고 가능 여부 및 현장 하중·전원 사양을 엔지니어가 무료 검토해 드립니다.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" id="oraKwBarQuoteBtn" style="height:40px;padding:0 16px;border-radius:9px;border:none;background:#F59E0B;color:#0F172A;font-size:14.5px;font-weight:900;cursor:pointer;">📝 맞춤 사양·단가 문의</button>
+          <a href="tel:1600-5157" style="height:40px;padding:0 14px;border-radius:9px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:14.5px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">📞 1600-5157</a>
+          <button type="button" onclick="clearOraKeywordLanding()" style="height:40px;padding:0 12px;border-radius:9px;border:1px solid rgba(255,255,255,0.3);background:transparent;color:#E2E8F0;font-size:13.5px;font-weight:700;cursor:pointer;">전체 보기 ✕</button>
+        </div>
+      </div>
       <div class="sec-head">
         <div>
           <h2 class="sec-title">전 모델 제품소개 (<span class="js-model-count">473</span>종)</h2>
@@ -5206,6 +5218,7 @@
     const ORA_AD_ATTR = captureAdAttribution();
 
     async function deliverPublicInquiryToServer(payload, onRetry) {
+      const journey = typeof window.getOraVisitorJourney === 'function' ? window.getOraVisitorJourney() : null;
       const enriched = {
         ...payload,
         company: payload.company || payload.client || '',
@@ -5215,6 +5228,8 @@
         adKeyword: ORA_AD_ATTR.adKeyword || '',
         utmSource: ORA_AD_ATTR.utmSource || '',
         utmCampaign: ORA_AD_ATTR.utmCampaign || '',
+        device: window.innerWidth < 768 ? 'mobile' : 'pc',
+        journey,
         landingUrl: ORA_AD_ATTR.landingUrl || window.location.href
       };
       try {
@@ -5254,7 +5269,7 @@
       const r = await deliverPublicInquiryToServer(payload, () => { if (btn) btn.textContent = '서버 연결 재시도 중... (잠시만요)'; });
       if (btn) { btn.disabled = false; btn.textContent = '담당자 즉시 견적 접수'; }
       if (r.delivered) {
-        if (window.fireNaverConversion) window.fireNaverConversion('lead', 1);
+        if (window.fireAllAdConversions) window.fireAllAdConversions('lead', 1); else if (window.fireNaverConversion) window.fireNaverConversion('lead', 1);
         fb.style.display = 'block'; fb.style.background = '#ECFDF5'; fb.style.border = '1px solid #10B981'; fb.style.color = '#065F46';
         fb.innerHTML = `<b>[${escapeHtmlOra(client)}]</b> 견적·상담 문의가 오라테크 담당자에게 실시간 접수되었습니다. 담당 엔지니어가 신속히 회신드리겠습니다. (직통 <b style="white-space:nowrap;">1600-5157</b>)`;
         showOraToast('담당자에게 실시간 접수 완료!', 'ok');
@@ -5376,18 +5391,57 @@
       } catch (_) {}
     })();
 
-    // 서버 공개 설정 동기화 (카카오톡 채널 URL 및 전환키 변경 시 자동 반영)
+    // 서버 공개 설정 동기화 (카카오톡 채널 URL + 네이버/GA4/구글애즈 전환 태그 자동 반영)
+    window.__ORA_AD_CFG = {};
+    window.fireAllAdConversions = function (kind, val) {
+      try {
+        const v = Number(val || 1);
+        const cfg = window.__ORA_AD_CFG || {};
+        if (window.fireNaverConversion) {
+          const navType = kind === 'lead' ? 'lead' : (kind === 'kakao' ? 'custom002' : 'custom001');
+          window.fireNaverConversion(navType, v);
+        }
+        if (typeof window.gtag === 'function') {
+          if (cfg.ga4MeasurementId) {
+            const evName = kind === 'lead' ? 'generate_lead' : (kind === 'kakao' ? 'click_kakao' : 'click_call');
+            window.gtag('event', evName, { event_category: 'conversion', value: v });
+          }
+          if (cfg.googleAdsId) {
+            const lbl = kind === 'lead' ? cfg.googleAdsLeadLabel : cfg.googleAdsCallLabel;
+            if (lbl) {
+              window.gtag('event', 'conversion', { send_to: `${cfg.googleAdsId}/${lbl}`, value: v, currency: 'KRW' });
+            }
+          }
+        }
+      } catch (_) {}
+    };
     (async function initPublicTrackingConfig() {
       try {
         const res = await fetch(API_BASE + '/api/public/tracking-config');
         if (!res.ok) return;
         const d = await res.json();
+        window.__ORA_AD_CFG = d || {};
         if (d?.kakaoChannelUrl) window.__ORATECH_KAKAO_URL = String(d.kakaoChannelUrl).trim();
         const naId = String(d?.naverNaAccountId || '').trim();
         if (naId && naId !== window.__NAVER_NA_ID) {
           window.__NAVER_NA_ID = naId;
           if (!window.wcs_add) window.wcs_add = {};
           window.wcs_add['wa'] = naId;
+        }
+        const ga4 = String(d?.ga4MeasurementId || '').trim();
+        const gads = String(d?.googleAdsId || '').trim();
+        const primaryGtag = ga4 || gads;
+        if (primaryGtag && !window.__ORA_GTAG_LOADED) {
+          window.__ORA_GTAG_LOADED = true;
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          if (ga4) window.gtag('config', ga4);
+          if (gads) window.gtag('config', gads);
+          const gs = document.createElement('script');
+          gs.async = true;
+          gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(primaryGtag);
+          document.head.appendChild(gs);
         }
       } catch (_) {}
     })();
@@ -5848,34 +5902,75 @@
   <script>(function(){var s=document.createElement('script');s.src=(location.hostname.endsWith('github.io')?'./orawinch-pdp-data.js':'/orawinch-pdp-data.js')+'?v=20261212_4';document.body.appendChild(s);})();</script>
 
   <script>
+    window.clearOraKeywordLanding = function () {
+      const bar = document.getElementById('oraKeywordLandingBar');
+      if (bar) bar.style.display = 'none';
+      const inp = document.getElementById('catalogSearchInput');
+      if (inp) { inp.value = ''; }
+      if (typeof filterByCategory === 'function') {
+        try { filterByCategory('전체'); } catch (_) {}
+      }
+      if (typeof renderCatalog === 'function') renderCatalog();
+    };
     window.addEventListener('DOMContentLoaded', () => {
       try {
         const sp = new URLSearchParams(window.location.search || '');
         const cat = (sp.get('cat') || '').trim();
-        const q = (sp.get('q') || '').trim();
+        const q = (sp.get('q') || sp.get('n_keyword') || sp.get('utm_term') || '').trim();
         const model = (sp.get('model') || '').trim();
+        const showLandingBar = (labelText, matchedCount) => {
+          const bar = document.getElementById('oraKeywordLandingBar');
+          const t = document.getElementById('oraKwBarTitle');
+          const sub = document.getElementById('oraKwBarSub');
+          const qBtn = document.getElementById('oraKwBarQuoteBtn');
+          if (!bar || !t) return;
+          t.textContent = matchedCount > 0
+            ? `🔎 '${labelText}' 맞춤 제품 ${matchedCount}종을 바로 준비했습니다`
+            : `🔎 '${labelText}' 관련 장비 · 오라테크 전문 엔지니어가 맞춤 추천해 드립니다`;
+          if (sub) {
+            sub.textContent = matchedCount > 0
+              ? '아래 모델 제원·도면을 바로 비교하시거나, 현장 하중·전원만 알려주시면 당일 견적 회신드립니다.'
+              : '특수 규격·주문제작 장비도 취급합니다. 현장 조건을 남겨주시면 가장 적합한 모델을 안내해 드립니다.';
+          }
+          if (qBtn) {
+            qBtn.onclick = () => {
+              if (typeof prefillDivisionInquiry === 'function') prefillDivisionInquiry(`[${labelText}] 키워드 맞춤 견적 문의`);
+              else if (typeof scrollToSec === 'function') scrollToSec('sec-hq');
+            };
+          }
+          bar.style.display = 'flex';
+        };
         if (cat && typeof filterByCategory === 'function') {
-          setTimeout(() => filterByCategory(cat), 250);
+          setTimeout(() => {
+            filterByCategory(cat);
+            const grid = document.getElementById('catalogGrid');
+            const cnt = grid ? grid.querySelectorAll('.prod-card, .gal-card, tr').length : 0;
+            showLandingBar(cat, cnt);
+          }, 300);
         } else if (q) {
           setTimeout(() => {
-            const inp = document.getElementById('catSearch');
+            const inp = document.getElementById('catalogSearchInput');
+            let cnt = 0;
             if (inp) {
               inp.value = q;
-              inp.dispatchEvent(new Event('input'));
+              if (typeof renderCatalog === 'function') renderCatalog();
+              else inp.dispatchEvent(new Event('input'));
               const grid = document.getElementById('catalogGrid');
-              if (grid && (!grid.children.length || grid.textContent.includes('검색 결과가 없습니다'))) {
+              cnt = grid ? grid.querySelectorAll('.prod-card, .gal-card').length : 0;
+              if (!cnt && grid && grid.textContent.includes('검색 결과가 없습니다')) {
                 inp.value = '';
-                inp.dispatchEvent(new Event('input'));
+                if (typeof renderCatalog === 'function') renderCatalog();
               }
             }
+            showLandingBar(q, cnt);
             if (typeof scrollToSec === 'function') scrollToSec('sec-catalog');
-          }, 250);
+          }, 320);
         }
         if (model && typeof openProductDetailByCode === 'function') {
           if (typeof window.__isOraPageReload === 'function' && window.__isOraPageReload()) {
             if (typeof window.__cleanOraProductUrl === 'function') window.__cleanOraProductUrl();
           } else {
-            setTimeout(() => openProductDetailByCode(model.toUpperCase()), 350);
+            setTimeout(() => openProductDetailByCode(model.toUpperCase()), 380);
           }
         }
       } catch (_) {}
@@ -6032,13 +6127,71 @@
   </nav>
 
   <script>
-    // ==================== #10 방문자 인기 검색어·조회수 통계 트래커 ====================
+    // ==================== 소비자 행동 여정 & 광고 전환 퍼널 트래커 ====================
     (function () {
       const ANALYTICS_URL = (typeof API_BASE !== 'undefined' && API_BASE ? API_BASE : 'https://oratech-manager.onrender.com') + '/api/public/analytics/event';
-      window.trackOraEvent = function (type, key, name) {
+      const J_KEY = 'ora_visitor_journey_v1';
+      const getDevice = () => (window.innerWidth < 768 ? 'mobile' : 'pc');
+      const readJourney = () => {
         try {
-          if (!key) return;
-          const payload = JSON.stringify({ type, key: String(key).trim(), name: String(name || '').trim() });
+          const base = JSON.parse(sessionStorage.getItem(J_KEY) || '{}');
+          return {
+            device: getDevice(),
+            adKeyword: (typeof ORA_AD_ATTR !== 'undefined' && ORA_AD_ATTR.adKeyword) || base.adKeyword || '',
+            utmSource: (typeof ORA_AD_ATTR !== 'undefined' && ORA_AD_ATTR.utmSource) || base.utmSource || '',
+            utmCampaign: (typeof ORA_AD_ATTR !== 'undefined' && ORA_AD_ATTR.utmCampaign) || base.utmCampaign || '',
+            landingUrl: (typeof ORA_AD_ATTR !== 'undefined' && ORA_AD_ATTR.landingUrl) || base.landingUrl || window.location.href,
+            referrer: (typeof ORA_AD_ATTR !== 'undefined' && ORA_AD_ATTR.referrer) || base.referrer || document.referrer || '',
+            viewedProducts: Array.isArray(base.viewedProducts) ? base.viewedProducts : [],
+            searchedKeywords: Array.isArray(base.searchedKeywords) ? base.searchedKeywords : [],
+            pdfDownloads: Array.isArray(base.pdfDownloads) ? base.pdfDownloads : [],
+            comparedProducts: (typeof STATE !== 'undefined' && Array.isArray(STATE.compare)) ? STATE.compare.slice(0, 6) : (base.comparedProducts || []),
+            usedCalc: Boolean(base.usedCalc)
+          };
+        } catch (_) { return { device: getDevice(), viewedProducts: [], searchedKeywords: [], pdfDownloads: [], comparedProducts: [], usedCalc: false }; }
+      };
+      const saveJourney = (j) => { try { sessionStorage.setItem(J_KEY, JSON.stringify(j)); } catch (_) {} };
+      window.getOraVisitorJourney = readJourney;
+
+      window.trackOraEvent = function (type, key, name, extra) {
+        try {
+          const t = String(type || '').trim().toLowerCase();
+          if (!t) return;
+          const k = String(key || '').trim();
+          const n = String(name || '').trim();
+          const j = readJourney();
+          if (t === 'view' && k) {
+            if (!j.viewedProducts.some(x => x.code === k)) {
+              j.viewedProducts.unshift({ code: k, name: n || k });
+              j.viewedProducts = j.viewedProducts.slice(0, 12);
+              saveJourney(j);
+            }
+          } else if (t === 'search' && k) {
+            if (!j.searchedKeywords.includes(k)) {
+              j.searchedKeywords.unshift(k);
+              j.searchedKeywords = j.searchedKeywords.slice(0, 12);
+              saveJourney(j);
+            }
+          } else if (t === 'pdf' && k) {
+            if (!j.pdfDownloads.includes(k)) {
+              j.pdfDownloads.unshift(k);
+              j.pdfDownloads = j.pdfDownloads.slice(0, 12);
+              saveJourney(j);
+            }
+          } else if (t === 'calc') {
+            j.usedCalc = true;
+            saveJourney(j);
+          }
+          const bodyObj = Object.assign({
+            type: t,
+            key: k || 'general',
+            name: n,
+            device: j.device,
+            utmSource: j.utmSource || '',
+            utmCampaign: j.utmCampaign || '',
+            adKeyword: j.adKeyword || ''
+          }, extra || {});
+          const payload = JSON.stringify(bodyObj);
           if (navigator.sendBeacon) {
             navigator.sendBeacon(ANALYTICS_URL, new Blob([payload], { type: 'application/json' }));
           } else {
@@ -6046,6 +6199,47 @@
           }
         } catch (_) {}
       };
+
+      // 세션당 1회 방문 집계
+      try {
+        if (!sessionStorage.getItem('ora_visit_logged')) {
+          sessionStorage.setItem('ora_visit_logged', '1');
+          window.trackOraEvent('visit', 'landing');
+        }
+      } catch (_) {}
+
+      // 제원서 PDF 저장 훅
+      const origPdf = window.printProductSpecSheet;
+      if (typeof origPdf === 'function') {
+        window.printProductSpecSheet = function (code) {
+          window.trackOraEvent('pdf', code || 'spec');
+          return origPdf.apply(this, arguments);
+        };
+      }
+
+      // 전화/카톡 클릭 및 사양계산기 훅
+      document.addEventListener('click', (e) => {
+        const a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+        if (a) {
+          const pdpCode = document.getElementById('pdpCodeBadge')?.textContent?.trim() || 'general';
+          window.trackOraEvent('tel', pdpCode);
+          if (window.fireAllAdConversions) window.fireAllAdConversions('call', 1);
+          return;
+        }
+        const ka = e.target && e.target.closest ? e.target.closest('a[href*="pf.kakao.com"], .ora-float-btn.kakao') : null;
+        if (ka) {
+          window.trackOraEvent('kakao', 'kakao_chat');
+          if (window.fireAllAdConversions) window.fireAllAdConversions('kakao', 1);
+          return;
+        }
+        const calcBtn = e.target && e.target.closest ? e.target.closest('#sec-calc button') : null;
+        if (calcBtn && !window.__oraCalcTracked) {
+          window.__oraCalcTracked = true;
+          window.trackOraEvent('calc', 'spec_calc');
+        }
+      }, true);
+
+      // 검색어 및 실패 검색어(0건) 추적
       let __srchTimer = null;
       let __lastTrackedKw = '';
       window.addEventListener('DOMContentLoaded', () => {
@@ -6057,7 +6251,10 @@
               const kw = (inp.value || '').trim();
               if (kw.length >= 2 && kw !== __lastTrackedKw) {
                 __lastTrackedKw = kw;
-                window.trackOraEvent('search', kw);
+                const grid = document.getElementById('catalogGrid');
+                const cnt = grid ? grid.querySelectorAll('.prod-card, .gal-card, tbody tr').length : 0;
+                const isZero = cnt === 0 || (grid && grid.textContent.includes('검색 결과가 없습니다'));
+                window.trackOraEvent('search', kw, '', { resultCount: isZero ? 0 : cnt });
               }
             }, 1200);
           });
