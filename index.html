@@ -6101,9 +6101,9 @@
       }).join('');
       if (pager) {
         pager.innerHTML = `
-          <button type="button" class="view-btn" style="height:40px;padding:0 16px;font-weight:800;" ${VS_PAGE <= 1 ? 'disabled' : ''} onclick="VS_PAGE--;renderVideoShowcase()">◀ 이전</button>
+          <button type="button" class="view-btn" style="height:40px;padding:0 16px;font-weight:800;" ${VS_PAGE <= 1 ? 'disabled' : ''} onclick="stopAnyVideoPlayback();VS_PAGE--;renderVideoShowcase()">◀ 이전</button>
           <span style="font-size:15px;font-weight:800;color:var(--ink);padding:0 8px;">${VS_PAGE} / ${maxPage} 페이지 <span style="color:var(--muted);font-weight:600;">(총 ${total}편)</span></span>
-          <button type="button" class="view-btn" style="height:40px;padding:0 16px;font-weight:800;" ${VS_PAGE >= maxPage ? 'disabled' : ''} onclick="VS_PAGE++;renderVideoShowcase()">다음 ▶</button>
+          <button type="button" class="view-btn" style="height:40px;padding:0 16px;font-weight:800;" ${VS_PAGE >= maxPage ? 'disabled' : ''} onclick="stopAnyVideoPlayback();VS_PAGE++;renderVideoShowcase()">다음 ▶</button>
         `;
       }
     }
@@ -6121,11 +6121,18 @@
     function stepVideoShowcase(delta) {
       openVideoShowcaseModal(VS_MODAL_IDX + delta);
     }
-    function closeVideoShowcaseModal() {
+    function stopAnyVideoPlayback() {
       const ifr = document.getElementById('vsModalIframe');
-      if (ifr) ifr.src = '';
+      if (ifr && ifr.src) ifr.src = '';
+      document.querySelectorAll('#sec-video-showcase iframe, #videoShowcaseModal iframe').forEach(el => { if (el.src) el.src = ''; });
+    }
+    function closeVideoShowcaseModal() {
+      stopAnyVideoPlayback();
       closeModalById('videoShowcaseModal');
     }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') stopAnyVideoPlayback();
+    });
     renderVideoShowcase();
     // 관리자 설정(showVideoShowcase === false) 시 즉시 숨김
     fetch(((typeof API_BASE !== 'undefined' && API_BASE) ? API_BASE : 'https://oratech-manager.onrender.com') + '/api/public/homepage-config')
