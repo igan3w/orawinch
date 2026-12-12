@@ -4603,7 +4603,15 @@
       });
       if (sortMode === 'CAP_ASC') res = [...res].sort((a, b) => parseKg(a.cap) - parseKg(b.cap));
       else if (sortMode === 'CAP_DESC') res = [...res].sort((a, b) => parseKg(b.cap) - parseKg(a.cap));
-      else res = [...res].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      else res = [...res].sort((a, b) => {
+        const pgA = Number(a.priorityGroup || (a.featured ? 1 : 4));
+        const pgB = Number(b.priorityGroup || (b.featured ? 1 : 4));
+        if (pgA !== pgB) return pgA - pgB;
+        const soA = Number(a.sortOrder || 99999);
+        const soB = Number(b.sortOrder || 99999);
+        if (soA !== soB) return soA - soB;
+        return Number(b.erpSales1yCount || 0) - Number(a.erpSales1yCount || 0);
+      });
       return res;
     }
 
@@ -4721,7 +4729,7 @@
         return `<div class="prod-card">
           <div>
             <div class="prod-top">
-              <span class="prod-cat">${escapeHtmlOra(tx.sub || it.cat)}${it.featured ? `<span style="background:#FEF3C7;color:#B45309;font-size:11px;font-weight:800;padding:1px 6px;border-radius:999px;margin-left:5px;">★추천</span>` : ``}</span>
+              <span class="prod-cat">${escapeHtmlOra(tx.sub || it.cat)}${(it.priorityGroup === 1 || it.featured) ? `<span style="background:#FEF3C7;color:#B45309;font-size:11px;font-weight:800;padding:1px 6px;border-radius:999px;margin-left:5px;">★주력</span>` : (it.priorityGroup === 2 ? `<span style="background:#DBEAFE;color:#1D4ED8;font-size:11px;font-weight:800;padding:1px 6px;border-radius:999px;margin-left:5px;">NEW</span>` : ``)}</span>
               <button type="button" class="btn-cmp-mini ${inCmp ? 'active' : ''}" onclick="toggleCompareModel('${safeCode}',event)">${inCmp ? '✓ 비교중' : '+ 비교'}</button>
             </div>
             <div class="prod-img-wrap" onclick="openProductDetailByCode('${safeCode}')">

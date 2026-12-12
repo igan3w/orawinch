@@ -1327,6 +1327,11 @@
           it.oraPdfs = Array.isArray(rec.pdfs) ? rec.pdfs : [];
           it.oraFeatures = Array.isArray(rec.features) ? rec.features : [];
           it.oraMakerUrl = rec.makerUrl || rec.jhRefUrl || '';
+          it.priorityGroup = Number(rec.priorityGroup || (rec.featured ? 1 : 4));
+          it.sortOrder = Number(rec.sortOrder || 9999);
+          it.featured = Boolean(rec.featured || it.priorityGroup === 1);
+          it.erpSales1yCount = Number(rec.erpSales1yCount || 0);
+          it.erpSales1yAmount = Number(rec.erpSales1yAmount || 0);
           it.searchAlias = (buildSearchAliases(it.code, rec.name, rec.subCat) + (rec.searchAlias ? (' ' + rec.searchAlias) : '')).trim();
           // 다중 모델 페이지가 아닌 1:1 단일 제품 페이지만 중복 제외 표시
           const isSeriesMatched = /^(PU|FU|CP|CWG|GX|GXR|KT|PCW|VF|APW|DU|KIO|YT|FY|KW|AT|NS|DV|DHC|RKEP|RKEX|RKED|RKEN|RKEXC|DLB|BHW|HW|VC|LX|TIL|PML|LK-DA|JH-)/i.test(it.code);
@@ -1371,7 +1376,11 @@
           cat: mappedCat,
           series: `[${rec.subCat || rec.cat}] ${rec.name || uniqueCode}`,
           liftSafe: Boolean(rec.liftSafe),
-          featured: Boolean(rec.featured),
+          priorityGroup: Number(rec.priorityGroup || (rec.featured ? 1 : 4)),
+          sortOrder: Number(rec.sortOrder || 9999),
+          featured: Boolean(rec.featured || Number(rec.priorityGroup) === 1),
+          erpSales1yCount: Number(rec.erpSales1yCount || 0),
+          erpSales1yAmount: Number(rec.erpSales1yAmount || 0),
           code: uniqueCode,
           cap,
           rope,
