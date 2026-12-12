@@ -302,8 +302,7 @@
       ],
       accessories: ['PCA-1215M (Ø12mm×100m 저신율 로프)', 'PCA-1274 (스윙사이드 스내치 도르래)', 'PCA-1290 (원목 스키딩 콘)', 'PCA-1261 (차량 견인볼 마운트 플레이트)', 'PCA-1255 (로프 보관 백팩)'],
       youtube: [
-        { id: 'CaUqnMWspI0', title: 'PCW-5000 현장 시연 및 원목 견인' },
-        { id: 'Q0wqSxXSERo', title: 'PCW-5000 현장 케이블·벌목 작업' },
+        { id: 'Q0wqSxXSERo', title: 'PCW-5000 공식 소개 및 현장 시연 (혼다 GXH50)' },
         { id: 'oPxkCsV3Mbg', title: '도르래 배력 시스템 적용 가이드' },
         { id: 'G11G6L1B_o4', title: 'PCW-5000 상세 구조 리뷰' }
       ],
@@ -1187,10 +1186,12 @@
       [/^VF-155/i, 'winch/engine/docma/VF155_aut'],
       [/^VF-80/i, 'winch/engine/docma/VF80_bolt'],
       [/^PU-/i, 'winch/electric/PU'],
-      [/^FU-(300|500)$/i, 'winch/electric/FU'],
-      [/^FU-/i, 'winch/electric/FU'],
-      [/^CP-/i, 'winch/electric/CP'],
-      [/^CWG-/i, 'winch/electric/CWG'],
+      [/^FU-(300|500)$/i, 'CODE:FU-1P'],
+      [/^FU-/i, 'CODE:FU-3P'],
+      [/^CP-(500|750|900|1000)/i, 'CODE:CP-HD'],
+      [/^CP-/i, 'CODE:CP-STD'],
+      [/^CWG-(300|500|10077|10151|30075|30151)/i, 'CODE:CWG-1P3P'],
+      [/^CWG-/i, 'CODE:CWG-3P'],
       [/^GXR-/i, 'winch/electric/GXR'],
       [/^GX-/i, 'winch/electric/GX'],
       [/^KT-(500|750|1000)/i, 'winch/electric/KT_hc'],
@@ -1220,8 +1221,14 @@
     ];
     for (const [rx, sl] of slugRules) {
       if (rx.test(code)) {
-        const hit = fullList.find(r => String(r.slug || '').toLowerCase().includes(sl.toLowerCase()));
-        if (hit) return hit;
+        if (sl.startsWith('CODE:')) {
+          const targetCode = sl.slice(5).toUpperCase();
+          const hit = fullList.find(r => String(r.code || '').toUpperCase() === targetCode);
+          if (hit) return hit;
+        } else {
+          const hit = fullList.find(r => String(r.slug || '').toLowerCase().includes(sl.toLowerCase()));
+          if (hit) return hit;
+        }
       }
     }
     return null;
@@ -1253,12 +1260,41 @@
     return { cap, rope, spec };
   }
 
-  function buildSearchAliases(code, name, subCat) {
+  function extractSpecTableModelTokens(rec) {
+    if (!rec) return '';
+    const found = new Set();
+    const rx = /[A-Z]{1,6}[-_ ]?\d{2,6}[A-Z0-9\-\/]*/gi;
+    const scanText = (txt) => {
+      const m = String(txt || '').match(rx);
+      if (m) m.forEach(tok => { if (tok.length >= 4 && tok.length <= 24) found.add(tok.trim()); });
+    };
+    if (rec.specSummary) scanText(rec.specSummary);
+    if (Array.isArray(rec.specTables)) {
+      for (const tbl of rec.specTables) {
+        if (!Array.isArray(tbl)) continue;
+        tbl.forEach((row, rIdx) => {
+          if (!Array.isArray(row)) return;
+          row.forEach((cell, cIdx) => {
+            if (rIdx === 0 || cIdx === 0) scanText(cell);
+          });
+        });
+      }
+    }
+    return Array.from(found).slice(0, 40).join(' ');
+  }
+
+  function buildSearchAliases(code, name, subCat, rec) {
     const aliases = [code, name, subCat];
     // Runva 폰트 오독 보정: RKEX <-> RKFX, RKED <-> RKFD, RKEN <-> RKFN
     if (/^RKE/i.test(code)) aliases.push(code.replace(/^RKE/i, 'RKF'));
     if (/^RKF/i.test(code)) aliases.push(code.replace(/^RKF/i, 'RKE'));
     if (/NVT/i.test(code)) aliases.push('NVT-2500 NVT-3500 NVT-4500 NVT-10000S NVT-18000');
+    if (rec) {
+      if (rec.code && rec.code !== code) aliases.push(rec.code);
+      if (rec.searchAlias) aliases.push(rec.searchAlias);
+      const tblToks = extractSpecTableModelTokens(rec);
+      if (tblToks) aliases.push(tblToks);
+    }
     return aliases.filter(Boolean).join(' ');
   }
 
@@ -1334,7 +1370,7 @@
           it.featured = Boolean(rec.featured || it.priorityGroup === 1);
           it.erpSales1yCount = Number(rec.erpSales1yCount || 0);
           it.erpSales1yAmount = Number(rec.erpSales1yAmount || 0);
-          it.searchAlias = (buildSearchAliases(it.code, rec.name, rec.subCat) + (rec.searchAlias ? (' ' + rec.searchAlias) : '')).trim();
+          it.searchAlias = buildSearchAliases(it.code, rec.name, rec.subCat, rec);
           // 다중 모델 페이지가 아닌 1:1 단일 제품 페이지만 중복 제외 표시
           const isSeriesMatched = /^(PU|FU|CP|CWG|GX|GXR|KT|PCW|VF|APW|DU|KIO|YT|FY|KW|AT|NS|DV|DHC|RKEP|RKEX|RKED|RKEN|RKEXC|DLB|BHW|HW|VC|LX|TIL|PML|LK-DA|JH-)/i.test(it.code);
           if (isSeriesMatched) matchedRecordIds.add(rec.id);
