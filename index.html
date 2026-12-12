@@ -1996,22 +1996,23 @@
       max-height: 215px;
     }
 
-    /* 중분류 탭 텍스트 길이에 맞춘 깔끔한 플렉스 정렬 (PC) */
+    /* 중분류 탭 각잡힌 균일 그리드 정렬 (PC) */
     .subcat-tabs.show {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      gap: 7px !important;
-      align-items: center !important;
+      display: grid !important;
+      grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)) !important;
+      gap: 6px !important;
+      align-items: stretch !important;
     }
     .sc-tab {
-      width: auto !important;
-      flex: 0 0 auto !important;
+      width: 100% !important;
+      box-sizing: border-box;
       white-space: nowrap !important;
-      padding: 7px 14px !important;
+      overflow: hidden;
+      text-overflow: ellipsis;
       justify-content: center;
       text-align: center;
       border-radius: 8px !important;
-      padding: 7px 8px !important;
+      padding: 7px 6px !important;
       font-size: 13px !important;
       line-height: 1.25;
       min-width: 0;
@@ -2037,17 +2038,18 @@
         padding: 3.5px 7px !important;
       }
       .subcat-tabs.show {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 6px !important;
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 5px !important;
+        align-items: stretch !important;
       }
       .sc-tab {
-        width: auto !important;
-        padding: 6px 11px !important;
-        font-size: 12.5px !important;
-        border-radius: 999px !important;
-        gap: 2.5px !important;
-        letter-spacing: -0.035em;
+        width: 100% !important;
+        padding: 7px 3px !important;
+        font-size: 11.5px !important;
+        border-radius: 7px !important;
+        gap: 2px !important;
+        letter-spacing: -0.04em;
       }
       .sc-tab .cnt {
         font-size: 10.5px !important;
@@ -2738,10 +2740,15 @@
     }
 
     @media (max-width: 768px) {
-      .hero-showcase-v2 { padding: 28px 0 34px; min-height: auto; }
-      .hsv2-top { padding: 0 16px; margin-bottom: 14px; gap: 7px; }
+      .hero-showcase-v2 {
+        padding: 36px 0 112px;
+        min-height: calc(100svh - 60px);
+        min-height: calc(100dvh - 60px);
+        justify-content: center;
+      }
+      .hsv2-top { padding: 0 16px; margin-bottom: 18px; gap: 8px; }
       .hsv2-title { font-size: 24px; }
-      .hsv2-marquee-outer { padding: 10px 0 16px; }
+      .hsv2-marquee-outer { padding: 12px 0 20px; }
       .hsv2-marquee-outer::before, .hsv2-marquee-outer::after { width: 22px; }
       .hsv2-track { gap: 14px; animation-duration: 38s; }
       .hsv2-card { flex: 0 0 248px; width: 248px; padding: 6px; border-radius: 20px; }
@@ -2750,7 +2757,7 @@
       .hsv2-card-cap { padding: 11px 13px 13px; }
       .hsv2-card-code { font-size: 15px; }
       .hsv2-card-name { font-size: 12px; }
-      .hsv2-foot { padding: 0 16px; gap: 8px; }
+      .hsv2-foot { padding: 6px 16px 0; gap: 8px; }
       .hsv2-btn-primary, .hsv2-btn-glass { height: 40px; padding: 0 16px; font-size: 13.5px; }
       .hsv2-ctrl-btn { width: 38px; height: 38px; }
     }
