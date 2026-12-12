@@ -1130,7 +1130,7 @@
     if (!isGoogleCdn && !/\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(u)) return false;
     if (/\/common\/images\//i.test(u)) return false;
     const fname = u.split('/').pop().split('?')[0];
-    if (/(closeup|celink|kcslink|snlink|title_catagori|menu|top_|bt_|btn_|icon|dot|blank|spacer|logo|banner|bar_|line_|arrow|copyright|left_|main_)/i.test(fname)) return false;
+    if (/^(closeup|celink|kcslink|snlink|title_catagori|menu|top_|bt_|btn_|icon|dot|blank|spacer|logo|banner|bar_|line_|arrow|copyright|left_|main_)/i.test(fname)) return false;
     return true;
   }
 
@@ -1653,7 +1653,8 @@
     const specDiagrams = Array.isArray(detailZoomItems)
       ? detailZoomItems.filter(d => d.kind === 'spec' || /도면|치수|cad/i.test(d.label || ''))
       : [];
-    const primaryCad = specDiagrams[0] || null;
+    // 로컬 details_hq 도면(구 홈페이지 A·B·C 치수 도면)을 최우선 선택
+    const primaryCad = specDiagrams.find(d => /details_hq\//i.test(String(d.src || ''))) || specDiagrams[0] || null;
     let cadShownOnce = false;
 
     const htmlTables = filteredTables.map((tbl, tIdx) => {
@@ -1699,7 +1700,7 @@
       }).join('');
 
       let cadInlineHtml = '';
-      if (hasLetterDim && primaryCad && !cadShownOnce) {
+      if ((hasLetterDim || isDimTbl) && primaryCad && !cadShownOnce) {
         cadShownOnce = true;
         cadInlineHtml = `
           <div class="pdp-dim-cad-box" onclick="openOraImgZoom('${esc(primaryCad.src)}', '${esc(it.code)} 외형 치수 도면', window.__CURRENT_PDP_ZOOM_GALLERY, ${primaryCad.zoomIdx})">
@@ -1836,14 +1837,14 @@
       ? `
         <div class="pdp-rich-section">
           <div class="pdp-sec-head">
-            <span><span class="pdp-sec-num">04</span>실물 상세 사진 · 외형 치수 도면 (${detailZoomItems.length}장)</span>
+            <span><span class="pdp-sec-num">04</span>실물 상세 사진 · 외형 치수 도면 (<span id="pdpDetailImgCnt">${detailZoomItems.length}</span>장)</span>
             <span style="font-size:14px;color:#71717A;font-weight:600;">이미지를 클릭하면 원본 크기로 확대됩니다</span>
           </div>
           <div class="pdp-detail-img-grid${detailZoomItems.length === 1 ? ' single' : ''}">
             ${detailZoomItems.map((d, idx) => `
               <figure class="pdp-detail-img-card" onclick="openOraImgZoom('${esc(d.src)}', '${esc(d.caption)}', window.__CURRENT_PDP_ZOOM_GALLERY, ${d.zoomIdx})">
                 <div class="pdp-detail-img-box">
-                  <img src="${esc(d.src)}" alt="${esc(d.caption)}" loading="lazy" onload="if(this.naturalWidth>0 && this.naturalHeight/this.naturalWidth>1.8){this.classList.add('is-tall-sheet');var p=this.parentElement&&this.parentElement.querySelector('.pdp-zoom-pill');if(p)p.textContent='긴 상세 · 나눠보기';}" onerror="this.closest('figure').style.display='none'" />
+                  <img src="${esc(d.src)}" alt="${esc(d.caption)}" loading="lazy" onload="if(this.naturalWidth>0 && this.naturalHeight/this.naturalWidth>1.8){this.classList.add('is-tall-sheet');var p=this.parentElement&&this.parentElement.querySelector('.pdp-zoom-pill');if(p)p.textContent='긴 상세 · 나눠보기';}" onerror="var fg=this.closest('figure');if(fg){fg.style.display='none';var g=fg.parentElement;var c=document.getElementById('pdpDetailImgCnt');if(g&&c){c.textContent=g.querySelectorAll('figure:not([style*=\"display: none\"])').length;}}" />
                   <span class="pdp-zoom-pill">원본 확대</span>
                 </div>
                 <figcaption>${esc(d.label || '실물 상세 사진')} #${idx + 1}</figcaption>
