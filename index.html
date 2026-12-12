@@ -6767,7 +6767,7 @@
       // On Render (/orawinch/ or /orawinch.html), serve from root /ora_assets/
       // On GitHub Pages (/orawinch/), relative ora_assets/ resolves to /orawinch/ora_assets/
       const isGhPages = /github\.io$/i.test(location.hostname);
-      const clean = u.replace(/^\/+/, '').replace(/^ora_assets\//, '');
+      const clean = u.replace(/^(?:\.\/|\/)+/, '').replace(/^ora_assets\//, '');
       return isGhPages ? ('ora_assets/' + clean) : ('/ora_assets/' + clean);
     }
 
