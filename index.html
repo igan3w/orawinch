@@ -2583,161 +2583,215 @@
       border-color: rgba(255, 255, 255, 0.72);
     }
 
-    /* === 5 ADDITIONAL MARQUEE HERO THEMES (ADMIN SELECTABLE) === */
-    /* Theme 1: Obsidian Gold Luxury */
-    .hero-showcase-v2[data-theme="obsidian"] {
-      background:
-        radial-gradient(circle at 80% 18%, rgba(245, 158, 11, 0.24) 0%, transparent 45%),
-        radial-gradient(circle at 18% 85%, rgba(59, 130, 246, 0.16) 0%, transparent 48%),
-        linear-gradient(135deg, #070B14 0%, #111827 52%, #1E293B 100%);
-      border-bottom: 1px solid rgba(245, 158, 11, 0.28);
+    /* === 5 ROYAL BLUE DESIGN VARIANTS (SAME PALETTE, 5 DISTINCT LAYOUT/CARD DESIGNS) === */
+
+    /* Design 1: Arch Gallery Showroom (우아한 아치형 프레임 + 중앙 정렬 쇼룸) */
+    .hero-showcase-v2[data-theme="royal-arch"] .hsv2-title {
+      font-weight: 800;
+      letter-spacing: 0.04em;
     }
-    .hero-showcase-v2[data-theme="obsidian"] .hsv2-title {
-      background: linear-gradient(90deg, #FFFFFF 0%, #FEF3C7 55%, #F59E0B 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: none;
+    .hero-showcase-v2[data-theme="royal-arch"] .hsv2-card {
+      flex: 0 0 292px;
+      width: 292px;
+      padding: 8px;
+      border-radius: 150px 150px 26px 26px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.10) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+      box-shadow: 0 22px 46px rgba(6, 26, 66, 0.30);
     }
-    .hero-showcase-v2[data-theme="obsidian"] .hsv2-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.34);
-      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(253, 230, 138, 0.25);
+    .hero-showcase-v2[data-theme="royal-arch"] .hsv2-card-inner {
+      border-radius: 142px 142px 20px 20px;
+      text-align: center;
     }
-    .hero-showcase-v2[data-theme="obsidian"] .hsv2-card-cat {
-      background: #111827;
-      color: #FDE68A;
-      border: 1px solid rgba(245, 158, 11, 0.45);
+    .hero-showcase-v2[data-theme="royal-arch"] .hsv2-card-img-box {
+      height: 256px;
+      padding: 46px 24px 12px;
+      background: radial-gradient(circle at 50% 48%, #FFFFFF 52%, #E6F0FD 100%);
     }
-    .hero-showcase-v2[data-theme="obsidian"] .hsv2-btn-primary {
-      background: linear-gradient(135deg, #F59E0B, #D97706);
-      color: #0F172A;
-      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.32);
+    .hero-showcase-v2[data-theme="royal-arch"] .hsv2-cat-chip {
+      left: 50%;
+      transform: translateX(-50%);
+      top: 14px;
+      background: #0B2A5B;
+      color: #FFFFFF;
+      border-color: #0B2A5B;
+      padding: 3px 12px;
+    }
+    .hero-showcase-v2[data-theme="royal-arch"] .hsv2-hover-pill { display: none; }
+    .hero-showcase-v2[data-theme="royal-arch"] .hsv2-card-meta {
+      align-items: center;
+      text-align: center;
+      padding: 14px 18px 18px;
     }
 
-    /* Theme 2: White Porcelain Minimal */
-    .hero-showcase-v2[data-theme="porcelain"] {
-      background:
-        radial-gradient(circle at 85% 12%, rgba(59, 130, 246, 0.10) 0%, transparent 44%),
-        radial-gradient(circle at 12% 85%, rgba(14, 165, 233, 0.08) 0%, transparent 44%),
-        linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 58%, #EEF2F7 100%);
-      color: #0F172A;
-      border-bottom: 1px solid #E2E8F0;
+    /* Design 2: Wide Cinematic Horizontal Card (가로 2단 분할 와이드 카탈로그 카드) */
+    .hero-showcase-v2[data-theme="royal-wide"] .hsv2-card {
+      flex: 0 0 432px;
+      width: 432px;
+      padding: 7px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.30) 0%, rgba(147, 197, 253, 0.14) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.36);
     }
-    .hero-showcase-v2[data-theme="porcelain"]::before {
-      background-image:
-        linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+    .hero-showcase-v2[data-theme="royal-wide"] .hsv2-card-inner {
+      flex-direction: row;
+      align-items: stretch;
+      border-radius: 16px;
+      height: 224px;
     }
-    .hero-showcase-v2[data-theme="porcelain"] .hsv2-title {
-      color: #0B2A5B;
-      text-shadow: none;
+    .hero-showcase-v2[data-theme="royal-wide"] .hsv2-card-img-box {
+      flex: 0 0 218px;
+      width: 218px;
+      height: 100%;
+      padding: 36px 14px 14px;
+      border-right: 1px solid #E2E8F0;
     }
-    .hero-showcase-v2[data-theme="porcelain"] .hsv2-card {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.09);
+    .hero-showcase-v2[data-theme="royal-wide"] .hsv2-card-meta {
+      flex: 1;
+      justify-content: center;
+      padding: 18px 18px 18px 20px;
+      gap: 7px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFF 100%);
     }
-    .hero-showcase-v2[data-theme="porcelain"] .hsv2-card-inner {
-      background: #FFFFFF;
+    .hero-showcase-v2[data-theme="royal-wide"] .hsv2-card-code {
+      font-size: 20px;
+      color: #0A3876;
     }
-    .hero-showcase-v2[data-theme="porcelain"] .hsv2-card-cat {
-      background: #EFF6FF;
-      color: #1D4ED8;
-      border: 1px solid #BFDBFE;
-    }
-    .hero-showcase-v2[data-theme="porcelain"] .hsv2-btn-primary {
-      background: #0F4C81;
-      color: #FFFFFF;
-      box-shadow: 0 10px 24px rgba(15, 76, 129, 0.24);
-    }
-    .hero-showcase-v2[data-theme="porcelain"] .hsv2-btn-ghost,
-    .hero-showcase-v2[data-theme="porcelain"] .hsv2-btn-pause {
-      background: #FFFFFF;
-      color: #0F172A;
-      border: 1.5px solid #CBD5E1;
+    .hero-showcase-v2[data-theme="royal-wide"] .hsv2-card-name {
+      white-space: normal;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      line-height: 1.45;
+      font-size: 14px;
     }
 
-    /* Theme 3: Industrial Steel & Signal Orange */
-    .hero-showcase-v2[data-theme="steel"] {
-      background:
-        radial-gradient(circle at 82% 16%, rgba(249, 115, 22, 0.25) 0%, transparent 45%),
-        radial-gradient(circle at 15% 88%, rgba(148, 163, 184, 0.20) 0%, transparent 46%),
-        linear-gradient(135deg, #1E293B 0%, #334155 55%, #0F172A 100%);
-      border-bottom: 3px solid #F97316;
+    /* Design 3: 3D Floating Pure Studio Card (프레임 없는 순백 3D 입체 플로팅 + 상단 포인트 바) */
+    .hero-showcase-v2[data-theme="royal-float"] .hsv2-card {
+      flex: 0 0 308px;
+      width: 308px;
+      padding: 0;
+      border-radius: 26px;
+      background: #FFFFFF;
+      border: none;
+      box-shadow: 0 26px 54px rgba(5, 22, 58, 0.38), 0 6px 16px rgba(5, 22, 58, 0.18);
+      overflow: hidden;
     }
-    .hero-showcase-v2[data-theme="steel"] .hsv2-title {
-      color: #FFFFFF;
-      letter-spacing: -0.02em;
+    .hero-showcase-v2[data-theme="royal-float"] .hsv2-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #38BDF8 0%, #2563EB 50%, #0A3876 100%);
+      z-index: 6;
     }
-    .hero-showcase-v2[data-theme="steel"] .hsv2-card {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1.5px solid rgba(249, 115, 22, 0.42);
+    .hero-showcase-v2[data-theme="royal-float"] .hsv2-card:hover {
+      transform: translateY(-13px) rotate(-0.8deg);
+      box-shadow: 0 34px 68px rgba(5, 22, 58, 0.50);
+    }
+    .hero-showcase-v2[data-theme="royal-float"] .hsv2-card-inner {
+      border-radius: 26px;
+    }
+    .hero-showcase-v2[data-theme="royal-float"] .hsv2-card-img-box {
+      height: 272px;
+      background: #FFFFFF;
+      padding: 46px 20px 14px;
+    }
+    .hero-showcase-v2[data-theme="royal-float"] .hsv2-card-meta {
+      background: #F8FAFC;
+      border-top: 1px solid #E2E8F0;
+      padding: 15px 20px 18px;
+    }
+
+    /* Design 4: Editorial Magazine + Deep Navy Caption (좌측 에디토리얼 타이틀 + 하단 딥네이비 캡션) */
+    .hero-showcase-v2[data-theme="royal-editorial"] .hsv2-top {
+      max-width: 1320px;
+      width: 100%;
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      text-align: left;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .hero-showcase-v2[data-theme="royal-editorial"] .hsv2-card {
+      flex: 0 0 320px;
+      width: 320px;
+      padding: 0;
+      border-radius: 20px;
+      background: #08244D;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(5, 20, 52, 0.34);
+    }
+    .hero-showcase-v2[data-theme="royal-editorial"] .hsv2-card-inner {
       border-radius: 18px;
-      box-shadow: 0 22px 44px rgba(15, 23, 42, 0.38);
+      background: #08244D;
     }
-    .hero-showcase-v2[data-theme="steel"] .hsv2-card-cat {
-      background: #EA580C;
-      color: #FFFFFF;
-      border: none;
+    .hero-showcase-v2[data-theme="royal-editorial"] .hsv2-card-img-box {
+      height: 264px;
+      background: #FFFFFF;
+      border-radius: 0 0 18px 18px;
     }
-    .hero-showcase-v2[data-theme="steel"] .hsv2-btn-primary {
-      background: #F97316;
+    .hero-showcase-v2[data-theme="royal-editorial"] .hsv2-card-meta {
+      background: transparent;
+      padding: 15px 18px 17px;
+    }
+    .hero-showcase-v2[data-theme="royal-editorial"] .hsv2-card-code {
       color: #FFFFFF;
-      box-shadow: 0 12px 26px rgba(249, 115, 22, 0.36);
+      font-size: 18px;
+    }
+    .hero-showcase-v2[data-theme="royal-editorial"] .hsv2-card-name {
+      color: #BFDBFE;
     }
 
-    /* Theme 4: Deep Emerald Tech */
-    .hero-showcase-v2[data-theme="emerald"] {
-      background:
-        radial-gradient(circle at 80% 15%, rgba(52, 211, 153, 0.30) 0%, transparent 46%),
-        radial-gradient(circle at 16% 86%, rgba(45, 212, 191, 0.22) 0%, transparent 48%),
-        linear-gradient(135deg, #042F2E 0%, #0F5132 48%, #0D9488 100%);
-      border-bottom: 1px solid rgba(110, 231, 183, 0.30);
+    /* Design 5: Technical Blueprint Showroom (설계도 그리드 + 각진 엔지니어링 글로우 프레임) */
+    .hero-showcase-v2[data-theme="royal-blueprint"]::before {
+      background-image:
+        linear-gradient(rgba(186, 230, 253, 0.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(186, 230, 253, 0.13) 1px, transparent 1px);
+      background-size: 28px 28px;
     }
-    .hero-showcase-v2[data-theme="emerald"] .hsv2-card {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(167, 243, 208, 0.38);
-      box-shadow: 0 22px 46px rgba(4, 47, 46, 0.35);
+    .hero-showcase-v2[data-theme="royal-blueprint"] .hsv2-card {
+      flex: 0 0 318px;
+      width: 318px;
+      padding: 6px;
+      border-radius: 10px;
+      background: rgba(12, 46, 102, 0.55);
+      border: 1.5px solid rgba(125, 211, 252, 0.55);
+      box-shadow: 0 16px 36px rgba(5, 24, 62, 0.35), 0 0 0 1px rgba(186, 230, 253, 0.18) inset;
     }
-    .hero-showcase-v2[data-theme="emerald"] .hsv2-card-cat {
-      background: #ECFDF5;
-      color: #065F46;
-      border: 1px solid #A7F3D0;
+    .hero-showcase-v2[data-theme="royal-blueprint"] .hsv2-card:hover {
+      border-color: #7DD3FC;
+      box-shadow: 0 22px 46px rgba(5, 24, 62, 0.48), 0 0 20px rgba(56, 189, 248, 0.35);
     }
-    .hero-showcase-v2[data-theme="emerald"] .hsv2-btn-primary {
-      background: #FFFFFF;
-      color: #065F46;
+    .hero-showcase-v2[data-theme="royal-blueprint"] .hsv2-card-inner {
+      border-radius: 6px;
+    }
+    .hero-showcase-v2[data-theme="royal-blueprint"] .hsv2-cat-chip {
+      border-radius: 4px;
+      background: #0A3876;
+      color: #E0F2FE;
+      border-color: #38BDF8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.02em;
+    }
+    .hero-showcase-v2[data-theme="royal-blueprint"] .hsv2-card-meta {
+      border-top: 2px solid #0A3876;
+      background: #F8FBFF;
+    }
+    .hero-showcase-v2[data-theme="royal-blueprint"] .hsv2-card-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.02em;
+      color: #0A3876;
     }
 
-    /* Theme 5: Cobalt Sunrise Two-Tone Magazine */
-    .hero-showcase-v2[data-theme="cobalt-split"] {
-      background:
-        linear-gradient(180deg, #0B2A5B 0%, #164E9B 44%, #EFF6FF 44.2%, #FFFFFF 100%);
-      border-bottom: 1px solid #DBEAFE;
-    }
-    .hero-showcase-v2[data-theme="cobalt-split"] .hsv2-title {
-      color: #FFFFFF;
-    }
-    .hero-showcase-v2[data-theme="cobalt-split"] .hsv2-card {
-      background: #FFFFFF;
-      border: 1.5px solid #BFDBFE;
-      box-shadow: 0 24px 48px rgba(11, 42, 91, 0.16);
-    }
-    .hero-showcase-v2[data-theme="cobalt-split"] .hsv2-card-cat {
-      background: #0B2A5B;
-      color: #FFFFFF;
-      border: none;
-    }
-    .hero-showcase-v2[data-theme="cobalt-split"] .hsv2-btn-primary {
-      background: #0B2A5B;
-      color: #FFFFFF;
-      box-shadow: 0 10px 24px rgba(11, 42, 91, 0.25);
-    }
-    .hero-showcase-v2[data-theme="cobalt-split"] .hsv2-btn-ghost,
-    .hero-showcase-v2[data-theme="cobalt-split"] .hsv2-btn-pause {
-      background: #FFFFFF;
-      color: #0B2A5B;
-      border: 1.5px solid #93C5FD;
+    @media (max-width: 768px) {
+      .hero-showcase-v2[data-theme="royal-wide"] .hsv2-card { flex: 0 0 320px; width: 320px; }
+      .hero-showcase-v2[data-theme="royal-wide"] .hsv2-card-inner { height: 186px; }
+      .hero-showcase-v2[data-theme="royal-wide"] .hsv2-card-img-box { flex: 0 0 154px; width: 154px; }
+      .hero-showcase-v2[data-theme="royal-arch"] .hsv2-card { flex: 0 0 246px; width: 246px; }
+      .hero-showcase-v2[data-theme="royal-editorial"] .hsv2-top { justify-content: center; text-align: center; }
     }
 
     @media (max-width: 768px) {
@@ -3874,7 +3928,7 @@
           오라테크 공식 카카오톡 1:1 상담 채널로 현장 사진·장비 명판·견적 문의를 보내주시면 담당자가 빠르게 안내해 드립니다.
         </p>
         <div style="margin-bottom:14px;">
-          <a href="https://pf.kakao.com/_trFxmX/chat" target="_blank" rel="noopener" onclick="window.fireNaverConversion && window.fireNaverConversion('custom002', 1)" class="btn-primary-corp" style="height:48px;justify-content:center;text-decoration:none;font-size:17px;background:#FEE500;color:#191919;border-color:#E5CE00;">💬 카카오톡 1:1 사진상담 바로 열기 ↗</a>
+          <a href="http://pf.kakao.com/_BnVxan/chat" target="_blank" rel="noopener" onclick="window.fireNaverConversion && window.fireNaverConversion('custom002', 1)" class="btn-primary-corp" style="height:48px;justify-content:center;text-decoration:none;font-size:17px;background:#FEE500;color:#191919;border-color:#E5CE00;">💬 카카오톡 1:1 사진상담 바로 열기 ↗</a>
         </div>
         <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:16px;margin-bottom:16px;">
           <div style="font-size:15px;font-weight:800;color:#92400E;margin-bottom:4px;">오라테크 대표 상담번호 (평일 08:30 ~ 18:00)</div>
@@ -5839,7 +5893,7 @@
     }
 
     // ==================== 카카오톡 사진상담 & 최근 본 모델 퀵바 ====================
-    window.__ORATECH_KAKAO_URL = 'https://pf.kakao.com/_trFxmX/chat';
+    window.__ORATECH_KAKAO_URL = 'http://pf.kakao.com/_BnVxan/chat';
     function openKakaoConsultAction() {
       if (window.fireNaverConversion) window.fireNaverConversion('custom002', 1);
       const url = String(window.__ORATECH_KAKAO_URL || '').trim();
@@ -6957,7 +7011,7 @@
       { code: 'VF155_AUT', name: '도크마 자동권취 엔진윈치', cat: '산림윈치', img: 'official/eng_vf155.jpg' }
     ];
 
-    const VALID_HERO_STYLES = ['showcase', 'obsidian', 'porcelain', 'steel', 'emerald', 'cobalt-split', 'classic'];
+    const VALID_HERO_STYLES = ['showcase', 'royal-arch', 'royal-wide', 'royal-float', 'royal-editorial', 'royal-blueprint', 'classic'];
     function applyHeroStyle(style) {
       const urlHero = new URLSearchParams(location.search).get('hero');
       const candidate = VALID_HERO_STYLES.includes(urlHero) ? urlHero : (VALID_HERO_STYLES.includes(style) ? style : 'showcase');
