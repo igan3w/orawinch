@@ -2062,7 +2062,14 @@
                   <div class="pdp-ed-kpi-val mono" style="color:#0E448A;">${esc(it.cap)}</div>
                 </div>
                 <div class="pdp-ed-kpi-cell">
-                  <div class="pdp-ed-kpi-lbl">로프 / 체인</div>
+                  <div class="pdp-ed-kpi-lbl">${(() => {
+                    const c = (it.oraSubCat || it.cat || '') + ' ' + (it.series || '');
+                    if (/핸드파레트|파레트|파렛트|스태커|포크리프트/.test(c)) return '포크 · 양정';
+                    if (/테이블|리프트|고소작업|대차|드럼/.test(c)) return '규격 · 상승높이';
+                    if (/트로리|트롤리|클램프|마그넷|도비|롤러|크레인/.test(c)) return '적용 규격 · 방식';
+                    if (/밸런서|리모컨|주문제작|무대/.test(c)) return '적용 사양';
+                    return '로프 / 체인';
+                  })()}</div>
                   <div class="pdp-ed-kpi-val mono">${esc(it.rope)}</div>
                 </div>
                 <div class="pdp-ed-kpi-cell">
@@ -2297,7 +2304,7 @@
             <table>
               <tr><th>품목 구분</th><td>${esc(it.oraSubCat || it.cat)}</td></tr>
               <tr><th>정격 하중</th><td><b>${esc(it.cap || '상세 제원표 참조')}</b></td></tr>
-              <tr><th>로프 / 체인</th><td>${esc(it.rope || '상세 도면·제원 참조')}</td></tr>
+              <tr><th>${/핸드파레트|파레트|파렛트|스태커|포크리프트/.test((it.oraSubCat||it.cat||'')+' '+(it.series||'')) ? '포크 · 양정' : (/테이블|리프트|고소작업|대차|드럼/.test((it.oraSubCat||it.cat||'')+' '+(it.series||'')) ? '규격 · 상승높이' : (/트로리|트롤리|클램프|마그넷|도비|롤러|크레인|밸런서|리모컨|주문제작|무대/.test((it.oraSubCat||it.cat||'')+' '+(it.series||'')) ? '적용 규격 · 사양' : '로프 / 체인'))}</th><td>${esc(it.rope || '상세 도면·제원 참조')}</td></tr>
               <tr><th>제조사</th><td>${esc(makerTxt)}</td></tr>
             </table>
           </div>

@@ -5565,7 +5565,7 @@
             <tr><th>정격하중</th>${items.map(it => `<td class="mono" style="text-align:center;font-weight:900;font-size:16.5px;color:var(--cobalt);">${escapeHtmlOra(it.cap)}</td>`).join('')}${emptyCells('-')}</tr>
             <tr><th>권장 안전하중</th>${items.map(it => { const kg = parseKg(it.cap); return `<td class="mono" style="text-align:center;">${kg > 0 ? Math.round(kg/1.5).toLocaleString() + ' kg 이하 (1.5x)' : '상세 제원 참조'}</td>`; }).join('')}${emptyCells('-')}</tr>
             <tr><th>수직 인양 가능</th>${items.map(it => `<td style="text-align:center;font-weight:700;color:${it.liftSafe ? 'var(--ok)' : 'var(--signal)'};">${it.liftSafe ? '가능 (브레이크 내장)' : '수평 견인·운반 전용'}</td>`).join('')}${emptyCells('-')}</tr>
-            <tr><th>로프 / 체인</th>${items.map(it => `<td class="mono" style="text-align:center;">${escapeHtmlOra(it.rope)}</td>`).join('')}${emptyCells('-')}</tr>
+            <tr><th>로프·체인 / 주요규격</th>${items.map(it => `<td class="mono" style="text-align:center;">${escapeHtmlOra(it.rope)}</td>`).join('')}${emptyCells('-')}</tr>
             <tr><th>상세 사양</th>${items.map(it => `<td style="font-size:15px;">${escapeHtmlOra(it.spec)}</td>`).join('')}${emptyCells('-')}</tr>
             <tr><th>공급가 안내</th>${items.map(() => `<td style="text-align:center;font-weight:800;color:#9A3412;">전화·상담 별도 문의</td>`).join('')}${emptyCells('-')}</tr>
             <tr><th>상담 · 문의</th>${items.map(it => `<td style="text-align:center;"><button type="button" class="view-btn active" onclick="closeModalById('compareModal');prefillDivisionInquiry('${escapeHtmlOra(it.code)} 비교 상담·견적 문의')">상담 문의</button></td>`).join('')}${emptyCells('')}</tr>
@@ -6706,7 +6706,7 @@
             <tr><th>모델 / 사진</th>${items.map(it => `<td><img class="thumb" src="${esc(it.img)}" /><div class="code">${esc(it.code)}</div><div style="font-size:12.5px;color:#475569;margin-top:2px;">${esc(it.series)}</div></td>`).join('')}</tr>
             <tr><th>품목 구분</th>${items.map(it => `<td>${esc(it.oraSubCat || it.cat)}</td>`).join('')}</tr>
             <tr><th>정격 하중</th>${items.map(it => `<td style="font-weight:800;color:#0E448A;">${esc(it.cap)}</td>`).join('')}</tr>
-            <tr><th>로프 / 체인</th>${items.map(it => `<td>${esc(it.rope)}</td>`).join('')}</tr>
+            <tr><th>로프·체인 / 주요규격</th>${items.map(it => `<td>${esc(it.rope)}</td>`).join('')}</tr>
             <tr><th>세부 사양</th>${items.map(it => `<td style="text-align:left;line-height:1.5;">${esc(it.spec)}</td>`).join('')}</tr>
             <tr><th>공급가 / 납기</th>${items.map(() => `<td style="font-weight:700;color:#9A3412;">전화·견적 별도 문의 (1600-5157)</td>`).join('')}</tr>
           </tbody>
