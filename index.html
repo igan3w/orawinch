@@ -2779,6 +2779,82 @@
       .hsv2-btn-primary, .hsv2-btn-glass { height: 40px; padding: 0 18px; font-size: 13.5px; }
       .hsv2-ctrl-btn { width: 38px; height: 38px; }
     }
+
+    /* 광고·검색 딥링크 유입 슬림 안내바 (PC·모바일 공용 1줄 컴팩트) */
+    .ora-kw-landing-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: #EFF6FF;
+      border: 1.5px solid #BFDBFE;
+      color: #0F2952;
+      box-shadow: 0 2px 8px rgba(14, 68, 138, 0.08);
+    }
+    .ora-kw-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .ora-kw-bar-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0F2952;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ora-kw-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .ora-kw-btn-quote {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 7px;
+      border: none;
+      background: #0E448A;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ora-kw-btn-quote:hover { filter: brightness(1.08); }
+    .ora-kw-btn-close {
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: 1px solid #93C5FD;
+      background: #fff;
+      color: #1E3A8A;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ora-kw-btn-close:hover { background: #DBEAFE; }
+    @media (max-width: 720px) {
+      .ora-kw-landing-bar {
+        padding: 7px 10px;
+        gap: 6px;
+        margin-bottom: 8px;
+        border-radius: 8px;
+      }
+      .ora-kw-bar-title { font-size: 13px; }
+      .ora-kw-btn-quote { height: 28px; padding: 0 9px; font-size: 12px; }
+      .ora-kw-btn-close { height: 28px; padding: 0 7px; font-size: 11.5px; }
+      body.ora-kw-landing-active #sec-catalog .sec-head { margin-bottom: 10px; }
+      body.ora-kw-landing-active #sec-catalog .sec-desc { display: none; }
+    }
 </style>
 </head>
 <body>
@@ -3377,16 +3453,13 @@
   <!-- 7. MASTER CATALOG -->
   <section class="sec concrete" id="sec-catalog">
     <div class="container">
-      <div id="oraKeywordLandingBar" style="display:none;margin-bottom:18px;padding:16px 20px;border-radius:14px;background:linear-gradient(135deg,#093268 0%,#0E448A 100%);color:#fff;box-shadow:0 8px 24px rgba(9,50,104,0.18);align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
-        <div style="flex:1;min-width:240px;">
-          <div style="font-size:12.5px;font-weight:800;color:#93C5FD;letter-spacing:0.4px;margin-bottom:4px;">맞춤 검색 유입 안내 · 오라테크 공식 공급</div>
-          <div id="oraKwBarTitle" style="font-size:19px;font-weight:900;line-height:1.35;"></div>
-          <div id="oraKwBarSub" style="font-size:13.5px;color:#E2E8F0;margin-top:4px;">정품 검수·당일출고 가능 여부 및 현장 하중·전원 사양을 엔지니어가 무료 검토해 드립니다.</div>
+      <div id="oraKeywordLandingBar" class="ora-kw-landing-bar">
+        <div class="ora-kw-bar-left">
+          <div id="oraKwBarTitle" class="ora-kw-bar-title"></div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <button type="button" id="oraKwBarQuoteBtn" style="height:40px;padding:0 16px;border-radius:9px;border:none;background:#F59E0B;color:#0F172A;font-size:14.5px;font-weight:900;cursor:pointer;">📝 맞춤 사양·단가 문의</button>
-          <a href="tel:1600-5157" style="height:40px;padding:0 14px;border-radius:9px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:14.5px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">📞 1600-5157</a>
-          <button type="button" onclick="clearOraKeywordLanding()" style="height:40px;padding:0 12px;border-radius:9px;border:1px solid rgba(255,255,255,0.3);background:transparent;color:#E2E8F0;font-size:13.5px;font-weight:700;cursor:pointer;">전체 보기 ✕</button>
+        <div class="ora-kw-bar-actions">
+          <button type="button" id="oraKwBarQuoteBtn" class="ora-kw-btn-quote">견적문의</button>
+          <button type="button" onclick="clearOraKeywordLanding()" class="ora-kw-btn-close" title="필터 해제 후 전체 모델 보기">전체 ✕</button>
         </div>
       </div>
       <div class="sec-head">
@@ -4889,18 +4962,46 @@
       renderFilterBars();
       renderCatalog();
     }
-    function filterByCategory(catId) {
-      const route = LEGACY_CAT_ROUTE[catId] || { main: 'ALL', sub: 'ALL' };
+    function resolveCategoryRoute(catId) {
+      const raw = String(catId || '').trim();
+      if (!raw || raw === '전체' || raw.toUpperCase() === 'ALL') {
+        return { matched: true, main: 'ALL', sub: 'ALL' };
+      }
+      if (Object.prototype.hasOwnProperty.call(LEGACY_CAT_ROUTE, raw)) {
+        return { matched: true, ...LEGACY_CAT_ROUTE[raw] };
+      }
+      const norm = s => String(s || '').replace(/[\s·\-_/]/g, '').toLowerCase();
+      const target = norm(raw);
+      for (const [k, v] of Object.entries(LEGACY_CAT_ROUTE)) {
+        if (norm(k) === target) return { matched: true, ...v };
+      }
+      for (const tab of CATEGORY_TABS) {
+        if (norm(tab.id) === target || norm(tab.label) === target) {
+          return { matched: true, main: tab.id, sub: 'ALL' };
+        }
+      }
+      for (const [mainCat, subs] of Object.entries(SUBCAT_ORDER)) {
+        for (const sub of subs) {
+          if (norm(sub) === target) return { matched: true, main: mainCat, sub };
+        }
+      }
+      return { matched: false, main: 'ALL', sub: 'ALL' };
+    }
+    function filterByCategory(catId, opts = {}) {
+      const route = resolveCategoryRoute(catId);
       STATE.cat = route.main;
       STATE.subCat = route.sub;
       STATE.cap = 'ALL';
       STATE.direction = 'ALL';
       STATE.minReqKg = 0;
       const inp = document.getElementById('catalogSearchInput');
-      if (inp) inp.value = '';
+      if (inp) {
+        inp.value = route.matched ? '' : String(catId || '').trim();
+      }
       renderFilterBars();
       renderCatalog();
-      scrollToSec('sec-catalog');
+      if (!opts.noScroll) scrollToSec('sec-catalog');
+      return route;
     }
     function setCatalogView(v) {
       STATE.view = v;
@@ -6601,12 +6702,18 @@
     window.clearOraKeywordLanding = function () {
       const bar = document.getElementById('oraKeywordLandingBar');
       if (bar) bar.style.display = 'none';
+      document.body.classList.remove('ora-kw-landing-active');
       const inp = document.getElementById('catalogSearchInput');
       if (inp) { inp.value = ''; }
       if (typeof filterByCategory === 'function') {
-        try { filterByCategory('전체'); } catch (_) {}
+        try { filterByCategory('전체', { noScroll: true }); } catch (_) {}
       }
       if (typeof renderCatalog === 'function') renderCatalog();
+      try {
+        const u = new URL(window.location.href);
+        ['cat', 'q', 'n_keyword', 'utm_term'].forEach(k => u.searchParams.delete(k));
+        history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || ''));
+      } catch (_) {}
     };
     window.addEventListener('DOMContentLoaded', () => {
       try {
@@ -6614,53 +6721,57 @@
         const cat = (sp.get('cat') || '').trim();
         const q = (sp.get('q') || sp.get('n_keyword') || sp.get('utm_term') || '').trim();
         const model = (sp.get('model') || '').trim();
+        let didScrollToCatalog = false;
+
         const showLandingBar = (labelText, matchedCount) => {
           const bar = document.getElementById('oraKeywordLandingBar');
           const t = document.getElementById('oraKwBarTitle');
-          const sub = document.getElementById('oraKwBarSub');
           const qBtn = document.getElementById('oraKwBarQuoteBtn');
           if (!bar || !t) return;
           t.textContent = matchedCount > 0
-            ? `🔎 '${labelText}' 맞춤 제품 ${matchedCount}종을 바로 준비했습니다`
-            : `🔎 '${labelText}' 관련 장비 · 오라테크 전문 엔지니어가 맞춤 추천해 드립니다`;
-          if (sub) {
-            sub.textContent = matchedCount > 0
-              ? '아래 모델 제원·도면을 바로 비교하시거나, 현장 하중·전원만 알려주시면 당일 견적 회신드립니다.'
-              : '특수 규격·주문제작 장비도 취급합니다. 현장 조건을 남겨주시면 가장 적합한 모델을 안내해 드립니다.';
-          }
+            ? `🔎 '${labelText}' 맞춤 제품 ${matchedCount}종`
+            : `🔎 '${labelText}' 맞춤 추천 · 사양 문의`;
           if (qBtn) {
             qBtn.onclick = () => {
-              if (typeof prefillDivisionInquiry === 'function') prefillDivisionInquiry(`[${labelText}] 키워드 맞춤 견적 문의`);
+              if (typeof prefillDivisionInquiry === 'function') prefillDivisionInquiry(`[${labelText}] 맞춤 견적 문의`);
               else if (typeof scrollToSec === 'function') scrollToSec('sec-hq');
             };
           }
           bar.style.display = 'flex';
+          document.body.classList.add('ora-kw-landing-active');
         };
-        if (cat && typeof filterByCategory === 'function') {
-          setTimeout(() => {
-            filterByCategory(cat);
-            const grid = document.getElementById('catalogContainer');
-            const cnt = grid ? grid.querySelectorAll('.prod-card, .gal-card, tr').length : 0;
+
+        const applyUrlLandingFilter = (allowScroll) => {
+          if (cat && typeof filterByCategory === 'function') {
+            filterByCategory(cat, { noScroll: !allowScroll });
+            const cnt = typeof getFilteredCatalog === 'function'
+              ? getFilteredCatalog().length
+              : (document.getElementById('catalogContainer')?.querySelectorAll('.prod-card, .gal-card, tr').length || 0);
             showLandingBar(cat, cnt);
-          }, 300);
-        } else if (q) {
-          setTimeout(() => {
+            if (allowScroll) didScrollToCatalog = true;
+          } else if (q) {
             const inp = document.getElementById('catalogSearchInput');
-            let cnt = 0;
             if (inp) {
               inp.value = q;
               if (typeof renderCatalog === 'function') renderCatalog();
               else inp.dispatchEvent(new Event('input'));
-              const grid = document.getElementById('catalogContainer');
-              cnt = grid ? grid.querySelectorAll('.prod-card, .gal-card').length : 0;
-              if (!cnt && grid && grid.textContent.includes('검색 결과가 없습니다')) {
-                inp.value = '';
-                if (typeof renderCatalog === 'function') renderCatalog();
-              }
             }
+            const cnt = typeof getFilteredCatalog === 'function'
+              ? getFilteredCatalog().length
+              : (document.getElementById('catalogContainer')?.querySelectorAll('.prod-card, .gal-card').length || 0);
             showLandingBar(q, cnt);
-            if (typeof scrollToSec === 'function') scrollToSec('sec-catalog');
-          }, 320);
+            if (allowScroll && typeof scrollToSec === 'function') {
+              scrollToSec('sec-catalog');
+              didScrollToCatalog = true;
+            }
+          }
+        };
+
+        if (cat || q) {
+          setTimeout(() => applyUrlLandingFilter(true), 220);
+          window.addEventListener('oraCatalogReady', () => {
+            applyUrlLandingFilter(!didScrollToCatalog);
+          }, { once: true });
         }
         if (model && typeof openProductDetailByCode === 'function') {
           if (typeof window.__isOraPageReload === 'function' && window.__isOraPageReload()) {
