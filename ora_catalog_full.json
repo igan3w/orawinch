@@ -4804,7 +4804,7 @@
   {
     "id": "ORA-148",
     "code": "OM-24",
-    "name": "플링 윈치",
+    "name": "풀링 윈치 (OM-24)",
     "subCat": "주문제작(주문형)",
     "cat": "주문제작·특수납품",
     "slug": "winch/order_made/order/order_b_24.jpg",
@@ -4833,7 +4833,7 @@
   {
     "id": "ORA-149",
     "code": "OM-25",
-    "name": "플링 윈치",
+    "name": "풀링 윈치 (OM-25)",
     "subCat": "주문제작(주문형)",
     "cat": "주문제작·특수납품",
     "slug": "winch/order_made/order/order_b_25.jpg",
@@ -23247,11 +23247,11 @@
   },
   {
     "id": "SY-284",
-    "code": "SY-284",
+    "code": "DX15",
     "slug": "sy_284",
     "cat": "수동하역·도르래",
     "subCat": "레바블럭",
-    "name": "레바블럭",
+    "name": "레바블럭 DX15",
     "liftSafe": true,
     "thumbLocal": "https://sylift.net/data/file/product/9bd6503979b738769ee0cf8abfa54b24_4QapBJ38_4fa90ae7ed36eefbb98ef217451645a9b9ae8454.jpg",
     "makerUrl": "https://sylift.net/product/284",
@@ -23267,7 +23267,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 레바블럭",
+    "searchAlias": "쌍용 SYLIFT 레바블럭 SY-284 DX15",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 레바블럭",
@@ -23277,7 +23277,9 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 268
+    "sortOrder": 268,
+    "cap": "1.5톤",
+    "specSummary": "레바블럭 DX15 · 용량 1.5톤 · 체인길이 1.5M"
   },
   {
     "id": "SY-283",
@@ -23385,11 +23387,11 @@
   },
   {
     "id": "SY-280",
-    "code": "SY-280",
+    "code": "DL-SERIES",
     "slug": "sy_280",
     "cat": "수동하역·도르래",
     "subCat": "레바블럭",
-    "name": "미니 알루미늄 레바블럭",
+    "name": "미니 알루미늄 레바블럭 DL 시리즈",
     "liftSafe": true,
     "thumbLocal": "https://sylift.net/data/file/product/9bd6503979b738769ee0cf8abfa54b24_XrKaf1Mb_5974d4b9cdff32a27106ca37d4b32819ecd5b51e.jpg",
     "makerUrl": "https://sylift.net/product/280",
@@ -23405,7 +23407,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 미니 알루미늄 레바블럭",
+    "searchAlias": "쌍용 SYLIFT 미니 알루미늄 레바블럭 SY-280 DL-SERIES",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 미니 알루미늄 레바블럭",
@@ -23415,7 +23417,9 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 272
+    "sortOrder": 272,
+    "cap": "250~1,000kg",
+    "specSummary": "미니 알루미늄 레바블럭 DL 시리즈 · 용량 250~1,000kg · 체인길이 1.5M"
   },
   {
     "id": "SY-279",
@@ -23455,11 +23459,11 @@
   },
   {
     "id": "SY-324",
-    "code": "SY-324",
+    "code": "MT-1",
     "slug": "sy_324",
     "cat": "수동하역·도르래",
     "subCat": "트로리",
-    "name": "윈치용 매뉴얼 트로리",
+    "name": "윈치용 매뉴얼 트로리 MT-1",
     "liftSafe": true,
     "thumbLocal": "https://sylift.net/data/file/product/f0b7de720010067f3941e4e58a36334f_Lb6WFhNA_4a10fb1fe1431d7e6e90154ce73f9d97905275d0.jpg",
     "makerUrl": "https://sylift.net/product/324",
@@ -23485,7 +23489,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 윈치용 매뉴얼 트로리",
+    "searchAlias": "쌍용 SYLIFT 윈치용 매뉴얼 트로리 SY-324 MT-1",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 윈치용 매뉴얼 트로리",
@@ -23495,15 +23499,17 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 274
+    "sortOrder": 274,
+    "cap": "자중 9.5kg",
+    "specSummary": "윈치용 매뉴얼 트로리 MT-1 · 자체중량 9.5kg · 적용 빔 사이즈 75~125mm"
   },
   {
     "id": "SY-292",
-    "code": "SY-292",
+    "code": "BC-SERIES",
     "slug": "sy_292",
     "cat": "수동하역·도르래",
     "subCat": "트로리",
-    "name": "빔 클램프(트로리 고정형)",
+    "name": "빔 클램프(트로리 고정형) BC 시리즈",
     "liftSafe": true,
     "thumbLocal": "https://sylift.net/data/file/product/9bd6503979b738769ee0cf8abfa54b24_FZA0xBct_6971e6eba48e8a88794ab10767e21fea2e2c5a58.jpg",
     "makerUrl": "https://sylift.net/product/292",
@@ -23519,7 +23525,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 빔 클램프(트로리 고정형)",
+    "searchAlias": "쌍용 SYLIFT 빔 클램프(트로리 고정형) SY-292 BC-SERIES",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 빔 클램프(트로리 고정형)",
@@ -23529,7 +23535,9 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 275
+    "sortOrder": 275,
+    "cap": "1톤~10톤",
+    "specSummary": "빔 클램프(트로리 고정형) BC 시리즈 · 용량 1~10톤 · 빔체결 75~320mm"
   },
   {
     "id": "SY-291",
@@ -34798,7 +34806,7 @@
   {
     "id": "ORA-169",
     "code": "C_2",
-    "name": "삼상 호이스트(S타입)",
+    "name": "삼상 2점식 호이스트(S타입)",
     "subCat": "호이스트(쌍용)",
     "cat": "전동 호이스트",
     "slug": "hoist/ss/c_2",
@@ -34838,7 +34846,7 @@
   {
     "id": "ORA-170",
     "code": "C_4",
-    "name": "삼상 호이스트(S타입)",
+    "name": "삼상 4점식 호이스트(S타입)",
     "subCat": "호이스트(쌍용)",
     "cat": "전동 호이스트",
     "slug": "hoist/ss/c_4",
@@ -37739,7 +37747,7 @@
   {
     "id": "ORA-215",
     "code": "DL",
-    "name": "미 니 알루미늄 레바블럭 DL 시리즈",
+    "name": "미니 알루미늄 레바블럭 DL 시리즈",
     "subCat": "레바블럭",
     "cat": "수동하역·도르래",
     "slug": "manual/block_lever/dl",
@@ -39133,7 +39141,7 @@
   {
     "id": "ORA-252",
     "code": "HC",
-    "name": "경 계석 고정집게",
+    "name": "경계석 고정집게",
     "subCat": "클램프",
     "cat": "수동하역·도르래",
     "slug": "manual/clamp/HC",
@@ -39537,7 +39545,7 @@
   {
     "id": "ORA-261",
     "code": "VICE_CABLE",
-    "name": "케이블바이스 (vice_cable)",
+    "name": "케이블바이스",
     "subCat": "케이블바이스",
     "cat": "수동하역·도르래",
     "slug": "vice_cable",
@@ -39589,7 +39597,7 @@
   {
     "id": "ORA-262",
     "code": "CHAIN_TIEDOWN",
-    "name": "체인타이다운 (chain_tiedown)",
+    "name": "체인타이다운",
     "subCat": "체인타이다운",
     "cat": "수동하역·도르래",
     "slug": "chain_tiedown",
@@ -40094,7 +40102,7 @@
   {
     "id": "ORA-273",
     "code": "MAGNETIC_LIFT",
-    "name": "영구자석리프터 (magnetic_lift)",
+    "name": "영구자석리프터",
     "subCat": "영구자석리프터",
     "cat": "수동하역·도르래",
     "slug": "magnetic_lift",
@@ -47865,7 +47873,7 @@
   {
     "id": "ORA-373",
     "code": "SB-W-SERIES",
-    "name": "이동식 갠트리 크레인(수동 전용)",
+    "name": "이동식 갠트리 크레인(확장형)",
     "subCat": "차량용리프트",
     "cat": "운반·유압·리프트",
     "slug": "lift/sy_vehicle/07",
@@ -48150,7 +48158,7 @@
   {
     "id": "ORA-377",
     "code": "OH_SINGLE",
-    "name": "크레인 (oh_single)",
+    "name": "오버헤드 싱글 거더 크레인",
     "subCat": "크레인",
     "cat": "크레인 설비",
     "slug": "oh_single",
@@ -48186,7 +48194,7 @@
   {
     "id": "ORA-378",
     "code": "OH_DOUBLE",
-    "name": "크레인 (oh_double)",
+    "name": "오버헤드 더블 거더 크레인",
     "subCat": "크레인",
     "cat": "크레인 설비",
     "slug": "oh_double",
