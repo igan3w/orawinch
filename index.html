@@ -5064,6 +5064,7 @@
     }
     // 한글 발음·브랜드·제품군 양방향 동의어 그룹 (예: 런바/룬바 <-> Runva/RK)
     const CATALOG_SEARCH_SYNONYMS = [
+      ['풀링기', '케이블풀링기', '전선풀링기', '풀링', '포설기', '포설', '케이블포설기', '전선포설기', 'cablepuller'],
       ['runva', '런바', '룬바', '란바', '런봐', '룬봐'],
       ['comeup', '컴업', '컴앞', '컴웝'],
       ['portable', '포터블', '포터블윈치', '캡스턴', '포타블'],
@@ -5728,7 +5729,8 @@
       if (typeof window.renderEnhancedProductDetailModal === 'function') {
         return window.renderEnhancedProductDetailModal(code);
       }
-      const it = CATALOG_ITEMS.find(x => x.code === code) || CATALOG_ITEMS[0];
+      const normC = String(code || '').replace(/[-_\s]/g, '').toUpperCase();
+      const it = CATALOG_ITEMS.find(x => x.code === code) || CATALOG_ITEMS.find(x => String(x.code || '').replace(/[-_\s]/g, '').toUpperCase() === normC) || CATALOG_ITEMS[0];
       CURRENT_PDP_ITEM = it;
       document.getElementById('pdpModalTitle').textContent = `[${it.code}] ${it.series} 상세 제원표`;
       document.getElementById('pdpModalBody').innerHTML = `
@@ -6793,7 +6795,15 @@
           if (typeof window.__isOraPageReload === 'function' && window.__isOraPageReload()) {
             if (typeof window.__cleanOraProductUrl === 'function') window.__cleanOraProductUrl();
           } else {
-            setTimeout(() => openProductDetailByCode(model.toUpperCase()), 380);
+            let didOpenModel = false;
+            const tryOpenModel = () => {
+              if (didOpenModel) return;
+              if (typeof CATALOG_ITEMS === 'undefined' || !CATALOG_ITEMS.length) return;
+              didOpenModel = true;
+              openProductDetailByCode(model.toUpperCase());
+            };
+            setTimeout(tryOpenModel, 380);
+            window.addEventListener('oraCatalogReady', tryOpenModel, { once: true });
           }
         }
       } catch (_) {}
