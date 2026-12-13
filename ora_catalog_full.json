@@ -331,7 +331,7 @@
       }
     ],
     "makerUrl": "https://sylift.net/product/209",
-    "searchAlias": "쌍용 SYLIFT CP",
+    "searchAlias": "쌍용 SYLIFT CP CP-200 CP-250 CP-300",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 전동윈치 CP 시리즈"
     ],
@@ -480,7 +480,21 @@
           "url": "https://www.comeupwinch.com/userfiles/files/manual-ac/P62512XP000-7(152363,152349,152222,125456).pdf"
         }
       ]
-    }
+    },
+    "subModels": [
+      {
+        "code": "CP-200",
+        "spec": "용량 (kg) 200 · 전원(Voltage) 단상 220V · 속도(m/min) 10~15"
+      },
+      {
+        "code": "CP-250",
+        "spec": "용량 (kg) 250 · 전원(Voltage) 단상 220V · 속도(m/min) 10~15"
+      },
+      {
+        "code": "CP-300",
+        "spec": "용량 (kg) 300 · 전원(Voltage) 단상 220V · 속도(m/min) 10~15"
+      }
+    ]
   },
   {
     "id": "ORA-189",
@@ -1298,7 +1312,18 @@
     "erpSales1yAmount": 0,
     "featured": true,
     "priorityGroup": 1,
-    "sortOrder": 9
+    "sortOrder": 9,
+    "subModels": [
+      {
+        "code": "KT-200",
+        "spec": "용량(kg) 200 · 속도(m/min) 18 · 모터(HP) 0.8"
+      },
+      {
+        "code": "KT-300",
+        "spec": "용량(kg) 30 0 · 속도(m/min) 18 · 모터(HP) 1"
+      }
+    ],
+    "searchAlias": "KT-200 KT-300"
   },
   {
     "id": "ORA-010",
@@ -1759,12 +1784,46 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=20&cate_no=30&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=20&cate_no=30&display_group=1",
-    "searchAlias": "종혁 종혁산업 파워-업 고급형 전동윈치 FU-1060~FU-10000",
+    "searchAlias": "종혁 종혁산업 파워-업 고급형 전동윈치 FU-1060~FU-10000 FU-300B FU-500B FU-1100 FU-2000 FU-3000 FU-5000",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": true,
     "priorityGroup": 1,
-    "sortOrder": 10
+    "sortOrder": 10,
+    "subModels": [
+      {
+        "code": "FU-300B",
+        "spec": "용량(kg) 300 · 속도(m/min) 14~20 · 와이어(mm/m) 7x40"
+      },
+      {
+        "code": "FU-500B",
+        "spec": "용량(kg) 500 · 속도(m/min) 18~24 · 와이어(mm/m) 8x50"
+      },
+      {
+        "code": "FU-1060",
+        "spec": "용량(kg) 1000 · 속도(m/min) 18~24 · 와이어(mm/m) 10x60"
+      },
+      {
+        "code": "FU-1100",
+        "spec": "용량(kg) 1100 · 속도(m/min) 13~20 · 와이어(mm/m) 12x100"
+      },
+      {
+        "code": "FU-2000",
+        "spec": "용량(kg) 2000 · 속도(m/min) 11~18 · 와이어(mm/m) 16x100"
+      },
+      {
+        "code": "FU-3000",
+        "spec": "용량(kg) 3000 · 속도(m/min) 11~18 · 와이어(mm/m) 18x150"
+      },
+      {
+        "code": "FU-5000",
+        "spec": "용량(kg) 5000 · 속도(m/min) 11~18 · 와이어(mm/m) 22x200"
+      },
+      {
+        "code": "FU-10000",
+        "spec": "용량(kg) 10000 · 속도(m/min) 9~13 · 와이어(mm/m) 32x200"
+      }
+    ]
   },
   {
     "id": "ORA-011",
@@ -1950,12 +2009,30 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=179&cate_no=30&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=19&cate_no=30&display_group=1",
-    "searchAlias": "종혁 종혁산업 파워-업 FU타입 전동윈치(단상/삼상) FU-1050B/FU-3050B",
+    "searchAlias": "종혁 종혁산업 파워-업 FU타입 전동윈치(단상/삼상) FU-1050B/FU-3050B FU-1060-S FU-1100-S",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": true,
     "priorityGroup": 1,
-    "sortOrder": 11
+    "sortOrder": 11,
+    "subModels": [
+      {
+        "code": "FU-1050",
+        "spec": "용량(kg) 500 · 속도(m/min) 12~18 · 와이어(mm/m) 8x100"
+      },
+      {
+        "code": "FU-3050",
+        "spec": "용량(kg) 500 · 속도(m/min) 12~18 · 와이어(mm/m) 8x100"
+      },
+      {
+        "code": "FU-1060-S",
+        "spec": "용량(kg) 1000 · 속도(m/min) 10~16 · 와이어(mm/m) 10x60"
+      },
+      {
+        "code": "FU-1100-S",
+        "spec": "용량(kg) 1100 · 속도(m/min) 12~18 · 와이어(mm/m) 10x100"
+      }
+    ]
   },
   {
     "id": "ORA-055",
@@ -2296,7 +2373,7 @@
       "nK4ZDNODo70"
     ],
     "pdfs": [],
-    "searchAlias": "Forest Winch_DOCMA",
+    "searchAlias": "Forest Winch_DOCMA Breake System Rope Rewinding",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": true,
@@ -2378,7 +2455,17 @@
         }
       ]
     },
-    "makerUrl": "https://www.docma.it/"
+    "makerUrl": "https://www.docma.it/",
+    "subModels": [
+      {
+        "code": "Breake System",
+        "spec": "FOREST WINCH VF 150 Automatic"
+      },
+      {
+        "code": "Rope Rewinding",
+        "spec": "FOREST WINCH VF 150 Manual"
+      }
+    ]
   },
   {
     "id": "ORA-061",
@@ -2455,12 +2542,22 @@
       "GkfcErMgXTQ"
     ],
     "pdfs": [],
-    "searchAlias": "Forest Winch_DOCMA",
+    "searchAlias": "Forest Winch_DOCMA Type of Brake Cable winding",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": true,
     "priorityGroup": 1,
-    "sortOrder": 16
+    "sortOrder": 16,
+    "subModels": [
+      {
+        "code": "Type of Brake",
+        "spec": "FOREST WINCH AUTO-4 GX50 ULTRALIGHT Automatic"
+      },
+      {
+        "code": "Cable winding",
+        "spec": "FOREST WINCH AUTO-4 GX50 ULTRALIGHT Automatic"
+      }
+    ]
   },
   {
     "id": "ORA-062",
@@ -2539,12 +2636,26 @@
       "RQv008kT8BM"
     ],
     "pdfs": [],
-    "searchAlias": "Forest Winch_DOCMA",
+    "searchAlias": "Forest Winch_DOCMA W eight(kg) Textile Cord Diameter(mm) Breake System",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": true,
     "priorityGroup": 1,
-    "sortOrder": 17
+    "sortOrder": 17,
+    "subModels": [
+      {
+        "code": "W eight(kg)",
+        "spec": "FOREST WINCH VF 80 Bolt 10.5kg"
+      },
+      {
+        "code": "Textile Cord Diameter(mm)",
+        "spec": "FOREST WINCH VF 80 Bolt 10/12-13"
+      },
+      {
+        "code": "Breake System",
+        "spec": "FOREST WINCH VF 80 Bolt Automatic"
+      }
+    ]
   },
   {
     "id": "ORA-082",
@@ -3591,7 +3702,7 @@
     ],
     "pdfs": [],
     "makerUrl": "https://sylift.net/product/249",
-    "searchAlias": "쌍용 SYLIFT",
+    "searchAlias": "쌍용 SYLIFT DU-903KS DU-904KS",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 단상 미니 호이스트 DU-KS 시리즈"
     ],
@@ -3599,7 +3710,17 @@
     "erpSales1yAmount": 0,
     "featured": true,
     "priorityGroup": 1,
-    "sortOrder": 26
+    "sortOrder": 26,
+    "subModels": [
+      {
+        "code": "DU-903KS",
+        "spec": "최대용량(kg) 1,000 · 속도(m/min) 4 ~ 7 · 기본양정(m) 4"
+      },
+      {
+        "code": "DU-904KS",
+        "spec": "최대용량(kg) 2,000 · 속도(m/min) 2 ~ 3.5 · 기본양정(m) 4"
+      }
+    ]
   },
   {
     "id": "ORA-180",
@@ -3778,7 +3899,7 @@
     ],
     "pdfs": [],
     "makerUrl": "https://sylift.net/product/250",
-    "searchAlias": "쌍용 SYLIFT",
+    "searchAlias": "쌍용 SYLIFT DU-900 DU-901 DU-902 DU-1000 DU-2000",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 단상 미니 호이스트 DU 시리즈"
     ],
@@ -3786,7 +3907,29 @@
     "erpSales1yAmount": 0,
     "featured": true,
     "priorityGroup": 1,
-    "sortOrder": 27
+    "sortOrder": 27,
+    "subModels": [
+      {
+        "code": "DU-900",
+        "spec": "용량(kg) 250 · 양정(m/줄수) 4/1 · 권상속도(m/min) 13"
+      },
+      {
+        "code": "DU-901",
+        "spec": "용량(kg) 500 · 양정(m/줄수) 4/1 · 권상속도(m/min) 6"
+      },
+      {
+        "code": "DU-902",
+        "spec": "용량(kg) 1000 · 양정(m/줄수) 4/2 · 권상속도(m/min) 3"
+      },
+      {
+        "code": "DU-1000",
+        "spec": "용량(kg) 1000 · 양정(m/줄수) 4/1 · 권상속도(m/min) 6"
+      },
+      {
+        "code": "DU-2000",
+        "spec": "용량(kg) 2000 · 양정(m/줄수) 4./2 · 권상속도(m/min) 3"
+      }
+    ]
   },
   {
     "id": "JH-125",
@@ -12709,7 +12852,7 @@
   },
   {
     "id": "JH-117",
-    "code": "JH-117",
+    "code": "T-E10",
     "name": "전동 견인트렉터(DC) T-E10",
     "cat": "운반·유압·리프트",
     "subCat": "전동핸드파레트",
@@ -12834,7 +12977,7 @@
       "공식 제품 특장점·상세 포인트 이미지 26종 수록"
     ],
     "youtubeIds": [],
-    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 전동핸드파레트 전동 견인트렉터(DC) T-E10 전원버튼 방식 납산배터리",
+    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 전동핸드파레트 전동 견인트렉터(DC) T-E10 전원버튼 방식 납산배터리 JH-117 T-E10",
     "liftSafe": false,
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
@@ -12844,7 +12987,7 @@
   },
   {
     "id": "JH-1418",
-    "code": "JH-1418",
+    "code": "T-E10LI",
     "name": "전동 견인트렉터(DC) T-E10Li",
     "cat": "운반·유압·리프트",
     "subCat": "전동핸드파레트",
@@ -12937,7 +13080,7 @@
       "공식 제품 특장점·상세 포인트 이미지 18종 수록"
     ],
     "youtubeIds": [],
-    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 전동핸드파레트 전동 견인트렉터(DC) T-E10Li 핀번호 방식 리튬인산철배터리",
+    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 전동핸드파레트 전동 견인트렉터(DC) T-E10Li 핀번호 방식 리튬인산철배터리 JH-1418 T-E10LI",
     "liftSafe": false,
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
@@ -13846,7 +13989,7 @@
   },
   {
     "id": "JH-1305",
-    "code": "JH-1305",
+    "code": "T-30N-50N",
     "name": "전동 탑승식 견인트랙터(AC) T-30N/T-50N",
     "cat": "운반·유압·리프트",
     "subCat": "전동핸드파레트",
@@ -13891,17 +14034,27 @@
       "공식 제품 특장점·상세 포인트 이미지 6종 수록"
     ],
     "youtubeIds": [],
-    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 전동핸드파레트 전동 탑승식 견인트랙터(AC) T-30N/T-50N 핀번호 입력방식 납산배터리",
+    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 전동핸드파레트 전동 탑승식 견인트랙터(AC) T-30N/T-50N 핀번호 입력방식 납산배터리 JH-1305 T-30N-50N",
     "liftSafe": false,
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 141
+    "sortOrder": 141,
+    "subModels": [
+      {
+        "code": "T-30N",
+        "spec": "전동 탑승식 견인트랙터 (AC)"
+      },
+      {
+        "code": "T-50N",
+        "spec": "전동 탑승식 견인트랙터 (AC)"
+      }
+    ]
   },
   {
     "id": "JH-1306",
-    "code": "JH-1306",
+    "code": "T-60N",
     "name": "전동 좌승식 견인트랙터(AC) T-60N",
     "cat": "운반·유압·리프트",
     "subCat": "전동핸드파레트",
@@ -13970,7 +14123,7 @@
       "공식 제품 특장점·상세 포인트 이미지 12종 수록"
     ],
     "youtubeIds": [],
-    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 전동핸드파레트 전동 좌승식 견인트랙터(AC) T-60N 전원버튼 방식 납산배터리",
+    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 전동핸드파레트 전동 좌승식 견인트랙터(AC) T-60N 전원버튼 방식 납산배터리 JH-1306 T-60N",
     "liftSafe": false,
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
@@ -13980,7 +14133,7 @@
   },
   {
     "id": "JH-1368",
-    "code": "JH-1368",
+    "code": "T-30Q-60Q",
     "name": "전동 좌승식 견인트랙터(AC) T-30Q/T-60Q",
     "cat": "운반·유압·리프트",
     "subCat": "전동핸드파레트",
@@ -14065,13 +14218,23 @@
       "공식 제품 특장점·상세 포인트 이미지 16종 수록"
     ],
     "youtubeIds": [],
-    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 전동핸드파레트 전동 좌승식 견인트랙터(AC) T-30Q/T-60Q 전원버튼 방식 납산배터리",
+    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 전동핸드파레트 전동 좌승식 견인트랙터(AC) T-30Q/T-60Q 전원버튼 방식 납산배터리 JH-1368 T-30Q-60Q",
     "liftSafe": false,
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 143
+    "sortOrder": 143,
+    "subModels": [
+      {
+        "code": "T-30Q",
+        "spec": "전동 좌승식 견인트랙터 (AC)"
+      },
+      {
+        "code": "T-60Q",
+        "spec": "전동 좌승식 견인트랙터 (AC)"
+      }
+    ]
   },
   {
     "id": "JH-1417",
@@ -15086,7 +15249,7 @@
   },
   {
     "id": "JH-1259",
-    "code": "JH-1259",
+    "code": "HTF-G10-G20",
     "name": "고정식 전동테이블리프트(저상형) HTF-G10/HTF-G20",
     "cat": "운반·유압·리프트",
     "subCat": "테이블리프트",
@@ -15128,17 +15291,27 @@
       "공식 제품 특장점·상세 포인트 이미지 5종 수록"
     ],
     "youtubeIds": [],
-    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 전동테이블리프트 고정식 전동테이블리프트(저상형) HTF-G10/HTF-G20",
+    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 전동테이블리프트 고정식 전동테이블리프트(저상형) HTF-G10/HTF-G20 JH-1259 HTF-G10-G20",
     "liftSafe": true,
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 156
+    "sortOrder": 156,
+    "subModels": [
+      {
+        "code": "HTF-G10",
+        "spec": "고정식 저상형 전동 테이블리프트"
+      },
+      {
+        "code": "HTF-G20",
+        "spec": "고정식 저상형 전동 테이블리프트"
+      }
+    ]
   },
   {
     "id": "JH-1262",
-    "code": "JH-1262",
+    "code": "HTF-U10",
     "name": "고정식 전동테이블리프트(U자형) HTF-U10",
     "cat": "운반·유압·리프트",
     "subCat": "테이블리프트",
@@ -15179,7 +15352,7 @@
       "공식 제품 특장점·상세 포인트 이미지 5종 수록"
     ],
     "youtubeIds": [],
-    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 전동테이블리프트 고정식 전동테이블리프트(U자형) HTF-U10",
+    "searchAlias": "종혁 종혁산업 종혁리프트 노블리프트 전동테이블리프트 고정식 전동테이블리프트(U자형) HTF-U10 JH-1262 HTF-U10",
     "liftSafe": true,
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
@@ -21682,7 +21855,7 @@
   },
   {
     "id": "SY-278",
-    "code": "SY-278",
+    "code": "CB-SERIES",
     "slug": "sy_278",
     "cat": "수동하역·도르래",
     "subCat": "체인블럭",
@@ -21702,7 +21875,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT MAX 체인블럭 CB 시리즈",
+    "searchAlias": "쌍용 SYLIFT MAX 체인블럭 CB 시리즈 SY-278 CB-SERIES",
     "youtubeIds": [
       "XFX4jJB8EWk"
     ],
@@ -21714,11 +21887,13 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 238
+    "sortOrder": 238,
+    "cap": "250kg~30톤",
+    "specSummary": "MAX 체인블럭 CB 시리즈 · 용량 250kg~30톤 · 체인길이 2.5~5M(연장 옵션)"
   },
   {
     "id": "SY-276",
-    "code": "SY-276",
+    "code": "VG-1",
     "slug": "sy_276",
     "cat": "수동하역·도르래",
     "subCat": "체인블럭",
@@ -21738,7 +21913,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 삼각 크레인헤드(체인블럭 삼발이)",
+    "searchAlias": "쌍용 SYLIFT 삼각 크레인헤드(체인블럭 삼발이) SY-276 VG-1",
     "youtubeIds": [
       "gZ3UBFxwC2M"
     ],
@@ -21750,11 +21925,13 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 239
+    "sortOrder": 239,
+    "cap": "1톤",
+    "specSummary": "삼각 크레인헤드(체인블럭 삼발이) VG-1 · 용량 1톤"
   },
   {
     "id": "SY-275",
-    "code": "SY-275",
+    "code": "DZ-025-05",
     "slug": "sy_275",
     "cat": "수동하역·도르래",
     "subCat": "체인블럭",
@@ -21774,7 +21951,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 미니 알루미늄 체인블럭",
+    "searchAlias": "쌍용 SYLIFT 미니 알루미늄 체인블럭 SY-275 DZ-025-05 DZ-05",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 미니 알루미늄 체인블럭",
@@ -21784,11 +21961,23 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 240
+    "sortOrder": 240,
+    "cap": "250~500kg",
+    "specSummary": "미니 알루미늄 체인블럭 DZ-025 / DZ-05 · 용량 250~500kg · 체인길이 2.5M",
+    "subModels": [
+      {
+        "code": "DZ-025",
+        "spec": "250kg · 체인 2.5M"
+      },
+      {
+        "code": "DZ-05",
+        "spec": "500kg · 체인 2.5M"
+      }
+    ]
   },
   {
     "id": "SY-274",
-    "code": "SY-274",
+    "code": "BX-SERIES",
     "slug": "sy_274",
     "cat": "수동하역·도르래",
     "subCat": "체인블럭",
@@ -21808,7 +21997,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 휴대용 드릴 체인블럭",
+    "searchAlias": "쌍용 SYLIFT 휴대용 드릴 체인블럭 SY-274 BX-SERIES",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 휴대용 드릴 체인블럭",
@@ -21818,11 +22007,13 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 241
+    "sortOrder": 241,
+    "cap": "125kg~2톤",
+    "specSummary": "휴대용 드릴 체인블럭 BX 시리즈 · 용량 125kg~2톤 · 체인길이 3M"
   },
   {
     "id": "SY-273",
-    "code": "SY-273",
+    "code": "TS-20",
     "slug": "sy_273",
     "cat": "수동하역·도르래",
     "subCat": "체인블럭",
@@ -21842,7 +22033,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 삼각 크레인 헤드(삼발이)",
+    "searchAlias": "쌍용 SYLIFT 삼각 크레인 헤드(삼발이) SY-273 TS-20",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 삼각 크레인 헤드(삼발이)",
@@ -21852,11 +22043,13 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 242
+    "sortOrder": 242,
+    "cap": "2톤",
+    "specSummary": "삼각 크레인 헤드(삼발이) TS-20 · 용량 2톤 · 파이프 직경 46~90mm"
   },
   {
     "id": "SY-272",
-    "code": "SY-272",
+    "code": "KT-10",
     "slug": "sy_272",
     "cat": "수동하역·도르래",
     "subCat": "체인블럭",
@@ -21876,7 +22069,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 휴대용 삼발이 크레인",
+    "searchAlias": "쌍용 SYLIFT 휴대용 삼발이 크레인 SY-272 KT-10",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 휴대용 삼발이 크레인",
@@ -21886,7 +22079,9 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 243
+    "sortOrder": 243,
+    "cap": "1톤",
+    "specSummary": "휴대용 삼발이 크레인 KT-10 · 용량 1톤 · 높이 1.25~2.5M"
   },
   {
     "id": "SY-271",
@@ -21924,7 +22119,7 @@
   },
   {
     "id": "SY-270",
-    "code": "SY-270",
+    "code": "SB-MANUAL",
     "slug": "sy_270",
     "cat": "수동하역·도르래",
     "subCat": "체인블럭",
@@ -22009,7 +22204,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 이동식 갠트리 크레인(수동 전용)",
+    "searchAlias": "쌍용 SYLIFT 이동식 갠트리 크레인(수동 전용) SY-270 SB-MANUAL SB 1톤 2M SB 1톤 2.52M SB 1톤 3.9M SB 1.5톤 3.5M SB 2톤 2.52M SB 3톤 3M",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 이동식 갠트리 크레인(수동 전용)",
@@ -22019,11 +22214,39 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 245
+    "sortOrder": 245,
+    "cap": "1톤~3톤",
+    "specSummary": "이동식 갠트리 크레인(수동 전용) SB 시리즈 · 1~3톤 / 2~3.9M",
+    "subModels": [
+      {
+        "code": "SB 1톤 2M",
+        "spec": "1톤 · 높이 2M"
+      },
+      {
+        "code": "SB 1톤 2.52M",
+        "spec": "1톤 · 높이 2.52M"
+      },
+      {
+        "code": "SB 1톤 3.9M",
+        "spec": "1톤 · 높이 3.9M"
+      },
+      {
+        "code": "SB 1.5톤 3.5M",
+        "spec": "1.5톤 · 높이 3.5M"
+      },
+      {
+        "code": "SB 2톤 2.52M",
+        "spec": "2톤 · 높이 2.52M"
+      },
+      {
+        "code": "SB 3톤 3M",
+        "spec": "3톤 · 높이 3M"
+      }
+    ]
   },
   {
     "id": "SY-269",
-    "code": "SY-269",
+    "code": "GM23-SY",
     "slug": "sy_269",
     "cat": "수동하역·도르래",
     "subCat": "체인블럭",
@@ -22043,7 +22266,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 접이식 알루미늄 갠트리크레인",
+    "searchAlias": "쌍용 SYLIFT 접이식 알루미늄 갠트리크레인 SY-269 GM23-SY",
     "youtubeIds": [
       "Wr0Ir7TOkoE"
     ],
@@ -22056,8 +22279,8 @@
     "featured": false,
     "priorityGroup": 2,
     "sortOrder": 246,
-    "cap": "34kg",
-    "specSummary": "정격하중 34kg"
+    "cap": "490kg",
+    "specSummary": "접이식 알루미늄 갠트리크레인 GM23 · 용량 490kg · 높이 2.3M · 자중 34kg"
   },
   {
     "id": "SY-268",
@@ -22275,7 +22498,7 @@
   },
   {
     "id": "SY-248",
-    "code": "SY-248",
+    "code": "AH-SERIES",
     "slug": "sy_248",
     "cat": "전동 호이스트",
     "subCat": "호이스트(쌍용)",
@@ -22295,7 +22518,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 엘레펀트 단상 체인호이스트 AH시리즈",
+    "searchAlias": "쌍용 SYLIFT 엘레펀트 단상 체인호이스트 AH시리즈 SY-248 AH-SERIES",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 엘레펀트 단상 체인호이스트 AH시리즈",
@@ -22305,11 +22528,13 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 253
+    "sortOrder": 253,
+    "cap": "60~490kg",
+    "specSummary": "엘레펀트 단상 체인호이스트 AH시리즈 · 용량 60~490kg · 체인길이 4M"
   },
   {
     "id": "SY-247",
-    "code": "SY-247",
+    "code": "PAT-SERIES",
     "slug": "sy_247",
     "cat": "전동 호이스트",
     "subCat": "호이스트(쌍용)",
@@ -22344,7 +22569,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 단상 가정용호이스트 PAT시리즈",
+    "searchAlias": "쌍용 SYLIFT 단상 가정용호이스트 PAT시리즈 SY-247 PAT-SERIES PAT300A-12M PAT500A-12M",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 단상 가정용호이스트 PAT시리즈",
@@ -22354,11 +22579,23 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 254
+    "sortOrder": 254,
+    "cap": "300~500kg",
+    "specSummary": "단상 가정용호이스트 PAT시리즈 · 300kg/500kg · 와이어 6~12M",
+    "subModels": [
+      {
+        "code": "PAT300A-12M",
+        "spec": "300kg · 와이어 12M"
+      },
+      {
+        "code": "PAT500A-12M",
+        "spec": "500kg · 와이어 12M"
+      }
+    ]
   },
   {
     "id": "SY-246",
-    "code": "SY-246",
+    "code": "GG-200AC",
     "slug": "sy_246",
     "cat": "전동 호이스트",
     "subCat": "호이스트(쌍용)",
@@ -22378,7 +22615,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 단상호이스트 무선리모컨",
+    "searchAlias": "쌍용 SYLIFT 단상호이스트 무선리모컨 SY-246 GG-200AC",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 단상호이스트 무선리모컨",
@@ -22388,11 +22625,13 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 255
+    "sortOrder": 255,
+    "cap": "220V 2점식",
+    "specSummary": "단상호이스트 무선리모컨 GG-200AC(30X7) · 220V / 2점식 / 마그네트타입"
   },
   {
     "id": "SY-245",
-    "code": "SY-245",
+    "code": "KG-SERIES",
     "slug": "sy_245",
     "cat": "전동 호이스트",
     "subCat": "호이스트(쌍용)",
@@ -22492,7 +22731,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 이동식 갠트리 크레인(전동 전용)",
+    "searchAlias": "쌍용 SYLIFT 이동식 갠트리 크레인(전동 전용) SY-245 KG-SERIES KG 1톤 5M KG 1.5톤 3.9M KG 2톤 3M KG 2.8톤 3M",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 이동식 갠트리 크레인(전동 전용)",
@@ -22502,7 +22741,27 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 256
+    "sortOrder": 256,
+    "cap": "1톤~2.8톤",
+    "specSummary": "이동식 갠트리 크레인(전동 전용) KG 시리즈 · 1~2.8톤 / 3~5M",
+    "subModels": [
+      {
+        "code": "KG 1톤 5M",
+        "spec": "1톤 · 높이 5M"
+      },
+      {
+        "code": "KG 1.5톤 3.9M",
+        "spec": "1.5톤 · 높이 3.9M"
+      },
+      {
+        "code": "KG 2톤 3M",
+        "spec": "2톤 · 높이 3M"
+      },
+      {
+        "code": "KG 2.8톤 3M",
+        "spec": "2.8톤 · 높이 3M"
+      }
+    ]
   },
   {
     "id": "SY-244",
@@ -22540,7 +22799,7 @@
   },
   {
     "id": "SY-242",
-    "code": "SY-242",
+    "code": "BH-SERIES",
     "slug": "sy_242",
     "cat": "전동 호이스트",
     "subCat": "호이스트(쌍용)",
@@ -22560,7 +22819,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 엘레펀트 초소형 호이스트 BH시리즈",
+    "searchAlias": "쌍용 SYLIFT 엘레펀트 초소형 호이스트 BH시리즈 SY-242 BH-SERIES BH-012 BH-020",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 엘레펀트 초소형 호이스트 BH시리즈",
@@ -22570,11 +22829,23 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 258
+    "sortOrder": 258,
+    "cap": "125~200kg",
+    "specSummary": "엘레펀트 초소형 호이스트 BH시리즈 · 125~200kg · 체인길이 4M",
+    "subModels": [
+      {
+        "code": "BH-012",
+        "spec": "125kg · 체인 4M"
+      },
+      {
+        "code": "BH-020",
+        "spec": "200kg · 체인 4M"
+      }
+    ]
   },
   {
     "id": "SY-260",
-    "code": "SY-260",
+    "code": "CS-2P",
     "slug": "sy_260",
     "cat": "전동 호이스트",
     "subCat": "호이스트(쌍용)",
@@ -22594,7 +22865,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 삼상 2점식 호이스트(S타입)",
+    "searchAlias": "쌍용 SYLIFT 삼상 2점식 호이스트(S타입) SY-260 CS-2P 1/4CS 1/2CS",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 삼상 2점식 호이스트(S타입)",
@@ -22604,11 +22875,23 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 259
+    "sortOrder": 259,
+    "cap": "250~490kg",
+    "specSummary": "삼상 2점식 호이스트(S타입) 1/4CS · 1/2CS · 체인길이 4M",
+    "subModels": [
+      {
+        "code": "1/4CS",
+        "spec": "250kg · 2점식 · 체인 4M"
+      },
+      {
+        "code": "1/2CS",
+        "spec": "490kg · 2점식 · 체인 4M"
+      }
+    ]
   },
   {
     "id": "SY-259",
-    "code": "SY-259",
+    "code": "SMO-SCO-SCT",
     "slug": "sy_259",
     "cat": "전동 호이스트",
     "subCat": "호이스트(쌍용)",
@@ -22628,7 +22911,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 삼상 전동 호이스트",
+    "searchAlias": "쌍용 SYLIFT 삼상 전동 호이스트 SY-259 SMO-SCO-SCT SMO 시리즈 SCO 시리즈 SCT 시리즈",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 삼상 전동 호이스트",
@@ -22638,11 +22921,27 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 260
+    "sortOrder": 260,
+    "cap": "1톤~5톤",
+    "specSummary": "삼상 전동 호이스트 SMO / SCO / SCT 시리즈 · 1~5톤 · 2점식/4점식",
+    "subModels": [
+      {
+        "code": "SMO 시리즈",
+        "spec": "1~5톤 · 2점식/4점식"
+      },
+      {
+        "code": "SCO 시리즈",
+        "spec": "1~5톤 · 2점식/4점식"
+      },
+      {
+        "code": "SCT 시리즈",
+        "spec": "1~5톤 · 2점식/4점식"
+      }
+    ]
   },
   {
     "id": "SY-258",
-    "code": "SY-258",
+    "code": "LTH-1S-2W",
     "slug": "sy_258",
     "cat": "전동 호이스트",
     "subCat": "호이스트(쌍용)",
@@ -22662,7 +22961,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 삼상 전동 호이스트",
+    "searchAlias": "쌍용 SYLIFT 삼상 전동 호이스트 SY-258 LTH-1S-2W LTH-2W",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 삼상 전동 호이스트",
@@ -22672,11 +22971,23 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 261
+    "sortOrder": 261,
+    "cap": "1톤~2톤",
+    "specSummary": "삼상 전동 호이스트 LTH-1S / LTH-2W · 1~2톤 · 체인 4M · 2점식",
+    "subModels": [
+      {
+        "code": "LTH-1S",
+        "spec": "1톤 · 체인 4M · 2점식"
+      },
+      {
+        "code": "LTH-2W",
+        "spec": "2톤 · 체인 4M · 2점식"
+      }
+    ]
   },
   {
     "id": "SY-257",
-    "code": "SY-257",
+    "code": "GG-600AC",
     "slug": "sy_257",
     "cat": "전동 호이스트",
     "subCat": "호이스트(쌍용)",
@@ -22696,7 +23007,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 삼상 호이스트 무선 리모컨",
+    "searchAlias": "쌍용 SYLIFT 삼상 호이스트 무선 리모컨 SY-257 GG-600AC",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 삼상 호이스트 무선 리모컨",
@@ -22706,11 +23017,13 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 262
+    "sortOrder": 262,
+    "cap": "삼상 6점식",
+    "specSummary": "삼상 호이스트 무선 리모컨 GG-600AC · 삼상 220V/380V · 6점식 · 53채널"
   },
   {
     "id": "SY-256",
-    "code": "SY-256",
+    "code": "CUPID-RC",
     "slug": "sy_256",
     "cat": "전동 호이스트",
     "subCat": "호이스트(쌍용)",
@@ -22730,7 +23043,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 무선 리모컨 큐피드",
+    "searchAlias": "쌍용 SYLIFT 무선 리모컨 큐피드 SY-256 CUPID-RC 큐피드 2점식 큐피드 4점식 큐피드 6점식",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 무선 리모컨 큐피드",
@@ -22740,11 +23053,27 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 263
+    "sortOrder": 263,
+    "cap": "2/4/6점식",
+    "specSummary": "무선 리모컨 큐피드 · AC 48V~415V 50/60Hz · 2점식/4점식/6점식",
+    "subModels": [
+      {
+        "code": "큐피드 2점식",
+        "spec": "AC 48~415V"
+      },
+      {
+        "code": "큐피드 4점식",
+        "spec": "AC 48~415V"
+      },
+      {
+        "code": "큐피드 6점식",
+        "spec": "AC 48~415V"
+      }
+    ]
   },
   {
     "id": "SY-255",
-    "code": "SY-255",
+    "code": "SCO-D250-D500",
     "slug": "sy_255",
     "cat": "전동 호이스트",
     "subCat": "호이스트(쌍용)",
@@ -22764,7 +23093,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 삼상 2SPEED 전동 호이스트",
+    "searchAlias": "쌍용 SYLIFT 삼상 2SPEED 전동 호이스트 SY-255 SCO-D250-D500 SCO-D500",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 삼상 2SPEED 전동 호이스트",
@@ -22774,11 +23103,23 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 264
+    "sortOrder": 264,
+    "cap": "250~2,000kg",
+    "specSummary": "삼상 2SPEED 전동 호이스트 SCO-D250 / SCO-D500 · 체인 4M",
+    "subModels": [
+      {
+        "code": "SCO-D250",
+        "spec": "250kg · 2속도 · 체인 4M"
+      },
+      {
+        "code": "SCO-D500",
+        "spec": "500~2,000kg · 2속도 · 체인 4M"
+      }
+    ]
   },
   {
     "id": "SY-253",
-    "code": "SY-253",
+    "code": "CSMT-4P",
     "slug": "sy_253",
     "cat": "전동 호이스트",
     "subCat": "호이스트(쌍용)",
@@ -22798,7 +23139,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 삼상 4점식 호이스트(S타입)",
+    "searchAlias": "쌍용 SYLIFT 삼상 4점식 호이스트(S타입) SY-253 CSMT-4P 1/4CSMT 1/2CSMT",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 삼상 4점식 호이스트(S타입)",
@@ -22808,11 +23149,23 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 265
+    "sortOrder": 265,
+    "cap": "250~490kg",
+    "specSummary": "삼상 4점식 호이스트(S타입) 1/4CSMT · 1/2CSMT · 체인 4M",
+    "subModels": [
+      {
+        "code": "1/4CSMT",
+        "spec": "250kg · 4점식 · 체인 4M"
+      },
+      {
+        "code": "1/2CSMT",
+        "spec": "490kg · 4점식 · 체인 4M"
+      }
+    ]
   },
   {
     "id": "SY-252",
-    "code": "SY-252",
+    "code": "WNH-WNT",
     "slug": "sy_252",
     "cat": "전동 호이스트",
     "subCat": "호이스트(쌍용)",
@@ -22832,7 +23185,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 풍력 발전소용 삼상 호이스트",
+    "searchAlias": "쌍용 SYLIFT 풍력 발전소용 삼상 호이스트 SY-252 WNH-WNT WNH 시리즈 WNT 시리즈",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 풍력 발전소용 삼상 호이스트",
@@ -22842,11 +23195,23 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 266
+    "sortOrder": 266,
+    "cap": "125~490kg",
+    "specSummary": "풍력 발전소용 삼상 호이스트 WNH / WNT 시리즈 · 125/250/490kg",
+    "subModels": [
+      {
+        "code": "WNH 시리즈",
+        "spec": "125~490kg · 풍력용"
+      },
+      {
+        "code": "WNT 시리즈",
+        "spec": "125~490kg · 풍력용"
+      }
+    ]
   },
   {
     "id": "SY-285",
-    "code": "SY-285",
+    "code": "LX-SERIES",
     "slug": "sy_285",
     "cat": "수동하역·도르래",
     "subCat": "레바블럭",
@@ -22866,7 +23231,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT MAX 레바블럭 LX 시리즈",
+    "searchAlias": "쌍용 SYLIFT MAX 레바블럭 LX 시리즈 SY-285 LX-SERIES",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: MAX 레바블럭 LX 시리즈",
@@ -22876,7 +23241,9 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 267
+    "sortOrder": 267,
+    "cap": "250kg~6톤",
+    "specSummary": "MAX 레바블럭 LX 시리즈 · 250kg~6톤 · 체인길이 1~1.5M(연장 가능)"
   },
   {
     "id": "SY-284",
@@ -23052,7 +23419,7 @@
   },
   {
     "id": "SY-279",
-    "code": "SY-279",
+    "code": "Y2-SERIES",
     "slug": "sy_279",
     "cat": "수동하역·도르래",
     "subCat": "레바블럭",
@@ -23072,7 +23439,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 엘레펀트 초소형 레바블럭 Y2 시리즈",
+    "searchAlias": "쌍용 SYLIFT 엘레펀트 초소형 레바블럭 Y2 시리즈 SY-279 Y2-SERIES",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 엘레펀트 초소형 레바블럭 Y2 시리즈",
@@ -23083,8 +23450,8 @@
     "featured": false,
     "priorityGroup": 2,
     "sortOrder": 273,
-    "cap": "105kg",
-    "specSummary": "정격하중 105kg"
+    "cap": "105kg~",
+    "specSummary": "엘레펀트 초소형 레바블럭 Y2 시리즈 · 경량 휴대용"
   },
   {
     "id": "SY-324",
@@ -23410,7 +23777,7 @@
   },
   {
     "id": "SY-204",
-    "code": "SY-204",
+    "code": "GG-200AC-W",
     "slug": "sy_204",
     "cat": "산업용 전동윈치",
     "subCat": "전동윈치",
@@ -23430,7 +23797,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 전동윈치 무선리모컨",
+    "searchAlias": "쌍용 SYLIFT 전동윈치 무선리모컨 SY-204 GG-200AC-W",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 전동윈치 무선리모컨",
@@ -23440,11 +23807,13 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 282
+    "sortOrder": 282,
+    "cap": "AC 220/380V",
+    "specSummary": "전동윈치 무선리모컨 GG-200AC(30X5) · AC 220V/380V 마그네트타입"
   },
   {
     "id": "SY-203",
-    "code": "SY-203",
+    "code": "JW3000",
     "slug": "sy_203",
     "cat": "산업용 전동윈치",
     "subCat": "전동윈치",
@@ -23479,7 +23848,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 엔진 로프 윈치",
+    "searchAlias": "쌍용 SYLIFT 엔진 로프 윈치 SY-203 JW3000",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 엔진 로프 윈치",
@@ -23490,12 +23859,12 @@
     "featured": false,
     "priorityGroup": 2,
     "sortOrder": 283,
-    "cap": "700kg",
-    "specSummary": "정격하중 700kg"
+    "cap": "700kg / 1,400kg",
+    "specSummary": "엔진 로프 윈치 JW3000 · 1줄 700kg / 2줄 1,400kg"
   },
   {
     "id": "SY-202",
-    "code": "SY-202",
+    "code": "CRT-2510-CRL-2511",
     "slug": "sy_202",
     "cat": "산업용 전동윈치",
     "subCat": "전동윈치",
@@ -23515,7 +23884,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 컴업 전동 윈치용 크레인",
+    "searchAlias": "쌍용 SYLIFT 컴업 전동 윈치용 크레인 SY-202 CRT-2510-CRL-2511",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 컴업 전동 윈치용 크레인",
@@ -23525,11 +23894,23 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 284
+    "sortOrder": 284,
+    "cap": "300kg / 490kg",
+    "specSummary": "컴업 전동 윈치용 크레인 CRT-2510 / CRL-2511",
+    "subModels": [
+      {
+        "code": "CRT-2510",
+        "spec": "300kg"
+      },
+      {
+        "code": "CRL-2511",
+        "spec": "490kg"
+      }
+    ]
   },
   {
     "id": "SY-201",
-    "code": "SY-201",
+    "code": "H-2500",
     "slug": "sy_201",
     "cat": "산업용 전동윈치",
     "subCat": "전동윈치",
@@ -23549,7 +23930,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 케이블 윈치",
+    "searchAlias": "쌍용 SYLIFT 케이블 윈치 SY-201 H-2500",
     "youtubeIds": [
       "Nxk3viiiyWk"
     ],
@@ -23561,7 +23942,9 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 285
+    "sortOrder": 285,
+    "cap": "1,500~2,500kg",
+    "specSummary": "케이블 윈치 H-2500 · 1.5~2.5톤 · 와이어 8mm×50M"
   },
   {
     "id": "SY-199",
@@ -23599,7 +23982,7 @@
   },
   {
     "id": "SY-196",
-    "code": "SY-196",
+    "code": "GC-300",
     "slug": "sy_196",
     "cat": "산업용 전동윈치",
     "subCat": "전동윈치",
@@ -23619,7 +24002,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 윈치카트(유리구르마)",
+    "searchAlias": "쌍용 SYLIFT 윈치카트(유리구르마) SY-196 GC-300",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 윈치카트(유리구르마)",
@@ -23631,7 +24014,7 @@
     "priorityGroup": 2,
     "sortOrder": 287,
     "cap": "300kg",
-    "specSummary": "정격하중 300kg"
+    "specSummary": "윈치카트(유리구르마) GC-300 · CP/GX/GXR 장착 가능 · 300kg"
   },
   {
     "id": "SY-218",
@@ -23705,7 +24088,7 @@
   },
   {
     "id": "SY-211",
-    "code": "SY-211",
+    "code": "CRH-0710",
     "slug": "sy_211",
     "cat": "미니·특수윈치",
     "subCat": "미니윈치",
@@ -23725,7 +24108,7 @@
         "caption": "쌍용리프트 공식 제원·치수·상세 자료"
       }
     ],
-    "searchAlias": "쌍용 SYLIFT 미니윈치 붐대(크레인)",
+    "searchAlias": "쌍용 SYLIFT 미니윈치 붐대(크레인) SY-211 CRH-0710",
     "youtubeIds": [],
     "features": [
       "쌍용리프트 공식 취급 제품: 미니윈치 붐대(크레인)",
@@ -23735,7 +24118,9 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 2,
-    "sortOrder": 290
+    "sortOrder": 290,
+    "cap": "200kg",
+    "specSummary": "미니윈치 붐대(크레인) CRH-0710 · 200kg · 체결봉 48mm"
   },
   {
     "id": "ORA-381",
@@ -24662,7 +25047,25 @@
           "url": "https://comeupwinch.com/userfiles/files/manual-ac/P62512WP030-4(150658).pdf"
         }
       ]
-    }
+    },
+    "subModels": [
+      {
+        "code": "CWG-10077",
+        "spec": "용량(KG) 300 · 전원(Voltage) 단상 220V · 속도(m/mm) 14~23"
+      },
+      {
+        "code": "CWG-10151",
+        "spec": "용량(KG) 500 · 전원(Voltage) 단상 220V · 속도(m/mm) 18~23"
+      },
+      {
+        "code": "CWG-30075",
+        "spec": "용량(KG) 300 · 전원(Voltage) 삼상 220/380V (440V 별도) · 속도(m/mm) 10~15"
+      },
+      {
+        "code": "CWG-30151",
+        "spec": "용량(KG) 500 · 전원(Voltage) 삼상 220/380V (440V 별도) · 속도(m/mm) 18~23"
+      }
+    ]
   },
   {
     "id": "ORA-015",
@@ -24853,12 +25256,30 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=25&cate_no=30&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=25&cate_no=30&display_group=1",
-    "searchAlias": "종혁 종혁산업 가벼운 윈치(직결형) PW-205/PW-210/PW-305 PW-310/PW-310L/PW-2535 PW-2040",
+    "searchAlias": "종혁 종혁산업 가벼운 윈치(직결형) PW-205/PW-210/PW-305 PW-310/PW-310L/PW-2535 PW-2040 PWR-2535 PWR-2040",
     "erpSales1yCount": 5,
     "erpSales1yAmount": 2780000,
     "featured": false,
     "priorityGroup": 3,
-    "sortOrder": 320
+    "sortOrder": 320,
+    "subModels": [
+      {
+        "code": "PW-305",
+        "spec": "용량(Kg) 300 · 속도(M/min) 25 · 와이어(mm/M) 6x30"
+      },
+      {
+        "code": "PW-310",
+        "spec": "용량(Kg) 300 · 속도(M/min) 25 · 와이어(mm/M) 7x40"
+      },
+      {
+        "code": "PWR-2535",
+        "spec": "용량(Kg) 250 · 속도(M/min) 34 · 와이어(mm/M) 7x40"
+      },
+      {
+        "code": "PWR-2040",
+        "spec": "용량(Kg) 200 · 속도(M/min) 40 · 와이어(mm/M) 7x40"
+      }
+    ]
   },
   {
     "id": "ORA-063",
@@ -25056,7 +25477,18 @@
     "erpSales1yAmount": 321000,
     "featured": false,
     "priorityGroup": 3,
-    "sortOrder": 322
+    "sortOrder": 322,
+    "subModels": [
+      {
+        "code": "KW-250",
+        "spec": "용량 (kg) 250 · 속도 (m/min) 14 · 모터 (w) 1300"
+      },
+      {
+        "code": "KW-250-2",
+        "spec": "용량 (kg) 250 · 속도 (m/min) 14 · 모터 (w) 1300"
+      }
+    ],
+    "searchAlias": "KW-250 KW-250-2"
   },
   {
     "id": "ORA-112",
@@ -25334,7 +25766,66 @@
     "erpSales1yAmount": 2180000,
     "featured": false,
     "priorityGroup": 3,
-    "sortOrder": 325
+    "sortOrder": 325,
+    "subModels": [
+      {
+        "code": "PU-200B",
+        "spec": "용량(kg) 200 · 속도(m/min) 12~18 · 와이어 6mm x 30M"
+      },
+      {
+        "code": "PU-250B",
+        "spec": "용량(kg) 250 · 속도(m/min) 12~18 · 와이어 6mm x 30M"
+      },
+      {
+        "code": "PU-300B",
+        "spec": "용량(kg) 300 · 속도(m/min) 12~18 · 와이어 6mm x 30M"
+      },
+      {
+        "code": "PU-500B",
+        "spec": "용량(kg) 500 · 속도(m/min) 14~20 · 와이어 8mm x 30M"
+      },
+      {
+        "code": "PU-250HS",
+        "spec": "용량(kg) 250 · 속도(m/min) 20~30 · 와이어 6mm x 30M"
+      },
+      {
+        "code": "PU-300HS",
+        "spec": "용량(kg) 300 · 속도(m/min) 22~34 · 와이어 7mm x 40M"
+      },
+      {
+        "code": "PU-3003B",
+        "spec": "용량(kg) 300 · 속도(m/min) 12~18 · 와이어 6mm x 30M"
+      },
+      {
+        "code": "PU-5003B",
+        "spec": "용량(kg) 500 · 속도(m/min) 14~20 · 와이어 8mm x 30M"
+      },
+      {
+        "code": "FU-300B",
+        "spec": "용량(kg) 300 · 속도(m/min) 14~20 · 와이어 7mm x 40M"
+      },
+      {
+        "code": "FU-500B",
+        "spec": "용량(kg) 500 · 속도(m/min) 18~24 · 와이어 8mm x 50M"
+      },
+      {
+        "code": "PW-205",
+        "spec": "용량(kg) 200 · 속도(m/min) 18 · 와이어 5mm x 45M"
+      },
+      {
+        "code": "PW-210",
+        "spec": "용량(kg) 200 · 속도(m/min) 18 · 와이어 5mm x 70M"
+      },
+      {
+        "code": "PW-305",
+        "spec": "용량(kg) 300 · 속도(m/min) 25 · 와이어 6mm x 30M"
+      },
+      {
+        "code": "PW-310",
+        "spec": "용량(kg) 300 · 속도(m/min) 25 · 와이어 7mm x 40M"
+      }
+    ],
+    "searchAlias": "PU-200B PU-250B PU-300B PU-500B PU-250HS PU-300HS PU-3003B PU-5003B FU-300B FU-500B PW-205 PW-210 PW-305 PW-310"
   },
   {
     "id": "ORA-100",
@@ -25786,7 +26277,29 @@
           "url": "https://comeupwinch.com/products-view.php?ID=20"
         }
       ]
-    }
+    },
+    "subModels": [
+      {
+        "code": "CWG30375",
+        "spec": "용량(kg) 1000 · 와이어(mm×m) 10x60 · 1층 용량(kg) 1265"
+      },
+      {
+        "code": "CWG30565",
+        "spec": "용량(kg) 1100 · 와이어(mm×m) 12x100 · 1층 용량(kg) 1790"
+      },
+      {
+        "code": "CWG30750",
+        "spec": "용량(kg) 2000 · 와이어(mm×m) 16x100 · 1층 용량(kg) 3300"
+      },
+      {
+        "code": "CWG31500",
+        "spec": "용량(kg) 3000 · 와이어(mm×m) 18x150 · 1층 용량(kg) 4100"
+      },
+      {
+        "code": "CWG34000",
+        "spec": "용량(kg) 5000 · 와이어(mm×m) 22x200 · 1층 용량(kg) 6000"
+      }
+    ]
   },
   {
     "id": "ORA-109",
@@ -26030,7 +26543,29 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 329
+    "sortOrder": 329,
+    "subModels": [
+      {
+        "code": "AV-260",
+        "spec": "용량(kg) 260 · 속도(m/min) 15 · 모터(w) 1300"
+      },
+      {
+        "code": "AV-300",
+        "spec": "용량(kg) 300 · 속도(m/min) 14 · 모터(w) 1350"
+      },
+      {
+        "code": "AV-500",
+        "spec": "용량(kg) 500 · 속도(m/min) 12 · 모터(w) 2000"
+      },
+      {
+        "code": "AV-360A",
+        "spec": "용량(kg) 360 · 속도(m/min) 18 · 모터(w) 2000"
+      },
+      {
+        "code": "AV-500A",
+        "spec": "용량(kg) 500 · 속도(m/min) 12 · 모터(w) 2000"
+      }
+    ]
   },
   {
     "id": "ORA-379",
@@ -26306,7 +26841,34 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 333
+    "sortOrder": 333,
+    "subModels": [
+      {
+        "code": "KT-450M",
+        "spec": "용량(kg) ~450(최대) · 속도(m/min) 15~23 · 로프(mm/m) 8 x 30"
+      },
+      {
+        "code": "KT-500",
+        "spec": "용량(kg) 500 · 속도(m/min) 16 · 로프(mm/m) 8 x 30"
+      },
+      {
+        "code": "KT-500T",
+        "spec": "용량(kg) 500 · 속도(m/min) 16 · 로프(mm/m) 8 x 30"
+      },
+      {
+        "code": "KT-500M",
+        "spec": "용량(kg) 500 · 속도(m/min) 16 · 로프(mm/m) 8 x 30"
+      },
+      {
+        "code": "KT-1000",
+        "spec": "용량(kg) 1000 · 속도(m/min) 10 · 로프(mm/m) 10 x 60"
+      },
+      {
+        "code": "KT-1000T",
+        "spec": "용량(kg) 1000 · 속도(m/min) 10 · 로프(mm/m) 10 x 60"
+      }
+    ],
+    "searchAlias": "KT-450M KT-500 KT-500T KT-500M KT-1000 KT-1000T"
   },
   {
     "id": "ORA-003",
@@ -26520,12 +27082,38 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=21&cate_no=30&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=21&cate_no=30&display_group=1",
-    "searchAlias": "종혁 종혁산업 파워-업 기본형 전동윈치 GG200B~500B/GG3003B~5003BS",
+    "searchAlias": "종혁 종혁산업 파워-업 기본형 전동윈치 GG200B~500B/GG3003B~5003BS GG-200B GG-250B GG-300B GG-500B GG-3003B GG-5003B",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 334
+    "sortOrder": 334,
+    "subModels": [
+      {
+        "code": "GG-200B",
+        "spec": "용량(kg) 200 · 속도(m/min) 12~18 · 와이어(mm/m) 6x30"
+      },
+      {
+        "code": "GG-250B",
+        "spec": "용량(kg) 250 · 속도(m/min) 12~18 · 와이어(mm/m) 6x30"
+      },
+      {
+        "code": "GG-300B",
+        "spec": "용량(kg) 300 · 속도(m/min) 12~18 · 와이어(mm/m) 6x30"
+      },
+      {
+        "code": "GG-500B",
+        "spec": "용량(kg) 500 · 속도(m/min) 14~20 · 와이어(mm/m) 8x30"
+      },
+      {
+        "code": "GG-3003B",
+        "spec": "용량(kg) 300 · 속도(m/min) 12~18 · 와이어(mm/m) 6x30"
+      },
+      {
+        "code": "GG-5003B",
+        "spec": "용량(kg) 500 · 속도(m/min) 14~20 · 와이어(mm/m) 8x30"
+      }
+    ]
   },
   {
     "id": "ORA-004",
@@ -26739,12 +27327,38 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=24&cate_no=30&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=24&cate_no=30&display_group=1",
-    "searchAlias": "종혁 종혁산업 파워-업 표준형 전동윈치 PU-200B~500B/PU3003B~5003B",
+    "searchAlias": "종혁 종혁산업 파워-업 표준형 전동윈치 PU-200B~500B/PU3003B~5003B PU-250B PU-300B PU-500B PU-3003B PU-5003B",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 335
+    "sortOrder": 335,
+    "subModels": [
+      {
+        "code": "PU-200B",
+        "spec": "용량(kg) 200 · 속도(m/min) 12~18 · 와이어(mm/m) 6x30"
+      },
+      {
+        "code": "PU-250B",
+        "spec": "용량(kg) 250 · 속도(m/min) 12~18 · 와이어(mm/m) 6x30"
+      },
+      {
+        "code": "PU-300B",
+        "spec": "용량(kg) 300 · 속도(m/min) 12~18 · 와이어(mm/m) 6x30"
+      },
+      {
+        "code": "PU-500B",
+        "spec": "용량(kg) 500 · 속도(m/min) 14~20 · 와이어(mm/m) 8x30"
+      },
+      {
+        "code": "PU-3003B",
+        "spec": "용량(kg) 300 · 속도(m/min) 12~18 · 와이어(mm/m) 6x30"
+      },
+      {
+        "code": "PU-5003B",
+        "spec": "용량(kg) 500 · 속도(m/min) 14~20 · 와이어(mm/m) 8x30"
+      }
+    ]
   },
   {
     "id": "ORA-006",
@@ -26885,7 +27499,7 @@
       }
     ],
     "makerUrl": "https://sylift.net/product/209",
-    "searchAlias": "쌍용 SYLIFT CP",
+    "searchAlias": "쌍용 SYLIFT CP CP-500 CP-500T CP-900T",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 전동윈치 CP 시리즈"
     ],
@@ -27015,7 +27629,21 @@
           "url": "https://comeupwinch.com/userfiles/files/manual-ac/P62512WZ100-14(155120_155123_931330_155119_157600_152123_157610_153025).pdf"
         }
       ]
-    }
+    },
+    "subModels": [
+      {
+        "code": "CP-500",
+        "spec": "용량 (KG) 500 · 전원(Voltage) 단상 · 속도(m/mm) 14~18"
+      },
+      {
+        "code": "CP-500T",
+        "spec": "용량 (KG) 500 · 전원(Voltage) 단상 220V, 380V · 속도(m/mm) 14~18"
+      },
+      {
+        "code": "CP-900T",
+        "spec": "용량 (KG) 900 · 전원(Voltage) 삼상 220V, 380V · 속도(m/mm) 12~16"
+      }
+    ]
   },
   {
     "id": "ORA-007",
@@ -27172,7 +27800,30 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 337
+    "sortOrder": 337,
+    "subModels": [
+      {
+        "code": "K-200",
+        "spec": "용량(kg) 200 · 속도(m/min) 12~18 · 와이어(mm/m) 6x30"
+      },
+      {
+        "code": "K-250",
+        "spec": "용량(kg) 250 · 속도(m/min) 12~18 · 와이어(mm/m) 6x30"
+      },
+      {
+        "code": "K-300",
+        "spec": "용량(kg) 300 · 속도(m/min) 12~18 · 와이어(mm/m) 6x30"
+      },
+      {
+        "code": "K-500",
+        "spec": "용량(kg) 500 · 속도(m/min) 18~25 · 와이어(mm/m) 8x30"
+      },
+      {
+        "code": "K-500L",
+        "spec": "용량(kg) 500 · 속도(m/min) 18~25 · 와이어(mm/m) 8x30"
+      }
+    ],
+    "searchAlias": "K-200 K-250 K-300 K-500 K-500L"
   },
   {
     "id": "ORA-012",
@@ -27373,7 +28024,38 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 338
+    "sortOrder": 338,
+    "subModels": [
+      {
+        "code": "GX-100",
+        "spec": "용량(KG) 100 · 전원(Voltage) 단상 220V · 속도(m/mm) 25"
+      },
+      {
+        "code": "GX-200",
+        "spec": "용량(KG) 200 · 전원(Voltage) 단상 220V · 속도(m/mm) 16"
+      },
+      {
+        "code": "GX-201",
+        "spec": "용량(KG) 200 · 전원(Voltage) 단상 220V · 속도(m/mm) 16"
+      },
+      {
+        "code": "GX-202",
+        "spec": "용량(KG) 200 · 전원(Voltage) 단상 220V · 속도(m/mm) 37"
+      },
+      {
+        "code": "GX-252",
+        "spec": "용량(KG) 250 · 전원(Voltage) 단상 220V · 속도(m/mm) 30"
+      },
+      {
+        "code": "GX-300",
+        "spec": "용량(KG) 300 · 전원(Voltage) 단상 220V · 속도(m/mm) 25"
+      },
+      {
+        "code": "GX-301",
+        "spec": "용량(KG) 300 · 전원(Voltage) 단상 220V · 속도(m/mm) 25"
+      }
+    ],
+    "searchAlias": "GX-100 GX-200 GX-201 GX-202 GX-252 GX-300 GX-301"
   },
   {
     "id": "ORA-013",
@@ -27482,7 +28164,7 @@
     "youtubeIds": [],
     "pdfs": [],
     "makerUrl": "https://sylift.net/product/208",
-    "searchAlias": "쌍용 SYLIFT",
+    "searchAlias": "쌍용 SYLIFT GXR-200 GXR-201 GXR-202 GXR-252 GXR-300 GXR-301",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 가벼운 윈치 GXR 시리즈(마그네트 제어)"
     ],
@@ -27490,7 +28172,33 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 339
+    "sortOrder": 339,
+    "subModels": [
+      {
+        "code": "GXR-200",
+        "spec": "용량(kg) 200 · 전원(voltage) 단상220V · 속도(m/min) 16"
+      },
+      {
+        "code": "GXR-201",
+        "spec": "용량(kg) 200 · 전원(voltage) 단상220V · 속도(m/min) 16"
+      },
+      {
+        "code": "GXR-202",
+        "spec": "용량(kg) 200 · 전원(voltage) 단상220V · 속도(m/min) 37"
+      },
+      {
+        "code": "GXR-252",
+        "spec": "용량(kg) 250 · 전원(voltage) 단상220V · 속도(m/min) 30"
+      },
+      {
+        "code": "GXR-300",
+        "spec": "용량(kg) 300 · 전원(voltage) 단상220V · 속도(m/min) 25"
+      },
+      {
+        "code": "GXR-301",
+        "spec": "용량(kg) 300 · 전원(voltage) 단상220V · 속도(m/min) 25"
+      }
+    ]
   },
   {
     "id": "ORA-014",
@@ -27648,7 +28356,17 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 340
+    "sortOrder": 340,
+    "subModels": [
+      {
+        "code": "PW-205",
+        "spec": "용량(Kg) 200 · 속도(M/Min) 16 · 와이어(MM/M) 5x45"
+      },
+      {
+        "code": "PW-210",
+        "spec": "용량(Kg) 200 · 속도(M/Min) 16 · 와이어(MM/M) 5x70"
+      }
+    ]
   },
   {
     "id": "ORA-017",
@@ -27747,12 +28465,22 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=18&cate_no=30&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail012.html?product_no=18&cate_no=30&display_group=1",
-    "searchAlias": "종혁 종혁산업 저소음승강기(엘리베이터용) CY-500S",
+    "searchAlias": "종혁 종혁산업 저소음승강기(엘리베이터용) CY-500S CED-500S-10M",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 341
+    "sortOrder": 341,
+    "subModels": [
+      {
+        "code": "CED-500S-10M",
+        "spec": "용량 (KG) 500 · 속도(m/mm) 9 · 모터(KW) 2.0 x 4"
+      },
+      {
+        "code": "CY-500S",
+        "spec": "용량 (KG) 500 · 속도(m/mm) 9 · 모터(KW) 1,500"
+      }
+    ]
   },
   {
     "id": "ORA-018",
@@ -28200,7 +28928,21 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 347
+    "sortOrder": 347,
+    "subModels": [
+      {
+        "code": "AT-80",
+        "spec": "용량(kg) 80 · 속도(m/min) 40~50 · 모터(w) 1300"
+      },
+      {
+        "code": "AT-200",
+        "spec": "용량(kg) 200 · 속도(m/min) 23~30 · 모터(w) 1300"
+      },
+      {
+        "code": "AT-280",
+        "spec": "용량(kg) 280 · 속도(m/min) 15~23 · 모터(w) 1500"
+      }
+    ]
   },
   {
     "id": "ORA-028",
@@ -28339,12 +29081,26 @@
     ],
     "makerUrl": "https://www.jhlift.or.kr/product/detail011.html?product_no=15&cate_no=29&display_group=1",
     "jhRefUrl": "https://www.jhlift.or.kr/product/detail011.html?product_no=15&cate_no=29&display_group=1",
-    "searchAlias": "종혁 종혁산업 토요야마 미니윈치 TY-80/TY-230/TY-300",
+    "searchAlias": "종혁 종혁산업 토요야마 미니윈치 TY-80/TY-230/TY-300 TY-160",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 348
+    "sortOrder": 348,
+    "subModels": [
+      {
+        "code": "TY-80",
+        "spec": "용량(KG) 80 · 속도(m/mm) 30 · 모터(W) 800"
+      },
+      {
+        "code": "TY-160",
+        "spec": "용량(KG) 160 · 속도(m/mm) 22 · 모터(W) 1200"
+      },
+      {
+        "code": "TY-230",
+        "spec": "용량(KG) 230 · 속도(m/mm) 14 · 모터(W) 1300"
+      }
+    ]
   },
   {
     "id": "ORA-029",
@@ -28610,7 +29366,18 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 351
+    "sortOrder": 351,
+    "subModels": [
+      {
+        "code": "NS-250W",
+        "spec": "최대용량 (kg) 250 · 와이어로프 (Ø x M) 5 x 30 · 속도 (M / 분) 19"
+      },
+      {
+        "code": "NS-300W",
+        "spec": "최대용량 (kg) 300 · 와이어로프 (Ø x M) 5 x 30 · 속도 (M / 분) 12"
+      }
+    ],
+    "searchAlias": "NS-250W NS-300W"
   },
   {
     "id": "ORA-032",
@@ -28769,7 +29536,18 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 352
+    "sortOrder": 352,
+    "subModels": [
+      {
+        "code": "NS-250M",
+        "spec": "최대용량 (kg) 250 · 와이어로프 (Ø x M) 5 x 30 · 속도 (M / 분) 19"
+      },
+      {
+        "code": "NS-300M",
+        "spec": "최대용량 (kg) 300 · 와이어로프 (Ø x M) 5 x 30 · 속도 (M / 분) 12"
+      }
+    ],
+    "searchAlias": "NS-250M NS-300M"
   },
   {
     "id": "ORA-033",
@@ -28928,7 +29706,18 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 353
+    "sortOrder": 353,
+    "subModels": [
+      {
+        "code": "NS-250A",
+        "spec": "최대용량 (kg) 250 · 와이어로프 (Ø x M) 5 x 30 · 속도 (M / 분) 19"
+      },
+      {
+        "code": "NS-300A",
+        "spec": "최대용량 (kg) 300 · 와이어로프 (Ø x M) 5 x 30 · 속도 (M / 분) 12"
+      }
+    ],
+    "searchAlias": "NS-250A NS-300A"
   },
   {
     "id": "ORA-034",
@@ -29000,7 +29789,7 @@
     "youtubeIds": [],
     "pdfs": [],
     "makerUrl": "https://sylift.net/product/216",
-    "searchAlias": "쌍용 SYLIFT",
+    "searchAlias": "쌍용 SYLIFT SK-180 SK-250",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: SKY 시리즈 미니 전동윈치"
     ],
@@ -29008,7 +29797,17 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 354
+    "sortOrder": 354,
+    "subModels": [
+      {
+        "code": "SK-180",
+        "spec": "용량(KG) 180 · 속도(m/mm) 23 · 모터(W) 1200"
+      },
+      {
+        "code": "SK-250",
+        "spec": "용량(KG) 250 · 속도(m/mm) 14 · 모터(W) 1300"
+      }
+    ]
   },
   {
     "id": "ORA-035",
@@ -29229,7 +30028,22 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 356
+    "sortOrder": 356,
+    "subModels": [
+      {
+        "code": "조작방식",
+        "spec": "KIO-490 Series wound"
+      },
+      {
+        "code": "브레이크",
+        "spec": "KIO-490 Mechanical ratchet"
+      },
+      {
+        "code": "Percentage Duty Cycle",
+        "spec": "KIO-490 25% ED"
+      }
+    ],
+    "searchAlias": "조작방식 브레이크 Percentage Duty Cycle"
   },
   {
     "id": "ORA-037",
@@ -29299,7 +30113,18 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 357
+    "sortOrder": 357,
+    "subModels": [
+      {
+        "code": "RT-250",
+        "spec": "최대용량(Kg) 250 · 속도(m/min) 15 · 와이어(mm×m) 4.8×31"
+      },
+      {
+        "code": "RT-300",
+        "spec": "최대용량(Kg) 300 · 속도(m/min) 15 · 와이어(mm×m) 4.8×30"
+      }
+    ],
+    "searchAlias": "RT-250 RT-300"
   },
   {
     "id": "ORA-039",
@@ -29472,7 +30297,17 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 358
+    "sortOrder": 358,
+    "subModels": [
+      {
+        "code": "SR-250",
+        "spec": "용량(kg) 250 · 속도(m/min) 23~30 · 모터(w) 1,300"
+      },
+      {
+        "code": "SR-300",
+        "spec": "용량(kg) 300 · 속도(m/min) 15~23 · 모터(w) 1,500"
+      }
+    ]
   },
   {
     "id": "ORA-040",
@@ -29563,7 +30398,30 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 359
+    "sortOrder": 359,
+    "subModels": [
+      {
+        "code": "YT-180",
+        "spec": "사용용량(kg) 180 · 와이어로프(mm×m) 5 x 30 · 속도(m/min) 23"
+      },
+      {
+        "code": "YT-250",
+        "spec": "사용용량(kg) 250 · 와이어로프(mm×m) 5 x 30 · 속도(m/min) 23"
+      },
+      {
+        "code": "YT-300",
+        "spec": "사용용량(kg) 300 · 와이어로프(mm×m) 5 x 30 · 속도(m/min) 16"
+      },
+      {
+        "code": "YT-360",
+        "spec": "사용용량(kg) 360 · 와이어로프(mm×m) 6 x 30 · 속도(m/min) 15"
+      },
+      {
+        "code": "YT-500",
+        "spec": "사용용량(kg) 500 · 와이어로프(mm×m) 7 x 30 · 속도(m/min) 12"
+      }
+    ],
+    "searchAlias": "YT-180 YT-250 YT-300 YT-360 YT-500"
   },
   {
     "id": "ORA-041",
@@ -29633,7 +30491,18 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 360
+    "sortOrder": 360,
+    "subModels": [
+      {
+        "code": "MW-230",
+        "spec": "사용용량(Kg) 230 · 와이어로프(mmxm) 5 x 30 · 속도(m/min) 16~24"
+      },
+      {
+        "code": "MW-500 / MW-500L",
+        "spec": "사용용량(Kg) 500 · 와이어로프(mmxm) 7 x 30 · 속도(m/min) 14"
+      }
+    ],
+    "searchAlias": "MW-230 MW-500 / MW-500L"
   },
   {
     "id": "ORA-042",
@@ -29928,12 +30797,38 @@
     "textHints": [],
     "youtubeIds": [],
     "pdfs": [],
-    "searchAlias": "X-WINCH",
+    "searchAlias": "X-WINCH X-200 X-300 X-300H X-500 X-800 X-1000",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 362
+    "sortOrder": 362,
+    "subModels": [
+      {
+        "code": "X-200",
+        "spec": "용량(kg) 200 · 표준양정(M) 30 · 최대양정(M) 60"
+      },
+      {
+        "code": "X-300",
+        "spec": "용량(kg) 300 · 표준양정(M) 30 · 최대양정(M) 60"
+      },
+      {
+        "code": "X-300H",
+        "spec": "용량(kg) 300 · 표준양정(M) 60 · 최대양정(M) 100"
+      },
+      {
+        "code": "X-500",
+        "spec": "용량(kg) 500 · 표준양정(M) 60 · 최대양정(M) 100"
+      },
+      {
+        "code": "X-800",
+        "spec": "용량(kg) 800 · 표준양정(M) 30 · 최대양정(M) 60"
+      },
+      {
+        "code": "X-1000",
+        "spec": "용량(kg) 1000 · 표준양정(M) 30 · 최대양정(M) 60"
+      }
+    ]
   },
   {
     "id": "ORA-045",
@@ -30188,7 +31083,34 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 364
+    "sortOrder": 364,
+    "subModels": [
+      {
+        "code": "토미 100",
+        "spec": "용량 한줄(kg) 50 · 용량 두줄(kg) 100 · 와이어기장 한줄(m) 8"
+      },
+      {
+        "code": "토미 250",
+        "spec": "용량 한줄(kg) 125 · 용량 두줄(kg) 250 · 와이어기장 한줄(m) 18"
+      },
+      {
+        "code": "토미 300",
+        "spec": "용량 한줄(kg) 150 · 용량 두줄(kg) 300 · 와이어기장 한줄(m) 18"
+      },
+      {
+        "code": "토미 400",
+        "spec": "용량 한줄(kg) 200 · 용량 두줄(kg) 400 · 와이어기장 한줄(m) 18"
+      },
+      {
+        "code": "토미 500",
+        "spec": "용량 한줄(kg) 250 · 용량 두줄(kg) 500 · 와이어기장 한줄(m) 18"
+      },
+      {
+        "code": "토미 600",
+        "spec": "용량 한줄(kg) 300 · 용량 두줄(kg) 600 · 와이어기장 한줄(m) 18"
+      }
+    ],
+    "searchAlias": "토미 100 토미 250 토미 300 토미 400 토미 500 토미 600"
   },
   {
     "id": "ORA-047",
@@ -30523,7 +31445,7 @@
       "nK4ZDNODo70"
     ],
     "pdfs": [],
-    "searchAlias": "Forest Winch_DOCMA",
+    "searchAlias": "Forest Winch_DOCMA Breake System Rope Rewinding",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
@@ -30605,7 +31527,17 @@
         }
       ]
     },
-    "makerUrl": "https://www.docma.it/"
+    "makerUrl": "https://www.docma.it/",
+    "subModels": [
+      {
+        "code": "Breake System",
+        "spec": "FOREST WINCH VF 150 Automatic Automatic"
+      },
+      {
+        "code": "Rope Rewinding",
+        "spec": "FOREST WINCH VF 150 Automatic Automatic"
+      }
+    ]
   },
   {
     "id": "ORA-064",
@@ -30678,7 +31610,22 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 372
+    "sortOrder": 372,
+    "subModels": [
+      {
+        "code": "DL600",
+        "spec": "용량(KG) 600LB/272KG · 기어비 3.2:1 · 핸들길이 181mm"
+      },
+      {
+        "code": "DL1100",
+        "spec": "용량(KG) 1100LB/499KG · 기어비 3.7:1 · 핸들길이 181mm"
+      },
+      {
+        "code": "DL2000",
+        "spec": "용량(KG) 2000LB/908KG · 기어비 12.4:1 · 핸들길이 241.3mm"
+      }
+    ],
+    "searchAlias": "DL600 DL1100 DL2000"
   },
   {
     "id": "ORA-065",
@@ -30742,7 +31689,18 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 373
+    "sortOrder": 373,
+    "subModels": [
+      {
+        "code": "DLB1200",
+        "spec": "용량(KG) 1200LB/545KG · 기어비 5.4:1 · 핸들길이 238.1mm"
+      },
+      {
+        "code": "DLB2000",
+        "spec": "용량(KG) 2000LB/908KG · 기어비 17.3:1 · 핸들길이 238.1mm"
+      }
+    ],
+    "searchAlias": "DLB1200 DLB2000"
   },
   {
     "id": "ORA-066",
@@ -30872,7 +31830,26 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 375
+    "sortOrder": 375,
+    "subModels": [
+      {
+        "code": "BHW-800",
+        "spec": "용량(KG) 800LB/362KG · 기어비 4.1:1 · 로프(mmxm) 4x36M"
+      },
+      {
+        "code": "BHW-1200",
+        "spec": "용량(KG) 1200LB/545KG · 기어비 4.1:1 · 로프(mmxm) 5x23M"
+      },
+      {
+        "code": "BHW-1800",
+        "spec": "용량(KG) 1800LB/817KG · 기어비 5 : 1 · 로프(mmxm) 7x24M"
+      },
+      {
+        "code": "BHW-2600",
+        "spec": "용량(KG) 2600LB/1177KG · 기어비 10:01 · 로프(mmxm) 8X18M"
+      }
+    ],
+    "searchAlias": "BHW-800 BHW-1200 BHW-1800 BHW-2600"
   },
   {
     "id": "ORA-068",
@@ -30982,7 +31959,22 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 377
+    "sortOrder": 377,
+    "subModels": [
+      {
+        "code": "X-140",
+        "spec": "용량(KG) 800LB/385KG · 기어비 3.2:1 · 로프(mmxm) 4x19M"
+      },
+      {
+        "code": "X-142",
+        "spec": "용량(KG) 1200LB/499KG · 기어비 4.1:1 · 로프(mmxm) 5x22M"
+      },
+      {
+        "code": "X-146",
+        "spec": "용량(KG) 2000LB/908KG · 기어비 9.8:1/4.5 : 1 · 로프(mmxm) 7x17M"
+      }
+    ],
+    "searchAlias": "X-140 X-142 X-146"
   },
   {
     "id": "ORA-070",
@@ -32961,7 +33953,22 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 418
+    "sortOrder": 418,
+    "subModels": [
+      {
+        "code": "CRT-2511",
+        "spec": "용량(KG) 500kg · 결합가능 윈치 CP500 CWG(500kg) 시리즈 · 사이즈(붐길이/높이) 1100/2500"
+      },
+      {
+        "code": "CRT-2510",
+        "spec": "용량(KG) 300kg · 결합가능 윈치 CP시리즈, GX/GXR시리즈 CWG-10077 · 사이즈(붐길이/높이) 1200/2500"
+      },
+      {
+        "code": "CRH-0710",
+        "spec": "용량(KG) 200kg · 결합가능 윈치 미니윈치/가벼운윈치 CP시리즈 (최대200kg) · 사이즈(붐길이/높이) 1027"
+      }
+    ],
+    "searchAlias": "CRT-2511 CRT-2510 CRH-0710"
   },
   {
     "id": "ORA-116",
@@ -34332,7 +35339,7 @@
     ],
     "pdfs": [],
     "makerUrl": "https://sylift.net/product/250",
-    "searchAlias": "쌍용 SYLIFT",
+    "searchAlias": "쌍용 SYLIFT DU-900 DU-901",
     "features": [
       "쌍용리프트 공식 취급 라인업 연동: 단상 미니 호이스트 DU 시리즈"
     ],
@@ -34340,7 +35347,17 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 451
+    "sortOrder": 451,
+    "subModels": [
+      {
+        "code": "DU-900",
+        "spec": "용량(kg) 250 · 속도(m/min) 12 · 기본양정(m/줄갯수) 4m / 1줄"
+      },
+      {
+        "code": "DU-901",
+        "spec": "용량(kg) 490 · 속도(m/min) 5 · 기본양정(m/줄갯수) 4m / 1줄"
+      }
+    ]
   },
   {
     "id": "ORA-183",
@@ -34941,7 +35958,34 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 459
+    "sortOrder": 459,
+    "subModels": [
+      {
+        "code": "PAM-100",
+        "spec": "용량 한줄(kg) 50 · 용량 두줄(kg) 100 · 와이어기장 한줄(m) 8"
+      },
+      {
+        "code": "PAM-250",
+        "spec": "용량 한줄(kg) 125 · 용량 두줄(kg) 250 · 와이어기장 한줄(m) 18"
+      },
+      {
+        "code": "PAM-300",
+        "spec": "용량 한줄(kg) 150 · 용량 두줄(kg) 300 · 와이어기장 한줄(m) 18"
+      },
+      {
+        "code": "PAM-400",
+        "spec": "용량 한줄(kg) 200 · 용량 두줄(kg) 400 · 와이어기장 한줄(m) 18"
+      },
+      {
+        "code": "PAM-500",
+        "spec": "용량 한줄(kg) 250 · 용량 두줄(kg) 500 · 와이어기장 한줄(m) 18"
+      },
+      {
+        "code": "PAM-600",
+        "spec": "용량 한줄(kg) 300 · 용량 두줄(kg) 600 · 와이어기장 한줄(m) 18"
+      }
+    ],
+    "searchAlias": "PAM-100 PAM-250 PAM-300 PAM-400 PAM-500 PAM-600"
   },
   {
     "id": "ORA-193",
@@ -35635,12 +36679,46 @@
     ],
     "youtubeIds": [],
     "pdfs": [],
-    "searchAlias": "V-TAL",
+    "searchAlias": "V-TAL VC0.5 VC1.0 VC1.5 VC2.0 VC3.0 VC5.0 VC10 VC20",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 466
+    "sortOrder": 466,
+    "subModels": [
+      {
+        "code": "VC0.5",
+        "spec": "용량 Capacity (tons) 0.5 · 기본양정 Standard lift (m) 2.5 · 시험하중 Test load (kN) 7.5"
+      },
+      {
+        "code": "VC1.0",
+        "spec": "용량 Capacity (tons) 1 · 기본양정 Standard lift (m) 2.5 · 시험하중 Test load (kN) 15"
+      },
+      {
+        "code": "VC1.5",
+        "spec": "용량 Capacity (tons) 1.5 · 기본양정 Standard lift (m) 2.5 · 시험하중 Test load (kN) 22.5"
+      },
+      {
+        "code": "VC2.0",
+        "spec": "용량 Capacity (tons) 2 · 기본양정 Standard lift (m) 3 · 시험하중 Test load (kN) 30"
+      },
+      {
+        "code": "VC3.0",
+        "spec": "용량 Capacity (tons) 3 · 기본양정 Standard lift (m) 3 · 시험하중 Test load (kN) 45"
+      },
+      {
+        "code": "VC5.0",
+        "spec": "용량 Capacity (tons) 5 · 기본양정 Standard lift (m) 3 · 시험하중 Test load (kN) 75"
+      },
+      {
+        "code": "VC10",
+        "spec": "용량 Capacity (tons) 10 · 기본양정 Standard lift (m) 3 · 시험하중 Test load (kN) 150"
+      },
+      {
+        "code": "VC20",
+        "spec": "용량 Capacity (tons) 20 · 기본양정 Standard lift (m) 3 · 시험하중 Test load (kN) 300"
+      }
+    ]
   },
   {
     "id": "ORA-200",
@@ -35822,12 +36900,46 @@
     "textHints": [],
     "youtubeIds": [],
     "pdfs": [],
-    "searchAlias": "MAX",
+    "searchAlias": "MAX MX0.25 MX0.5 MX1 MX1.5 MX2 MX3 MX5 MX10",
     "erpSales1yCount": 0,
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 467
+    "sortOrder": 467,
+    "subModels": [
+      {
+        "code": "MX0.25",
+        "spec": "용량(Ton) 0.25 · 테스트용량(Ton) 0.37 · 장력(kg) 23.5"
+      },
+      {
+        "code": "MX0.5",
+        "spec": "용량(Ton) 0.5 · 테스트용량(Ton) 0.75 · 장력(kg) 25.5"
+      },
+      {
+        "code": "MX1",
+        "spec": "용량(Ton) 1 · 테스트용량(Ton) 1.5 · 장력(kg) 26.0"
+      },
+      {
+        "code": "MX1.5",
+        "spec": "용량(Ton) 1.5 · 테스트용량(Ton) 2.25 · 장력(kg) 28.5"
+      },
+      {
+        "code": "MX2",
+        "spec": "용량(Ton) 2 · 테스트용량(Ton) 3 · 장력(kg) 28.4"
+      },
+      {
+        "code": "MX3",
+        "spec": "용량(Ton) 3 · 테스트용량(Ton) 4.5 · 장력(kg) 32.0"
+      },
+      {
+        "code": "MX5",
+        "spec": "용량(Ton) 5 · 테스트용량(Ton) 7.5 · 장력(kg) 35.7"
+      },
+      {
+        "code": "MX10",
+        "spec": "용량(Ton) 10 · 테스트용량(Ton) 15 · 장력(kg) 37.2"
+      }
+    ]
   },
   {
     "id": "ORA-201",
@@ -36111,7 +37223,34 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 471
+    "sortOrder": 471,
+    "subModels": [
+      {
+        "code": "BX0125",
+        "spec": "정격용량(kg) 125 · 체인(mm) 4x12 · 체인줄수 1"
+      },
+      {
+        "code": "BX025",
+        "spec": "정격용량(kg) 250 · 체인(mm) 5x12 · 체인줄수 1"
+      },
+      {
+        "code": "BX050",
+        "spec": "정격용량(kg) 500 · 체인(mm) 6x18 · 체인줄수 1"
+      },
+      {
+        "code": "BX100",
+        "spec": "정격용량(kg) 1,000 · 체인(mm) 8x24 · 체인줄수 1"
+      },
+      {
+        "code": "BX200",
+        "spec": "정격용량(kg) 2,000 · 체인(mm) 8x24 · 체인줄수 2"
+      },
+      {
+        "code": "BX300",
+        "spec": "정격용량(kg) 3,000 · 체인(mm) 11.2x31 · 체인줄수 3"
+      }
+    ],
+    "searchAlias": "BX0125 BX025 BX050 BX100 BX200 BX300"
   },
   {
     "id": "ORA-206",
@@ -36240,7 +37379,18 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 472
+    "sortOrder": 472,
+    "subModels": [
+      {
+        "code": "DZ-025",
+        "spec": "용량(kg) 250 · 양정(m) 2.5 · 체인수(줄) 1"
+      },
+      {
+        "code": "DZ-050",
+        "spec": "용량(kg) 500 · 양정(m) 2.5 · 체인수(줄) 1"
+      }
+    ],
+    "searchAlias": "DZ-025 DZ-050"
   },
   {
     "id": "ORA-207",
@@ -36721,7 +37871,22 @@
     "erpSales1yAmount": 0,
     "featured": false,
     "priorityGroup": 4,
-    "sortOrder": 481
+    "sortOrder": 481,
+    "subModels": [
+      {
+        "code": "DL025",
+        "spec": "용량(kg) 250 · 양정(m) 1.5 · 토크(N) 170"
+      },
+      {
+        "code": "DL050",
+        "spec": "용량(kg) 500 · 양정(m) 1.5 · 토크(N) 200"
+      },
+      {
+        "code": "DL100",
+        "spec": "용량(kg) 1,000 · 양정(m) 1.5 · 토크(N) 200"
+      }
+    ],
+    "searchAlias": "DL025 DL050 DL100"
   },
   {
     "id": "ORA-216",
@@ -39060,7 +40225,33 @@
     "sortOrder": 538,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/94",
-    "searchAlias": "SY_HD_PALLET-01 SY-SERIES SY시리즈 SY-2.5SS SY2.5S SY-2.5M SY-2.5L SY-3.0M SY-5.0LL 고급형 핸드파렛트 트럭"
+    "searchAlias": "SY_HD_PALLET-01 SY-SERIES SY시리즈 SY-2.5SS SY2.5S SY-2.5M SY-2.5L SY-3.0M SY-5.0LL 고급형 핸드파렛트 트럭",
+    "subModels": [
+      {
+        "code": "SY-2.5SS",
+        "spec": "2.5톤 · 외폭 450mm · 포크 800mm"
+      },
+      {
+        "code": "SY2.5S",
+        "spec": "2.5톤 · 외폭 540mm · 포크 800mm"
+      },
+      {
+        "code": "SY-2.5M",
+        "spec": "2.5톤 · 외폭 550mm · 포크 1,150mm"
+      },
+      {
+        "code": "SY-2.5L",
+        "spec": "2.5톤 · 외폭 685mm · 포크 1,220mm"
+      },
+      {
+        "code": "SY-3.0M",
+        "spec": "3톤 · 외폭 550mm · 포크 1,150mm"
+      },
+      {
+        "code": "SY-5.0LL",
+        "spec": "5톤 · 외폭 685mm · 포크 1,220mm"
+      }
+    ]
   },
   {
     "id": "ORA-275",
@@ -39183,7 +40374,33 @@
     "sortOrder": 539,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/102",
-    "searchAlias": "SY_HD_PALLET-02 DF-SERIES-SY DF시리즈 DF15E DF-20M DF-20L DF-25M DF-25L DF-25C DF-30 보급형 핸드파렛트 트럭"
+    "searchAlias": "SY_HD_PALLET-02 DF-SERIES-SY DF시리즈 DF15E DF-20M DF-20L DF-25M DF-25L DF-25C DF-30 보급형 핸드파렛트 트럭",
+    "subModels": [
+      {
+        "code": "DF15E",
+        "spec": "용량 1.5톤 · 외폭 550mm · 포크길이 1150mm"
+      },
+      {
+        "code": "DF-20M",
+        "spec": "용량 2톤 · 외폭 550mm · 포크길이 1150mm"
+      },
+      {
+        "code": "DF-20L",
+        "spec": "용량 2톤 · 외폭 680mm · 포크길이 1150mm"
+      },
+      {
+        "code": "DF-25M",
+        "spec": "용량 2.5톤 · 외폭 550mm · 포크길이 1150mm"
+      },
+      {
+        "code": "DF-25L",
+        "spec": "용량 2.5톤 · 외폭 685mm · 포크길이 1150mm"
+      },
+      {
+        "code": "DF-25C",
+        "spec": "용량 2.5톤 · 외폭 685mm · 포크길이 1080mm"
+      }
+    ]
   },
   {
     "id": "ORA-276",
@@ -39285,7 +40502,21 @@
     "sortOrder": 540,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/95",
-    "searchAlias": "SY_HD_PALLET-03 SK-SERIES SK시리즈 SK-25S SK-25M SK-25L 보급형 핸드파렛트 트럭"
+    "searchAlias": "SY_HD_PALLET-03 SK-SERIES SK시리즈 SK-25S SK-25M SK-25L 보급형 핸드파렛트 트럭",
+    "subModels": [
+      {
+        "code": "SK-25S",
+        "spec": "용량 2.5톤 · 외폭 550mm · 포크길이 800mm"
+      },
+      {
+        "code": "SK-25M",
+        "spec": "용량 2.5톤 · 외폭 550mm · 포크길이 1150mm"
+      },
+      {
+        "code": "SK-25L",
+        "spec": "용량 2.5톤 · 외폭 685mm · 포크길이 1220mm"
+      }
+    ]
   },
   {
     "id": "ORA-277",
@@ -39379,7 +40610,21 @@
     "sortOrder": 541,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/89",
-    "searchAlias": "SY_HD_PALLET-04 SY-LP SY-1.0LP SY-2.0LP SY-2.5LP 저상형 핸드파렛트 트럭"
+    "searchAlias": "SY_HD_PALLET-04 SY-LP SY-1.0LP SY-2.0LP SY-2.5LP 저상형 핸드파렛트 트럭",
+    "subModels": [
+      {
+        "code": "SY-1.0LP",
+        "spec": "용량 1톤 · 외폭 690mm · 포크길이 1050mm"
+      },
+      {
+        "code": "SY-2.0LP",
+        "spec": "용량 2톤 · 외폭 685mm · 포크길이 1050mm"
+      },
+      {
+        "code": "SY-2.5LP",
+        "spec": "용량 2.5톤 · 외폭 685mm · 포크길이 1060mm"
+      }
+    ]
   },
   {
     "id": "ORA-278",
@@ -39461,7 +40706,21 @@
     "sortOrder": 542,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/91",
-    "searchAlias": "SY_HD_PALLET-05 SY-2.5LL SY-2.5LL-1500 SY-2.5LL-1800 SY-2.5LL-2000 롱 핸드파렛트 트럭"
+    "searchAlias": "SY_HD_PALLET-05 SY-2.5LL SY-2.5LL-1500 SY-2.5LL-1800 SY-2.5LL-2000 롱 핸드파렛트 트럭",
+    "subModels": [
+      {
+        "code": "SY-2.5LL-1500",
+        "spec": "용량 2.5톤 · 외폭 685mm · 포크길이 1.5M"
+      },
+      {
+        "code": "SY-2.5LL-1800",
+        "spec": "용량 2.5톤 · 외폭 685mm · 포크길이 1.8M"
+      },
+      {
+        "code": "SY-2.5LL-2000",
+        "spec": "용량 2.5톤 · 외폭 685mm · 포크길이 2M"
+      }
+    ]
   },
   {
     "id": "ORA-279",
@@ -39528,7 +40787,17 @@
     "sortOrder": 543,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/101",
-    "searchAlias": "SY_HD_PALLET-06 DF-2.5SL DF-2.5SLM"
+    "searchAlias": "SY_HD_PALLET-06 DF-2.5SL DF-2.5SLM",
+    "subModels": [
+      {
+        "code": "DF-2.5SLM",
+        "spec": "2.5톤"
+      },
+      {
+        "code": "DF-2.5SL",
+        "spec": "2.5톤"
+      }
+    ]
   },
   {
     "id": "ORA-280",
@@ -39618,7 +40887,17 @@
     "sortOrder": 545,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/86",
-    "searchAlias": "SY_HD_PALLET-08 DF-2.5FC DF-2.5FC-P"
+    "searchAlias": "SY_HD_PALLET-08 DF-2.5FC DF-2.5FC-P",
+    "subModels": [
+      {
+        "code": "DF-2.5FC",
+        "spec": "2.5톤"
+      },
+      {
+        "code": "DF-2.5FC-P",
+        "spec": "2.5톤"
+      }
+    ]
   },
   {
     "id": "ORA-282",
@@ -39761,7 +41040,17 @@
     "sortOrder": 547,
     "maker": "(주)쌍용리프트 (SYLIFT)",
     "makerUrl": "https://sylift.net/product/%ED%95%B8%EB%93%9C%ED%8C%8C%EB%A0%88%ED%8A%B8",
-    "searchAlias": "SY_HD_PALLET-10 CBD-15JM CBD-15JL 소형 전동 핸드파렛트 트럭"
+    "searchAlias": "SY_HD_PALLET-10 CBD-15JM CBD-15JL 소형 전동 핸드파렛트 트럭",
+    "subModels": [
+      {
+        "code": "CBD-15JM",
+        "spec": "정격하중 1,500kg (1.5톤) · 상승높이 200mm · 구동방식 전동 주행·상승"
+      },
+      {
+        "code": "CBD-15JL",
+        "spec": "정격하중 1,500kg (1.5톤) · 상승높이 200mm · 구동방식 전동 주행·상승"
+      }
+    ]
   },
   {
     "id": "ORA-284",
@@ -39812,7 +41101,17 @@
     "sortOrder": 548,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/82",
-    "searchAlias": "SY_HD_PALLET-11 EPTK-15 EPTK-15M EPTK-15L 전동 핸드파렛트 트럭"
+    "searchAlias": "SY_HD_PALLET-11 EPTK-15 EPTK-15M EPTK-15L 전동 핸드파렛트 트럭",
+    "subModels": [
+      {
+        "code": "EPTK-15M",
+        "spec": "1.5톤"
+      },
+      {
+        "code": "EPTK-15L",
+        "spec": "1.5톤"
+      }
+    ]
   },
   {
     "id": "ORA-285",
@@ -39867,7 +41166,17 @@
     "sortOrder": 549,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/73",
-    "searchAlias": "SY_HD_PALLET-12 EPTK-25 EPTK-25M EPTK-25L 전동 핸드파렛트 트럭"
+    "searchAlias": "SY_HD_PALLET-12 EPTK-25 EPTK-25M EPTK-25L 전동 핸드파렛트 트럭",
+    "subModels": [
+      {
+        "code": "EPTK-25M",
+        "spec": "2.5톤"
+      },
+      {
+        "code": "EPTK-25L",
+        "spec": "2.5톤"
+      }
+    ]
   },
   {
     "id": "ORA-286",
@@ -39914,7 +41223,17 @@
     "sortOrder": 550,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/80",
-    "searchAlias": "SY_HD_PALLET-13 EPTK-25RA EPTK-25RA-M EPTK-25RA-L 입승식 전동 핸드파렛트 트럭"
+    "searchAlias": "SY_HD_PALLET-13 EPTK-25RA EPTK-25RA-M EPTK-25RA-L 입승식 전동 핸드파렛트 트럭",
+    "subModels": [
+      {
+        "code": "EPTK-25RA-M",
+        "spec": "2.5톤"
+      },
+      {
+        "code": "EPTK-25RA-L",
+        "spec": "2.5톤"
+      }
+    ]
   },
   {
     "id": "ORA-287",
@@ -39961,7 +41280,17 @@
     "sortOrder": 551,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/72",
-    "searchAlias": "SY_HD_PALLET-14 EPTK-30L-35L EPTK-30L/35L EPTK-30L EPTK-35L 고용량 전동 핸드파렛트 트럭"
+    "searchAlias": "SY_HD_PALLET-14 EPTK-30L-35L EPTK-30L/35L EPTK-30L EPTK-35L 고용량 전동 핸드파렛트 트럭",
+    "subModels": [
+      {
+        "code": "EPTK-30L",
+        "spec": "3톤~3.5톤"
+      },
+      {
+        "code": "EPTK-35L",
+        "spec": "3톤~3.5톤"
+      }
+    ]
   },
   {
     "id": "ORA-288",
@@ -40177,7 +41506,17 @@
     "sortOrder": 555,
     "maker": "(주)쌍용리프트 (SYLIFT)",
     "makerUrl": "https://sylift.net/product/%ED%95%B8%EB%93%9C%ED%8C%8C%EB%A0%88%ED%8A%B8",
-    "searchAlias": "SY_HD_PALLET-18 VV-SERIES VV-1012 VV-1016 파렛트 리프트"
+    "searchAlias": "SY_HD_PALLET-18 VV-SERIES VV-1012 VV-1016 파렛트 리프트",
+    "subModels": [
+      {
+        "code": "VV-1012",
+        "spec": "정격하중 1,000kg · 구분 파렛트 리프트 (1.2M급)"
+      },
+      {
+        "code": "VV-1016",
+        "spec": "정격하중 1,000kg · 구분 파렛트 리프트 (1.6M급)"
+      }
+    ]
   },
   {
     "id": "ORA-292",
@@ -40372,7 +41711,33 @@
     "featured": false,
     "priorityGroup": 4,
     "sortOrder": 557,
-    "maker": "(주)종혁산업"
+    "maker": "(주)종혁산업",
+    "subModels": [
+      {
+        "code": "JH-2.5SS",
+        "spec": "용량 2.5톤 · 포크외폭(mm) 450 · 포크내폭(mm) 130"
+      },
+      {
+        "code": "JH-2.5S",
+        "spec": "용량 2.5톤 · 포크외폭(mm) 540 · 포크내폭(mm) 220"
+      },
+      {
+        "code": "JH-2.5M",
+        "spec": "용량 2.5톤 · 포크외폭(mm) 540 · 포크내폭(mm) 220"
+      },
+      {
+        "code": "JH-2.5L",
+        "spec": "용량 2.5톤 · 포크외폭(mm) 685 · 포크내폭(mm) 365"
+      },
+      {
+        "code": "JH-3.5L",
+        "spec": "용량 3.5톤 · 포크외폭(mm) 685 · 포크내폭(mm) 365"
+      },
+      {
+        "code": "JH-5.0L",
+        "spec": "용량 5톤 · 포크외폭(mm) 685 · 포크길이(mm) 1,220"
+      }
+    ]
   },
   {
     "id": "ORA-294",
@@ -40474,7 +41839,17 @@
     "featured": false,
     "priorityGroup": 4,
     "sortOrder": 558,
-    "maker": "(주)종혁산업"
+    "maker": "(주)종혁산업",
+    "subModels": [
+      {
+        "code": "JH-1.0LP",
+        "spec": "용량 1톤 · 포크외폭(mm) 685 · 포크내폭(mm) 365"
+      },
+      {
+        "code": "JH-2.0LP",
+        "spec": "용량 2톤 · 포크외폭(mm) 685 · 포크내폭(mm) 365"
+      }
+    ]
   },
   {
     "id": "ORA-295",
@@ -40593,7 +41968,25 @@
     "featured": false,
     "priorityGroup": 4,
     "sortOrder": 559,
-    "maker": "(주)종혁산업"
+    "maker": "(주)종혁산업",
+    "subModels": [
+      {
+        "code": "DF-168",
+        "spec": "용량 1,680kg · 포크외폭(mm) 550 · 포크길이(mm) 1,150"
+      },
+      {
+        "code": "DF-20M",
+        "spec": "용량 2,000kg · 포크외폭(mm) 550 · 포크내폭(mm) 250"
+      },
+      {
+        "code": "DF-20L",
+        "spec": "용량 2,000kg · 포크외폭(mm) 685 · 포크내폭(mm) 385"
+      },
+      {
+        "code": "DF-30L",
+        "spec": "용량 3,000kg · 포크외폭(mm) 685 · 포크내폭(mm) 385"
+      }
+    ]
   },
   {
     "id": "ORA-296",
@@ -40845,7 +42238,33 @@
     ],
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/92",
-    "searchAlias": "HAND06 BM40-BM50 BM40M BM40LL BM40L5 BM50L4 BM50L6 BM50L7 BM 핸드파레트"
+    "searchAlias": "HAND06 BM40-BM50 BM40M BM40LL BM40L5 BM50L4 BM50L6 BM50L7 BM 핸드파레트",
+    "subModels": [
+      {
+        "code": "BM40M",
+        "spec": "용량 4톤 · 외폭(mm) 520 · 포크길이(mm) 1,070"
+      },
+      {
+        "code": "BM40LL",
+        "spec": "용량 4톤 · 외폭(mm) 685 · 포크길이(mm) 1,220"
+      },
+      {
+        "code": "BM40L5",
+        "spec": "용량 4톤 · 외폭(mm) 685 · 포크길이(mm) 1,600"
+      },
+      {
+        "code": "BM50L4",
+        "spec": "용량 5톤 · 외폭(mm) 685 · 포크길이(mm) 1,500"
+      },
+      {
+        "code": "BM50L6",
+        "spec": "용량 5톤 · 외폭(mm) 685 · 포크길이(mm) 1,800"
+      },
+      {
+        "code": "BM50L7",
+        "spec": "용량 5톤 · 외폭(mm) 685 · 포크길이(mm) 2,000"
+      }
+    ]
   },
   {
     "id": "ORA-299",
@@ -41146,7 +42565,17 @@
     "featured": false,
     "priorityGroup": 4,
     "sortOrder": 565,
-    "maker": "(주)종혁산업"
+    "maker": "(주)종혁산업",
+    "subModels": [
+      {
+        "code": "JH-1.0HL",
+        "spec": "용량 1,000kg · 포크외폭(mm) 680 · 포크길이(mm) 1,130"
+      },
+      {
+        "code": "JH-1.5HL",
+        "spec": "용량 1,500kg · 포크외폭(mm) 680 · 포크길이(mm) 1,130"
+      }
+    ]
   },
   {
     "id": "ORA-302",
@@ -41225,7 +42654,17 @@
     "featured": false,
     "priorityGroup": 4,
     "sortOrder": 566,
-    "maker": "(주)종혁산업"
+    "maker": "(주)종혁산업",
+    "subModels": [
+      {
+        "code": "LV-100",
+        "spec": "1,000kg (1톤)"
+      },
+      {
+        "code": "JH-LV100",
+        "spec": "1,000kg (1톤)"
+      }
+    ]
   },
   {
     "id": "ORA-303",
@@ -41379,7 +42818,17 @@
     "featured": false,
     "priorityGroup": 4,
     "sortOrder": 568,
-    "maker": "(주)종혁산업"
+    "maker": "(주)종혁산업",
+    "subModels": [
+      {
+        "code": "SRP-20M",
+        "spec": "용량 2,000kg · 포크외폭(mm) 555 · 포크내폭(mm) 191"
+      },
+      {
+        "code": "SRP-20L",
+        "spec": "용량 2,000kg · 포크외폭(mm) 692 · 포크내폭(mm) 321"
+      }
+    ]
   },
   {
     "id": "ORA-305",
@@ -41453,7 +42902,25 @@
     ],
     "maker": "(주)종혁산업",
     "makerUrl": "https://sylift.net/product/%ED%95%B8%EB%93%9C%ED%8C%8C%EB%A0%88%ED%8A%B8/%EC%88%98%EB%8F%99",
-    "searchAlias": "HAND13 JH-20R JH-20R500 JH-20R700 JH-20R1000 JH-20R1500 롤 파레트"
+    "searchAlias": "HAND13 JH-20R JH-20R500 JH-20R700 JH-20R1000 JH-20R1500 롤 파레트 JH-20R500 (동급 AC20R500) JH-20R700 (동급 AC20R700) JH-20R1000 (동급 AC20R1000) JH-20R1500 (동급 AC20R1500)",
+    "subModels": [
+      {
+        "code": "JH-20R500 (동급 AC20R500)",
+        "spec": "용량 2,000kg · 대응 롤지름(mm) 400~600 · 포크외폭(mm) 760"
+      },
+      {
+        "code": "JH-20R700 (동급 AC20R700)",
+        "spec": "용량 2,000kg · 대응 롤지름(mm) 600~800 · 포크외폭(mm) 850"
+      },
+      {
+        "code": "JH-20R1000 (동급 AC20R1000)",
+        "spec": "용량 2,000kg · 대응 롤지름(mm) 800~1,200 · 포크외폭(mm) 1,000"
+      },
+      {
+        "code": "JH-20R1500 (동급 AC20R1500)",
+        "spec": "용량 2,000kg · 대응 롤지름(mm) 1,200~1,600 · 포크외폭(mm) 1,150"
+      }
+    ]
   },
   {
     "id": "ORA-306",
@@ -41588,7 +43055,17 @@
     "sortOrder": 571,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/%ED%8F%AC%ED%81%AC%EB%A6%AC%ED%94%84%ED%8A%B8/%EC%88%98%EB%8F%99/%EC%9D%BC%EB%B0%98%ED%98%95",
-    "searchAlias": "SY_STACKER-01 SYF-4120-4150 SYF-4120/4150 SYF-4120 SYF-4150 수동식 미니 스태커"
+    "searchAlias": "SY_STACKER-01 SYF-4120-4150 SYF-4120/4150 SYF-4120 SYF-4150 수동식 미니 스태커",
+    "subModels": [
+      {
+        "code": "SYF-4120",
+        "spec": "400kg"
+      },
+      {
+        "code": "SYF-4150",
+        "spec": "400kg"
+      }
+    ]
   },
   {
     "id": "ORA-308",
@@ -41791,7 +43268,17 @@
     "sortOrder": 575,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/46",
-    "searchAlias": "SY_STACKER-05 SEF-4120-4150 SEF-4120/4150 SEF-4120 SEF-4150 전동 미니 스태커"
+    "searchAlias": "SY_STACKER-05 SEF-4120-4150 SEF-4120/4150 SEF-4120 SEF-4150 전동 미니 스태커",
+    "subModels": [
+      {
+        "code": "SEF-4120",
+        "spec": "400kg"
+      },
+      {
+        "code": "SEF-4150",
+        "spec": "400kg"
+      }
+    ]
   },
   {
     "id": "ORA-312",
@@ -41865,7 +43352,21 @@
     "sortOrder": 576,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/47",
-    "searchAlias": "SY_STACKER-06 SEF-1 SEF 시리즈 (1단형) SEF-1016 SEF-1516 SEF-2016 전동 스태커 1단형"
+    "searchAlias": "SY_STACKER-06 SEF-1 SEF 시리즈 (1단형) SEF-1016 SEF-1516 SEF-2016 전동 스태커 1단형",
+    "subModels": [
+      {
+        "code": "SEF-1016",
+        "spec": "용량 1톤 · 높이 1.6M · 포크길이 1M"
+      },
+      {
+        "code": "SEF-1516",
+        "spec": "용량 1.5톤 · 높이 1.6M · 포크길이 1M"
+      },
+      {
+        "code": "SEF-2016",
+        "spec": "용량 2톤 · 높이 1.6M · 포크길이 1M"
+      }
+    ]
   },
   {
     "id": "ORA-313",
@@ -41982,7 +43483,21 @@
     "sortOrder": 578,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/34",
-    "searchAlias": "SY_STACKER-08 ECLK-SERIES ECLK 시리즈 ECLK-1016 ECLK-1029 ECLK-1033 전동 일반형 스태커(주행)"
+    "searchAlias": "SY_STACKER-08 ECLK-SERIES ECLK 시리즈 ECLK-1016 ECLK-1029 ECLK-1033 전동 일반형 스태커(주행)",
+    "subModels": [
+      {
+        "code": "ECLK-1016",
+        "spec": "용량 1톤 · 높이 1.6M · 포크길이 1,150mm"
+      },
+      {
+        "code": "ECLK-1029",
+        "spec": "용량 1톤 · 높이 2.9M · 포크길이 1,150mm"
+      },
+      {
+        "code": "ECLK-1033",
+        "spec": "용량 1톤 · 높이 3.3M · 포크길이 1,150mm"
+      }
+    ]
   },
   {
     "id": "ORA-315",
@@ -42052,7 +43567,21 @@
     "sortOrder": 579,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/39",
-    "searchAlias": "SY_STACKER-09 ECLK-W ECLK-W 시리즈 ECLK-1016W ECLK-1029W ECLK-1033W 전동 확장형 스태커(주행)"
+    "searchAlias": "SY_STACKER-09 ECLK-W ECLK-W 시리즈 ECLK-1016W ECLK-1029W ECLK-1033W 전동 확장형 스태커(주행)",
+    "subModels": [
+      {
+        "code": "ECLK-1016W",
+        "spec": "용량 1톤 · 높이 1.6M · 포크길이 1070mm"
+      },
+      {
+        "code": "ECLK-1029W",
+        "spec": "용량 1톤 · 높이 3.0M · 포크길이 1070mm"
+      },
+      {
+        "code": "ECLK-1033W",
+        "spec": "용량 1톤 · 높이 3.3M · 포크길이 1070mm"
+      }
+    ]
   },
   {
     "id": "ORA-316",
@@ -42218,7 +43747,25 @@
     "sortOrder": 582,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/48",
-    "searchAlias": "SY_STACKER-12 SPN-W SPN-W 시리즈 SPN-1516W SPN-1530W SPN-1535W SPN-1016W 상승 전동 확장형 스태커"
+    "searchAlias": "SY_STACKER-12 SPN-W SPN-W 시리즈 SPN-1516W SPN-1530W SPN-1535W SPN-1016W 상승 전동 확장형 스태커",
+    "subModels": [
+      {
+        "code": "SPN-1516W",
+        "spec": "용량 1.5톤 · 높이 1.6M · 포크길이 1,150mm"
+      },
+      {
+        "code": "SPN-1530W",
+        "spec": "용량 1.5톤 · 높이 3M · 포크길이 1,150mm"
+      },
+      {
+        "code": "SPN-1535W",
+        "spec": "용량 1.5톤 · 높이 3.5M · 포크길이 1,150mm"
+      },
+      {
+        "code": "SPN-1016W",
+        "spec": "용량 1톤 · 높이 1.6M · 포크길이 1,150mm"
+      }
+    ]
   },
   {
     "id": "ORA-319",
@@ -42665,7 +44212,25 @@
     "featured": false,
     "priorityGroup": 4,
     "sortOrder": 590,
-    "maker": "(주)종혁산업"
+    "maker": "(주)종혁산업",
+    "subModels": [
+      {
+        "code": "SYG-0516",
+        "spec": "용량 500kg · 포크길이(mm) 1,150 · 포크조정폭(mm) 320~815"
+      },
+      {
+        "code": "SYG-1016",
+        "spec": "용량 1,000kg · 포크길이(mm) 1,220 · 포크조정폭(mm) 320~820"
+      },
+      {
+        "code": "SYG-1525",
+        "spec": "용량 1,500kg · 포크길이(mm) 1,220 · 포크조정폭(mm) 320~820"
+      },
+      {
+        "code": "SYG-2016",
+        "spec": "용량 2,000kg · 포크길이(mm) 1,070 · 포크조정폭(mm) 340~880"
+      }
+    ]
   },
   {
     "id": "ORA-327",
@@ -42876,7 +44441,25 @@
     "featured": false,
     "priorityGroup": 4,
     "sortOrder": 592,
-    "maker": "(주)종혁산업"
+    "maker": "(주)종혁산업",
+    "subModels": [
+      {
+        "code": "SYC-1016",
+        "spec": "용량 1,000kg · 포크길이(mm) 1,100 · 포크높이(mm) 85~1,600"
+      },
+      {
+        "code": "SYC-1516",
+        "spec": "용량 1,500kg · 포크길이(mm) 1,100 · 포크높이(mm) 85~1,600"
+      },
+      {
+        "code": "SYC-2016",
+        "spec": "용량 2,000kg · 포크길이(mm) 1,100 · 포크높이(mm) 85~1,600"
+      },
+      {
+        "code": "SYC-1025",
+        "spec": "용량 1,000kg · 포크길이(mm) 1,100 · 포크높이(mm) 85~2,500"
+      }
+    ]
   },
   {
     "id": "ORA-329",
@@ -43313,7 +44896,25 @@
     "featured": false,
     "priorityGroup": 4,
     "sortOrder": 596,
-    "maker": "(주)종혁산업"
+    "maker": "(주)종혁산업",
+    "subModels": [
+      {
+        "code": "PS-0412",
+        "spec": "용량 400kg · 포크길이(mm) 595 · 포크외폭(mm) 210~545"
+      },
+      {
+        "code": "PS-0412F",
+        "spec": "용량 400kg · 포크길이(mm) 650 · 포크외폭(mm) 540"
+      },
+      {
+        "code": "PS-0415",
+        "spec": "용량 400kg · 포크길이(mm) 595 · 포크외폭(mm) 210~545"
+      },
+      {
+        "code": "PS-0415F",
+        "spec": "용량 400kg · 포크길이(mm) 650 · 포크외폭(mm) 540"
+      }
+    ]
   },
   {
     "id": "ORA-333",
@@ -43582,7 +45183,33 @@
     ],
     "maker": "(주)종혁산업",
     "makerUrl": "https://www.jhlift.or.kr/product/list04.html?cate_no=50&page=1",
-    "searchAlias": "FORK-10 HS-476F-472P HS-476F HS-472P"
+    "searchAlias": "FORK-10 HS-476F-472P HS-476F HS-472P 형식 용량 포크/플랫폼 규격(mm) 승강높이(mm) 전체높이(mm) 자체중량(kg)",
+    "subModels": [
+      {
+        "code": "형식",
+        "spec": "HS-476F 포크형 · HS-472P 철판형(플랫폼)"
+      },
+      {
+        "code": "용량",
+        "spec": "HS-476F 350kg · HS-472P 340kg"
+      },
+      {
+        "code": "포크/플랫폼 규격(mm)",
+        "spec": "HS-476F 포크길이 460 / 조정폭 170~550 · HS-472P 플랫폼 560×760"
+      },
+      {
+        "code": "승강높이(mm)",
+        "spec": "HS-476F 20~1,370 · HS-472P 80~1,370"
+      },
+      {
+        "code": "전체높이(mm)",
+        "spec": "HS-476F 1,540 · HS-472P 1,540"
+      },
+      {
+        "code": "자체중량(kg)",
+        "spec": "HS-476F 64 · HS-472P 67"
+      }
+    ]
   },
   {
     "id": "ORA-336",
@@ -43658,7 +45285,25 @@
     "sortOrder": 600,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/125",
-    "searchAlias": "SY_TABLE-01 BS-SYP-1 BS-15 / SYP 시리즈 BS-15 SYP-150 SYP-500 SYP-1000 수동식 테이블리프트 1단형"
+    "searchAlias": "SY_TABLE-01 BS-SYP-1 BS-15 / SYP 시리즈 BS-15 SYP-150 SYP-500 SYP-1000 수동식 테이블리프트 1단형",
+    "subModels": [
+      {
+        "code": "BS-15",
+        "spec": "용량 150kg · 높이 755mm · 테이블사이즈 700x450mm"
+      },
+      {
+        "code": "SYP-150",
+        "spec": "용량 150kg · 높이 735mm · 테이블사이즈 700x450mm"
+      },
+      {
+        "code": "SYP-500",
+        "spec": "용량 500kg · 높이 900mm · 테이블사이즈 815x500mm"
+      },
+      {
+        "code": "SYP-1000",
+        "spec": "용량 1톤 · 높이 1m · 테이블사이즈 1,000x510mm"
+      }
+    ]
   },
   {
     "id": "ORA-337",
@@ -43746,7 +45391,33 @@
     "sortOrder": 601,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/116",
-    "searchAlias": "SY_TABLE-02 BS-SYD-2 BS 시리즈 / SYD-350 / SPF-680 / SYP-150D BS-15D BS-50D BS-80D SYD-350 SPF-680 SYP-150D"
+    "searchAlias": "SY_TABLE-02 BS-SYD-2 BS 시리즈 / SYD-350 / SPF-680 / SYP-150D BS-15D BS-50D BS-80D SYD-350 SPF-680 SYP-150D",
+    "subModels": [
+      {
+        "code": "BS-15D",
+        "spec": "용량 150kg · 높이 1,490mm · 테이블크기 830x500mm"
+      },
+      {
+        "code": "BS-50D",
+        "spec": "용량 500kg · 높이 1,545mm · 테이블크기 1010x520mm"
+      },
+      {
+        "code": "BS-80D",
+        "spec": "용량 800kg · 높이 1,400mm · 테이블크기 1010x520mm"
+      },
+      {
+        "code": "SYD-350",
+        "spec": "용량 350kg · 높이 1,300mm · 테이블크기 910x500mm"
+      },
+      {
+        "code": "SPF-680",
+        "spec": "용량 680kg · 높이 1,500mm · 테이블크기 1215x610mm"
+      },
+      {
+        "code": "SYP-150D",
+        "spec": "용량 150kg · 높이 1,260mm · 테이블크기 450x700mm"
+      }
+    ]
   },
   {
     "id": "ORA-338",
@@ -43931,7 +45602,29 @@
     "sortOrder": 604,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/115",
-    "searchAlias": "SY_TABLE-05 ETF-D ETF-D 시리즈 ETF-35D ETF-35DZ ETF-50D ETF-50DZ ETF-100D 전동식 테이블리프트 2단형"
+    "searchAlias": "SY_TABLE-05 ETF-D ETF-D 시리즈 ETF-35D ETF-35DZ ETF-50D ETF-50DZ ETF-100D 전동식 테이블리프트 2단형",
+    "subModels": [
+      {
+        "code": "ETF-35D",
+        "spec": "용량 350kg · 높이 1.3m · 테이블크기 910x500mm"
+      },
+      {
+        "code": "ETF-35DZ",
+        "spec": "용량 350kg · 높이 1.3m · 테이블크기 910x500mm"
+      },
+      {
+        "code": "ETF-50D",
+        "spec": "용량 500kg · 높이 1.6m · 테이블크기 1,010x520mm"
+      },
+      {
+        "code": "ETF-50DZ",
+        "spec": "용량 500kg · 높이 1.6m · 테이블크기 1,010x520mm"
+      },
+      {
+        "code": "ETF-100D",
+        "spec": "용량 1톤 · 높이 1.4m · 테이블크기 1,010x520mm"
+      }
+    ]
   },
   {
     "id": "ORA-341",
@@ -44030,7 +45723,17 @@
     "sortOrder": 606,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/104",
-    "searchAlias": "SY_TABLE-07 SYLT-10-20 SYLT-10 / SYLT-20 시리즈 SYLT-10 SYLT-20"
+    "searchAlias": "SY_TABLE-07 SYLT-10-20 SYLT-10 / SYLT-20 시리즈 SYLT-10 SYLT-20",
+    "subModels": [
+      {
+        "code": "SYLT-10",
+        "spec": "1~2톤"
+      },
+      {
+        "code": "SYLT-20",
+        "spec": "1~2톤"
+      }
+    ]
   },
   {
     "id": "ORA-343",
@@ -44184,7 +45887,49 @@
     "sortOrder": 607,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/106",
-    "searchAlias": "SY_TABLE-08 SYT-1-4 SYT1 / SYT2 / SYT3 / SYT4 시리즈 SYT1-10-045090S SYT1-10-060120S SYT1-10-082130M SYT1-40-120200M SYT2-10-04509S SYT2-10-060120S SYT2-10-082130M SYT3-20-100170M SYT4-05-100170M SYT4-10-100170M"
+    "searchAlias": "SY_TABLE-08 SYT-1-4 SYT1 / SYT2 / SYT3 / SYT4 시리즈 SYT1-10-045090S SYT1-10-060120S SYT1-10-082130M SYT1-40-120200M SYT2-10-04509S SYT2-10-060120S SYT2-10-082130M SYT3-20-100170M SYT4-05-100170M SYT4-10-100170M",
+    "subModels": [
+      {
+        "code": "SYT1-10-045090S",
+        "spec": "500kg~3톤"
+      },
+      {
+        "code": "SYT1-10-060120S",
+        "spec": "500kg~3톤"
+      },
+      {
+        "code": "SYT1-10-082130M",
+        "spec": "500kg~3톤"
+      },
+      {
+        "code": "SYT1-40-120200M",
+        "spec": "500kg~3톤"
+      },
+      {
+        "code": "SYT2-10-04509S",
+        "spec": "500kg~3톤"
+      },
+      {
+        "code": "SYT2-10-060120S",
+        "spec": "500kg~3톤"
+      },
+      {
+        "code": "SYT2-10-082130M",
+        "spec": "500kg~3톤"
+      },
+      {
+        "code": "SYT3-20-100170M",
+        "spec": "500kg~3톤"
+      },
+      {
+        "code": "SYT4-05-100170M",
+        "spec": "500kg~3톤"
+      },
+      {
+        "code": "SYT4-10-100170M",
+        "spec": "500kg~3톤"
+      }
+    ]
   },
   {
     "id": "ORA-344",
@@ -44250,7 +45995,21 @@
     "sortOrder": 608,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/103",
-    "searchAlias": "SY_TABLE-09 HIW-SERIES HIW 시리즈 HIW-1000(ES-100) HIW-2000(ES-50D) HIW-3000(ES-100D)"
+    "searchAlias": "SY_TABLE-09 HIW-SERIES HIW 시리즈 HIW-1000(ES-100) HIW-2000(ES-50D) HIW-3000(ES-100D)",
+    "subModels": [
+      {
+        "code": "HIW-1000(ES-100)",
+        "spec": "용량 1톤 · 높이 1010mm · 테이블크기 1300x800mm"
+      },
+      {
+        "code": "HIW-2000(ES-50D)",
+        "spec": "용량 2톤 · 높이 1010mm · 테이블크기 1300x800mm"
+      },
+      {
+        "code": "HIW-3000(ES-100D)",
+        "spec": "용량 3톤 · 높이 1020mm · 테이블크기 1300x800mm"
+      }
+    ]
   },
   {
     "id": "ORA-345",
@@ -44462,7 +46221,17 @@
     "featured": false,
     "priorityGroup": 4,
     "sortOrder": 610,
-    "maker": "(주)종혁산업"
+    "maker": "(주)종혁산업",
+    "subModels": [
+      {
+        "code": "SYG-Y",
+        "spec": "350kg"
+      },
+      {
+        "code": "NBF-35",
+        "spec": "350kg"
+      }
+    ]
   },
   {
     "id": "ORA-347",
@@ -44827,7 +46596,17 @@
     "sortOrder": 616,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/167",
-    "searchAlias": "SY_WORK-05 JCPT3025-3039 JCPT 3025 / JCPT3039 JCPT 3025 JCPT3039 상승 전동 시소 리프트(5M/5.9M)"
+    "searchAlias": "SY_WORK-05 JCPT3025-3039 JCPT 3025 / JCPT3039 JCPT 3025 JCPT3039 상승 전동 시소 리프트(5M/5.9M) JCPT 3039",
+    "subModels": [
+      {
+        "code": "JCPT 3025",
+        "spec": "용량 300kg · 플렛폼높이 2.5m · 최대작업높이 4.5m"
+      },
+      {
+        "code": "JCPT 3039",
+        "spec": "용량 300kg · 플렛폼높이 3.9m · 최대작업높이 5.9m"
+      }
+    ]
   },
   {
     "id": "ORA-353",
@@ -45317,7 +47096,25 @@
     "sortOrder": 625,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/175",
-    "searchAlias": "SY_GONGJO-01 CM-SERIES CM 시리즈 CM-270H1 CM-340H1 CM-439 CM-520H1 휴대용 리프트"
+    "searchAlias": "SY_GONGJO-01 CM-SERIES CM 시리즈 CM-270H1 CM-340H1 CM-439 CM-520H1 휴대용 리프트",
+    "subModels": [
+      {
+        "code": "CM-270H1",
+        "spec": "용량 120kg · 높이 2.6M"
+      },
+      {
+        "code": "CM-340H1",
+        "spec": "용량 120kg · 높이 3.3M"
+      },
+      {
+        "code": "CM-439",
+        "spec": "용량 90~130kg · 높이 4.27M"
+      },
+      {
+        "code": "CM-520H1",
+        "spec": "용량 90~130kg · 높이 4.9M"
+      }
+    ]
   },
   {
     "id": "ORA-362",
@@ -45385,7 +47182,21 @@
     "sortOrder": 626,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/178",
-    "searchAlias": "SY_GONGJO-02 CA-400"
+    "searchAlias": "SY_GONGJO-02 CA-400 사양 용량 높이",
+    "subModels": [
+      {
+        "code": "사양",
+        "spec": "CA-400 기본사양(플렛폼) · CA-400 옵션사양(유리흡착판)"
+      },
+      {
+        "code": "용량",
+        "spec": "CA-400 150KG · CA-400 120KG"
+      },
+      {
+        "code": "높이",
+        "spec": "CA-400 3.96M · CA-400 3.96M"
+      }
+    ]
   },
   {
     "id": "ORA-363",
@@ -45566,7 +47377,25 @@
     "sortOrder": 629,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/174",
-    "searchAlias": "SY_GONGJO-05 LGA-SERIES LGA 시리즈 LGA-10 LGA-15 LGA-20 LGA-25"
+    "searchAlias": "SY_GONGJO-05 LGA-SERIES LGA 시리즈 LGA-10 LGA-15 LGA-20 LGA-25",
+    "subModels": [
+      {
+        "code": "LGA-10",
+        "spec": "용량 317kg · 높이 0.075M~3.5M"
+      },
+      {
+        "code": "LGA-15",
+        "spec": "용량 254kg · 높이 0.075M~5M"
+      },
+      {
+        "code": "LGA-20",
+        "spec": "용량 254kg · 높이 0.075M~6.5M"
+      },
+      {
+        "code": "LGA-25",
+        "spec": "용량 206kg · 높이 0.075M~7.9M"
+      }
+    ]
   },
   {
     "id": "ORA-366",
@@ -45628,7 +47457,21 @@
     "sortOrder": 630,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/172",
-    "searchAlias": "SY_GONGJO-06 ES-SERIES ES 시리즈 ES-550 ES-700 ES-800"
+    "searchAlias": "SY_GONGJO-06 ES-SERIES ES 시리즈 ES-550 ES-700 ES-800",
+    "subModels": [
+      {
+        "code": "ES-550",
+        "spec": "용량 300kg · 높이 0.17M~5.53M"
+      },
+      {
+        "code": "ES-700",
+        "spec": "용량 250kg · 높이 0.17M~7.16M"
+      },
+      {
+        "code": "ES-800",
+        "spec": "용량 200kg · 높이 0.17M~8.71M"
+      }
+    ]
   },
   {
     "id": "ORA-367",
@@ -45991,7 +47834,33 @@
     "sortOrder": 636,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/301",
-    "searchAlias": "SY_VEHICLE-06 SB-SERIES SB 시리즈 SB-1018 SB-1024 SB-1040 SB-1532 SB-2024 SB-3027 이동식 겐트리 크레인"
+    "searchAlias": "SY_VEHICLE-06 SB-SERIES SB 시리즈 SB-1018 SB-1024 SB-1040 SB-1532 SB-2024 SB-3027 이동식 겐트리 크레인",
+    "subModels": [
+      {
+        "code": "SB-1018",
+        "spec": "용량 1톤 · 높이 1,795mm~2,495mm · 빔길이 2M"
+      },
+      {
+        "code": "SB-1024",
+        "spec": "용량 1톤 · 높이 2,520mm~3,720mm · 빔길이 2.52M"
+      },
+      {
+        "code": "SB-1040",
+        "spec": "용량 1톤 · 높이 2,656mm~3,896mm · 빔길이 3.9M"
+      },
+      {
+        "code": "SB-1532",
+        "spec": "용량 1.5톤 · 높이 2,656mm~3,896mm · 빔길이 3.5M"
+      },
+      {
+        "code": "SB-2024",
+        "spec": "용량 2톤 · 높이 2,600mm~3,800mm · 빔길이 2.52M"
+      },
+      {
+        "code": "SB-3027",
+        "spec": "용량 3톤 · 높이 2,633mm~3,873mm · 빔길이 3M"
+      }
+    ]
   },
   {
     "id": "ORA-373",
@@ -46059,7 +47928,17 @@
     "sortOrder": 637,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/301",
-    "searchAlias": "SY_VEHICLE-07 SB-W-SERIES SB 시리즈 SB-1040 SB-1532 이동식 겐트리 크레인(확장형)"
+    "searchAlias": "SY_VEHICLE-07 SB-W-SERIES SB 시리즈 SB-1040 SB-1532 이동식 겐트리 크레인(확장형)",
+    "subModels": [
+      {
+        "code": "SB-1040",
+        "spec": "용량 1톤 · 높이 2,656mm~3,896mm · 빔길이 3.9M"
+      },
+      {
+        "code": "SB-1532",
+        "spec": "용량 1.5톤 · 높이 2,656mm~3,896mm · 빔길이 3.5M"
+      }
+    ]
   },
   {
     "id": "ORA-374",
@@ -46126,7 +48005,25 @@
     "sortOrder": 638,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/302",
-    "searchAlias": "SY_VEHICLE-08 SR-SERIES SR 시리즈 SR-1002TAA SR-1003TAA SR-1003TAM SR-1004TAM 완전 전동 크레인(차량장착형)"
+    "searchAlias": "SY_VEHICLE-08 SR-SERIES SR 시리즈 SR-1002TAA SR-1003TAA SR-1003TAM SR-1004TAM 완전 전동 크레인(차량장착형)",
+    "subModels": [
+      {
+        "code": "SR-1002TAA",
+        "spec": "용량 500kg~1톤 · 사양 2단형 완전자동"
+      },
+      {
+        "code": "SR-1003TAA",
+        "spec": "용량 250kg~1톤 · 사양 3단형 완전자동"
+      },
+      {
+        "code": "SR-1003TAM",
+        "spec": "용량 250kg~1톤 · 사양 3단형"
+      },
+      {
+        "code": "SR-1004TAM",
+        "spec": "용량 200kg~1톤 · 사양 4단형"
+      }
+    ]
   },
   {
     "id": "ORA-375",
@@ -46189,7 +48086,25 @@
     "sortOrder": 639,
     "maker": "쌍용리프트",
     "makerUrl": "https://sylift.net/product/303",
-    "searchAlias": "SY_VEHICLE-09 SRF-SERIES SRF 시리즈 SRF-1003TAA SRF-1004TAM SRF-2003TAA SRF-2004TAM 고정식 완전전동형(바닥장착형)"
+    "searchAlias": "SY_VEHICLE-09 SRF-SERIES SRF 시리즈 SRF-1003TAA SRF-1004TAM SRF-2003TAA SRF-2004TAM 고정식 완전전동형(바닥장착형)",
+    "subModels": [
+      {
+        "code": "SRF-1003TAA",
+        "spec": "용량 500kg~1톤 · 사양 3단완전자동"
+      },
+      {
+        "code": "SRF-1004TAM",
+        "spec": "용량 200kg~1톤 · 사양 4단형"
+      },
+      {
+        "code": "SRF-2003TAA",
+        "spec": "용량 500kg~2톤 · 사양 3단완전자동"
+      },
+      {
+        "code": "SRF-2004TAM",
+        "spec": "용량 250kg~2톤 · 사양 4단형"
+      }
+    ]
   },
   {
     "id": "ORA-376",

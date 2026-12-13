@@ -1370,6 +1370,7 @@
           it.oraPdfs = Array.isArray(rec.pdfs) ? rec.pdfs : [];
             if (rec.makerTabs) it.oraMakerTabs = rec.makerTabs;
           it.oraFeatures = Array.isArray(rec.features) ? rec.features : [];
+          it.oraSubModels = Array.isArray(rec.subModels) ? rec.subModels : [];
           it.oraMakerUrl = rec.makerUrl || rec.jhRefUrl || '';
           it.priorityGroup = Number(rec.priorityGroup || (rec.featured ? 1 : 4));
           it.sortOrder = Number(rec.sortOrder || 9999);
@@ -1448,6 +1449,7 @@
           oraPdfs: Array.isArray(rec.pdfs) ? rec.pdfs : [],
           oraMakerTabs: rec.makerTabs || null,
           oraFeatures: Array.isArray(rec.features) ? rec.features : [],
+          oraSubModels: Array.isArray(rec.subModels) ? rec.subModels : [],
           oraMakerUrl: rec.makerUrl || rec.jhRefUrl || '',
           searchAlias: (buildSearchAliases(uniqueCode, rec.name, rec.subCat) + (rec.searchAlias ? (' ' + rec.searchAlias) : '')).trim()
         });
@@ -1566,6 +1568,51 @@
   };
 
   // 제조사 공식 자료 탭 렌더러 (Specifications · Performance · Accessories · Package · Download)
+  window.selectPdpSubModel = function (code, spec) {
+    const cleanCode = String(code || '').trim();
+    window.__SELECTED_PDP_SUBMODEL = cleanCode;
+    document.querySelectorAll('#pdpSubModelPills .pdp-submodel-pill').forEach(btn => {
+      const isMatch = cleanCode && btn.dataset.code === cleanCode;
+      btn.classList.toggle('active', isMatch);
+      btn.style.background = isMatch ? '#0E448A' : '#FFFFFF';
+      btn.style.color = isMatch ? '#FFFFFF' : '#1E293B';
+      btn.style.borderColor = isMatch ? '#0E448A' : '#CBD5E1';
+    });
+    const sel = document.getElementById('pdpSubModelSelect');
+    if (sel && sel.value !== cleanCode) sel.value = cleanCode;
+    const box = document.getElementById('pdpSubModelSpecBox');
+    if (box) {
+      if (cleanCode) {
+        box.style.display = 'flex';
+        box.innerHTML = `<span style="font-weight:800;color:#0E448A;font-family:var(--mono,monospace);white-space:nowrap;">✓ ${cleanCode}</span><span style="color:#334155;">${spec ? String(spec) : '선택됨 — 아래 견적 상담 버튼 클릭 시 모델명이 자동 입력됩니다'}</span>`;
+      } else {
+        box.style.display = 'none';
+      }
+    }
+  };
+
+  function getCategoryAddonOptions(it) {
+    const cat = String((it && it.cat) || '');
+    const sub = String((it && it.oraSubCat) || '');
+    if (cat === '운반하역유압' || cat === '운반·유압·리프트' || /파레트|스태커|테이블|드럼|고소|공조|리프트/.test(sub)) {
+      return [
+        { id: 'opt_wheel', name: '우레탄 / 나일론 바퀴 상담' },
+        { id: 'opt_fork', name: '포크 길이·외폭 맞춤 상담' },
+        { id: 'opt_delivery', name: '현장 화물·하차 지원 문의' },
+        { id: 'opt_parts', name: '정기 점검·예비 부품 문의' }
+      ];
+    }
+    if (cat === '수동하역제품' || cat === '수동하역·도르래' || /체인블럭|레바블럭|트로리|클램프|도비|도르래/.test(sub)) {
+      return [
+        { id: 'opt_chain_ext', name: '체인 길이 연장(특수 양정)' },
+        { id: 'opt_trolley', name: '빔 트로리·클램프 세트' },
+        { id: 'opt_cert', name: '시험성적서·인증서류 요청' },
+        { id: 'opt_parts', name: '예비 부품·수리 상담' }
+      ];
+    }
+    return (typeof PDP_ADDON_CATALOG !== 'undefined' ? PDP_ADDON_CATALOG : []);
+  }
+
   function renderMakerOfficialTabsHtml(it, esc) {
     const mt = it && it.oraMakerTabs;
     if (!mt || typeof mt !== 'object') return '';
@@ -1987,6 +2034,27 @@
                 : `<h2 class="mono" style="font-size:36px;font-weight:900;color:#093268;margin:0 0 8px 0;letter-spacing:-0.03em;">${esc(it.code)}</h2>`}
               <div style="font-size:18.5px;font-weight:700;color:#0E448A;line-height:1.58;margin-bottom:6px;">${esc(profile.tagline)}</div>
               <div style="font-size:16.5px;color:#5B6B82;">${esc(it.series)}</div>
+              ${(() => {
+                window.__SELECTED_PDP_SUBMODEL = '';
+                const sms = Array.isArray(it.oraSubModels) ? it.oraSubModels : [];
+                if (sms.length < 2) return '';
+                return `
+                  <div style="margin:14px 0 4px 0;padding:12px 14px;background:#F8FAFC;border:1px solid #DCE6F2;border-radius:8px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+                      <span style="font-size:14.5px;font-weight:800;color:#093268;">세부 모델 구성 (${sms.length}종)</span>
+                      <span style="font-size:12.5px;color:#64748B;">모델을 클릭하거나 선택해 견적 문의</span>
+                    </div>
+                    <div id="pdpSubModelPills" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+                      ${sms.map(m => `<button type="button" class="pdp-submodel-pill" data-code="${esc(m.code)}" onclick="window.selectPdpSubModel('${esc(m.code)}', '${esc(m.spec || '')}')" style="padding:5px 11px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;color:#1E293B;font-size:13.5px;font-weight:700;font-family:var(--mono,monospace);cursor:pointer;transition:all .15s;">${esc(m.code)}</button>`).join('')}
+                    </div>
+                    <select id="pdpSubModelSelect" onchange="const opt=this.options[this.selectedIndex]; window.selectPdpSubModel(this.value, opt ? (opt.dataset.spec || '') : '');" style="width:100%;height:42px;padding:0 12px;border:1px solid #CBD5E1;border-radius:6px;background:#FFFFFF;color:#0F172A;font-size:14.5px;font-weight:700;cursor:pointer;">
+                      <option value="">세부 모델을 선택해주세요 (전체 ${sms.length}종)</option>
+                      ${sms.map(m => `<option value="${esc(m.code)}" data-spec="${esc(m.spec || '')}">${esc(m.code)}${m.spec ? ' — ' + esc(m.spec) : ''}</option>`).join('')}
+                    </select>
+                    <div id="pdpSubModelSpecBox" style="display:none;margin-top:8px;padding:8px 10px;border-radius:6px;background:#EFF6FF;border:1px solid #BFDBFE;font-size:13.5px;align-items:center;gap:8px;flex-wrap:wrap;"></div>
+                  </div>
+                `;
+              })()}
 
               <div class="pdp-ed-kpi-strip">
                 <div class="pdp-ed-kpi-cell">
@@ -2016,14 +2084,14 @@
               <div style="margin:0 0 18px 0;">
                 <div style="font-size:15.5px;font-weight:700;color:#334155;margin-bottom:8px;">함께 문의할 현장 옵션 선택</div>
                 <div class="pdp-opt-grid">
-                  ${(typeof PDP_ADDON_CATALOG !== 'undefined' ? PDP_ADDON_CATALOG : []).map(o => `<label style="border:1px solid #DCE6F2;border-radius:4px;padding:8px 11px;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:15.5px;color:#1E293B;background:#F5F9FF;"><input type="checkbox" id="${o.id}" /> ${esc(o.name)}</label>`).join('')}
+                  ${getCategoryAddonOptions(it).map(o => `<label style="border:1px solid #DCE6F2;border-radius:4px;padding:8px 11px;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:15.5px;color:#1E293B;background:#F5F9FF;"><input type="checkbox" id="${o.id}" /> ${esc(o.name)}</label>`).join('')}
                 </div>
               </div>
             </div>
 
             <div style="display:grid;gap:9px;">
               <a href="tel:1600-5157" class="pdp-tel-btn" onclick="if(window.innerWidth>=1121){event.preventDefault();return false;} window.fireNaverConversion && window.fireNaverConversion('custom001', 1);" style="width:100%;min-height:48px;height:auto;padding:10px 14px;border-radius:5px;background:#0E448A;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 6px;font-size:clamp(14.5px,3.8vw,16.5px);font-weight:800;line-height:1.35;text-align:center;letter-spacing:-0.02em;box-sizing:border-box;"><span>전화상담 · 단가·재고 문의</span><span style="white-space:nowrap;">1600-5157</span></a>
-              <button type="button" onclick="requestConsultFromPdp('${esc(it.code)}')" style="width:100%;height:46px;border-radius:5px;background:#093268;color:#fff;border:none;font-size:16.5px;font-weight:800;cursor:pointer;">온라인 견적·사양 상담</button>
+              <button type="button" onclick="requestConsultFromPdp(window.__SELECTED_PDP_SUBMODEL || '${esc(it.code)}')" style="width:100%;height:46px;border-radius:5px;background:#093268;color:#fff;border:none;font-size:16.5px;font-weight:800;cursor:pointer;">온라인 견적·사양 상담</button>
             </div>
           </div>
         </div>
