@@ -192,7 +192,11 @@
     }
     if (cap) cap.textContent = item.caption || '제품 상세 · 제원 도면 원본';
     if (cnt) cnt.textContent = ZOOM_STATE.gallery.length > 1 ? `${ZOOM_STATE.index + 1} / ${ZOOM_STATE.gallery.length}` : '1 / 1';
-    if (openOrig) openOrig.href = item.src;
+    if (openOrig) {
+      const isInternalSrc = !/^https?:\/\//i.test(String(item.src || '')) || /(orawinch\.co\.kr|oratech-manager\.onrender\.com)/i.test(String(item.src || ''));
+      openOrig.href = isInternalSrc ? item.src : '#';
+      openOrig.style.display = isInternalSrc ? 'inline-flex' : 'none';
+    }
     const hasMulti = ZOOM_STATE.gallery.length > 1;
     if (prevBtn) prevBtn.style.display = hasMulti ? 'inline-flex' : 'none';
     if (nextBtn) nextBtn.style.display = hasMulti ? 'inline-flex' : 'none';
@@ -1569,7 +1573,7 @@
     const hasPerf = mt.performance && Array.isArray(mt.performance.rows) && mt.performance.rows.length > 0;
     const hasAcc = (Array.isArray(mt.accessoriesStd) && mt.accessoriesStd.length > 0) || (Array.isArray(mt.accessoriesOpt) && mt.accessoriesOpt.length > 0);
     const hasPkg = Array.isArray(mt.packageInfo) && mt.packageInfo.length > 0;
-    const hasMan = Array.isArray(mt.manuals) && mt.manuals.length > 0;
+    const pdfManuals = (Array.isArray(mt.manuals) ? mt.manuals : []).filter(m => m && /\.pdf(\?|$)/i.test(String(m.url || ''))); const hasMan = pdfManuals.length > 0;
     if (!hasSpecs && !hasPerf && !hasAcc && !hasPkg && !hasMan) return '';
 
     const tabs = [];
@@ -1577,14 +1581,14 @@
     if (hasPerf) tabs.push({ key: 'perf', label: '퍼포먼스 (Performance)' });
     if (hasAcc) tabs.push({ key: 'acc', label: '기본·옵션 악세서리' });
     if (hasPkg) tabs.push({ key: 'pkg', label: '포장·중량 (Package)' });
-    if (hasMan) tabs.push({ key: 'man', label: `매뉴얼 PDF (${mt.manuals.length})` });
+    if (hasMan) tabs.push({ key: 'man', label: `매뉴얼 PDF (${pdfManuals.length})` });
     const firstKey = tabs[0].key;
 
     return `
       <div class="pdp-rich-section pdp-maker-tabs-wrap">
         <div class="pdp-sec-head">
           <span><span class="pdp-sec-num">02-B</span>제조사 공식 기술자료 탭 · ${esc(mt.makerName || '공식 제조사')}</span>
-          ${mt.officialUrl ? `<a href="${esc(mt.officialUrl)}" target="_blank" rel="noopener noreferrer" class="pdp-ext-link">제조사 원문 보기 ↗</a>` : ''}
+
         </div>
         <div class="pdp-maker-tab-bar" role="tablist">
           ${tabs.map(t => `<button type="button" role="tab" class="pdp-maker-tab-btn ${t.key === firstKey ? 'active' : ''}" onclick="switchPdpMakerTab(this, '${t.key}')">${esc(t.label)}</button>`).join('')}
@@ -1635,7 +1639,7 @@
         ${hasMan ? `
           <div class="pdp-maker-tab-panel" data-tab="man" style="display:${firstKey === 'man' ? 'block' : 'none'};">
             <div style="display:flex;flex-wrap:wrap;gap:10px;padding:6px 0;">
-              ${mt.manuals.map(m => `<a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer" class="pdp-ref-pill ${/\.pdf$/i.test(m.url) ? 'pdp-ref-pill--pdf' : ''}">${/\.pdf$/i.test(m.url) ? '📄' : '🔗'} ${esc(m.label)} ↗</a>`).join('')}
+              ${pdfManuals.map(m => `<a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer" class="pdp-ref-pill pdp-ref-pill--pdf">📄 ${esc(m.label)} ↗</a>`).join('')}
             </div>
           </div>
         ` : ''}
@@ -1956,7 +1960,7 @@
                 <button type="button" class="pdp-hero-trust-btn" onclick="const m=document.getElementById('pdpHeroMainImg');openOraImgZoom(m.dataset.rawSrc||m.src, '${esc(it.code)} 대표 사진', window.__CURRENT_PDP_ZOOM_GALLERY, Number(m.dataset.zoomIdx||0))">🔍 원본 사진·도면 크게 보기 (${heroZoomItems.length}장)</button>
                 <button type="button" class="pdp-hero-trust-btn" onclick="copyProductDirectLink('${esc(it.code)}')">🔗 이 제품 링크 복사</button>
                 <button type="button" class="pdp-hero-trust-btn" onclick="printProductSpecSheet('${esc(it.code)}')">📄 제품 제원서(PDF)</button>
-                ${it.oraMakerUrl ? `<a class="pdp-hero-trust-btn" href="${esc(it.oraMakerUrl)}" target="_blank" rel="noopener noreferrer">제조사 공식 자료 ↗</a>` : ''}
+
               </div>
             </div>
           </div>
@@ -2114,34 +2118,19 @@
         ` : ''}
 
         ${(() => {
-          const extLinks = (profile.links || []).filter(lk => lk && lk.url && !/orawinch\.co\.kr/i.test(lk.url) && !/기존/.test(lk.label || ''));
-          const seenU = new Set();
-          const uniqExt = extLinks.filter(lk => { if (seenU.has(lk.url)) return false; seenU.add(lk.url); return true; });
           const pdfLinks = (Array.isArray(it.oraPdfs) ? it.oraPdfs : []).map((p, idx) => {
             if (typeof p === 'string') return { label: `공식 카탈로그·도면 PDF #${idx + 1}`, url: p };
             if (p && p.url) return { label: p.label || `공식 카탈로그·도면 PDF #${idx + 1}`, url: p.url };
             return null;
-          }).filter(Boolean);
-          let html = '';
-          if (pdfLinks.length) {
-            html += `
+          }).filter(lk => lk && /\.pdf(\?|$)/i.test(String(lk.url || '')));
+          if (!pdfLinks.length) return '';
+          return `
             <div class="pdp-rich-section">
               <div class="pdp-sec-head"><span>공식 인증서 · 외형도 · 전기도면 · 카탈로그 PDF (${pdfLinks.length}종)</span></div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 ${pdfLinks.map(lk => `<a href="${esc(lk.url)}" target="_blank" rel="noopener" class="pdp-ref-pill pdp-ref-pill--pdf">📄 ${esc(lk.label)} ↗</a>`).join('')}
               </div>
             </div>`;
-          }
-          if (uniqExt.length) {
-            html += `
-            <div class="pdp-rich-section">
-              <div class="pdp-sec-head"><span>제조사 공식 홈페이지 · 자료실 바로가기</span></div>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                ${uniqExt.map(lk => `<a href="${esc(lk.url)}" target="_blank" rel="noopener" class="pdp-ref-pill">🔗 ${esc(lk.label)} ↗</a>`).join('')}
-              </div>
-            </div>`;
-          }
-          return html;
         })()}
 
         <!-- 공통 규격 푸터: 출고 · 정비 · 서류 안내 -->
