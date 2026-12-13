@@ -1151,7 +1151,9 @@
     const codeCompact = code.replace(/[^A-Z0-9]/g, '');
 
     // 1) 스펙 테이블 셀 안에 정확히 모델코드가 있는 경우 최우선 매칭 (예: PU-200B -> winch/electric/PU)
+    // 단, 특수장비(HANDCAR 등)가 다른 기본 윈치(PU-200B 등)의 제원을 인용한 경우는 제외
     for (const rec of fullList) {
+      if (String(rec.code || '').toUpperCase() === 'HANDCAR' || String(rec.slug || '').toLowerCase().includes('special/handcar')) continue;
       if (Array.isArray(rec.specTables)) {
         for (const tbl of rec.specTables) {
           for (const row of tbl) {
@@ -1370,9 +1372,12 @@
           it.featured = Boolean(rec.featured || it.priorityGroup === 1);
           it.erpSales1yCount = Number(rec.erpSales1yCount || 0);
           it.erpSales1yAmount = Number(rec.erpSales1yAmount || 0);
-          it.searchAlias = buildSearchAliases(it.code, rec.name, rec.subCat, rec);
-          // 다중 모델 페이지가 아닌 1:1 단일 제품 페이지만 중복 제외 표시
-          const isSeriesMatched = /^(PU|FU|CP|CWG|GX|GXR|KT|PCW|VF|APW|DU|KIO|YT|FY|KW|AT|NS|DV|DHC|RKEP|RKEX|RKED|RKEN|RKEXC|DLB|BHW|HW|VC|LX|TIL|PML|LK-DA|JH-)/i.test(it.code);
+          const recCodeAlias = rec.code ? (rec.code + ' ' + String(rec.code).replace(/[-_]/g, '')) : '';
+          it.searchAlias = (buildSearchAliases(it.code, rec.name, rec.subCat, rec) + ' ' + recCodeAlias).trim();
+          // 다중 모델 페이지가 아닌 1:1 단일 제품 페이지만 중복 제외 표시 (단, WBSR·HANDCAR 등 독립 모델은 절대 삼키지 않음)
+          const recCodeUp = String(rec.code || '').toUpperCase();
+          const neverSwallow = (recCodeUp === 'WBSR' || recCodeUp === 'HANDCAR');
+          const isSeriesMatched = !neverSwallow && /^(PU|FU|CP|CWG|GX|GXR|KT|PCW|VF|APW|DU|KIO|YT|FY|KW|AT|NS|DV|DHC|RKEP|RKEX|RKED|RKEN|RKEXC|DLB|BHW|HW|VC|LX|TIL|PML|LK-DA|JH-)/i.test(it.code);
           if (isSeriesMatched) matchedRecordIds.add(rec.id);
         }
       }
