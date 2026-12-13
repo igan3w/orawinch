@@ -819,6 +819,7 @@
           ['모델 코드', code],
           ['정격 하중', item.cap],
           ['와이어 로프', item.rope],
+          ['기본 양정', isShock ? '해당 없음 (제어기)' : (/DU-700|CK500/i.test(code) ? '기본 3m (연장 주문 가능)' : '표준 4m (현장 맞춤 양정 연장 가능)')],
           ['세부 사양', item.spec],
           ['제어/브레이크', /M$/i.test(code) ? '고용량 마그네트 전자 브레이크 (정밀 제동)' : '플러그 타입 탈부착 제어 스위치 + 자동 브레이크']
         ],
@@ -942,11 +943,13 @@
     if (item.cat === '호이스트' || /^LK-/i.test(code) || slug.startsWith('hoist/')) {
       const isShock = code === 'SHOCK-STAR';
       return {
-        maker: isShock ? '쇼크레스타 (호이스트·크레인 소프트스타터)'
-          : slug.includes('/kd/') ? '극동호이스트 (KUKDONG 산업용 정품)'
-          : slug.includes('/lgm/') ? 'LGM 산업용 전동 호이스트'
-          : slug.includes('/ss/') ? 'SS / 삼성 산업용 전동 호이스트'
-          : ((code.startsWith('DS-') || slug.startsWith('daesan/')) ? '대산이노텍 (DAESAN INOTEC · 대한민국 정품)' : ((code.startsWith('LK-') || slug.includes('/lk/')) ? '(주)엘케이 LK 산업용 전동 체인호이스트 (국산 정품)' : ((item.oraSubCat === '호이스트(쌍용)' || slug.startsWith('sy_') || /sylift\.net/i.test(String(item.oraMakerUrl || ''))) ? '쌍용리프트 (SYLIFT)' : 'DUKE / 오라테크 전동 호이스트'))),
+        maker: isShock ? '쇼크레스타 (SHOCK-STAR)'
+          : /^DU-\d+K/i.test(code) ? '종혁산업 (Power-UP)'
+          : slug.includes('/kd/') ? '극동호이스트 (KUKDONG)'
+          : slug.includes('/lgm/') ? 'LGM호이스트'
+          : slug.includes('/samsung/') ? '삼성호이스트'
+          : slug.includes('/ss/') ? '쌍용리프트'
+          : ((code.startsWith('DS-') || slug.startsWith('daesan/')) ? '대산 (DAESAN)' : ((code.startsWith('LK-') || slug.includes('/lk/')) ? 'LK호이스트 ((주)엘케이)' : ((item.oraSubCat === '호이스트(쌍용)' || slug.startsWith('sy_')) ? '쌍용리프트' : '오라테크 취급 정품 (전동 호이스트)'))),
         origin: '한국 / 대만 산업용 규격',
         tagline: isShock
           ? '호이스트·크레인 기동 충격 및 화물 흔들림(스웨이) 원천 차단 소프트스타트 제어기'
@@ -987,15 +990,17 @@
       const isPulley = slug.includes('dolelae') || slug.includes('tripod');
       const isDaesanMan = code.startsWith('DS-') || slug.startsWith('daesan/');
       return {
-        maker: isDaesanMan ? '대산이노텍 (DAESAN INOTEC · 대한민국 정품)'
+        maker: isDaesanMan ? '대산 (DAESAN)'
+          : (/엘레판트|엘레펀트|elephant|^C-21$/i.test(code + ' ' + String(item.oraName || '') + ' ' + String(item.series || '') + ' ' + slug) ? '엘레판트 (ELEPHANT · 일본)'
+          : (/키토|\bkito\b/i.test(code + ' ' + String(item.oraName || '') + ' ' + slug) ? '키토 (KITO · 일본)'
           : isMag ? 'PML 네오디뮴 영구자석 리프터'
           : isTil ? 'SUPER TIL 수동 와이어로프 루퍼(만능윈치)'
-          : isLever ? '쌍용 MAX / 산업용 레바블럭'
+          : isLever ? (/^LX-|MAX/i.test(code + ' ' + String(item.oraName || '')) ? 'MAX (쌍용 MAX)' : '오라테크 취급 정품 (수동 레바블럭)')
           : isClamp ? '산업용 강판·H빔·드럼 리프팅 클램프'
           : isTrolley ? 'I빔 / H빔 주행용 기어드·플레인 트로리'
           : isDobi ? '중량물 이설 도비롤러 · 유압 자키'
           : isPulley ? '중량물 스내치 도르래 · 삼각대(트라이포드)'
-          : 'V-TAL / 산업 표준 수동 체인블럭',
+          : (/^VC-|V-?TAL/i.test(code + ' ' + String(item.oraName || '')) ? 'V-TAL (바이탈)' : '오라테크 취급 정품 (수동 체인블럭)'))),
         origin: '한국 / 글로벌 산업 안전 규격 (안전율 3~4배)',
         tagline: isMag
           ? '전기 ZERO · 정전 시 낙하 위험 ZERO! 고자력 네오디뮴 영구자석 철판·환봉 리프터'
@@ -1360,6 +1365,7 @@
           it.oraCode = rec.code || '';
           it.oraSlug = rec.slug;
           it.oraSubCat = rec.subCat || '';
+          it.oraMaker = rec.maker || '';
           it.oraName = rec.name || '';
           it.oraRawCat = rec.cat || '';
           it.oraDetailUrl = rec.detailUrl;
@@ -1439,6 +1445,7 @@
           oraId: rec.id,
           oraSlug: rec.slug,
           oraSubCat: rec.subCat || '',
+          oraMaker: rec.maker || '',
           oraName: rec.name || '',
           oraRawCat: rec.cat || '',
           oraDetailUrl: rec.detailUrl,
@@ -1872,6 +1879,10 @@
 
     const baseAsset = getAssetBase();
     const profile = buildRichProfileForItem(it);
+    const _verifiedOraMaker = String(it.oraMaker || '').trim();
+    if (_verifiedOraMaker && _verifiedOraMaker !== '오라테크 공식공급') {
+      profile.maker = _verifiedOraMaker;
+    }
     const myGroupKey = typeof getGalleryGroupMeta === 'function' ? getGalleryGroupMeta(it).key : it.series;
     const siblings = CATALOG_ITEMS.filter(x => {
       if (typeof getGalleryGroupMeta === 'function') return getGalleryGroupMeta(x).key === myGroupKey;
@@ -2113,7 +2124,7 @@
             <div class="pdp-ed-col-box">
               <div style="font-size:15.5px;font-weight:800;color:#141414;margin-bottom:12px;">주요 설계 및 현장 장점</div>
               <ul class="pdp-bullet-list">
-                ${[...(Array.isArray(it.oraFeatures) ? it.oraFeatures : []), ...(profile.highlights || [])].filter((v, idx, arr) => v && arr.indexOf(v) === idx).slice(0, 6).map((h, i) => `<li><span class="pdp-bullet-num">0${i + 1}</span><span>${esc(h)}</span></li>`).join('')}
+                ${[...(Array.isArray(it.oraFeatures) ? it.oraFeatures : []), ...(profile.highlights || [])].filter((v, idx, arr) => v && !/공식 취급 라인업 연동|공식 취급 제품:/.test(v) && arr.indexOf(v) === idx).slice(0, 6).map((h, i) => `<li><span class="pdp-bullet-num">0${i + 1}</span><span>${esc(h)}</span></li>`).join('')}
               </ul>
             </div>
             <div class="pdp-ed-col-box muted">
