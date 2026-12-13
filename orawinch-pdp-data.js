@@ -1080,7 +1080,7 @@
     const isTable = slug.includes('table');
     const isDrum = slug.includes('drum');
     return {
-      maker: (/^ih_/i.test(slug) || /inhwaiom\.com/i.test(String(item.oraMakerUrl || ''))) ? '런바코리아 (인화아이오엠 정품)' : ((/^jh_/i.test(slug) || /jhlift\.or\.kr/i.test(String(item.oraMakerUrl || ''))) ? '(주)종혁산업 (JONG HYUK · 리프트 전문 정품)' : (isScissor ? 'DINGLI / 쌍용리프트 (고소작업대 정품)' : '쌍용리프트')),
+      maker: (/^ih_/i.test(slug) || /inhwaiom\.com/i.test(String(item.oraMakerUrl || ''))) ? '런바 (Runva)' : ((/^jh_/i.test(slug) || /jhlift\.or\.kr/i.test(String(item.oraMakerUrl || ''))) ? '(주)종혁산업 (JONG HYUK · 리프트 전문 정품)' : (isScissor ? 'DINGLI / 쌍용리프트 (고소작업대 정품)' : '쌍용리프트')),
       origin: '한국 / 글로벌 산업용 규격',
       tagline: isScissor
         ? '실내외 천장 배관·전기·소방 공사 필수 — 24V 전동 자주식 시저스·수직 고소작업대'
