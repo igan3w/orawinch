@@ -5169,10 +5169,11 @@
       const t = String(token || '').trim().toLowerCase();
       if (!t) return [];
       const compact = t.replace(/[\s\-_]/g, '');
+      const isAsciiOnly = /^[a-z0-9]+$/.test(compact);
       const out = new Set([t]);
       if (compact) out.add(compact);
       for (const group of CATALOG_SEARCH_SYNONYMS) {
-        if (group.some(w => w === t || w === compact || (w.length >= 2 && compact.length >= 2 && w.startsWith(compact)))) {
+        if (group.some(w => w === t || w === compact || (!isAsciiOnly && w.length >= 2 && compact.length >= 2 && w.startsWith(compact)))) {
           group.forEach(w => out.add(w));
         }
       }
@@ -5241,11 +5242,22 @@
       const titleCore = `${code} ${oraCode} ${it.name || ''} ${it.oraName || ''} ${it.series || ''} ${it.cat || ''} ${it.oraSubCat || ''} ${brandHints}`.toLowerCase();
       const raw = `${titleCore} ${it.cap || ''} ${it.rope || ''} ${it.spec || ''} ${it.searchAlias || ''}`.toLowerCase();
       const compact = raw.replace(/[\s\-_,]/g, '');
+      // 단어 경계를 유지한 영문/숫자 토큰 목록 (예: "COMEUP CP / CWG"가 "comeupcwg"로 붙어 "pcw"에 오매칭되는 버그 원천 차단)
+      const asciiTokens = Array.from(new Set(
+        raw
+          .split(/[^a-z0-9\-_]+/)
+          .flatMap(tok => {
+            const c = tok.replace(/[\-_]/g, '');
+            const parts = tok.split(/[\-_]+/).filter(Boolean);
+            return c ? [c, ...parts] : parts;
+          })
+          .filter(Boolean)
+      ));
       const codeCompact = code.toLowerCase().replace(/[\s\-_]/g, '');
       const oraCodeCompact = oraCode.toLowerCase().replace(/[\s\-_]/g, '');
       const aliasCompact = String(it.searchAlias || '').toLowerCase().replace(/[\s\-_,]/g, '');
       const chosung = extractKoreanChosung(`${it.name || ''} ${it.oraName || ''} ${it.series || ''} ${it.cat || ''} ${it.oraSubCat || ''} ${brandHints}`);
-      it._cachedHay = { raw, compact, titleCore, codeCompact, oraCodeCompact, aliasCompact, chosung };
+      it._cachedHay = { raw, compact, asciiTokens, titleCore, codeCompact, oraCodeCompact, aliasCompact, chosung };
       it._cachedHayAlias = it.searchAlias || '';
       return it._cachedHay;
     }
@@ -5256,7 +5268,7 @@
       if (!kwRaw) return items.slice();
       const kwCompact = kwRaw.replace(/[\s\-_]/g, '');
       const isChosungOnly = /^[ㄱ-ㅎ\s]+$/.test(kwRaw);
-      const isModelCodeQuery = /^[a-z0-9][a-z0-9\-_]{2,}$/i.test(kwRaw) && /[a-z]/i.test(kwRaw) && /\d/.test(kwRaw);
+      const isModelCodeQuery = /^[a-z0-9][a-z0-9\-_]{1,}$/i.test(kwRaw) && /[a-z]/i.test(kwRaw);
 
       const rawTokens = kwRaw.split(/\s+/).filter(Boolean).flatMap(splitCompoundKoreanToken);
       const tokenVariantGroups = rawTokens.map(t => {
@@ -5270,10 +5282,10 @@
         const oc = hay.oraCodeCompact;
         if (!kwCompact) return 0;
         if (c === kwCompact || (oc && oc === kwCompact)) return 4; // 정확 일치
-        if (c.startsWith(kwCompact) || (oc && oc.startsWith(kwCompact))) return 3; // 코드 접두 일치 (예: pcw3000 -> PCW-3000, PCW-3000LI)
-        if (c.includes(kwCompact) || (oc && oc.includes(kwCompact))) return 2; // 코드 부분 일치
+        if (c.startsWith(kwCompact) || (oc && oc.startsWith(kwCompact))) return 3; // 코드 접두 일치 (예: pcw -> PCW-5000, pcw3000 -> PCW-3000LI)
+        if (kwCompact.length >= 3 && (c.includes(kwCompact) || (oc && oc.includes(kwCompact)))) return 2; // 코드 부분 일치
         // alias 내 독립 모델 토큰 일치
-        if (isModelCodeQuery && hay.aliasCompact.includes(kwCompact)) return 1;
+        if (isModelCodeQuery && hay.asciiTokens.some(tok => tok === kwCompact || tok.startsWith(kwCompact))) return 1;
         return 0;
       }
 
@@ -5293,8 +5305,12 @@
         } else {
           ok = tokenVariantGroups.every(variants =>
             variants.some(v => {
-              if (hay.raw.includes(v)) return true;
               const vc = v.replace(/[\s\-_,]/g, '');
+              if (/^[a-z0-9]+$/.test(vc)) {
+                // 영문·숫자 검색어는 단어 경계 기준 매칭 (CP+CWG -> pcw 같은 인접 단어 오매칭 차단)
+                return hay.asciiTokens.some(tok => tok === vc || tok.startsWith(vc) || (vc.length >= 4 && tok.includes(vc)));
+              }
+              if (hay.raw.includes(v)) return true;
               return vc.length >= 2 && hay.compact.includes(vc);
             })
           );
@@ -5325,7 +5341,7 @@
           const tc = t.replace(/[\s\-_]/g, '');
           if (hay.codeCompact === tc) sc += 160;
           else if (hay.codeCompact.startsWith(tc)) sc += 90;
-          else if (codeL.includes(t) || (tc.length >= 2 && hay.codeCompact.includes(tc))) sc += 55;
+          else if (codeL.includes(t) || (tc.length >= 3 && hay.codeCompact.includes(tc))) sc += 55;
           if (subL.includes(t)) sc += 60;
           if (serL.includes(t)) sc += 45;
           if (catL.includes(t)) sc += 35;
@@ -5333,7 +5349,7 @@
         matched.push({ it, sc, cTier });
       }
 
-      // 정밀 모델코드 검색(예: pcw3000)에서 코드 직접 일치 제품이 있으면, 본문/설명에만 우연히 걸린 노이즈 제품(cTier===0)은 자동 제외!
+      // 모델코드/시리즈 검색(예: pcw, pcw3000, rkex)에서 코드 직접 일치 제품이 있으면 본문 노이즈(cTier===0) 자동 제외
       const finalPool = (isModelCodeQuery && hasStrongCodeHit)
         ? matched.filter(x => x.cTier >= 1)
         : matched;
