@@ -2963,7 +2963,7 @@
           </div>
           <div class="hero-quick-box">
             <form class="hero-quick-form" onsubmit="event.preventDefault();runHeroQuickSearch();">
-              <input type="text" id="heroQuickSearchInput" enterkeyhint="search" autocomplete="off" class="hero-quick-input" placeholder="모델명·품목 바로 검색 (예: PCW-5000, 220V, 호이스트)" aria-label="빠른 제품 검색" />
+              <input type="search" inputmode="search" id="heroQuickSearchInput" enterkeyhint="search" autocomplete="off" class="hero-quick-input" placeholder="모델명·품목 바로 검색 (예: PCW-5000, 220V, 호이스트)" aria-label="빠른 제품 검색" />
               <button type="submit" class="hero-quick-btn">바로 검색</button>
             </form>
             <div class="hero-quick-chips">
@@ -3476,7 +3476,7 @@
         <div class="cat-tabs" id="catalogCatTabs"></div>
         <div class="subcat-tabs" id="catalogSubTabs"></div>
         <div class="catalog-search-bar">
-          <form action="javascript:void(0)" onsubmit="event.preventDefault(); const i=document.getElementById('catalogSearchInput'); if(i){i.blur();} if(typeof renderCatalog==='function'){renderCatalog();} return false;" style="flex:1;display:flex;min-width:0;margin:0;"><input type="search" enterkeyhint="search" autocomplete="off" id="catalogSearchInput" class="search-input" style="width:100%;" placeholder="제품명·모델코드 검색 (예: 체인블럭, PCW-5000, 핸드파레트, 1톤)" oninput="renderCatalog()" /></form>
+          <form role="search" action="." method="get" onsubmit="return window.submitCatalogSearch(event);" style="flex:1;display:flex;align-items:center;gap:6px;min-width:0;margin:0;"><input type="search" inputmode="search" enterkeyhint="search" autocomplete="off" id="catalogSearchInput" class="search-input" style="flex:1;min-width:0;width:100%;" placeholder="제품명·모델코드 검색 (예: 체인블럭, PCW-5000, 핸드파레트, 1톤)" oninput="renderCatalog()" /><button type="submit" aria-label="제품 검색" style="flex:0 0 auto;height:42px;padding:0 14px;border-radius:8px;border:none;background:var(--cobalt);color:#fff;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap;">검색</button></form>
           <button type="button" id="btnAdvFilterToggle" class="adv-filter-toggle" onclick="toggleCatalogAdvFilters()">상세필터 ▾</button>
         </div>
         <div id="catalogAdvFilters" class="adv-filter-panel">
@@ -4918,11 +4918,60 @@
       STATE.minReqKg = 0;
       renderFilterBars(); renderCatalog(); scrollToSec('sec-catalog');
     }
+    window.dismissOraMobileKeyboard = function(inp) {
+      window.__oraSearchBlurGuardUntil = Date.now() + 700;
+      window.__oraSearchGuardScrollY = window.scrollY || window.pageYOffset || 0;
+      try {
+        if (inp) {
+          inp.setAttribute('readonly', 'readonly');
+          inp.blur();
+          setTimeout(() => { try { inp.removeAttribute('readonly'); } catch (_) {} }, 140);
+        }
+        if (document.activeElement && document.activeElement !== document.body && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+      } catch (_) {}
+    };
+    window.submitCatalogSearch = function(e) {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      const inp = document.getElementById('catalogSearchInput');
+      document.querySelectorAll('.ora-ac-list').forEach(el => { el.style.display = 'none'; });
+      if (typeof STATE !== 'undefined') {
+        STATE.cat = 'ALL'; STATE.subCat = 'ALL'; STATE.cap = 'ALL'; STATE.direction = 'ALL'; STATE.minReqKg = 0;
+      }
+      if (typeof renderFilterBars === 'function') renderFilterBars();
+      if (typeof renderCatalog === 'function') renderCatalog();
+      window.dismissOraMobileKeyboard(inp);
+      return false;
+    };
+    (function initOraInquiryFocusGuard() {
+      const bindGuard = () => {
+        const card = document.getElementById('hqInquiryCard');
+        if (!card || card.dataset.focusGuardBound) return;
+        card.dataset.focusGuardBound = '1';
+        card.addEventListener('focusin', (e) => {
+          if (Date.now() < (window.__oraSearchBlurGuardUntil || 0)) {
+            const target = e.target;
+            try { if (target && typeof target.blur === 'function') target.blur(); } catch (_) {}
+            const savedY = window.__oraSearchGuardScrollY;
+            if (typeof savedY === 'number') {
+              requestAnimationFrame(() => {
+                try { window.scrollTo({ top: savedY, behavior: 'instant' }); } catch (_) { window.scrollTo(0, savedY); }
+              });
+            }
+          }
+        }, true);
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindGuard);
+      else bindGuard();
+    })();
     function runHeroQuickSearch() {
       const heroInp = document.getElementById('heroQuickSearchInput');
       const catInp = document.getElementById('catalogSearchInput');
       const q = (heroInp ? heroInp.value : '').trim();
       if (catInp) catInp.value = q;
+      document.querySelectorAll('.ora-ac-list').forEach(el => { el.style.display = 'none'; });
+      window.dismissOraMobileKeyboard(heroInp);
       STATE.cat = 'ALL'; STATE.subCat = 'ALL'; STATE.cap = 'ALL'; STATE.direction = 'ALL'; STATE.minReqKg = 0;
       renderFilterBars(); renderCatalog(); scrollToSec('sec-catalog');
     }
@@ -6912,6 +6961,7 @@
               e.preventDefault();
               const it = currentMatches[Number(btn.dataset.idx)];
               closeBox();
+              if (typeof window.dismissOraMobileKeyboard === 'function') window.dismissOraMobileKeyboard(inp);
               if (it && typeof window.openProductDetailByCode === 'function') {
                 window.openProductDetailByCode(it.code);
               }
@@ -6934,12 +6984,12 @@
             e.preventDefault();
             activeIdx = (activeIdx - 1 + items.length) % items.length;
             items.forEach((el, i) => el.classList.toggle('active', i === activeIdx));
-          } else if (e.key === 'Enter') {
+          } else if (e.key === 'Enter' || e.keyCode === 13) {
             e.preventDefault();
             if (isOpen && activeIdx >= 0 && currentMatches[activeIdx]) {
               const it = currentMatches[activeIdx];
               closeBox();
-              try { inp.blur(); } catch (_) {}
+              if (typeof window.dismissOraMobileKeyboard === 'function') window.dismissOraMobileKeyboard(inp);
               if (typeof window.openProductDetailByCode === 'function') window.openProductDetailByCode(it.code);
               return;
             }
@@ -6957,14 +7007,18 @@
             }
             if (typeof renderFilterBars === 'function') renderFilterBars();
             if (typeof renderCatalog === 'function') renderCatalog();
-            try { inp.blur(); } catch (_) {}
-            try { if (document.activeElement && document.activeElement !== document.body && document.activeElement.blur) document.activeElement.blur(); } catch (_) {}
+            if (typeof window.dismissOraMobileKeyboard === 'function') window.dismissOraMobileKeyboard(inp);
             if (inputId === 'heroQuickSearchInput' && typeof scrollToSec === 'function') {
               scrollToSec('sec-catalog');
             }
           } else if (e.key === 'Escape') {
             closeBox();
           }
+        });
+        inp.addEventListener('search', () => {
+          closeBox();
+          if (typeof renderCatalog === 'function') renderCatalog();
+          if (typeof window.dismissOraMobileKeyboard === 'function') window.dismissOraMobileKeyboard(inp);
         });
         document.addEventListener('click', (e) => {
           if (!parent.contains(e.target)) closeBox();
