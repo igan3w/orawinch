@@ -4271,13 +4271,7 @@
         cadImg: ASSET_BASE + 'duke_cwg_dim.jpg',
         models: [
           ['FU-300B', '300Kg', 'Ø7mm × 40m', '속도 14~20m/min / 단상220V·삼상겸용 / 모터 2.0HP×4P / 자중 40Kg', 780000, ASSET_BASE + 'official/elec_fu_300b.jpg'],
-          ['FU-500B', '500Kg', 'Ø8mm × 50m', '속도 18~24m/min / 단상220V·삼상겸용 / 모터 2.5HP×4P / 자중 57Kg', 1150000, ASSET_BASE + 'official/elec_fu_300b.jpg'],
-          ['FU-1060', '1,000Kg (1톤)', 'Ø10mm × 60m', '속도 18~24m/min / 삼상 220/380V / 모터 5.0HP×6P / 자중 220Kg', 2600000, ASSET_BASE + 'official/elec_fu_3p.jpg'],
-          ['FU-1100', '1,100Kg', 'Ø12mm × 100m', '속도 13~20m/min / 삼상 220/380V / 모터 7.5HP×4P / 자중 290Kg', 3100000, ASSET_BASE + 'official/elec_fu_3p.jpg'],
-          ['FU-2000', '2,000Kg (2톤)', 'Ø16mm × 100m', '속도 11~18m/min / 삼상 220/380V / 모터 7.5HP×4P / 자중 450Kg', 4800000, ASSET_BASE + 'official/elec_fu_3p.jpg'],
-          ['FU-3000', '3,000Kg (3톤)', 'Ø18mm × 150m', '속도 11~18m/min / 삼상 220/380V / 모터 15.0HP×4P / 자중 850Kg', 7200000, ASSET_BASE + 'official/elec_fu_3p.jpg'],
-          ['FU-5000', '5,000Kg (5톤)', 'Ø22mm × 200m', '속도 11~18m/min / 삼상 220/380V / 모터 20.0HP×4P / 자중 1,500Kg', 11500000, ASSET_BASE + 'official/elec_fu_3p.jpg'],
-          ['FU-10000', '10,000Kg (10톤)', 'Ø32mm × 200m', '속도 9~13m/min / 삼상 220/380V / 모터 30.0HP×6P / 자중 2,800Kg', 21000000, ASSET_BASE + 'official/elec_fu_3p.jpg']
+          ['FU-500B', '500Kg', 'Ø8mm × 50m', '속도 18~24m/min / 단상220V·삼상겸용 / 모터 2.5HP×4P / 자중 57Kg', 1150000, ASSET_BASE + 'official/elec_fu_300b.jpg']
         ]
       },
       {
@@ -4393,7 +4387,7 @@
         img: ASSET_BASE + 'official/hoist_lk_da.jpg',
         cadImg: ASSET_BASE + 'duke_cwg_dim.jpg',
         models: [
-          ['DU-500K', '500Kg (0.5톤)', 'G80 로드체인 Ø6.3mm', '종혁산업 Power-UP 단상 220V 전동 체인호이스트 / 기본양정 4m / 전자식 브레이크', 780000, ASSET_BASE + 'official/hoist_du_ks.jpg'],
+          ['DU-500K', '500Kg (0.5톤)', 'G80 로드체인 Ø6.3mm', '종혁산업 Power-UP 단상 220V 전동 체인호이스트 / 기본양정 4m / 전자식 브레이크', 780000, ASSET_BASE + 'thumbs/hoist_sphase_du_series_179.jpg'],
           ['DU-1000K', '1,000Kg (1톤)', 'G80 로드체인 Ø7.1mm', '종혁산업 Power-UP 단상 220V 전동 체인호이스트 / 기본양정 4m / 전자식 브레이크', 950000, ASSET_BASE + 'official/hoist_du_1000k.jpg'],
           ['SHOCK-STAR', '전용량 호환', 'R·S·T 3상 결선형', '호이스트·크레인 출발 충격 및 화물 흔들림 방지 소프트스타트(쇼크레스타)', 180000, ASSET_BASE + 'official/hoist_shockstar.jpg']
         ]
@@ -5207,7 +5201,8 @@
       [/^APW[-\d]/i, 'stihl 스틸'],
       [/^(PU|FU)[-\d]/i, 'powerup 파워업 종혁 종혁산업'],
       [/^(CP|CWG|GX|GXR|DV|DHC|SL)[-\d]/i, 'comeup 컴업'],
-      [/^DU-(500K|1000K|2000K|902K|700|800|KS|시리즈)/i, 'powerup 파워업 종혁 종혁산업'],
+      [/^DU-(KS|903KS|904KS|700|시리즈)/i, '쌍용 쌍용리프트 쌍용호이스트 sylift'],
+      [/^DU-(500K|1000K|2000K|902K|800|_SERIES)/i, 'powerup 파워업 종혁 종혁산업'],
       [/^(DU-(160|200|203|210|212|240|250|300|500(?!K))|DUKE)/i, 'duke 듀크'],
       [/^KIO/i, 'kio 키오'],
       [/^YT[-\d]/i, 'yamagata 야마가타'],
@@ -6789,7 +6784,7 @@
       }
     });
   </script>
-  <script>(function(){var s=document.createElement('script');var r=(location.protocol==='file:')?'.':(/github\.io$/i.test(location.hostname||'')?'/orawinch':'');s.src=r+'/orawinch-pdp-data.js?v=20261214a';document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');var r=(location.protocol==='file:')?'.':(/github\.io$/i.test(location.hostname||'')?'/orawinch':'');s.src=r+'/orawinch-pdp-data.js?v=20261214b';document.body.appendChild(s);})();</script>
 
   <script>
     window.clearOraKeywordLanding = function () {
@@ -7290,8 +7285,8 @@
       { code: 'RKHN-16000YD', name: 'Runva 유압윈치', cat: '유압윈치', img: 'thumbs/runva_clean_ORA-112.jpg' },
       { code: 'PCW-3000LI', name: '포터블 82V 무선 배터리 윈치', cat: '엔진·배터리', img: 'official/eng_pcw3000li.jpg' },
       { code: 'C-21', name: '엘레판트 체인블럭 C-21', cat: '수동하역', img: 'catalog_ext/sy_14c5cc6672a7.jpg' },
-      { code: 'FU-1060', name: '파워-업 FU 시리즈 삼상', cat: '전동윈치', img: 'official/elec_fu_3p.jpg' },
-      { code: 'FU-1P', name: '파워-업 FU 시리즈 단상', cat: '전동윈치', img: 'official/elec_fu_1p.jpg' },
+      { code: 'FU-1060~FU-10000', name: '파워-업 고급형 전동윈치', cat: '전동윈치', img: 'official/elec_fu_3p.jpg' },
+      { code: 'FU-1060S/FU-1100S', name: '파워-업 FU타입 단상 전동윈치', cat: '전동윈치', img: 'official/elec_fu_1p.jpg' },
       { code: 'PCW-4000', name: '포터블 자동브레이크 엔진 윈치', cat: '엔진·배터리', img: 'official/eng_pcw4000.jpg' },
       { code: 'PCW-4500', name: '포터블 고출력 엔진 캡스턴 윈치', cat: '엔진·배터리', img: 'official/eng_pcw4500.jpg' },
       { code: 'APW-6000', name: '포터블 대용량 36V 무선 배터리 윈치', cat: '엔진·배터리', img: 'official/eng_apw6000.jpg' },

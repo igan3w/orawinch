@@ -686,7 +686,9 @@
     // 1. Power-UP PU / FU / GG / PW / SB / SL / CED / K-300 전동윈치 (PULLEY-* 수동 도르래 오매칭 원천 차단)
     if (!/^PULLEY/i.test(code) && item.oraSubCat !== '도르래/활차' && item.cat !== '수동하역제품' && (/^(PU-|PU$|FU-|FU$|FU-1P|FU-3P|GG|PW1|PW2|SB$|SL$|CED|CEP|K-300|TX-1000T|LM-500)/i.test(code) || slug.startsWith('winch/electric/'))) {
       const isHeavy = /^FU-|FU-3P|SB|TX-1000|LM-500/i.test(code);
-      const is3p = /3B$|FU-3P|1060|1100|2000|3000|5000|10000|TX-1000T|LM-500/i.test(code);
+      const isSinglePhaseFu = /1060S|1100S|1060-S|1100-S|FU-1P/i.test(code);
+      const isDualPhaseFu = /1050B|3050B|300B|500B/i.test(code);
+      const is3p = !isSinglePhaseFu && !isDualPhaseFu && /3B$|FU-3P|1060|1100|2000|3000|5000|10000|TX-1000T|LM-500/i.test(code);
       const isComeup = /^(GX|GXR|CP|CWG|CEP)/i.test(code);
       const isK300 = /^K-300/i.test(code);
       const isPowerUp = /^(PU|FU)/i.test(code);
@@ -1006,7 +1008,8 @@
       const hoistMaker = (item.oraMaker && item.oraMaker !== '오라테크 공식공급')
         ? item.oraMaker
         : isShock ? '쇼크레스타 (SHOCK-STAR)'
-        : /^DU-(\d+K|700|800|KS|시리즈|SERIES)/i.test(code) ? '종혁산업 (Power-UP)'
+        : (/^DU-(KS|903KS|904KS|700|시리즈)/i.test(code) || slug.includes('ssy_du') || slug.includes('du-ks') || slug.includes('du-700')) ? '쌍용리프트'
+        : /^DU-(\d+K|800|_SERIES)/i.test(code) ? '종혁산업 (Power-UP)'
         : slug.includes('/kd/') ? '극동호이스트 (KUKDONG)'
         : slug.includes('/lgm/') ? 'LGM호이스트'
         : slug.includes('/samsung/') ? '삼성호이스트'
@@ -1279,8 +1282,9 @@
       [/^VF-155/i, 'winch/engine/docma/VF155_aut'],
       [/^VF-80/i, 'winch/engine/docma/VF80_bolt'],
       [/^PU-/i, 'winch/electric/PU'],
-      [/^FU-(300|500)$/i, 'CODE:FU-1P'],
-      [/^FU-/i, 'CODE:FU-3P'],
+      [/^FU-(1060S|1100S|1060-S|1100-S|1P)/i, 'CODE:FU-1060S/FU-1100S'],
+      [/^FU-(1050|3050)/i, 'CODE:FU-1050B/FU-3050B'],
+      [/^FU-(1060|1100|2000|3000|5000|10000|3P)/i, 'CODE:FU-1060~FU-10000'],
       [/^CP-(500|750|900|1000)/i, 'CODE:CP-HD'],
       [/^CP-/i, 'CODE:CP-STD'],
       [/^CWG-(300|500|10077|10151|30075|30151)$/i, 'CODE:CWG-1P3P'],
@@ -1405,7 +1409,7 @@
   }
 
   async function fetchOraCatalogJsonWithFallback() {
-    const ver = '20261214a';
+    const ver = '20261214b';
     const isFile = typeof IS_FILE_LOCAL !== 'undefined' && IS_FILE_LOCAL;
     const primaryUrl = isFile
       ? `https://oratech-manager.onrender.com/ora_catalog_full.json?v=${ver}`
