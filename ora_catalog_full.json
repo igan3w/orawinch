@@ -47942,5 +47942,1420 @@
     "priorityGroup": 4,
     "sortOrder": 643,
     "maker": "오라테크 공식공급"
+  },
+  {
+    "id": "ST-HLC1HE",
+    "code": "HLC1HE~12WHE",
+    "slug": "supertool_hlc1he",
+    "cat": "수동하역·도르래",
+    "subCat": "클램프",
+    "name": "수평형 리프팅 클램프 (핸들잠금타입) HLC1HE~12WHE",
+    "liftSafe": true,
+    "thumbLocal": "supertool/hlc1he_main.jpg",
+    "makerUrl": "",
+    "detailImgs": [
+      {
+        "url": "supertool/hlc1he_main.jpg",
+        "kind": "detail",
+        "caption": "SUPERTOOL HLC1HE~12WHE 수평형 리프팅 클램프 (핸들잠금타입) 제품 사진"
+      },
+      {
+        "url": "supertool/hlc1he_diagram.jpg",
+        "kind": "spec",
+        "caption": "HLC1HE~12WHE 사용 예시 · 치수도 및 전체 제원표"
+      }
+    ],
+    "searchAlias": "슈퍼툴 SUPERTOOL 일본 수평형 리프팅 클램프 핸들잠금타입 HLC1HE HLC2HE HLC2WHE HLC3HE HLC4HE HLC4WHE HLC6HE HLC6WHE HLC8HE HLC8WHE HLC12HE HLC12WHE 강판 H빔 형강 가로 수평클램프",
+    "youtubeIds": [
+      "8NKjVavPNYA",
+      "hQ5_us0_rqk"
+    ],
+    "features": [
+      "스프링 잠금 장치로 초기 클램핑 힘을 안정적으로 유지",
+      "하중 중량에 비례하여 클램핑 힘 자동 증가",
+      "단조 특수 합금강의 본체와 샤클로 최적 강도·내구성 확보",
+      "고주파 담금질 처리로 캠 내구성 극대화",
+      "베이크드온 처리 마감으로 부식 방지 및 수명 연장",
+      "핸들 잠금식으로 안전하고 간편한 설치/해체",
+      "안전 작업 수칙: 강판·형강(H·I·T·L형강) 인양 시 반드시 2점 이상 균등 인양 준수"
+    ],
+    "textHints": [
+      "일본 SUPERTOOL 정품 · 재질: 특수 합금강 / 고장력강 · 열처리: 다이 포징 / 용접 구조",
+      "용량 1~12톤 · 클램핑 범위 0~25mm ~ 40~100mm (광폭 WHE 타입 포함 12종)",
+      "분해도·부품(캠/패드/스프링/볼트) 및 대량 견적 오라테크 직공급 문의 가능"
+    ],
+    "specTables": [
+      [
+        [
+          "모델 NO",
+          "정격 용량 (ton)",
+          "클램핑 범위 (mm)",
+          "중량 (kg)"
+        ],
+        [
+          "HLC1HE",
+          "1",
+          "0~25",
+          "3.0"
+        ],
+        [
+          "HLC2HE",
+          "2",
+          "0~30",
+          "5.5"
+        ],
+        [
+          "HLC2WHE",
+          "2",
+          "0~40",
+          "5.9"
+        ],
+        [
+          "HLC3HE",
+          "3",
+          "0~35",
+          "9.5"
+        ],
+        [
+          "HLC4HE",
+          "4",
+          "0~40",
+          "13.5"
+        ],
+        [
+          "HLC4WHE",
+          "4",
+          "25~60",
+          "19.0"
+        ],
+        [
+          "HLC6HE",
+          "6",
+          "0~45",
+          "23.0"
+        ],
+        [
+          "HLC6WHE",
+          "6",
+          "25~65",
+          "29.0"
+        ],
+        [
+          "HLC8HE",
+          "8",
+          "10~70",
+          "50.0"
+        ],
+        [
+          "HLC8WHE",
+          "8",
+          "30~90",
+          "52.0"
+        ],
+        [
+          "HLC12HE",
+          "12",
+          "20~80",
+          "70.0"
+        ],
+        [
+          "HLC12WHE",
+          "12",
+          "40~100",
+          "72.0"
+        ]
+      ]
+    ],
+    "subModels": [
+      {
+        "code": "HLC1HE",
+        "spec": "정격용량 1ton · 클램핑 0~25mm · 중량 3.0kg"
+      },
+      {
+        "code": "HLC2HE",
+        "spec": "정격용량 2ton · 클램핑 0~30mm · 중량 5.5kg"
+      },
+      {
+        "code": "HLC2WHE",
+        "spec": "정격용량 2ton · 광폭 클램핑 0~40mm · 중량 5.9kg"
+      },
+      {
+        "code": "HLC3HE",
+        "spec": "정격용량 3ton · 클램핑 0~35mm · 중량 9.5kg"
+      },
+      {
+        "code": "HLC4HE",
+        "spec": "정격용량 4ton · 클램핑 0~40mm · 중량 13.5kg"
+      },
+      {
+        "code": "HLC4WHE",
+        "spec": "정격용량 4ton · 광폭 클램핑 25~60mm · 중량 19.0kg"
+      },
+      {
+        "code": "HLC6HE",
+        "spec": "정격용량 6ton · 클램핑 0~45mm · 중량 23.0kg"
+      },
+      {
+        "code": "HLC6WHE",
+        "spec": "정격용량 6ton · 광폭 클램핑 25~65mm · 중량 29.0kg"
+      },
+      {
+        "code": "HLC8HE",
+        "spec": "정격용량 8ton · 클램핑 10~70mm · 중량 50.0kg"
+      },
+      {
+        "code": "HLC8WHE",
+        "spec": "정격용량 8ton · 광폭 클램핑 30~90mm · 중량 52.0kg"
+      },
+      {
+        "code": "HLC12HE",
+        "spec": "정격용량 12ton · 클램핑 20~80mm · 중량 70.0kg"
+      },
+      {
+        "code": "HLC12WHE",
+        "spec": "정격용량 12ton · 광폭 클램핑 40~100mm · 중량 72.0kg"
+      }
+    ],
+    "erpSales1yCount": 0,
+    "erpSales1yAmount": 0,
+    "featured": true,
+    "priorityGroup": 1,
+    "sortOrder": 101,
+    "cap": "1톤~12톤",
+    "specSummary": "SUPERTOOL(일본) 수평형 리프팅 클램프(핸들잠금타입) · 용량 1~12톤 · 클램핑 0~100mm · 12종",
+    "maker": "SUPERTOOL (일본)"
+  },
+  {
+    "id": "ST-HLC1HERF",
+    "code": "HLC1HERF~3HERF",
+    "slug": "supertool_hlc1herf",
+    "cat": "수동하역·도르래",
+    "subCat": "클램프",
+    "name": "신제품 수평형 리프팅 클램프 (핸들잠금타입 · RF형) HLC1HERF~3HERF",
+    "liftSafe": true,
+    "thumbLocal": "supertool/hlc_herf_main.jpg",
+    "makerUrl": "",
+    "detailImgs": [
+      {
+        "url": "supertool/hlc_herf_main.jpg",
+        "kind": "detail",
+        "caption": "SUPERTOOL 신제품 RF형 수평형 리프팅 클램프 HLC1HERF~3HERF"
+      },
+      {
+        "url": "supertool/rf_catalog.jpg",
+        "kind": "catalog",
+        "caption": "신제품 RF-Type 카탈로그 및 치수도"
+      },
+      {
+        "url": "supertool/hlc_herf_exploded.jpg",
+        "kind": "exploded",
+        "caption": "HLC1HERF~3HERF 제품 분해도"
+      }
+    ],
+    "searchAlias": "슈퍼툴 SUPERTOOL 일본 신제품 RF-Type RFID 수평형 리프팅 클램프 핸들잠금타입 HLC1HERF HLC2HERF HLC3HERF HCL1~3HERF HLC1~3HERF",
+    "youtubeIds": [
+      "8NKjVavPNYA",
+      "hQ5_us0_rqk"
+    ],
+    "features": [
+      "RFID 칩 기본 탑재로 체계적인 제품 점검 및 유지보수 지원",
+      "H빔, I빔, 철판 등 다양한 강재의 수평 리프팅에 최적화",
+      "핸들 잠금식(Lock Handle) 구조로 안전하고 간편한 설치/해체",
+      "특수 합금강 본체 채용으로 소형·경량화 및 최적의 강도 확보",
+      "베이크드온 마감 처리로 부식 방지 및 내구성 연장",
+      "신제품 RF-Type 개선: 외측 리브 형상·경도 최적화, 캠 볼트 구멍 사이즈 최적화 및 샤클 형상 강도 향상"
+    ],
+    "textHints": [
+      "신제품(RF-Type) 핵심 업그레이드: RFID 칩 내장 디지털 이력 관리 + 본체 리브/샤클 강성 강화",
+      "기존 HLC1HE~3HE 후속 업그레이드 사양 (캠·패드·스프링 부품 호환 지원)",
+      "용량 1~3톤 · 클램핑 범위 0~25 / 0~30 / 0~35mm"
+    ],
+    "specTables": [
+      [
+        [
+          "구분 (신제품 RF-Type 주요 변경점)",
+          "변경 내용"
+        ],
+        [
+          "스마트 관리",
+          "RFID 칩 추가로 디지털 데이터 관리 및 이력 추적 가능"
+        ],
+        [
+          "디자인/강도",
+          "외측 리브 형상 변경 및 디자인 개선, 경도(Hardness) 최적화"
+        ],
+        [
+          "부품 강화",
+          "캠 볼트 구멍 사이즈 최적화 및 샤클 형상 변경을 통한 내구성 향상"
+        ]
+      ],
+      [
+        [
+          "모델 NO",
+          "정격 용량 (ton)",
+          "클램핑 범위 (mm)",
+          "중량 (kg)"
+        ],
+        [
+          "HLC1HERF",
+          "1",
+          "0~25",
+          "3.4"
+        ],
+        [
+          "HLC2HERF",
+          "2",
+          "0~30",
+          "6.1"
+        ],
+        [
+          "HLC3HERF",
+          "3",
+          "0~35",
+          "9.9"
+        ]
+      ]
+    ],
+    "subModels": [
+      {
+        "code": "HLC1HERF",
+        "spec": "정격용량 1ton · 클램핑 0~25mm · 중량 3.4kg · RFID 내장"
+      },
+      {
+        "code": "HLC2HERF",
+        "spec": "정격용량 2ton · 클램핑 0~30mm · 중량 6.1kg · RFID 내장"
+      },
+      {
+        "code": "HLC3HERF",
+        "spec": "정격용량 3ton · 클램핑 0~35mm · 중량 9.9kg · RFID 내장"
+      }
+    ],
+    "erpSales1yCount": 0,
+    "erpSales1yAmount": 0,
+    "featured": true,
+    "priorityGroup": 1,
+    "sortOrder": 102,
+    "cap": "1톤~3톤",
+    "specSummary": "SUPERTOOL(일본) 신제품 RF형 수평형 리프팅 클램프 · RFID 칩 탑재 · 용량 1~3톤 · 0~35mm",
+    "maker": "SUPERTOOL (일본)"
+  },
+  {
+    "id": "ST-SVC1HE",
+    "code": "SVC1HE~12WHE",
+    "slug": "supertool_svc1he",
+    "cat": "수동하역·도르래",
+    "subCat": "클램프",
+    "name": "수직형 리프팅 클램프 (핸들잠금타입) SVC1HE~12WHE",
+    "liftSafe": true,
+    "thumbLocal": "supertool/svc1he_main.jpg",
+    "makerUrl": "",
+    "detailImgs": [
+      {
+        "url": "supertool/svc1he_main.jpg",
+        "kind": "spec",
+        "caption": "SUPERTOOL SVC1HE~12WHE 수직형 리프팅 클램프 사용 예시 및 치수·제원표"
+      }
+    ],
+    "searchAlias": "슈퍼툴 SUPERTOOL 일본 수직형 리프팅 클램프 핸들잠금타입 SVC1HE SVC2HE SVC2WHE SVC3HE SVC4HE SVC4WHE SVC6HE SVC6WHE SVC8HE SVC8WHE SVC12HE SVC12WHE 철판 수직클램프",
+    "youtubeIds": [
+      "GWx158adMcU",
+      "hQ5_us0_rqk"
+    ],
+    "features": [
+      "스프링 로드 잠금 메커니즘으로 초기 클램핑 힘을 안정적으로 유지",
+      "하중 중량에 비례하여 클램핑 힘이 증가",
+      "단조 특수 합금강의 본체와 샤클로 최적의 강도·내구성 확보",
+      "고주파 담금질 처리로 캠 내구성 극대화",
+      "베이크드온 처리 마감으로 부식 방지",
+      "8톤 및 12톤 모델에는 잠금 해제 핀 제공"
+    ],
+    "textHints": [
+      "일본 SUPERTOOL 정품 · 재질: 특수 합금강 / 고장력강 · 열처리: 다이 포징 / 용접 구조",
+      "잠금 핸들을 위로 완전히 올리면 잠금(슬링 이완·충격에도 이탈 방지), 아래로 내리면 해제(해제 상태 인양 절대 금지)",
+      "용량 1~12톤 · Jaw Opening 0~19mm ~ 40~100mm (광폭 WHE 타입 포함 12종)"
+    ],
+    "specTables": [
+      [
+        [
+          "모델 NO",
+          "정격 용량 (ton)",
+          "Jaw Opening (mm)",
+          "중량 (kg)"
+        ],
+        [
+          "SVC1HE",
+          "1",
+          "0~19",
+          "3.0"
+        ],
+        [
+          "SVC2HE",
+          "2",
+          "0~25",
+          "6.0"
+        ],
+        [
+          "SVC2WHE",
+          "2",
+          "0~40",
+          "6.2"
+        ],
+        [
+          "SVC3HE",
+          "3",
+          "0~30",
+          "10.5"
+        ],
+        [
+          "SVC4HE",
+          "4",
+          "0~35",
+          "12.5"
+        ],
+        [
+          "SVC4WHE",
+          "4",
+          "25~60",
+          "15.0"
+        ],
+        [
+          "SVC6HE",
+          "6",
+          "0~40",
+          "21.5"
+        ],
+        [
+          "SVC6WHE",
+          "6",
+          "25~65",
+          "25.0"
+        ],
+        [
+          "SVC8HE",
+          "8",
+          "10~70",
+          "44.0"
+        ],
+        [
+          "SVC8WHE",
+          "8",
+          "30~90",
+          "45.0"
+        ],
+        [
+          "SVC12HE",
+          "12",
+          "20~80",
+          "56.0"
+        ],
+        [
+          "SVC12WHE",
+          "12",
+          "40~100",
+          "60.0"
+        ]
+      ]
+    ],
+    "subModels": [
+      {
+        "code": "SVC1HE",
+        "spec": "정격용량 1ton · Jaw Opening 0~19mm · 중량 3.0kg"
+      },
+      {
+        "code": "SVC2HE",
+        "spec": "정격용량 2ton · Jaw Opening 0~25mm · 중량 6.0kg"
+      },
+      {
+        "code": "SVC2WHE",
+        "spec": "정격용량 2ton · 광폭 Jaw Opening 0~40mm · 중량 6.2kg"
+      },
+      {
+        "code": "SVC3HE",
+        "spec": "정격용량 3ton · Jaw Opening 0~30mm · 중량 10.5kg"
+      },
+      {
+        "code": "SVC4HE",
+        "spec": "정격용량 4ton · Jaw Opening 0~35mm · 중량 12.5kg"
+      },
+      {
+        "code": "SVC4WHE",
+        "spec": "정격용량 4ton · 광폭 Jaw Opening 25~60mm · 중량 15.0kg"
+      },
+      {
+        "code": "SVC6HE",
+        "spec": "정격용량 6ton · Jaw Opening 0~40mm · 중량 21.5kg"
+      },
+      {
+        "code": "SVC6WHE",
+        "spec": "정격용량 6ton · 광폭 Jaw Opening 25~65mm · 중량 25.0kg"
+      },
+      {
+        "code": "SVC8HE",
+        "spec": "정격용량 8ton · Jaw Opening 10~70mm · 중량 44.0kg (해제핀 포함)"
+      },
+      {
+        "code": "SVC8WHE",
+        "spec": "정격용량 8ton · 광폭 Jaw Opening 30~90mm · 중량 45.0kg (해제핀 포함)"
+      },
+      {
+        "code": "SVC12HE",
+        "spec": "정격용량 12ton · Jaw Opening 20~80mm · 중량 56.0kg (해제핀 포함)"
+      },
+      {
+        "code": "SVC12WHE",
+        "spec": "정격용량 12ton · 광폭 Jaw Opening 40~100mm · 중량 60.0kg (해제핀 포함)"
+      }
+    ],
+    "erpSales1yCount": 0,
+    "erpSales1yAmount": 0,
+    "featured": true,
+    "priorityGroup": 1,
+    "sortOrder": 103,
+    "cap": "1톤~12톤",
+    "specSummary": "SUPERTOOL(일본) 수직형 리프팅 클램프(핸들잠금타입) · 용량 1~12톤 · 0~100mm · 12종",
+    "maker": "SUPERTOOL (일본)"
+  },
+  {
+    "id": "ST-SVC1HERF",
+    "code": "SVC1HERF~3HERF",
+    "slug": "supertool_svc1herf",
+    "cat": "수동하역·도르래",
+    "subCat": "클램프",
+    "name": "신제품 수직형 리프팅 클램프 (핸들잠금타입 · RF형) SVC1HERF~3HERF",
+    "liftSafe": true,
+    "thumbLocal": "supertool/svc_herf_main.jpg",
+    "makerUrl": "",
+    "detailImgs": [
+      {
+        "url": "supertool/svc_herf_main.jpg",
+        "kind": "detail",
+        "caption": "SUPERTOOL 신제품 RF형 수직형 리프팅 클램프 SVC1HERF~3HERF"
+      },
+      {
+        "url": "supertool/rf_catalog.jpg",
+        "kind": "catalog",
+        "caption": "신제품 RF-Type 카탈로그 및 치수도"
+      },
+      {
+        "url": "supertool/svc_herf_exploded.jpg",
+        "kind": "exploded",
+        "caption": "SVC1HERF~3HERF 제품 분해도"
+      }
+    ],
+    "searchAlias": "슈퍼툴 SUPERTOOL 일본 신제품 RF-Type RFID 수직형 리프팅 클램프 핸들잠금타입 SVC1HERF SVC2HERF SVC3HERF SVC1~3HERF",
+    "youtubeIds": [
+      "GWx158adMcU",
+      "hQ5_us0_rqk"
+    ],
+    "features": [
+      "RFID 칩 내장으로 스마트한 유지보수 및 점검 이력 관리 지원",
+      "스프링 로드 잠금 메커니즘으로 초기 클램핑 힘을 안정적으로 유지",
+      "하중 중량에 비례하여 클램핑 힘이 자동으로 증가하는 안전 구조",
+      "단조 특수 합금강 본체와 고주파 담금질 캠으로 최적의 내구성 확보",
+      "베이크드온(Baked-on) 마감 처리로 부식 방지 및 수명 연장",
+      "신제품 RF-Type 본체 두께 1.0~1.7mm 증대 및 내측 보강·주요 부품 경도 최적화"
+    ],
+    "textHints": [
+      "신제품(RF-Type) 핵심 업그레이드: RFID 칩 탑재 + 본체 두께 1.0~1.7mm 증대 및 내측 보강",
+      "기존 SVC1HE~3HE 단종 후 업그레이드 후속 모델 (1톤~3톤)",
+      "Jaw Opening 0~19 / 0~25 / 0~30mm · 중량 3.8 / 6.6 / 10.7kg"
+    ],
+    "specTables": [
+      [
+        [
+          "구분 (신제품 RF-Type 주요 변경점)",
+          "변경 내용"
+        ],
+        [
+          "스마트 관리",
+          "RFID 칩 추가로 디지털 데이터 관리 및 이력 추적 가능"
+        ],
+        [
+          "본체 강성",
+          "외측 리브 형상 및 디자인 변경, 본체 두께 증대(1.0~1.7mm UP)"
+        ],
+        [
+          "내구성 향상",
+          "내측 보강 및 볼륨 업, 주요 부품(핀, 볼트 등)의 재질 및 경도 최적화"
+        ]
+      ],
+      [
+        [
+          "모델 NO",
+          "정격 용량 (ton)",
+          "Jaw Opening (mm)",
+          "중량 (kg)"
+        ],
+        [
+          "SVC1HERF",
+          "1",
+          "0~19",
+          "3.8"
+        ],
+        [
+          "SVC2HERF",
+          "2",
+          "0~25",
+          "6.6"
+        ],
+        [
+          "SVC3HERF",
+          "3",
+          "0~30",
+          "10.7"
+        ]
+      ]
+    ],
+    "subModels": [
+      {
+        "code": "SVC1HERF",
+        "spec": "정격용량 1ton · Jaw Opening 0~19mm · 중량 3.8kg · RFID 내장"
+      },
+      {
+        "code": "SVC2HERF",
+        "spec": "정격용량 2ton · Jaw Opening 0~25mm · 중량 6.6kg · RFID 내장"
+      },
+      {
+        "code": "SVC3HERF",
+        "spec": "정격용량 3ton · Jaw Opening 0~30mm · 중량 10.7kg · RFID 내장"
+      }
+    ],
+    "erpSales1yCount": 0,
+    "erpSales1yAmount": 0,
+    "featured": true,
+    "priorityGroup": 1,
+    "sortOrder": 104,
+    "cap": "1톤~3톤",
+    "specSummary": "SUPERTOOL(일본) 신제품 RF형 수직형 리프팅 클램프 · RFID 칩 내장 · 용량 1~3톤 · 0~30mm",
+    "maker": "SUPERTOOL (일본)"
+  },
+  {
+    "id": "ST-HLC-S",
+    "code": "HLC0.5S~3S",
+    "slug": "supertool_hlc_s",
+    "cat": "수동하역·도르래",
+    "subCat": "클램프",
+    "name": "강재 빔 리프팅 클램프 HLC0.5S~3S",
+    "liftSafe": true,
+    "thumbLocal": "supertool/hlc_s_main.jpg",
+    "makerUrl": "",
+    "detailImgs": [
+      {
+        "url": "supertool/hlc_s_main.jpg",
+        "kind": "detail",
+        "caption": "SUPERTOOL HLC0.5S~3S 강재 빔 리프팅 클램프"
+      },
+      {
+        "url": "supertool/hlc_s_usage1.jpg",
+        "kind": "spec",
+        "caption": "HLC0.5S~3S 형강 인양 사용 예시 1"
+      },
+      {
+        "url": "supertool/hlc_s_usage2.jpg",
+        "kind": "spec",
+        "caption": "HLC0.5S~3S 형강 인양 사용 예시 2"
+      }
+    ],
+    "searchAlias": "슈퍼툴 SUPERTOOL 일본 강재 빔 리프팅 클램프 형강 클램프 행클램프 HLC0.5S HLC1S HLC1W HLC2S HLC3S H빔 I빔 T빔 L빔",
+    "youtubeIds": [
+      "8NKjVavPNYA",
+      "hQ5_us0_rqk"
+    ],
+    "features": [
+      "“H”, “I”, “T”, “L” 형 빔을 수평으로 리프팅하기에 최적화된 소형·경량 클램프",
+      "클램핑 시 구조물이 거의 완벽하게 수평을 유지",
+      "슬링 와이어 장력 완화 시에도 스프링 초기 클램핑력으로 클램프가 이탈하지 않음",
+      "다이포지드 특수 합금강으로 제작되어 강도 및 내구성 우수",
+      "원호형 패드 구조로 안정적인 클램핑 상태 유지 (반드시 2점 이상 동일 방향 인양)"
+    ],
+    "textHints": [
+      "재질: 특수 합금강 · 열처리: 다이 포징 · 표면 마감: 크롬 도금",
+      "용량: 0.5~3톤 · 클램핑 범위: 1~13mm ~ 12~35mm (대경 샤클형 HLC1W 포함)",
+      "소모품(캠·패드·스프링) 별도 공급 가능"
+    ],
+    "specTables": [
+      [
+        [
+          "항목",
+          "기본 사양"
+        ],
+        [
+          "재질",
+          "특수 합금강"
+        ],
+        [
+          "열처리",
+          "다이 포징"
+        ],
+        [
+          "표면 마감",
+          "크롬 도금"
+        ],
+        [
+          "용량",
+          "0.5~3톤"
+        ],
+        [
+          "클램핑 범위",
+          "1~13mm, 12~35mm"
+        ]
+      ],
+      [
+        [
+          "모델 NO",
+          "정격 용량 (ton)",
+          "클램핑 범위 (mm)",
+          "샤클 내경 D1 (mm)",
+          "중량 (kg)"
+        ],
+        [
+          "HLC0.5S",
+          "0.5",
+          "1~13",
+          "23",
+          "1.3"
+        ],
+        [
+          "HLC1S",
+          "1.0",
+          "1~13",
+          "23",
+          "1.5"
+        ],
+        [
+          "HLC1W (대경샤클)",
+          "1.0",
+          "2~20",
+          "46",
+          "2.5"
+        ],
+        [
+          "HLC2S",
+          "2.0",
+          "3~22",
+          "30",
+          "3.7"
+        ],
+        [
+          "HLC3S",
+          "3.0",
+          "12~35",
+          "36",
+          "8.1"
+        ]
+      ]
+    ],
+    "subModels": [
+      {
+        "code": "HLC0.5S",
+        "spec": "정격용량 0.5ton · 클램핑 1~13mm · 중량 1.3kg"
+      },
+      {
+        "code": "HLC1S",
+        "spec": "정격용량 1.0ton · 클램핑 1~13mm · 중량 1.5kg"
+      },
+      {
+        "code": "HLC1W",
+        "spec": "정격용량 1.0ton · 광폭 2~20mm · 대경샤클 46mm · 중량 2.5kg"
+      },
+      {
+        "code": "HLC2S",
+        "spec": "정격용량 2.0ton · 클램핑 3~22mm · 중량 3.7kg"
+      },
+      {
+        "code": "HLC3S",
+        "spec": "정격용량 3.0ton · 클램핑 12~35mm · 중량 8.1kg"
+      }
+    ],
+    "erpSales1yCount": 0,
+    "erpSales1yAmount": 0,
+    "featured": true,
+    "priorityGroup": 1,
+    "sortOrder": 105,
+    "cap": "0.5톤~3톤",
+    "specSummary": "SUPERTOOL(일본) 강재 빔 리프팅 클램프 · 크롬도금 · 용량 0.5~3톤 · 클램핑 1~35mm",
+    "maker": "SUPERTOOL (일본)"
+  },
+  {
+    "id": "ST-HLC-H",
+    "code": "HLC-H/WH/HN/WHN",
+    "slug": "supertool_hlc_h",
+    "cat": "수동하역·도르래",
+    "subCat": "클램프",
+    "name": "수평형 리프팅 클램프 (핸들잠금타입) HLC-H / HLC-WH / HLC-HN / HLC-WHN",
+    "liftSafe": true,
+    "thumbLocal": "supertool/hlc_h_main.jpg",
+    "makerUrl": "",
+    "detailImgs": [
+      {
+        "url": "supertool/hlc_h_main.jpg",
+        "kind": "detail",
+        "caption": "SUPERTOOL HLC-H / HLC-WH / HLC-HN / HLC-WHN 수평형 리프팅 클램프"
+      }
+    ],
+    "searchAlias": "슈퍼툴 SUPERTOOL 일본 수평형 리프팅 클램프 핸들잠금타입 HLC-H HLC-WH HLC-HN HLC-WHN HLC0.5H HLC1H HLC1WH HLC2H HLC3H HLC3WH HLC5H HLC5WH HLC7H HLC7WH HLC10H HLC10WH HLC0.5HN HLC1HN HLC1WHN 십자세목",
+    "youtubeIds": [
+      "8NKjVavPNYA",
+      "hQ5_us0_rqk"
+    ],
+    "features": [
+      "강판 및 구조용 형강(H, I, T, L자 형강)의 수평 리프팅용 클램프",
+      "스프링식 잠금 메커니즘이 초기 클램핑력을 안정적으로 유지",
+      "하중이 증가할수록 자동으로 클램핑력이 강화",
+      "다이포지드 특수 합금강 본체로 제작되어 최적 경화·내구성 보장",
+      "안전하고 간편한 탈착용 손잡이 기본 장착",
+      "HLC-HN / HLC-WHN 모델: 워크 손상(찍힘)을 최소화하는 십자·세목(P=2.0mm) 캠·패드 사양"
+    ],
+    "textHints": [
+      "재질: 특수 합금강 / 고강도 강판 · 열처리: 다이 포징 / 용접 구조 · 마감: Baked-on(베이크드온)",
+      "용량: 0.5~10톤 · 클램핑 범위: 0~25mm ~ 40~100mm (표준 H / 광폭 WH / 세목 HN·WHN 15종)",
+      "HLC0.5H~5WH: 피치 P=3.0mm / HLC7H~10WH: 평목 사양 / HLC-HN·WHN: 십자 세목 P=2.0mm"
+    ],
+    "specTables": [
+      [
+        [
+          "항목",
+          "기본 사양"
+        ],
+        [
+          "재질",
+          "특수 합금강 / 고강도 강판"
+        ],
+        [
+          "열처리",
+          "다이 포징 / 용접 구조"
+        ],
+        [
+          "마감",
+          "Baked-on(베이크드온) 마감"
+        ],
+        [
+          "용량",
+          "0.5~10톤"
+        ],
+        [
+          "클램핑 범위",
+          "0~25mm ~ 40~100mm"
+        ]
+      ],
+      [
+        [
+          "모델 NO",
+          "정격 용량 (ton)",
+          "클램핑 범위 (mm)",
+          "중량 (kg)",
+          "캠·패드 사양"
+        ],
+        [
+          "HLC0.5H",
+          "0.5",
+          "0~25",
+          "3.0",
+          "표준 (P=3.0)"
+        ],
+        [
+          "HLC1H",
+          "1.0",
+          "0~30",
+          "5.5",
+          "표준 (P=3.0)"
+        ],
+        [
+          "HLC1WH",
+          "1.0",
+          "0~40",
+          "5.9",
+          "광폭 (P=3.0)"
+        ],
+        [
+          "HLC2H",
+          "2.0",
+          "0~35",
+          "9.5",
+          "표준 (P=3.0)"
+        ],
+        [
+          "HLC3H",
+          "3.0",
+          "0~40",
+          "13.5",
+          "표준 (P=3.0)"
+        ],
+        [
+          "HLC3WH",
+          "3.0",
+          "25~60",
+          "19.0",
+          "광폭 (P=3.0)"
+        ],
+        [
+          "HLC5H",
+          "5.0",
+          "0~45",
+          "23.0",
+          "표준 (P=3.0)"
+        ],
+        [
+          "HLC5WH",
+          "5.0",
+          "25~65",
+          "29.0",
+          "광폭 (P=3.0)"
+        ],
+        [
+          "HLC7H",
+          "7.0",
+          "10~70",
+          "50.0",
+          "평목 (P=2.0)"
+        ],
+        [
+          "HLC7WH",
+          "7.0",
+          "30~90",
+          "52.0",
+          "광폭 평목"
+        ],
+        [
+          "HLC10H",
+          "10.0",
+          "20~80",
+          "70.0",
+          "평목 (P=2.0)"
+        ],
+        [
+          "HLC10WH",
+          "10.0",
+          "40~100",
+          "72.0",
+          "광폭 평목"
+        ],
+        [
+          "HLC0.5HN",
+          "0.5",
+          "0~25",
+          "3.0",
+          "십자 세목 (P=2.0)"
+        ],
+        [
+          "HLC1HN",
+          "1.0",
+          "0~30",
+          "5.5",
+          "십자 세목 (P=2.0)"
+        ],
+        [
+          "HLC1WHN",
+          "1.0",
+          "0~40",
+          "5.9",
+          "광폭 십자 세목 (P=2.0)"
+        ]
+      ]
+    ],
+    "subModels": [
+      {
+        "code": "HLC0.5H",
+        "spec": "0.5ton · 0~25mm · 3.0kg"
+      },
+      {
+        "code": "HLC1H",
+        "spec": "1.0ton · 0~30mm · 5.5kg"
+      },
+      {
+        "code": "HLC1WH",
+        "spec": "1.0ton · 광폭 0~40mm · 5.9kg"
+      },
+      {
+        "code": "HLC2H",
+        "spec": "2.0ton · 0~35mm · 9.5kg"
+      },
+      {
+        "code": "HLC3H",
+        "spec": "3.0ton · 0~40mm · 13.5kg"
+      },
+      {
+        "code": "HLC3WH",
+        "spec": "3.0ton · 광폭 25~60mm · 19.0kg"
+      },
+      {
+        "code": "HLC5H",
+        "spec": "5.0ton · 0~45mm · 23.0kg"
+      },
+      {
+        "code": "HLC5WH",
+        "spec": "5.0ton · 광폭 25~65mm · 29.0kg"
+      },
+      {
+        "code": "HLC7H",
+        "spec": "7.0ton · 10~70mm · 50.0kg"
+      },
+      {
+        "code": "HLC7WH",
+        "spec": "7.0ton · 광폭 30~90mm · 52.0kg"
+      },
+      {
+        "code": "HLC10H",
+        "spec": "10.0ton · 20~80mm · 70.0kg"
+      },
+      {
+        "code": "HLC10WH",
+        "spec": "10.0ton · 광폭 40~100mm · 72.0kg"
+      },
+      {
+        "code": "HLC0.5HN",
+        "spec": "0.5ton · 0~25mm · 3.0kg · 십자세목"
+      },
+      {
+        "code": "HLC1HN",
+        "spec": "1.0ton · 0~30mm · 5.5kg · 십자세목"
+      },
+      {
+        "code": "HLC1WHN",
+        "spec": "1.0ton · 광폭 0~40mm · 5.9kg · 십자세목"
+      }
+    ],
+    "erpSales1yCount": 0,
+    "erpSales1yAmount": 0,
+    "featured": true,
+    "priorityGroup": 1,
+    "sortOrder": 106,
+    "cap": "0.5톤~10톤",
+    "specSummary": "SUPERTOOL(일본) 수평형 리프팅 클램프(H/WH/HN/WHN) · 용량 0.5~10톤 · 0~100mm · 15종",
+    "maker": "SUPERTOOL (일본)"
+  },
+  {
+    "id": "ST-SVC-H",
+    "code": "SVC-H/WH/HN/WHN",
+    "slug": "supertool_svc_h",
+    "cat": "수동하역·도르래",
+    "subCat": "클램프",
+    "name": "수직형 리프팅 클램프 (핸들잠금타입) SVC-H / SVC-WH / SVC-HN / SVC-WHN",
+    "liftSafe": true,
+    "thumbLocal": "supertool/svc_h_main.jpg",
+    "makerUrl": "",
+    "detailImgs": [
+      {
+        "url": "supertool/svc_h_main.jpg",
+        "kind": "detail",
+        "caption": "SUPERTOOL SVC-H / SVC-WH / SVC-HN / SVC-WHN 수직형 리프팅 클램프"
+      },
+      {
+        "url": "supertool/svc_h_usage.jpg",
+        "kind": "spec",
+        "caption": "SVC-H 시리즈 수직 인양·반전 사용 예시"
+      }
+    ],
+    "searchAlias": "슈퍼툴 SUPERTOOL 일본 수직형 리프팅 클램프 핸들잠금타입 SVC-H SVC-WH SVC-HN SVC-WHN SVC0.5H SVC1H SVC1WH SVC2H SVC3H SVC3WH SVC5H SVC5WH SVC7H SVC7WH SVC10H SVC10WH SVC0.5HN SVC1HN SVC1WHN",
+    "youtubeIds": [
+      "GWx158adMcU",
+      "hQ5_us0_rqk"
+    ],
+    "features": [
+      "수직(Vertical) 리프팅용 표준형 클램프",
+      "스프링식 잠금 메커니즘이 무부하시에도 초기 클램핑력을 유지",
+      "하중이 증가할수록 자동으로 클램핑력이 증대",
+      "다이포지드 특수 합금강의 고주파 열처리로 내구성 강화",
+      "7톤 및 10톤 모델에는 안전 개방 잠금 핀 기본 장착",
+      "SVC-HN / SVC-WHN 모델: 워크 찍힘을 줄이는 십자·세목 캠·패드 사양"
+    ],
+    "textHints": [
+      "재질: 특수 합금강 / 고강도 강 · 열처리: 다이 포징 / 용접 구조 · 마감: 베이크드-온 처리",
+      "용량: 0.5~10톤 · 클램핑 범위: 0~19mm ~ 40~100mm (표준 H / 광폭 WH / 세목 HN·WHN 15종)",
+      "유튜브 공식 영상: SUPERTOOL SVC1H 1톤 수직 클램프 인장 파단 실증 시험 확인 가능"
+    ],
+    "specTables": [
+      [
+        [
+          "항목",
+          "기본 사양"
+        ],
+        [
+          "재질",
+          "특수 합금강 / 고강도 강"
+        ],
+        [
+          "열처리",
+          "다이 포징 / 용접 구조"
+        ],
+        [
+          "마감",
+          "베이크드-온 처리"
+        ],
+        [
+          "용량",
+          "0.5~10톤"
+        ],
+        [
+          "클램핑 범위",
+          "0~19mm ~ 40~100mm"
+        ]
+      ],
+      [
+        [
+          "모델 NO",
+          "정격 용량 (ton)",
+          "클램핑 범위 (mm)",
+          "중량 (kg)",
+          "비고"
+        ],
+        [
+          "SVC0.5H",
+          "0.5",
+          "0~19",
+          "3.0",
+          "표준형"
+        ],
+        [
+          "SVC1H",
+          "1.0",
+          "0~25",
+          "6.0",
+          "표준형"
+        ],
+        [
+          "SVC1WH",
+          "1.0",
+          "0~40",
+          "6.2",
+          "광폭형"
+        ],
+        [
+          "SVC2H",
+          "2.0",
+          "0~30",
+          "10.5",
+          "표준형"
+        ],
+        [
+          "SVC3H",
+          "3.0",
+          "0~35",
+          "12.5",
+          "표준형"
+        ],
+        [
+          "SVC3WH",
+          "3.0",
+          "25~60",
+          "15.0",
+          "광폭형"
+        ],
+        [
+          "SVC5H",
+          "5.0",
+          "0~40",
+          "21.5",
+          "표준형"
+        ],
+        [
+          "SVC5WH",
+          "5.0",
+          "25~65",
+          "25.0",
+          "광폭형"
+        ],
+        [
+          "SVC7H",
+          "7.0",
+          "10~70",
+          "43.0",
+          "개방 잠금핀 포함"
+        ],
+        [
+          "SVC7WH",
+          "7.0",
+          "30~90",
+          "45.0",
+          "광폭 · 잠금핀 포함"
+        ],
+        [
+          "SVC10H",
+          "10.0",
+          "20~80",
+          "56.0",
+          "개방 잠금핀 포함"
+        ],
+        [
+          "SVC10WH",
+          "10.0",
+          "40~100",
+          "60.0",
+          "광폭 · 잠금핀 포함"
+        ],
+        [
+          "SVC0.5HN",
+          "0.5",
+          "0~19",
+          "3.0",
+          "십자 세목"
+        ],
+        [
+          "SVC1HN",
+          "1.0",
+          "0~25",
+          "6.0",
+          "십자 세목"
+        ],
+        [
+          "SVC1WHN",
+          "1.0",
+          "0~40",
+          "6.2",
+          "광폭 십자 세목"
+        ]
+      ]
+    ],
+    "subModels": [
+      {
+        "code": "SVC0.5H",
+        "spec": "0.5ton · 0~19mm · 3.0kg"
+      },
+      {
+        "code": "SVC1H",
+        "spec": "1.0ton · 0~25mm · 6.0kg"
+      },
+      {
+        "code": "SVC1WH",
+        "spec": "1.0ton · 광폭 0~40mm · 6.2kg"
+      },
+      {
+        "code": "SVC2H",
+        "spec": "2.0ton · 0~30mm · 10.5kg"
+      },
+      {
+        "code": "SVC3H",
+        "spec": "3.0ton · 0~35mm · 12.5kg"
+      },
+      {
+        "code": "SVC3WH",
+        "spec": "3.0ton · 광폭 25~60mm · 15.0kg"
+      },
+      {
+        "code": "SVC5H",
+        "spec": "5.0ton · 0~40mm · 21.5kg"
+      },
+      {
+        "code": "SVC5WH",
+        "spec": "5.0ton · 광폭 25~65mm · 25.0kg"
+      },
+      {
+        "code": "SVC7H",
+        "spec": "7.0ton · 10~70mm · 43.0kg"
+      },
+      {
+        "code": "SVC7WH",
+        "spec": "7.0ton · 광폭 30~90mm · 45.0kg"
+      },
+      {
+        "code": "SVC10H",
+        "spec": "10.0ton · 20~80mm · 56.0kg"
+      },
+      {
+        "code": "SVC10WH",
+        "spec": "10.0ton · 광폭 40~100mm · 60.0kg"
+      },
+      {
+        "code": "SVC0.5HN",
+        "spec": "0.5ton · 0~19mm · 3.0kg · 십자세목"
+      },
+      {
+        "code": "SVC1HN",
+        "spec": "1.0ton · 0~25mm · 6.0kg · 십자세목"
+      },
+      {
+        "code": "SVC1WHN",
+        "spec": "1.0ton · 광폭 0~40mm · 6.2kg · 십자세목"
+      }
+    ],
+    "erpSales1yCount": 0,
+    "erpSales1yAmount": 0,
+    "featured": true,
+    "priorityGroup": 1,
+    "sortOrder": 107,
+    "cap": "0.5톤~10톤",
+    "specSummary": "SUPERTOOL(일본) 수직형 리프팅 클램프(H/WH/HN/WHN) · 용량 0.5~10톤 · 0~100mm · 15종",
+    "maker": "SUPERTOOL (일본)"
+  },
+  {
+    "id": "ST-SVC-E",
+    "code": "SVC0.3E~2E/EN",
+    "slug": "supertool_svc_e",
+    "cat": "수동하역·도르래",
+    "subCat": "클램프",
+    "name": "수직형 리프팅 클램프 (유니버셜 샤클 포함, 핸들잠금타입) SVC0.3E~2E / 0.3EN~1EN",
+    "liftSafe": true,
+    "thumbLocal": "supertool/svc_e_main.jpg",
+    "makerUrl": "",
+    "detailImgs": [
+      {
+        "url": "supertool/svc_e_main.jpg",
+        "kind": "detail",
+        "caption": "SUPERTOOL SVC0.3E~2E / 0.3EN~1EN 유니버셜(범용) 샤클 수직형 리프팅 클램프"
+      },
+      {
+        "url": "supertool/svc_e_usage1.jpg",
+        "kind": "spec",
+        "caption": "SVC-E / SVC-EN 범용 샤클 다방향 인양 사용 예시 1"
+      },
+      {
+        "url": "supertool/svc_e_usage2.jpg",
+        "kind": "spec",
+        "caption": "SVC-E / SVC-EN 철판 반전·형강·파이프 인양 사용 예시 2"
+      }
+    ],
+    "searchAlias": "슈퍼툴 SUPERTOOL 일본 수직형 리프팅 클램프 유니버셜 샤클 범용 샤클 핸들잠금타입 SVC0.3E SVC0.5E SVC1E SVC1.5E SVC2E SVC0.3EN SVC0.5EN SVC1EN 경량 수직클램프",
+    "youtubeIds": [
+      "GWx158adMcU",
+      "hQ5_us0_rqk"
+    ],
+    "features": [
+      "철판 및 구조용 형강 수직 리프팅용 경량 클램프",
+      "스프링 잠금식 메커니즘으로 무부하시에도 초기 클램핑력 유지",
+      "범용(유니버셜) 샤클이 어느 방향으로 당겨도 일정한 클램핑력 발생",
+      "하중 증가 시 자동으로 클램핑력 강화",
+      "다이포지드 특수 합금강 고주파 열처리로 내구성 우수",
+      "SVC-EN 모델: 워크 손상을 줄이는 십자·세목(P=2.0mm) 캠·패드 사양"
+    ],
+    "textHints": [
+      "재질: 특수 합금강 · 열처리: 다이 포징 · 마감: 베이크드-온 처리",
+      "용량: 0.3~2톤 · 클램핑 범위: 0~16mm ~ 0~32mm (표준 E 5종 + 세목 EN 3종 = 총 8종)",
+      "자재 반전(뒤집기) 및 다방향 인양 작업에 탁월한 경량·콤팩트 유니버셜 샤클 타입"
+    ],
+    "specTables": [
+      [
+        [
+          "항목",
+          "기본 사양"
+        ],
+        [
+          "재질",
+          "특수 합금강"
+        ],
+        [
+          "열처리",
+          "다이 포징"
+        ],
+        [
+          "마감",
+          "베이크드-온 처리"
+        ],
+        [
+          "용량",
+          "0.3~2톤"
+        ],
+        [
+          "클램핑 범위",
+          "0~16mm ~ 0~32mm"
+        ]
+      ],
+      [
+        [
+          "모델 NO",
+          "정격 용량 (ton)",
+          "클램핑 범위 (mm)",
+          "중량 (kg)",
+          "캠·패드 사양"
+        ],
+        [
+          "SVC0.3E",
+          "0.3",
+          "0~16",
+          "1.6",
+          "표준 십자"
+        ],
+        [
+          "SVC0.5E",
+          "0.5",
+          "0~19",
+          "2.1",
+          "표준 십자"
+        ],
+        [
+          "SVC1E",
+          "1.0",
+          "0~25",
+          "3.7",
+          "표준 십자"
+        ],
+        [
+          "SVC1.5E",
+          "1.5",
+          "0~28",
+          "5.5",
+          "표준 십자"
+        ],
+        [
+          "SVC2E",
+          "2.0",
+          "0~32",
+          "7.0",
+          "표준 십자"
+        ],
+        [
+          "SVC0.3EN",
+          "0.3",
+          "0~16",
+          "1.6",
+          "십자 세목 (P=2.0)"
+        ],
+        [
+          "SVC0.5EN",
+          "0.5",
+          "0~19",
+          "2.1",
+          "십자 세목 (P=2.0)"
+        ],
+        [
+          "SVC1EN",
+          "1.0",
+          "0~25",
+          "3.7",
+          "십자 세목 (P=2.0)"
+        ]
+      ]
+    ],
+    "subModels": [
+      {
+        "code": "SVC0.3E",
+        "spec": "0.3ton · 0~16mm · 1.6kg · 유니버셜 샤클"
+      },
+      {
+        "code": "SVC0.5E",
+        "spec": "0.5ton · 0~19mm · 2.1kg · 유니버셜 샤클"
+      },
+      {
+        "code": "SVC1E",
+        "spec": "1.0ton · 0~25mm · 3.7kg · 유니버셜 샤클"
+      },
+      {
+        "code": "SVC1.5E",
+        "spec": "1.5ton · 0~28mm · 5.5kg · 유니버셜 샤클"
+      },
+      {
+        "code": "SVC2E",
+        "spec": "2.0ton · 0~32mm · 7.0kg · 유니버셜 샤클"
+      },
+      {
+        "code": "SVC0.3EN",
+        "spec": "0.3ton · 0~16mm · 1.6kg · 십자세목"
+      },
+      {
+        "code": "SVC0.5EN",
+        "spec": "0.5ton · 0~19mm · 2.1kg · 십자세목"
+      },
+      {
+        "code": "SVC1EN",
+        "spec": "1.0ton · 0~25mm · 3.7kg · 십자세목"
+      }
+    ],
+    "erpSales1yCount": 0,
+    "erpSales1yAmount": 0,
+    "featured": true,
+    "priorityGroup": 1,
+    "sortOrder": 108,
+    "cap": "0.3톤~2톤",
+    "specSummary": "SUPERTOOL(일본) 유니버셜 샤클 수직형 클램프(E/EN) · 용량 0.3~2톤 · 0~32mm · 8종",
+    "maker": "SUPERTOOL (일본)"
   }
 ]
