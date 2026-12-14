@@ -288,72 +288,42 @@
     else if ((e.key === 'ArrowUp' || e.key === 'PageUp') && ZOOM_STATE.isTall) { e.preventDefault(); stepOraZoomSlice(-1); }
   });
 
-  // ==================== 제조사 공식 스펙 오버라이드 (핵심 주력 모델) ====================
+  const PCW_ROPE = 'Ø10~13mm 저신율 더블브레이드 폴리에스터';
+  const VERIFIED_PCW_DOCS = {
+    'PCW-5000': [{ label: 'PCW5000 제조사 제원서', url: 'https://portablewinchindustrial.ca/cdn/shop/files/PCW5000_SPEC-EN-MET.pdf?v=4458389396023186913' }],
+    'PCW-5000HS': [{ label: 'PCW5000-HS 제조사 제원서', url: 'https://portablewinchindustrial.ca/cdn/shop/files/PCW5000-HS_SPEC-EN-MET.pdf?v=16293205290856208366' }],
+    'PCW-3000LI': [
+      { label: 'PCW3000-Li 제조사 제원서', url: 'https://cdn.shopify.com/s/files/1/0518/0869/8558/files/Spec_sheets_EN_PCW3000-Li.pdf?v=1674833168' },
+      { label: 'PCW3000-Li 호환 팩·충전기 제조사 목록 (2021, 일부 모델)', url: 'https://cdn.shopify.com/s/files/1/0518/0869/8558/files/PCW3000-Li_Compatible_Batteries_and_chargers.pdf?v=1628538753' }
+    ]
+  };
+  function verifiedPcwProfile(tagline, specs, gallery, youtube = []) {
+    return {
+      maker: 'Portable Winch Co. (캐나다)', origin: 'Portable Winch 제조사 제원서 기준',
+      tagline, specs: [...specs, ['작업 용도', '견인 전용 · 수직 인양 불가']],
+      highlights: ['최대 견인력과 공표 속도는 별도 제원이며 같은 조건에서 동시에 보장되지 않습니다.'],
+      safetyTips: ['수직 인양용으로 사용할 수 없습니다. 주문·사용 전 실물 명판과 적용 사양을 확인하세요.'],
+      gallery, youtube
+    };
+  }
+
   const PDP_MODEL_OVERRIDES = {
-    'PCW-5000': {
-      maker: 'Portable Winch Co. (캐나다)',
-      origin: '캐나다 (엔진: 일본 Honda)',
-      tagline: '로프 길이 제한 없이 끝까지 같은 힘으로 당기는 1톤 캡스턴 엔진윈치',
-      specs: [
-        ['구동 엔진', 'Honda GXH-50 4행정 공랭식 (49.4cc · 무연휘발유)'],
-        ['최대 직선 견인력', '1,000 kgf (2,200 lb) / 57mm 표준 드럼 기준'],
-        ['도르래 배력 견인력', '2:1 활차 2,000 kgf / 4:1 복활차 최대 4,000~5,000 kgf'],
-        ['견인 속도', '12 m/min (57mm 드럼) / 18 m/min (85mm 옵션 드럼)'],
-        ['기어박스 / 감속비', '알루미늄 합금 오일배스 3단 기어 · 110:1 (반영구 윤활)'],
-        ['적용 로프 규격', 'Ø10~13mm 더블브레이드 저신율 폴리에스터 로프 (길이 무제한)'],
-        ['제품 자중 / 외형 치수', '16.0 kg / 371 × 366 × 366 mm'],
-        ['작업 용도', '수평·경사 견인 전용 (연속 작업 가능 · 수직 인양 불가)']
-      ],
-      highlights: [
-        '캡스턴 마찰 드럼 방식: 와이어가 드럼에 쌓이지 않아 100m·300m 장거리 작업에서도 첫 구간과 끝 구간의 견인력(1,000kg)이 줄어들지 않습니다.',
-        '혼다 GXH-50 4행정 엔진: 오일 혼합 없이 자동차용 무연휘발유만 주유하며 겨울철에도 시동이 수월합니다.',
-        '현장 단독 설치: 기본 포함 폴리에스터 슬링으로 나무·전신주·차량 견인볼에 걸어 협소한 산악지형에서도 바로 작업합니다.',
-        '자체 A/S 부품 수급 및 수리: 캡스턴 드럼, 기어박스 씰, 혼다 엔진 부품 및 저신율 로프·스윙도르래 부자재를 상시 공급합니다.'
-      ],
-      applications: ['산림 벌목 원목집재', '한전·통신 지중 케이블 포설', '험지 차량·장비 구난', '임업·수해 복구 현장', '관공서·소방 재난 구조'],
-      safetyTips: [
-        '반드시 저신율(Low-Stretch) 더블브레이드 폴리에스터 로프를 사용하세요. 3가닥 꼬임 로프나 일반 PP로프는 열융착·미끄럼 위험이 있습니다.',
-        '본 모델(PCW-5000)은 수평·경사 견인 전용입니다. 수직 인양이 필요하면 로프그립 브레이크가 내장된 PCH-1000 / PCH-2000을 선택하세요.',
-        '첫 사용 전 반드시 4행정 엔진오일(SAE 10W-30, 약 250ml)을 주입하고 작업 중 20도 이상 과도한 기울임을 피하세요.'
-      ],
-      accessories: ['PCA-1215M (Ø12mm×100m 저신율 로프)', 'PCA-1274 (스윙사이드 스내치 도르래)', 'PCA-1290 (원목 스키딩 콘)', 'PCA-1261 (차량 견인볼 마운트 플레이트)', 'PCA-1255 (로프 보관 백팩)'],
-      youtube: [
-        { id: 'Q0wqSxXSERo', title: 'PCW-5000 공식 소개 및 현장 시연 (혼다 GXH50)' },
-        { id: 'oPxkCsV3Mbg', title: '도르래 배력 시스템 적용 가이드' },
-        { id: 'G11G6L1B_o4', title: 'PCW-5000 상세 구조 리뷰' }
-      ],
-      gallery: ['official/eng_pcw5000.jpg', 'PCW5000-Collection.jpg', 'pcw5000_all_angles.jpg', 'spec_table_pcw5000.jpg', 'work_site_pcw5000.jpg'],
-      links: [
-        { label: 'Portable Winch 제조사 페이지', url: 'https://www.portablewinch.com/' },
-        { label: '오라테크 기존 카탈로그', url: 'http://www.orawinch.co.kr/products/winch/engine/portable/PCW5000/r01.htm' }
-      ]
-    },
-    'PCW-5000HS': {
-      maker: 'Portable Winch Co. (캐나다)',
-      origin: '캐나다 (엔진: 일본 Honda)',
-      tagline: '장거리 케이블 포설 · 빠른 로프 회수 전용 고속(최대 36m/min) 캡스턴 윈치',
-      specs: [
-        ['구동 엔진', 'Honda GXH-50 4행정 공랭식 (49.4cc)'],
-        ['최대 직선 견인력', '350 kgf (85mm 표준 드럼, 배력 700kg) / 500 kgf (57mm 옵션, 배력 1,000kg)'],
-        ['견인 속도', '36 m/min (85mm 표준 드럼, 고속 기어비 53:1) / 24 m/min (57mm 옵션)'],
-        ['기어박스', '알루미늄 합금 오일배스 고속 기어비 (53:1)'],
-        ['적용 로프 규격', 'Ø10~13mm 더블브레이드 폴리에스터 로프 (길이 무제한)'],
-        ['제품 자중 / 외형 치수', '16.0 kg / 371 × 366 × 366 mm']
-      ],
-      highlights: [
-        '표준 PCW-5000 대비 1.5배~2배 빠른 견인 속도로, 수백 미터 관로 케이블 포설·통신선 포설 작업 시간을 줄여줍니다.',
-        '경량~중하중 장거리 연속 작업에서 작업자 피로도를 줄여주며, 배력 도르래 결합 시 힘과 속도를 현장 상황에 맞게 조절할 수 있습니다.'
-      ],
-      applications: ['통신·광케이블 장거리 포설', '지중 관로 견인 작업', '빠른 반복 회수 현장'],
-      safetyTips: [
-        '고속 권취 모델이므로 로프 진입부 손 끼임에 주의하고 반드시 전용 저신율 더블브레이드 로프를 사용하세요.',
-        '본 모델은 수평·경사 견인 전용입니다.'
-      ],
-      accessories: ['PCA-1215M (Ø12mm×100m 로프)', 'PCA-1274 (스윙도르래)', 'PCA-1100 (85mm 고속 옵션 드럼)'],
-      youtube: [{ id: 'p4TPboSMhUg', title: 'Portable Winch PCW-5000HS 고속형 공식 시연' }],
-      gallery: ['official/eng_pcw5000.jpg', 'single_angle_5000_side.jpg', 'spec_table_pcw5000.jpg'],
-      links: [{ label: 'Portable Winch 제조사 사이트', url: 'https://www.portablewinch.com/' }]
-    },
+    'PCW-5000': verifiedPcwProfile('혼다 GXH50 엔진을 사용하는 표준형 캡스턴 견인윈치', [
+      ['기본 Ø57mm 드럼 최대 견인력', '단선 1,000 kg / 복선 2,000 kg'],
+      ['옵션 Ø85mm 드럼 최대 견인력', '단선 700 kg / 복선 1,400 kg'],
+      ['공표 속도', '기본 Ø57 mm 12 m/min · 옵션 Ø85 mm 18 m/min'],
+      ['구동 엔진 / 감속비', 'Honda GXH50 4행정 · 1.6 kW / 110:1'],
+      ['적용 로프', PCW_ROPE + ' (권장 Ø12 mm)'],
+      ['자중 / 외형 치수', '16 kg / 371 × 366 × 366 mm']
+    ], ['official/eng_pcw5000.jpg', 'PCW5000-Collection.jpg', 'pcw5000_all_angles.jpg']),
+    'PCW-5000HS': verifiedPcwProfile('PCW5000 표준형과 드럼·감속비가 다른 고속형 캡스턴 견인윈치', [
+      ['기본 Ø85mm 드럼 최대 견인력', '단선 350 kg / 복선 700 kg'],
+      ['옵션 Ø57mm 드럼 최대 견인력', '단선 500 kg / 복선 1,000 kg'],
+      ['공표 속도', '기본 Ø85 mm 36 m/min · 옵션 Ø57 mm 24 m/min'],
+      ['구동 엔진 / 감속비', 'Honda GXH50 4행정 · 1.6 kW / 53:1'],
+      ['적용 로프', PCW_ROPE + ' (권장 Ø12 mm)'],
+      ['자중 / 외형 치수', '16 kg / 371 × 366 × 366 mm']
+    ], [], [{ id: 'p4TPboSMhUg', title: 'Portable Winch PCW5000-HS / PCH1000 고객 산업 현장 사례' }]),
     'PCW-4000': {
       maker: 'Portable Winch Co. (캐나다)',
       origin: '캐나다 (엔진: 일본 Honda)',
@@ -419,41 +389,47 @@
         { label: '오라테크 기존 카탈로그', url: 'http://www.orawinch.co.kr/products/winch/engine/portable/PCW3000/r01.htm' }
       ]
     },
-    'PCW-3000LI': {
-      maker: 'Portable Winch Co. (캐나다)',
-      origin: '캐나다',
-      tagline: '무매연 · 저소음 · 80/82V 브러시리스 리튬이온 무선 배터리 캡스턴 윈치',
-      specs: [
-        ['구동 모터', '1.0 kW 고효율 브러시리스(BLDC) 전기 모터'],
-        ['배터리 시스템', '80V / 82V 리튬이온 배터리 (Greenworks / Cramer 호환 2.5Ah~8Ah)'],
-        ['최대 직선 견인력', '700~1,000 kgf (배력 시 최대 3,500 kgf)'],
-        ['속도 제어 (3단)', '1단 8.1 m/min · 2단 10.0 m/min · 3단 11.6 m/min'],
-        ['기어박스 / 감속비', '200:1 알루미늄 합금 기어박스'],
-        ['적용 로프 규격', 'Ø10~12mm 더블브레이드 저신율 폴리에스터 로프 (길이 무제한)'],
-        ['제품 자중 / 외형 치수', '9.5 kg (배터리 제외) / 316 × 304 × 300 mm · 배기가스 없음'],
-        ['배터리 런타임', '부하 조건별 1회 충전 약 20~45분 연속 작업 (예비 배터리 교체 시 연속 운용)']
-      ],
-      highlights: [
-        '배기가스·연료 냄새 없음: 지하 전력구·통신 맨홀·실내 플랜트·터널·도심 옥상 등 엔진 시동이 제한되는 현장에 알맞습니다.',
-        '엔진 오일·점화플러그·기화기 정비 불필요: 겨울철 영하 현장에서도 리코일 시동 없이 배터리 장착 후 바로 작동합니다.',
-        '3단 전자식 속도 전환 스위치로 정밀 견인(1단)부터 빠른 로프 회수(3단)까지 현장 조건에 맞춰 조절합니다.',
-        '9.5kg 경량으로 단독 휴대가 간편하며 PCW 전용 액세서리(로프·도르래·히치플레이트)와 호환됩니다.'
-      ],
-      applications: ['지하 전력구·통신구 케이블 포설', '실내 공장·반도체·클린룸 설비 이설', '도심지·야간 저소음 작업', '친환경 국립공원 산림 작업', '소방·밀폐공간 구조'],
-      safetyTips: [
-        '동절기 영하 환경에서는 예비 배터리를 보온 케이스에 보관하면 출력 저하를 줄일 수 있습니다.',
-        '배터리팩 및 급속충전기 포함 세트(본체+배터리 2개+충전기+로프) 구성을 권장합니다.'
-      ],
-      accessories: ['82V 리튬이온 대용량 배터리팩', '82V 전용 급속 충전기', 'PCA-1205M (Ø10mm×50m 로프)', 'PCA-1274 (스윙도르래)', 'PCA-0106 (배터리 윈치 전용 케이스)'],
-      youtube: [
-        { id: 'kZb9gdurwpA', title: 'PCW3000-Li 배터리 무선 윈치 현장 시연' },
-        { id: 'tQOPYnXXaBA', title: 'PCW3000-Li 3단 속도 및 현장 활용' }
-      ],
-      gallery: ['official/eng_pcw3000li.jpg', 'PCW3000Li-Collection.jpg', 'feature_pcw3000li_bat.jpg', 'spec_table_pcw3000li.jpg', 'work_site_pcw3000li.jpg'],
-      links: [
-        { label: 'Portable Winch PCW3000-Li 제조사 페이지', url: 'https://www.portablewinch.com/' },
-        { label: '오라테크 기존 카탈로그', url: 'http://www.orawinch.co.kr/products/winch/engine/portable/PCW3000-Li/r01.htm' }
-      ]
+    'PCW-3000LI': verifiedPcwProfile('80/82V 리튬이온 배터리 구동 브러시리스 캡스턴 견인윈치', [
+      ['구동 모터', '1.0 kW 브러시리스 전기 모터'],
+      ['배터리 시스템', '80/82V 리튬이온 · 제조사 제원서 기준 2–6 Ah (팩과 충전기 품번 확인)'],
+      ['기본 Ø76mm 드럼 최대 견인력', '단선 1,000 kg / 복선 2,000 kg'],
+      ['공표 속도', '1단 8.1 m/min · 2단 10.0 m/min · 3단 11.6 m/min'],
+      ['감속비 / 보호등급', '200:1 / IPX3'],
+      ['적용 로프', PCW_ROPE + ' (권장 Ø10 mm)'],
+      ['자중 / 외형 치수', '9.5 kg / 308 × 316 × 309 mm (제조사 자료 표기 순서)']
+    ], ['official/eng_pcw3000li.jpg', 'PCW3000Li-Collection.jpg'], [
+      { id: 'kZb9gdurwpA', title: 'PCW3000-Li 배터리 무선 윈치 현장 시연' },
+      { id: 'tQOPYnXXaBA', title: 'PCW3000-Li 3단 속도 및 현장 활용' }
+    ]),
+    'DU-250': {
+      maker: 'DUKE (대만)', origin: 'DU-250 형식별 자료 확인', tagline: 'DU-250 전동 미니윈치',
+      specs: [['모델 코드', 'DU-250'], ['형식별 제원', '명판과 DU-250 전용 제원서 확인']],
+      highlights: ['다른 DU 시리즈의 사진·도면은 이 모델의 자료로 사용하지 않습니다.'],
+      safetyTips: ['설치 전에 제조사 문서와 실물 명판에서 모델·전압·인양 한계를 확인하세요.'], gallery: []
+    },
+    'DU-500K': {
+      maker: '명판 확인 필요', origin: '모델 확인 필요', tagline: '기존 카탈로그 코드 · 실물 모델 확인 필요',
+      specs: [['카탈로그 코드', 'DU-500K'], ['정확한 형식', '명판 확인 필요']],
+      highlights: ['비슷한 이름의 전동 호이스트 또는 미니윈치와 구분합니다.'],
+      safetyTips: ['정확한 모델과 허용 작업이 확인되기 전에는 이 코드로 장비를 선정하지 마세요.'], gallery: []
+    },
+    'DU_SERIES': {
+      maker: '종혁산업 (Power-UP)', origin: '종혁산업 공식 모델 목록', tagline: '종혁 Power-UP DU-900 / DU-901 단상 호이스트',
+      specs: [['제조사 모델', 'DU-900 / DU-901'], ['정격하중·속도', '최신 제조사 제원 및 실물 명판 확인']],
+      highlights: ['쌍용리프트 DU-900A / DU-901A와 별도의 제품 페이지입니다.'],
+      safetyTips: ['견적과 장비 선정 전 제조사 및 모델 명판을 확인하세요.'], gallery: []
+    },
+    'DU-시리즈': {
+      maker: '쌍용리프트', origin: '쌍용리프트 공식 모델별 사양', tagline: '쌍용리프트 DU-900A / DU-901A 단상 미니 호이스트',
+      specs: [['DU-900A 용량', '250 kg'], ['DU-901A 용량', '490 kg'], ['기본 체인 길이', '4 m'], ['기본 스위치선', '3 m']],
+      highlights: ['제조사가 표시하는 A 접미사를 포함하여 구분합니다.'],
+      safetyTips: ['구형 모델과 혼용하지 말고 실제 명판을 확인하세요.'], gallery: []
+    },
+    'Y2-SERIES': {
+      maker: 'ELEPHANT CHAIN BLOCK (일본)', origin: '제조사 및 해당 카탈로그 모델 기준', tagline: '엘레판트 YⅡ 수동 체인 레바블럭',
+      specs: [['YⅡ-15 정격하중', '150 kg'], ['YⅡ-25 정격하중', '250 kg'], ['YⅡ-50 정격하중', '500 kg']],
+      highlights: ['제원과 도면은 실제 레바블럭 모델 번호로 찾아보세요.'],
+      safetyTips: ['실물 명판에서 모델과 정격하중을 확인하세요. 체인 소재의 파단응력은 제품 정격하중이 아닙니다.'], gallery: []
     },
     'PCW-4500': {
       maker: 'Portable Winch Co. (캐나다)',
@@ -634,6 +610,21 @@
     const code = String(item.code || '');
     const slug = String(item.oraSlug || '');
     const baseAsset = getAssetBase();
+    if (item.oraAccessory) {
+      const winch = code === 'GG-200AC-W';
+      return {
+        maker: '실물 제조사 표기 확인 필요', origin: '쌍용리프트 제품 자료 기준',
+        tagline: '장비 제어용 무선리모컨 부속품 · 윈치·호이스트 본체가 아닙니다.',
+        specs: [
+          ['제품 자료의 규격명', winch ? 'GG-200AC(30X5)' : 'GG-200AC(30X7)'],
+          ['전원 사양', winch ? '단상 AC 220V / 삼상 AC 380V (별도 형식)' : 'AC 220V · 2점식'],
+          ['호환 확인', '장비 모델, 수신기·단자 및 전압 확인']
+        ],
+        highlights: ['리모컨 자체에는 인양·견인 정격하중이 적용되지 않습니다.'],
+        safetyTips: ['본체와 수신기 명판을 확인한 뒤 호환 여부를 문의하세요.'],
+        gallery: [], youtube: []
+      };
+    }
     const ov = PDP_MODEL_OVERRIDES[code];
     if (ov) {
       return {
@@ -739,7 +730,7 @@
         maker: 'COMEUP Industries Inc. (대만)',
         origin: '대만 (Taiwan)',
         tagline: isDv
-          ? 'IP68 방수 · 외장형 풀로드 콘 브레이크 — 특장차·레카·험지 구난용 DC 윈치'
+          ? '차량 구난·견인용 DC 윈치 — 특장차·레카·셀프로더'
           : isDhc
             ? '수직 인양용 브레이크 탑재 — 차량·크레인 탑재용 DC 12V/24V 호이스트 윈치'
             : isGx
@@ -751,14 +742,14 @@
           ['정격 하중', item.cap],
           ['와이어 로프', item.rope],
           ['핵심 기술 제원', item.spec],
-          ['브레이크 시스템', isDv ? '외장형 기계식 풀로드 콘 브레이크 (드럼 발열 차단)' : '전자식 스프링 브레이크 (IP44/IP54)'],
+          ['브레이크 시스템', isDv ? '외장형 콘 브레이크(CBS) · 모델별 제원 확인' : '전자식 스프링 브레이크 (IP44/IP54)'],
           ['기어 구조', '열처리 유성 감속 기어 (Planetary Gear Train)'],
-          ['보호 등급 / 규격', isDv ? 'IP68 방수방진 구조' : '산업용 정격 설계']
+          ['보호 등급 / 규격', isDv ? '본체와 리모컨의 방수 적용 범위는 모델별 제조사 제원 확인' : '산업용 정격 설계']
         ],
         highlights: isDv ? [
-          '컴업 특허 외장형 기계식 콘 브레이크: 브레이크가 드럼 바깥에 위치해 합성로프 열손상을 막고 정격 하중 100%를 미끄러짐 없이 제동합니다.',
-          '고토크 직권(Series-Wound) DC 모터와 3단 유성기어 조합으로 셀프로더·구난차·특장차 연속 작업에서 안정적인 내구성을 발휘합니다.',
-          '방수 릴레이팩 및 IP68 밀폐 구조로 우천·진흙·침수 환경에서도 안정적으로 작동합니다.'
+          '대표 DV 모델에는 드럼 외부에 배치된 콘 브레이크(CBS)가 적용됩니다.',
+          '대표 DV 모델의 제조사 제원에는 DC 직권 모터와 3단 유성 감속기가 표기됩니다.',
+          '일부 DV 모델의 제조사 제원에 방수 유선 리모컨과 밀폐형 접촉기가 명시됩니다. 본체 보호 등급과는 별개입니다.'
         ] : [
           '전 세계 60개국 이상에 수출되는 대만 COMEUP 정품으로 기어 가공 정밀도, 모터 수명, 브레이크 신뢰성이 뛰어납니다.',
           isGx ? '분당 최대 30~37m의 빠른 권상 속도로 고층 건축 현장 자재 인양 작업 시간을 크게 줄여줍니다.' : '긴 드럼·고토크 감속비 설계로 공장·플랜트·호이스트 연속 작업에 적합합니다.',
@@ -770,11 +761,11 @@
             ? ['대형 플랜트·중공업 권상', '교량·터널 토목 공사', '선박·항만 화물 인양']
             : ['고층 건축 자재 양중', '공장 설비·크레인 장착', '상업용 화물 리프트'],
         safetyTips: [
-          isDv ? 'DC 구난윈치는 반드시 시동을 건 상태(알터네이터 발전 중)에서 사용하고, 1분 이상 연속 고부하 작업 시 모터 냉각 시간을 확보하세요.'
+          isDv ? '전압, 정격 견인력과 작동 조건은 해당 모델의 제조사 사용설명서를 기준으로 확인해 주세요.'
                : '정격 하중은 최상층(또는 1단) 기준이며, 전선 연장 시 전압강하 방지를 위해 굵은 규격(2.5~4SQ 이상) 케이블을 사용하세요.'
         ],
         accessories: isDv
-          ? ['무선 리모컨 킷', '스내치 블록 (2배 배력 활차)', '트리세이버 슬링 & 샤클', '전용 마운팅 플레이트']
+          ? ['리모컨 (기본·별도 구성은 모델별 확인)', '스내치 블록 (2배 배력 활차)', '트리세이버 슬링 & 샤클', '전용 마운팅 플레이트']
           : ['산업용 무선 리모컨', '전용 스탠드/거치 브라켓', '고강도 아연도금 와이어로프'],
         youtube: [],
         youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent('COMEUP ' + code + ' winch')}`,
@@ -1244,6 +1235,12 @@
     const code = String(item.code || '').toUpperCase();
     const codeCompact = code.replace(/[^A-Z0-9]/g, '');
 
+    // 이 모델들에 유사 코드·접두사 또는 타사 장비 자료를 빌려오지 않습니다.
+    if (['PCW-5000HS', 'DU-500K', 'DU-250'].includes(code)) return null;
+    if (code === 'PCW-5000' || code === 'PCW-3000LI') {
+      return fullList.find(r => String(r.code || '').toUpperCase().replace(/[-_]/g, '') === codeCompact) || null;
+    }
+
     // 1) 스펙 테이블 셀 안에 정확히 모델코드가 있는 경우 최우선 매칭 (예: PU-200B -> winch/electric/PU)
     // 단, 특수장비(HANDCAR 등)가 다른 기본 윈치(PU-200B 등)의 제원을 인용한 경우는 제외
     for (const rec of fullList) {
@@ -1272,7 +1269,7 @@
 
     // 3) 시리즈별 명시적 슬러그 매핑
     const slugRules = [
-      [/^PCW-5000/i, 'winch/engine/portable/PCW5000'],
+      [/^PCW-5000$/i, 'winch/engine/portable/PCW5000'],
       [/^PCW-4000/i, 'winch/engine/portable/PCW4000'],
       [/^PCW-3000LI/i, 'winch/engine/portable/PCW3000-Li'],
       [/^PCW-3000$/i, 'winch/engine/portable/PCW3000'],
@@ -1301,9 +1298,8 @@
       [/^DLB-/i, 'winch/manual/dutton_dlb'],
       [/^BHW-/i, 'winch/manual/sy_bhw'],
       [/^HW-/i, 'winch/manual/fujiyama'],
-      [/^DU-500K/i, 'hoist/sphase/du_series'],
       [/^DU-1000K/i, 'hoist/sphase/du-1000k'],
-      [/^DU-/i, 'winch/mini/duke'],
+      [/^DU-(160|200|300|300A|500)$/i, 'winch/mini/duke'],
       [/^KIO-/i, 'winch/mini/kio'],
       [/^YT-/i, 'winch/mini/yamagata'],
       [/^FY-/i, 'winch/mini/fujiyama'],
@@ -1408,25 +1404,81 @@
     return aliases.filter(Boolean).join(' ');
   }
 
-  async function fetchOraCatalogJsonWithFallback() {
-    const ver = '20261214b';
-    const isFile = typeof IS_FILE_LOCAL !== 'undefined' && IS_FILE_LOCAL;
-    const primaryUrl = isFile
-      ? `https://oratech-manager.onrender.com/ora_catalog_full.json?v=${ver}`
-      : `${getStaticRoot()}/ora_catalog_full.json?v=${ver}`;
-    try {
-      const r = await fetch(primaryUrl);
-      if (r && r.ok) return r;
-    } catch (_) {}
-    const backupBase = getApiBase() || 'https://oratech-manager.onrender.com';
-    return fetch(`${backupBase}/ora_catalog_full.json?v=${ver}`);
+  // 한정된 검증 모델에만 적용하며, 이전 백업 JSON도 제외된 자료를 복원하지 못하게 합니다.
+  function applyVerifiedPdpItem(it) {
+    const code = it.code;
+    const raw = { oraDetailImgs: [], oraSpecTables: [], oraYoutubeIds: [], oraTextHints: [],
+      oraPdfs: [], oraMakerTabs: null, oraFeatures: [], oraSubModels: [] };
+    if (VERIFIED_PCW_DOCS[code]) {
+      const hs = code === 'PCW-5000HS';
+      const li = code === 'PCW-3000LI';
+      Object.assign(it, raw, {
+        cap: hs ? '단선 최대 350 kg (기본 Ø85mm 드럼)' : '단선 최대 1,000 kg (기본 드럼)',
+        rope: PCW_ROPE, spec: hs ? '기본 Ø85 mm · 공표 속도 36 m/min · 견인 전용'
+          : li ? '80/82V 배터리 · 기본 Ø76 mm · 3단 속도 · 견인 전용'
+            : '기본 Ø57 mm · 공표 속도 12 m/min · 견인 전용',
+        oraSubCat: li ? '배터리윈치' : '엔진윈치',
+        oraName: li ? '80/82V 무선 배터리 캡스턴 윈치' : hs ? '고속형 엔진 캡스턴 윈치' : '표준형 엔진 캡스턴 윈치',
+        series: li ? 'Portable Winch 배터리 캡스턴 윈치' : 'Portable Winch 엔진 캡스턴 윈치',
+        oraPdfs: VERIFIED_PCW_DOCS[code], cadImg: '', liftSafe: false, noEstimatedPullTable: true
+      });
+      if (hs) it.img = window.ORA_NO_IMG_SVG;
+    } else if (code === 'GG-200AC' || code === 'GG-200AC-W') {
+      const winch = code === 'GG-200AC-W';
+      Object.assign(it, raw, {
+        oraAccessory: true, liftSafe: false, cap: '해당 없음 (부속품)',
+        rope: winch ? 'AC 220V 단상 / AC 380V 삼상' : 'AC 220V · 2점식',
+        spec: winch ? 'GG-200AC(30X5) 전동윈치용 무선리모컨' : 'GG-200AC(30X7) 단상호이스트용 무선리모컨',
+        oraMaker: '', oraSubCat: winch ? '전동윈치 부속품' : '호이스트부품', cadImg: '', img: window.ORA_NO_IMG_SVG
+      });
+    } else if (code === 'DU-500K' || code === 'DU_SERIES') {
+      Object.assign(it, raw, {
+        liftSafe: false, oraPendingVerification: true, cap: '정확한 모델·제원 확인 필요',
+        rope: '정확한 모델·제원 확인 필요', spec: '정확한 제조사 제원과 명판 확인',
+        oraMaker: code === 'DU_SERIES' ? '종혁산업 (Power-UP)' : '',
+        cadImg: '', img: window.ORA_NO_IMG_SVG
+      });
+      if (code === 'DU_SERIES') it.oraSubModels = ['DU-900', 'DU-901'].map(c => ({ code: c, spec: '제조사 문서와 명판 확인' }));
+    } else if (code === 'DU-250') {
+      Object.assign(it, raw, { cadImg: '', oraMaker: 'DUKE (대만)', oraSubCat: '미니윈치',
+        noEstimatedPullTable: true, img: getAssetBase() + 'DU-250.jpg' });
+    } else if (code === 'DU-시리즈') {
+      Object.assign(it, raw, {
+        cap: '모델별 용량 확인', rope: '기본 체인 길이 4 m',
+        spec: '쌍용리프트 DU-900A / DU-901A · 제조사 모델별 사양',
+        cadImg: '', oraDetailImgs: [{ url: 'thumbs/hoist_sphase_ssy_du_181.jpg', kind: 'detail' }],
+        oraSubModels: [
+          { code: 'DU-900A', spec: '용량(kg) 250 · 기본 양정 4 m' },
+          { code: 'DU-901A', spec: '용량(kg) 490 · 기본 양정 4 m' }
+        ]
+      });
+    } else if (code === 'Y2-SERIES') {
+      Object.assign(it, {
+        cap: '모델별 정격하중 확인', rope: '수동 체인 레바블럭',
+        spec: 'YⅡ-15 / YⅡ-25 / YⅡ-50 · 모델별 정격하중 확인',
+        oraSubModels: [
+          { code: 'YⅡ-15', spec: '정격하중(kg) 150' },
+          { code: 'YⅡ-25', spec: '정격하중(kg) 250' },
+          { code: 'YⅡ-50', spec: '정격하중(kg) 500' }
+        ]
+      });
+    }
+  }
+
+  async function fetchOraCatalogJson() {
+    const ver = '20261214c-public1';
+    // Only the verified static export belongs in the public browser, including mirrors.
+    const loc = typeof location === 'undefined' ? null : location;
+    const localOrMirror = loc && (loc.protocol === 'file:' || /(^|\.)onrender\.com$/i.test(loc.hostname || ''));
+    const catalogRoot = localOrMirror ? 'https://www.orawinch.co.kr' : getStaticRoot();
+    return fetch(`${catalogRoot}/ora_catalog_full.json?v=${ver}`);
   }
 
   async function bootstrapFullOraCatalog() {
     if (typeof CATALOG_ITEMS === 'undefined' || !Array.isArray(CATALOG_ITEMS)) return;
     try {
       const [res, cfgRes] = await Promise.all([
-        fetchOraCatalogJsonWithFallback(),
+        fetchOraCatalogJson(),
         fetch(`${getApiBase()}/api/public/homepage-config`).catch(() => null)
       ]);
       if (!res.ok) return;
@@ -1494,8 +1546,7 @@
           it.priorityGroup = Number(rec.priorityGroup || (rec.featured ? 1 : 4));
           it.sortOrder = Number(rec.sortOrder || 9999);
           it.featured = Boolean(rec.featured || it.priorityGroup === 1);
-          it.erpSales1yCount = Number(rec.erpSales1yCount || 0);
-          it.erpSales1yAmount = Number(rec.erpSales1yAmount || 0);
+          it.catalogTieOrder = Number(rec.catalogTieOrder || 0);
           const recCodeAlias = rec.code ? (rec.code + ' ' + String(rec.code).replace(/[-_]/g, '')) : '';
           it.searchAlias = (buildSearchAliases(it.code, rec.name, rec.subCat, rec) + ' ' + recCodeAlias).trim();
           // 다중 모델 페이지가 아닌 1:1 단일 제품 페이지만 중복 제외 표시 (단, WBSR·HANDCAR 등 독립 모델은 절대 삼키지 않음)
@@ -1546,13 +1597,11 @@
           priorityGroup: Number(rec.priorityGroup || (rec.featured ? 1 : 4)),
           sortOrder: Number(rec.sortOrder || 9999),
           featured: Boolean(rec.featured || Number(rec.priorityGroup) === 1),
-          erpSales1yCount: Number(rec.erpSales1yCount || 0),
-          erpSales1yAmount: Number(rec.erpSales1yAmount || 0),
+          catalogTieOrder: Number(rec.catalogTieOrder || 0),
           code: uniqueCode,
           cap,
           rope,
           spec,
-          price: 0,
           img: imgUrl,
           cadImg: detailImgs.length ? window.proxyOraImg(detailImgs[0].url) : imgUrl,
           oraId: rec.id,
@@ -1575,6 +1624,8 @@
         });
       }
 
+      CATALOG_ITEMS.forEach(applyVerifiedPdpItem);
+
       // 총 모델 수 및 탭/카탈로그/모델찾기 UI 즉시 갱신
       document.querySelectorAll('.js-model-count').forEach(el => {
         el.textContent = String(CATALOG_ITEMS.length);
@@ -1585,35 +1636,6 @@
       if (typeof updateFinderPreviewCount === 'function') updateFinderPreviewCount();
       if (typeof calcFieldPhysics === 'function') calcFieldPhysics();
 
-      // 새로고침(reload)인 경우 모바일·PC 모두 제품 팝업을 자동 오픈하지 않고 메인 URL 유지
-      if (typeof window.__isOraPageReload === 'function' && window.__isOraPageReload()) {
-        window.__INITIAL_PRODUCT_CODE = '';
-        if (typeof window.__cleanOraProductUrl === 'function') window.__cleanOraProductUrl();
-        return;
-      }
-      // SEO 전용 URL(/product/CODE) 또는 URL 해시에 추가 로드된 모델이 지정되어 있었다면 자동 오픈
-      let targetCode = String(window.__INITIAL_PRODUCT_CODE || '').trim();
-      if (!targetCode) {
-        const pm = location.pathname.match(/\/product\/([^/?#]+)/i);
-        if (pm && pm[1]) targetCode = decodeURIComponent(pm[1]);
-      }
-      if (!targetCode) {
-        const qp = new URLSearchParams(location.search).get('product') || new URLSearchParams(location.search).get('model');
-        if (qp) targetCode = qp.trim();
-      }
-      if (!targetCode) {
-        const m = location.hash.match(/#(?:product|model)=([^&]+)/i);
-        if (m && m[1]) targetCode = decodeURIComponent(m[1]);
-      }
-      if (targetCode) {
-        const modal = document.getElementById('pdpModal');
-        if (modal && modal.style.display !== 'flex') {
-          const hit = CATALOG_ITEMS.find(x => String(x.code || '').toUpperCase() === targetCode.toUpperCase());
-          if (hit && typeof openProductDetailByCode === 'function') {
-            openProductDetailByCode(hit.code);
-          }
-        }
-      }
     } catch (e) {
       console.warn('[ORA Catalog Merge]', e);
     }
@@ -1649,8 +1671,9 @@
   window.copyProductDirectLink = function (code) {
     const cleanCode = String(code || '').trim();
     if (!cleanCode) return;
-    const base = `${location.origin}${location.pathname}`;
-    const url = `${base}#product=${encodeURIComponent(cleanCode)}`;
+    const url = window.OraProductRouting
+      ? window.OraProductRouting.shareUrl(location.href, cleanCode)
+      : `${location.origin}${location.pathname}#product=${encodeURIComponent(cleanCode)}`;
     if (typeof window.copyTextWithToast === 'function') {
       window.copyTextWithToast(url, `[${cleanCode}] 직통 링크가 복사되었습니다! 카톡·문자에 바로 붙여넣기 하세요.`);
     } else if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1659,14 +1682,6 @@
       prompt('아래 제품 직통 링크를 복사하세요:', url);
     }
   };
-
-  window.addEventListener('hashchange', function () {
-    const m = location.hash.match(/#(?:product|model)=([^&]+)/i);
-    if (m && m[1] && typeof window.openProductDetailByCode === 'function') {
-      const code = decodeURIComponent(m[1]).trim();
-      if (code) window.openProductDetailByCode(code);
-    }
-  });
 
   window.requestConsultFromPdp = function (code) {
     const opts = typeof getSelectedPdpOptions === 'function' ? getSelectedPdpOptions() : [];
@@ -1698,7 +1713,9 @@
       if (typeof CATALOG_ITEMS !== 'undefined' && Array.isArray(CATALOG_ITEMS) && cleanCode) {
         const norm = v => String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
         const target = norm(cleanCode);
-        const match = CATALOG_ITEMS.find(x => norm(x.code) === target);
+        const parent = typeof CURRENT_PDP_ITEM !== 'undefined' ? CURRENT_PDP_ITEM : null;
+        const localOnly = parent && ['DU_SERIES', 'DU-시리즈', 'Y2-SERIES'].includes(parent.code);
+        const match = localOnly ? null : CATALOG_ITEMS.find(x => norm(x.code) === target);
         if (match) {
           if (match.cap && !/규격별|참조/.test(match.cap)) capVal = match.cap;
           if (match.rope && !/상세|참조/.test(match.rope)) ropeVal = match.rope;
@@ -2107,31 +2124,19 @@
     const rawC = String(code || '').trim();
     if (!rawC) return null;
     const upC = rawC.toUpperCase();
-    const normC = upC.replace(/[-_\s]/g, '');
-    return (
-      CATALOG_ITEMS.find(x => x.code === rawC) ||
-      CATALOG_ITEMS.find(x => String(x.code || '').toUpperCase() === upC) ||
-      CATALOG_ITEMS.find(x => String(x.code || '').replace(/[-_\s]/g, '').toUpperCase() === normC) ||
-      CATALOG_ITEMS.find(x => String(x.oraCode || '').toUpperCase() === upC) ||
-      CATALOG_ITEMS.find(x => String(x.oraCode || '').replace(/[-_\s]/g, '').toUpperCase() === normC) ||
-      CATALOG_ITEMS.find(x => String(x.oraId || '').toUpperCase() === upC) ||
-      null
-    );
+    const normalize = key => String(key || '').toUpperCase().replace(/[-_\s]/g, '');
+    const exact = CATALOG_ITEMS.find(item => String(item.code || '').toUpperCase() === upC);
+    if (exact) return exact;
+    const byId = CATALOG_ITEMS.find(item => String(item.oraId || '').toUpperCase() === upC && upC);
+    if (byId) return byId;
+    const normC = normalize(upC);
+    if (!normC) return null;
+    const alias = CATALOG_ITEMS.filter(item => normalize(item.code) === normC || normalize(item.oraCode) === normC);
+    return alias.length === 1 ? alias[0] : null;
   };
 
-  window.renderEnhancedProductDetailModal = function (code) {
-    if (typeof CATALOG_ITEMS === 'undefined' || !CATALOG_ITEMS.length) return;
-    const rawC = String(code || '').trim();
-    const upC = rawC.toUpperCase();
-    const normC = upC.replace(/[-_\s]/g, '');
-    const it =
-      CATALOG_ITEMS.find(x => x.code === rawC) ||
-      CATALOG_ITEMS.find(x => String(x.code || '').toUpperCase() === upC) ||
-      CATALOG_ITEMS.find(x => String(x.code || '').replace(/[-_\s]/g, '').toUpperCase() === normC) ||
-      CATALOG_ITEMS.find(x => String(x.oraCode || '').toUpperCase() === upC) ||
-      CATALOG_ITEMS.find(x => String(x.oraCode || '').replace(/[-_\s]/g, '').toUpperCase() === normC) ||
-      CATALOG_ITEMS.find(x => String(x.oraId || '').toUpperCase() === upC) ||
-      CATALOG_ITEMS[0];
+  window.renderEnhancedProductDetailModal = function (code, options = {}) {
+    const it = window.findOraCatalogItemByCode(code);
     if (!it) return;
     if (typeof window !== 'undefined') window.CURRENT_PDP_ITEM = it;
     try { CURRENT_PDP_ITEM = it; } catch (_) {}
@@ -2166,7 +2171,8 @@
       }
     }
     const myGroupKey = typeof getGalleryGroupMeta === 'function' ? getGalleryGroupMeta(it).key : it.series;
-    const siblings = CATALOG_ITEMS.filter(x => {
+    const siblings = it.oraAccessory || it.oraPendingVerification || ['DU-시리즈', 'DU-250', 'Y2-SERIES'].includes(it.code) ? [] : CATALOG_ITEMS.filter(x => {
+      if (x.oraAccessory || x.oraPendingVerification) return false;
       if (typeof getGalleryGroupMeta === 'function') return getGalleryGroupMeta(x).key === myGroupKey;
       return x.series === it.series;
     }).slice(0, 30);
@@ -2185,7 +2191,7 @@
       })
       .filter(d => d.src);
 
-    const heroCandidates = [it.img, ...(profile.gallery || [])].filter(Boolean);
+    const heroCandidates = [it.img, ...(profile.gallery || [])].filter(u => u && !/^data:image\/svg\+xml/i.test(u));
     const uniqHero = [...new Set(heroCandidates)];
     const allZoomGallery = [];
     const seenZoomNorm = new Map();
@@ -2206,6 +2212,16 @@
       zoomIdx: pushZoomItem(d.src, d.caption)
     }));
     window.__CURRENT_PDP_ZOOM_GALLERY = allZoomGallery;
+    const isVerifiedPCW = Boolean(VERIFIED_PCW_DOCS[it.code]);
+    const isBatteryPCW = it.code === 'PCW-3000LI';
+    const puDrawing = it.code === 'PU-200B' ? detailZoomItems.find(d => /\/dt_5a9a90b07e2e\.jpg(?:\?|$)/.test(d.src)) : null;
+    const makerLink = ({
+      'DU_SERIES': 'https://www.jhlift.co.kr/product/list021.html?cate_no=32',
+      'DU-시리즈': 'https://sylift.net/product/250',
+      'GG-200AC': 'https://sylift.net/product/246',
+      'GG-200AC-W': 'https://sylift.net/product/239',
+      'Y2-SERIES': 'https://www.elephant.co.jp/en/pages/609/'
+    })[it.code];
 
     // 팝업 오픈 시 브라우저 주소창 URL을 변경하지 않아 새로고침 시 메인 화면을 유지합니다.
 
@@ -2233,11 +2249,11 @@
             </div>
           ` : ''}
           <div class="pdp-yt-wrap">
-            <iframe id="pdpYoutubeFrame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytList[0].id)}?rel=0" title="${esc(it.code)} 작동 영상" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <iframe id="pdpYoutubeFrame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytList[0].id)}?rel=0" title="${esc(ytList[0].title || (it.code + ' 작동 영상'))}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
         </div>
       `
-      : `
+      : profile.youtubeSearchUrl && !it.oraAccessory && !it.oraPendingVerification && !isVerifiedPCW ? `
         <div class="pdp-rich-section" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
           <div>
             <div style="font-size:16.5px;font-weight:800;color:#141414;"><span class="pdp-sec-num">05</span>${esc(it.code)} 현장 작동 참고 영상</div>
@@ -2245,7 +2261,7 @@
           </div>
           <a href="${esc(profile.youtubeSearchUrl)}" target="_blank" rel="noopener" class="pdp-ref-pill">유튜브 영상 검색 ↗</a>
         </div>
-      `;
+      ` : '';
 
     const detailImgsHtml = detailZoomItems.length
       ? `
@@ -2280,10 +2296,12 @@
         <!-- SECTION 01: 규격 에디토리얼 히어로 -->
         <div class="pdp-ed-top">
           <div class="pdp-hero-left">
+            ${heroZoomItems.length ? `
             <div class="pdp-hero-stage" style="cursor:zoom-in;" title="클릭 시 원본 확대" onclick="const m=document.getElementById('pdpHeroMainImg');openOraImgZoom(m.dataset.rawSrc||m.src, '${esc(it.code)} 대표 사진', window.__CURRENT_PDP_ZOOM_GALLERY, Number(m.dataset.zoomIdx||0))">
               <img id="pdpHeroMainImg" src="${esc(heroZoomItems[0].src)}" data-raw-src="${esc(heroZoomItems[0].src)}" data-zoom-idx="${heroZoomItems[0].zoomIdx}" alt="${esc(it.code)}" ${/jhlift\.or\.kr/i.test(String(heroZoomItems[0].src || '')) ? 'crossorigin="anonymous" onload="window.cleanJhLogoOnImg && window.cleanJhLogoOnImg(this)"' : ''} onerror="window.handleOraImgError && window.handleOraImgError(this)" />
               <span class="pdp-zoom-pill" style="bottom:10px;right:10px;">클릭 확대</span>
             </div>
+            ` : `<div class="pdp-hero-stage"><img src="${esc(window.ORA_NO_IMG_SVG)}" alt="${esc(it.code)} 확인된 제품 사진 준비 중" /></div>`}
             ${heroZoomItems.length > 1 ? `
               <div class="pdp-thumb-strip">
                 ${heroZoomItems.slice(0, 6).map((g, idx) => `
@@ -2297,7 +2315,8 @@
               <div class="pdp-hero-trust-row">✓ 오라테크 공식 검수 · 국내 직영 A/S · 부품 상시 보유</div>
               <div class="pdp-hero-trust-sub">현장 하중·전원(단상/삼상/DC)·양정 조건을 알려주시면 담당 엔지니어가 최적 사양을 무료로 검토해 드립니다. (직통 1600-5157)</div>
               <div class="pdp-hero-trust-actions">
-                <button type="button" class="pdp-hero-trust-btn" onclick="const m=document.getElementById('pdpHeroMainImg');openOraImgZoom(m.dataset.rawSrc||m.src, '${esc(it.code)} 대표 사진', window.__CURRENT_PDP_ZOOM_GALLERY, Number(m.dataset.zoomIdx||0))">🔍 원본 사진·도면 크게 보기 (${heroZoomItems.length}장)</button>
+                ${heroZoomItems.length ? `<button type="button" class="pdp-hero-trust-btn" onclick="const m=document.getElementById('pdpHeroMainImg');openOraImgZoom(m.dataset.rawSrc||m.src, '${esc(it.code)} 대표 사진', window.__CURRENT_PDP_ZOOM_GALLERY, Number(m.dataset.zoomIdx||0))">🔍 사진 크게 보기 (${heroZoomItems.length}장)</button>` : ''}
+                ${puDrawing ? `<button type="button" class="pdp-hero-trust-btn" onclick="openOraImgZoom('${esc(puDrawing.src)}', 'PU-200B 외형 치수 도면', window.__CURRENT_PDP_ZOOM_GALLERY, ${puDrawing.zoomIdx})">📐 PU-200B 외형 치수 도면</button>` : ''}
                 <button type="button" class="pdp-hero-trust-btn" onclick="copyProductDirectLink('${esc(it.code)}')">🔗 이 제품 링크 복사</button>
                 <button type="button" class="pdp-hero-trust-btn" onclick="printProductSpecSheet('${esc(it.code)}')">📄 제품 제원서(PDF)</button>
 
@@ -2307,7 +2326,9 @@
 
           <div style="display:flex;flex-direction:column;justify-content:space-between;">
             <div>
-              <div class="pdp-ed-eyebrow">${esc(it.cat)} · ${(() => {
+              <div class="pdp-ed-eyebrow">${esc(it.oraAccessory ? '부속품' : isBatteryPCW ? '배터리윈치' : it.cat)} · ${(() => {
+                if (it.oraAccessory) return '장비 제어용 무선리모컨';
+                if (it.oraPendingVerification) return '모델·용도 확인 필요';
                 const sub = String(it.oraSubCat || '');
                 if (it.cat === '무대설치용장비' || /무대/.test(sub)) return '공연장·극장·강당 무대 전용 설비';
                 if (it.cat === '제작윈치' || it.cat === '크레인/주문제작' || sub.startsWith('주문제작') || ['주문형','기본형','전동케이블포설','엔진케이블포설'].includes(sub)) return sub === '크레인' ? '산업용 크레인·호이스트 설비' : '현장 맞춤형 주문제작';
@@ -2351,7 +2372,7 @@
 
               <div class="pdp-ed-kpi-strip">
                 <div class="pdp-ed-kpi-cell">
-                  <div class="pdp-ed-kpi-lbl">정격 하중</div>
+                  <div class="pdp-ed-kpi-lbl">${isVerifiedPCW ? '최대 견인력' : '정격 하중'}</div>
                   <div id="pdpKpiCap" data-default="${esc(it.cap)}" class="pdp-ed-kpi-val mono" style="color:#0E448A;transition:background .25s;">${esc(it.cap)}</div>
                 </div>
                 <div class="pdp-ed-kpi-cell">
@@ -2381,12 +2402,14 @@
                 </div>
               ` : ''}
 
+              ${!it.oraAccessory && !it.oraPendingVerification && !isVerifiedPCW ? `
               <div style="margin:0 0 18px 0;">
                 <div style="font-size:15.5px;font-weight:700;color:#334155;margin-bottom:8px;">함께 문의할 현장 옵션 선택</div>
                 <div class="pdp-opt-grid">
                   ${getCategoryAddonOptions(it).map(o => `<label style="border:1px solid #DCE6F2;border-radius:4px;padding:8px 11px;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:15.5px;color:#1E293B;background:#F5F9FF;"><input type="checkbox" id="${o.id}" /> ${esc(o.name)}</label>`).join('')}
                 </div>
               </div>
+              ` : ''}
             </div>
 
             <div style="display:grid;gap:9px;">
@@ -2448,7 +2471,7 @@
         ${oraSpecHtml}
 
         <!-- 드럼 권취 층수별 유효 견인력 & 도르래 배력표 (제조사 공식 퍼포먼스 표가 없을 때만 표시) -->
-        ${(typeof parseKg === 'function' && parseKg(it.cap) > 0 && /윈치/.test(it.cat) && !(it.oraMakerTabs && it.oraMakerTabs.performance && it.oraMakerTabs.performance.rows && it.oraMakerTabs.performance.rows.length)) ? `
+        ${(!it.noEstimatedPullTable && typeof parseKg === 'function' && parseKg(it.cap) > 0 && /윈치/.test(it.cat) && !(it.oraMakerTabs && it.oraMakerTabs.performance && it.oraMakerTabs.performance.rows && it.oraMakerTabs.performance.rows.length)) ? `
           <div class="pdp-rich-section">
             <div class="pdp-sec-head"><span><span class="pdp-sec-num">03-B</span>드럼 권취 층수별 유효 견인력 및 도르래 배력표</span></div>
             <div class="pdp-scroll-hint">← 표를 좌우로 밀어 전체 항목을 확인하세요 →</div>
@@ -2494,12 +2517,14 @@
           if (!pdfLinks.length) return '';
           return `
             <div class="pdp-rich-section">
-              <div class="pdp-sec-head"><span>공식 인증서 · 외형도 · 전기도면 · 카탈로그 PDF (${pdfLinks.length}종)</span></div>
+              <div class="pdp-sec-head"><span>${isVerifiedPCW ? '제조사 공식 자료 PDF' : '공식 인증서 · 외형도 · 전기도면 · 카탈로그 PDF'} (${pdfLinks.length}종)</span></div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 ${pdfLinks.map(lk => `<a href="${esc(lk.url)}" target="_blank" rel="noopener" class="pdp-ref-pill pdp-ref-pill--pdf">📄 ${esc(lk.label)} ↗</a>`).join('')}
               </div>
             </div>`;
         })()}
+
+        ${makerLink ? `<div class="pdp-rich-section"><a href="${esc(makerLink)}" target="_blank" rel="noopener" class="pdp-ref-pill">제품 원자료 ↗</a></div>` : ''}
 
         <!-- 공통 규격 푸터: 출고 · 정비 · 서류 안내 -->
         <div class="pdp-ed-footer">
@@ -2529,21 +2554,25 @@
       </div>
     `;
 
-    try {
-      if (it.code && location.protocol.startsWith('http')) {
-        history.replaceState(null, '', `${location.pathname}${location.search}#product=${encodeURIComponent(it.code)}`);
-      }
-    } catch (_) {}
     const modal = document.getElementById('pdpModal');
     if (modal) {
+      modal.dataset.productCode = it.code;
+      if (typeof window.__oraWriteProductRoute === 'function') window.__oraWriteProductRoute(it.code, options.fromUrl);
       if (typeof window.openModalById === 'function') window.openModalById('pdpModal');
       else modal.style.display = 'flex';
       bodyEl.scrollTop = 0;
     }
   };
 
-  // 페이지 로드 즉시 380종 전체 카탈로그 병합 실행
-  bootstrapFullOraCatalog();
+  if (typeof CATALOG_ITEMS !== 'undefined' && Array.isArray(CATALOG_ITEMS)) {
+    CATALOG_ITEMS.forEach(applyVerifiedPdpItem);
+    if (typeof renderCatalog === 'function') renderCatalog();
+  }
+  // Resolve the requested product after the reviewed full catalogue is ready.
+  bootstrapFullOraCatalog().finally(() => {
+    window.__oraCatalogRouteSettled = true;
+    if (typeof window.__oraOpenProductFromUrl === 'function') window.__oraOpenProductFromUrl();
+  });
 
   // ==================== #2 제품 제원서(PDF) 1페이지 출력 ====================
   window.printProductSpecSheet = function (code) {

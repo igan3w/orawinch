@@ -18,6 +18,7 @@
   <meta name="naver-site-verification" content="9b7aa981070ea9034dcc9b8efaabb30ed424356f" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.orawinch.co.kr/" />
+  <script src="./ora-product-routing.js?v=20261214-route1"></script>
   <meta name="keywords" content="오라테크, 전동윈치, 호이스트, LK호이스트, 대산이노텍, 쌍용리프트, 종혁산업, 런바윈치, 컴업윈치, 체인블럭, 레바블럭, 포크리프트, 테이블리프트, 핸드파레트, DC윈치, 유압윈치, 크레인" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ko_KR" />
@@ -693,6 +694,11 @@
       font-family: var(--mono); font-size: 13.5px; padding: 3px 9px; border-radius: 5px;
       background: rgba(255,255,255,0.18); color: #E0F2FE;
     }
+
+    :is(#phyCatalogMatchBtn, #finderCatalogMatchBtn):disabled {
+      cursor: not-allowed; filter: none; transform: none; background: #E2E8F0; color: #334155;
+    }
+    :is(#phyCatalogMatchBtn, #finderCatalogMatchBtn):disabled .tag { background: #CBD5E1; color: #334155; }
 
     /* Carbon AI Engineer Panel */
     .ai-presets { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 14px; }
@@ -3161,7 +3167,7 @@
         </div>
         <div class="sector-chip">
           <div class="s-kr">소방 · 산악구조 · 특장차</div>
-          <div class="s-sub">셀프로더·레카 IP68 방수 구난윈치, 오지 차량·장비 구조</div>
+          <div class="s-sub">셀프로더·레카용 구난 윈치, 오지 차량·장비 견인</div>
         </div>
         <div class="sector-chip">
           <div class="s-kr">극장 무대설비 · 물류창고</div>
@@ -3301,7 +3307,7 @@
         </div>
         <p class="sec-desc">
           경사각, 지면 마찰계수, 도르래 배력, 수직 인양 브레이크 안전 기준을 실시간 계산하여
-          과부하 사고와 오선정 비용을 사전에 차단합니다.
+          예비 하중을 계산하는 참고 도구이며, 실제 장비 적합성은 제조사 제원과 현장 조건을 확인해야 합니다.
         </p>
       </div>
 
@@ -3357,11 +3363,12 @@
                 <svg id="phyBlueprintSvg" viewBox="0 0 520 155" style="width:100%;height:auto;display:block;"></svg>
               </div>
 
-              <div class="phy-result-bar" id="phyResultBox"></div>
+              <div class="phy-result-bar" id="phyResultBox" role="status"></div>
+              <p class="safety-note" id="phyEstimateNote">이 계산은 카탈로그 후보를 찾는 데 참고하는 값입니다. 장비 적합성이나 현장 안전을 확인한 결과는 아닙니다. 최종 선정 전에는 제조사 제원과 현장 조건을 별도로 확인하세요.</p>
 
-              <button type="button" class="lab-submit-btn" onclick="applyPhysicsFilterToCatalog()">
-                <span>이 계산 하중을 충족하는 모델만 카탈로그에 필터링</span>
-                <span class="tag" id="phyMatchBtnTag">0종 보기 →</span>
+              <button type="button" class="lab-submit-btn" id="phyCatalogMatchBtn" aria-describedby="phyEstimateNote" onclick="applyPhysicsFilterToCatalog()" disabled>
+                <span>카탈로그 후보 보기</span>
+                <span class="tag" id="phyMatchBtnTag">계산 대기</span>
               </button>
             </div>
 
@@ -3407,9 +3414,9 @@
               <div class="safety-note">
                 <b>안전 기준 안내:</b> 엔진 견인 윈치(PCW-5000 등)는 수평·경사 견인 전용입니다. 무전원 수직 인양이 필요한 경우 로프그립 브레이크가 내장된 <b>PCH-1000 / PCH-2000</b> 또는 마그네틱 브레이크 전동윈치·호이스트를 선정합니다.
               </div>
-              <button type="button" class="lab-submit-btn" onclick="executeQuickFinder()">
-                <span>조건에 맞는 검증 모델 즉시 조회</span>
-                <span class="tag" id="finderMatchCountBadge">734종 보기 →</span>
+              <button type="button" class="lab-submit-btn" id="finderCatalogMatchBtn" onclick="executeQuickFinder()" disabled>
+                <span id="finderCatalogMatchLabel">카탈로그 제품 보기</span>
+                <span class="tag" id="finderMatchCountBadge" aria-live="polite">조회 대기</span>
               </button>
             </div>
           </div>
@@ -3567,9 +3574,9 @@
           <div class="case-body">
             <div>
               <h3>건설·리모델링 고층 단상 220V 고속 자재 양중</h3>
-              <p>일반 220V 콘센트만으로 비계 파이프·거치대에 설치해 정전 시 0.05초 자동 제동되는 마그네틱 브레이크로 안전하게 양중합니다.</p>
+              <p>단상 220V 자재 양중용 윈치입니다. 제동 방식, 전원 주파수(50/60Hz), 거치대 호환 여부는 모델별로 다릅니다.</p>
               <div class="case-specs">
-                <b>표준 구성:</b> DU-250 / DU-300A(60m) 또는 CP-500 + 산업용 무선 리모컨 세트 + 전용 파이프 거치 브라켓
+                <b>구성 예시:</b> DU-250 / DU-300A(60m) 또는 CP-500 · 무선 리모컨과 거치대 옵션은 모델별 상담
               </div>
             </div>
             <div class="case-btns">
@@ -3586,10 +3593,10 @@
           </div>
           <div class="case-body">
             <div>
-              <h3>특장차 · 셀프로더 · 험지 차량 IP68 방수 구난</h3>
-              <p>진흙·침수·혹한 환경에서도 방수 밀폐되는 컴업 IP68 DC 12V/24V 윈치와 콘 브레이크로 중량 차량을 안정적으로 상하차합니다.</p>
+              <h3>특장차 · 셀프로더 · 차량 구난·견인</h3>
+              <p>차량 구난·견인용 컴업 DC 윈치입니다. 전압과 방수 적용 범위는 모델별 제원을 확인해 주세요.</p>
               <div class="case-specs">
-                <b>표준 구성:</b> COMEUP DV-9000(4.1톤) / DV-15000(6.8톤) + 2배력 스내치블럭 + 유무선 듀얼 컨트롤러
+                <b>구성 예시:</b> COMEUP DV-9000 / DV-15000 · 활차와 리모컨 구성은 모델별 상담
               </div>
             </div>
             <div class="case-btns">
@@ -3786,7 +3793,7 @@
 
           <div class="hq-form-row" style="margin-bottom:12px;">
             <div>
-              <label class="hq-field-lbl" for="hqInqEmail">회신 이메일 (접수 내용 메일 수신)</label>
+              <label class="hq-field-lbl" for="hqInqEmail">회신 이메일 (선택)</label>
               <input type="email" id="hqInqEmail" class="hq-input" placeholder="예: name@company.co.kr" />
             </div>
             <div>
@@ -3796,21 +3803,21 @@
           </div>
 
           <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:#334155;margin:-4px 0 12px;cursor:pointer;">
-            <input type="checkbox" id="hqInqSendCopy" checked style="width:15px;height:15px;accent-color:var(--cobalt);" />
-            <span>입력한 이메일로 문의 접수 내용 사본을 받아봅니다.</span>
+            <input type="checkbox" id="hqInqSendCopy" style="width:15px;height:15px;accent-color:var(--cobalt);" />
+            <span>입력한 이메일로 접수 확인 사본 받기 (선택)</span>
           </label>
 
           <div style="margin-bottom:16px;">
             <label class="hq-field-lbl" for="hqInqMemo">현장 조건 및 요청 서류 (납기일 · 전압 · 세금계산서 · 규격서)</label>
-            <textarea id="hqInqMemo" rows="4" class="hq-textarea" placeholder="작업 중량, 양정 높이, 전원(220V/380V/무전원), 필요 서류(본견적서·규격서)를 적어주시면 담당 엔지니어에게 즉시 전달됩니다."></textarea>
+            <textarea id="hqInqMemo" rows="4" class="hq-textarea" placeholder="작업 중량, 양정 높이, 전원(220V/380V/무전원), 필요 서류(본견적서·규격서)를 적어 주세요."></textarea>
           </div>
 
           <label style="display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--ink-body);margin-bottom:14px;cursor:pointer;">
-            <input type="checkbox" id="hqPrivacyAgree" checked style="width:16px;height:16px;accent-color:var(--cobalt);" />
+            <input type="checkbox" id="hqPrivacyAgree" style="width:16px;height:16px;accent-color:var(--cobalt);" />
             <span>[필수] 상담 및 견적 회신을 위한 개인정보 수집·이용에 동의합니다. <button type="button" onclick="openPrivacyModal()" style="background:none;border:none;color:var(--cobalt);text-decoration:underline;font-weight:700;cursor:pointer;padding:0;font-size:14px;">[개인정보처리방침 보기]</button></span>
           </label>
 
-          <div id="hqInquiryFeedback" style="display:none;margin-bottom:14px;padding:12px 14px;border-radius:6px;font-size:14.5px;line-height:1.6;"></div>
+          <div id="hqInquiryFeedback" role="status" aria-live="polite" style="display:none;margin-bottom:14px;padding:12px 14px;border-radius:6px;font-size:14.5px;line-height:1.6;"></div>
 
           <div class="hq-submit-row" style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:10px;">
             <a href="tel:1600-5157" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)" class="hdr-pill-btn" style="height:48px;justify-content:center;border-color:var(--cobalt);color:var(--cobalt);font-size:16.5px;text-decoration:none;font-weight:800;">
@@ -3821,7 +3828,7 @@
             </button>
           </div>
           <div style="font-size:13.5px;color:var(--ink-muted);margin-top:12px;line-height:1.6;">
-            접수된 문의는 오라테크 영업관리 시스템과 담당 엔지니어에게 실시간 전송됩니다. 긴급 출고 건은 대표전화 <b style="white-space:nowrap;">1600-5157</b> (또는 <b style="white-space:nowrap;">02-2266-0989</b>)로 직접 연락 주시면 최우선 처리됩니다.
+            온라인 문의는 오라테크 영업관리 시스템으로 전송합니다. 접수번호가 표시되면 보관해 주세요. 긴급 출고 건은 대표전화 <b style="white-space:nowrap;">1600-5157</b> (또는 <b style="white-space:nowrap;">02-2266-0989</b>)로 직접 연락 주시면 최우선 처리됩니다.
           </div>
         </div>
       </div>
@@ -3912,12 +3919,12 @@
         <button type="button" class="modal-close" onclick="closeModalById('privacyModal')">닫기</button>
       </div>
       <div class="modal-body" style="font-size:15.5px;line-height:1.75;color:var(--ink-body);">
-        <p style="margin-bottom:10px;"><b>오라테크(ORATECH)</b>는 「개인정보 보호법」에 따라 고객님의 개인정보를 안전하게 보호하며, 견적·기술 상담 목적 외에는 절대 사용하지 않습니다.</p>
+        <p style="margin-bottom:10px;"><b>오라테크(ORATECH)</b>의 온라인 문의에서 처리하는 정보를 안내합니다.</p>
         <div style="background:var(--concrete);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;">
-          <div><b>1. 수집 항목:</b> 업체명(기관명), 담당자 성함, 연락처(전화/휴대폰), 문의 모델 및 현장 조건</div>
-          <div><b>2. 수집·이용 목적:</b> 제품 기술 상담, 본견적서·규격서 회신, 납기 및 A/S 안내</div>
-          <div><b>3. 보유 및 이용 기간:</b> 상담 완료 후 1년 보관 후 지체 없이 파기 (삭제 요청 시 즉시 파기)</div>
-          <div><b>4. 제3자 제공:</b> 법령에 의한 경우를 제외하고 외부에 제공하지 않습니다.</div>
+          <div><b>1. 수집 항목:</b> 업체·기관 또는 담당자명, 회신 연락처. 회신 이메일, 문의 모델, 현장 조건 및 요청 서류 정보는 입력한 경우에만 함께 전송합니다.</div>
+          <div><b>2. 수집·이용 목적:</b> 제품 기술 상담, 견적서·규격서 회신, 납기 및 A/S 안내. 이메일은 회신에 사용하며, 사본 받기를 선택한 경우 접수 확인에도 사용합니다.</div>
+          <div><b>3. 보유 및 이용 기간:</b> 공개된 오라테크 운영 방침은 문의 정보를 상담 완료 후 1년간 보관한 뒤 파기하는 것입니다. 이 사이트는 입력한 문의를 브라우저 저장소에 따로 보관하지 않습니다. 열람·정정·삭제 문의는 아래 연락처를 이용해 주세요.</div>
+          <div><b>4. 함께 전송되는 정보:</b> 유입 검색어·광고 출처와 캠페인, 첫 방문 페이지, 기기 유형 및 사이트 이용 기록(검색·제품 열람 및 비교·자료 다운로드·계산기 사용 등)이 있는 경우 문의와 함께 전달됩니다.</div>
           <div><b>5. 개인정보 보호책임자:</b> 오라테크 대표 김향래 (TEL: <span style="white-space:nowrap;">1600-5157</span> / <span style="white-space:nowrap;">02-2266-0989</span>, E-mail: <span style="white-space:nowrap;">orawinch@naver.com</span>)</div>
         </div>
         <p style="font-size:14px;color:var(--ink-muted);">※ 동의를 거부할 권리가 있으나, 미동의 시 온라인 견적 접수 이용이 제한될 수 있습니다. (전화 상담 1600-5157은 별도 이용 가능)</p>
@@ -4067,7 +4074,9 @@
     function __oraRegisterModalOpen(id) {
       if (!ORA_MODAL_STACK.includes(id)) {
         ORA_MODAL_STACK.push(id);
-        try { history.pushState({ oraModal: id, depth: ORA_MODAL_STACK.length }, ''); } catch (_) {}
+        if (id !== 'pdpModal') {
+          try { history.pushState({ oraModal: id, depth: ORA_MODAL_STACK.length }, ''); } catch (_) {}
+        }
       }
       __oraSyncModalLock();
     }
@@ -4076,7 +4085,7 @@
       const idx = ORA_MODAL_STACK.lastIndexOf(id);
       if (idx !== -1) ORA_MODAL_STACK.splice(idx, 1);
       __oraSyncModalLock();
-      if (!fromPop && history.state && history.state.oraModal === id) {
+      if (!fromPop && id !== 'pdpModal' && history.state && history.state.oraModal === id) {
         ORA_IGNORE_NEXT_POP = true;
         try { history.back(); } catch (_) { ORA_IGNORE_NEXT_POP = false; }
       }
@@ -4094,71 +4103,88 @@
 
     function openCertLightbox() { openModalById('certModal'); }
 
-    window.__isOraPageReload = function() {
-      try {
-        const nav = performance.getEntriesByType && performance.getEntriesByType('navigation');
-        if (nav && nav[0] && nav[0].type === 'reload') return true;
-        if (performance.navigation && performance.navigation.type === 1) return true;
-      } catch (_) {}
-      return false;
-    };
+    let lastUnresolvedOraProduct = '';
 
-    window.__cleanOraProductUrl = function() {
+    window.__oraWriteProductRoute = function(code, fromUrl) {
+      if (fromUrl || !window.OraProductRouting || !/^https?:$/.test(location.protocol)) return;
+      const current = location.href;
+      const next = window.OraProductRouting.withProduct(current, code);
+      if (current === next.href) return;
       try {
-        if (!history || !history.replaceState) return;
-        const url = new URL(window.location.href);
-        let changed = false;
-        if (/\/product\/[^/?#]+/i.test(url.pathname)) {
-          url.pathname = url.pathname.replace(/\/product\/[^/?#]+\/?$/i, '') || '/';
-          if (url.pathname === '/orawinch') url.pathname = '/orawinch/';
-          changed = true;
-        }
-        if (url.searchParams.has('model')) {
-          url.searchParams.delete('model');
-          changed = true;
-        }
-        if (url.searchParams.has('product')) {
-          url.searchParams.delete('product');
-          changed = true;
-        }
-        if (/^#model=/i.test(url.hash || '')) {
-          url.hash = '';
-          changed = true;
-        }
-        if (changed) {
-          history.replaceState(null, '', url.pathname + url.search + url.hash);
+        const state = history.state || {};
+        const currentCode = window.OraProductRouting.productKey(current);
+        if (currentCode) {
+          history.replaceState(state, '', next);
+        } else {
+          history.pushState({ ...state, oraPdpAdded: true, oraPdpPrevious: current }, '', next);
         }
       } catch (_) {}
     };
 
-    window.addEventListener('pageshow', (ev) => {
-      if (ev && ev.persisted) {
-        const pdp = document.getElementById('pdpModal');
-        if (pdp && pdp.style.display === 'flex') {
-          pdp.style.display = 'none';
-          __oraRegisterModalClose('pdpModal', true);
+    function dismissOraProductRoute() {
+      if (!window.OraProductRouting || !window.OraProductRouting.productKey(location.href)) return;
+      try {
+        const state = history.state || {};
+        if (state.oraPdpAdded && state.oraPdpPrevious &&
+            new URL(state.oraPdpPrevious).origin === location.origin &&
+            !window.OraProductRouting.productKey(state.oraPdpPrevious)) {
+          ORA_IGNORE_NEXT_POP = true;
+          history.back();
+        } else {
+          history.replaceState(state, '', window.OraProductRouting.withoutProduct(location.href));
+        }
+      } catch (_) { ORA_IGNORE_NEXT_POP = false; }
+    }
+
+    window.__oraOpenProductFromUrl = function() {
+      if (!window.__oraCatalogRouteSettled || !window.OraProductRouting) return;
+      const modal = document.getElementById('pdpModal');
+      if (!modal) return;
+      const code = window.OraProductRouting.productKey(location.href);
+      if (!code) {
+        lastUnresolvedOraProduct = '';
+        if (modal.style.display === 'flex') window.closeModalById('pdpModal', true);
+        return;
+      }
+      const hit = typeof window.findOraCatalogItemByCode === 'function'
+        ? window.findOraCatalogItemByCode(code)
+        : CATALOG_ITEMS.find(item => String(item.code || '').toUpperCase() === code.toUpperCase());
+      if (hit) {
+        lastUnresolvedOraProduct = '';
+        if (modal.style.display !== 'flex' || modal.dataset.productCode !== hit.code) {
+          openProductDetailByCode(hit.code, { fromUrl: true });
+        }
+      } else {
+        if (modal.style.display === 'flex') window.closeModalById('pdpModal', true);
+        if (lastUnresolvedOraProduct !== code) {
+          lastUnresolvedOraProduct = code;
+          showOraToast('해당 모델을 찾을 수 없습니다. 모델명으로 다시 검색해 주세요.', 'info');
         }
       }
+    };
+
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) window.__oraOpenProductFromUrl();
     });
+    window.addEventListener('hashchange', window.__oraOpenProductFromUrl);
 
     window.closeModalById = function(id, fromPop) {
       const el = document.getElementById(id);
       if (el) el.style.display = 'none';
       __oraRegisterModalClose(id, fromPop === true);
-      if (id === 'pdpModal' && typeof window.__cleanOraProductUrl === 'function') {
-        window.__cleanOraProductUrl();
-      }
+      if (id === 'pdpModal' && !fromPop) dismissOraProductRoute();
     };
     const closeModalById = window.closeModalById;
 
     window.addEventListener('popstate', () => {
       if (ORA_IGNORE_NEXT_POP) { ORA_IGNORE_NEXT_POP = false; return; }
-      if (ORA_MODAL_STACK.length > 0) {
+      if (ORA_MODAL_STACK.length > 0 && ORA_MODAL_STACK[ORA_MODAL_STACK.length - 1] !== 'pdpModal') {
         const topId = ORA_MODAL_STACK.pop();
         const el = document.getElementById(topId);
         if (el) el.style.display = 'none';
         __oraSyncModalLock();
       }
+      window.__oraOpenProductFromUrl();
     });
     const ORA_NO_IMG_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="#F1F5F9"/><text x="200" y="148" text-anchor="middle" fill="#64748B" font-family="sans-serif" font-size="16" font-weight="700">오라테크 제품 이미지 준비중</text><text x="200" y="174" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-size="13">문의 1600-5157</text></svg>');
     window.ORA_NO_IMG_SVG = ORA_NO_IMG_SVG;
@@ -4234,18 +4260,18 @@
         img: ASSET_BASE + 'official/eng_pcw5000.jpg',
         cadImg: ASSET_BASE + 'spec_dimensions_cad.jpg',
         models: [
-          ['PCW-5000', '직선 1,000kg (2:1 배력 2,000kg)', 'Ø10~16mm 더블브레이드 무제한', '혼다 GXH-50 4행정 1.6kW / 속도 12.2~18m/min / 자중 16kg / 371×366×366mm', 2600000, ASSET_BASE + 'official/eng_pcw5000.jpg'],
-          ['PCW-5000HS', '직선 350kg (2:1 배력 700kg)', 'Ø10~16mm 더블브레이드 무제한', '혼다 GXH-50 1.6kW 고속형 (53:1) / 85mm 표준 36m/min (57mm 옵션 500kg) / 16kg', 2650000, ASSET_BASE + 'official/eng_pcw5000.jpg'],
-          ['PCW-4000', '직선 1,000kg (2:1 배력 2,000kg)', 'Ø10~12mm 더블브레이드 무제한', '혼다 GX-50 1.47kW 360° 경사엔진 / 속도 13.4m/min / 원심클러치+PCS 브레이크 / 12kg', 2350000, ASSET_BASE + 'official/eng_pcw4000.jpg'],
-          ['PCW-3000', '직선 700kg (2:1 배력 1,400kg)', 'Ø10~12mm 더블브레이드 무제한', '혼다 GX-35 1.0kW 초경량 4행정 / 속도 10m/min / 배낭형 9.5kg / 350×289×261mm', 1850000, ASSET_BASE + 'official/eng_pcw3000.jpg'],
-          ['PCW-3000LI', '최대 1,000kg / 연속 700kg', 'Ø10~12mm 더블브레이드 무제한', '80/82V 리튬이온 1.0kW BLDC / 3단 8.1·10·11.6m/min / IPX3 / 9.5kg(본체)', 2100000, ASSET_BASE + 'official/eng_pcw3000li.jpg'],
-          ['PCW-4500', '직선 1,200kg (2:1 배력 2,400kg)', 'Ø10~12mm 더블브레이드 무제한', '마루야마 CER500W 50cc 2행정 1.72kW / 속도 12.2m/min / 자중 13kg / 430×330×290mm', 2450000, ASSET_BASE + 'official/eng_pcw4500.jpg'],
-          ['PCH-1000', '인양 250kg / 견인 775kg', 'Ø12mm 더블브레이드 무제한', '혼다 GXH-50 1.6kW / 수직인양 250/500kg·견인 775/1,550kg / 12m/min / PCS 자동브레이크 / 19kg', 3100000, ASSET_BASE + 'official/eng_pch1000.jpg'],
-          ['PCH-2000', '인양 450kg / 견인 1,150kg', 'Ø12~13mm 더블브레이드 무제한', '혼다 GX-160 3.6kW / 수직인양 450/900kg·견인 1,150/2,300kg / 20m/min / PCS 자동브레이크 / 34.5kg', 3600000, ASSET_BASE + 'official/eng_pch2000.jpg'],
-          ['APW-6000', '직선 1,500kg (2:1 배력 3,000kg)', '고강도 합성로프 무제한', 'STIHL AP 36V 배터리 3.0kW / 3단 10·13·16m/min / IPX4 / 본체 13.3kg(배터리 별도)', 2700000, ASSET_BASE + 'official/eng_apw6000.jpg'],
-          ['VF-150', '직선 1,420kg (2:1 배력 2,840kg)', '스틸 Ø5mm×80m / Ø6mm×60m', '이탈리아 DOCMA 50.8cc 2행정 / 속도 20m/min / 수동 23kg · 자동 28kg', 3200000, ASSET_BASE + 'official/eng_vf150.jpg'],
-          ['VF-155', '직선 1,485kg (2:1 배력 2,970kg)', '섬유로프 Ø5mm×80m', '이탈리아 DOCMA 50.8cc 2행정 자동권취 초경량 / 속도 20m/min / 자중 25kg', 3300000, ASSET_BASE + 'official/eng_vf155.jpg'],
-          ['VF-80', '직선 815kg (2:1 배력 1,630kg)', 'Ø10~12mm 전용 섬유로프', '이탈리아 DOCMA 50.8cc 2행정 캡스턴 / 속도 26m/min / 초경량 10.5kg', 1450000, ASSET_BASE + 'official/eng_vf80.jpg']
+          ['PCW-5000', '단선 최대 1,000 kg (기본 Ø57mm 드럼)', 'Ø10~13mm 저신율 더블브레이드 폴리에스터', '기본 Ø57 mm · 공표 속도 12 m/min · 견인 전용', ASSET_BASE + 'official/eng_pcw5000.jpg'],
+          ['PCW-5000HS', '단선 최대 350 kg (기본 Ø85mm 드럼)', 'Ø10~13mm 저신율 더블브레이드 폴리에스터', '기본 Ø85 mm · 공표 속도 36 m/min · 견인 전용', ORA_NO_IMG_SVG],
+          ['PCW-4000', '직선 1,000kg (2:1 배력 2,000kg)', 'Ø10~12mm 더블브레이드 무제한', '혼다 GX-50 1.47kW 360° 경사엔진 / 속도 13.4m/min / 원심클러치+PCS 브레이크 / 12kg', ASSET_BASE + 'official/eng_pcw4000.jpg'],
+          ['PCW-3000', '직선 700kg (2:1 배력 1,400kg)', 'Ø10~12mm 더블브레이드 무제한', '혼다 GX-35 1.0kW 초경량 4행정 / 속도 10m/min / 배낭형 9.5kg / 350×289×261mm', ASSET_BASE + 'official/eng_pcw3000.jpg'],
+          ['PCW-3000LI', '단선 최대 1,000 kg (기본 Ø76mm 드럼)', 'Ø10~13mm 저신율 더블브레이드 폴리에스터', '80/82V 배터리 · 기본 Ø76 mm · 3단 속도 · 견인 전용', ASSET_BASE + 'official/eng_pcw3000li.jpg'],
+          ['PCW-4500', '직선 1,200kg (2:1 배력 2,400kg)', 'Ø10~12mm 더블브레이드 무제한', '마루야마 CER500W 50cc 2행정 1.72kW / 속도 12.2m/min / 자중 13kg / 430×330×290mm', ASSET_BASE + 'official/eng_pcw4500.jpg'],
+          ['PCH-1000', '인양 250kg / 견인 775kg', 'Ø12mm 더블브레이드 무제한', '혼다 GXH-50 1.6kW / 수직인양 250/500kg·견인 775/1,550kg / 12m/min / PCS 자동브레이크 / 19kg', ASSET_BASE + 'official/eng_pch1000.jpg'],
+          ['PCH-2000', '인양 450kg / 견인 1,150kg', 'Ø12~13mm 더블브레이드 무제한', '혼다 GX-160 3.6kW / 수직인양 450/900kg·견인 1,150/2,300kg / 20m/min / PCS 자동브레이크 / 34.5kg', ASSET_BASE + 'official/eng_pch2000.jpg'],
+          ['APW-6000', '직선 1,500kg (2:1 배력 3,000kg)', '고강도 합성로프 무제한', 'STIHL AP 36V 배터리 3.0kW / 3단 10·13·16m/min / IPX4 / 본체 13.3kg(배터리 별도)', ASSET_BASE + 'official/eng_apw6000.jpg'],
+          ['VF-150', '직선 1,420kg (2:1 배력 2,840kg)', '스틸 Ø5mm×80m / Ø6mm×60m', '이탈리아 DOCMA 50.8cc 2행정 / 속도 20m/min / 수동 23kg · 자동 28kg', ASSET_BASE + 'official/eng_vf150.jpg'],
+          ['VF-155', '직선 1,485kg (2:1 배력 2,970kg)', '섬유로프 Ø5mm×80m', '이탈리아 DOCMA 50.8cc 2행정 자동권취 초경량 / 속도 20m/min / 자중 25kg', ASSET_BASE + 'official/eng_vf155.jpg'],
+          ['VF-80', '직선 815kg (2:1 배력 1,630kg)', 'Ø10~12mm 전용 섬유로프', '이탈리아 DOCMA 50.8cc 2행정 캡스턴 / 속도 26m/min / 초경량 10.5kg', ASSET_BASE + 'official/eng_vf80.jpg']
         ]
       },
       {
@@ -4255,12 +4281,12 @@
         img: ASSET_BASE + 'official/elec_pu.jpg',
         cadImg: ASSET_BASE + 'CP_dim.jpg',
         models: [
-          ['PU-200B', '200Kg', 'Ø6mm × 30m', '속도 12~18m/min / 단상 220V / 모터 0.8HP×4P / 자중 28Kg / 치수 210×265×474', 480000, ASSET_BASE + 'official/elec_pu.jpg'],
-          ['PU-250B', '250Kg', 'Ø6mm × 30m', '속도 12~18m/min / 단상 220V / 모터 1.1HP×4P / 자중 32Kg / 치수 210×265×527', 530000, ASSET_BASE + 'official/elec_pu.jpg'],
-          ['PU-300B', '300Kg', 'Ø6mm × 30m', '속도 12~18m/min / 단상 220V / 모터 1.5HP×4P / 자중 33Kg / 치수 210×265×527', 620000, ASSET_BASE + 'official/elec_pu.jpg'],
-          ['PU-500B', '500Kg', 'Ø8mm × 30m', '속도 14~20m/min / 단상 220V / 모터 2.5HP×4P / 자중 47Kg / 치수 220×288×625', 950000, ASSET_BASE + 'official/elec_pu.jpg'],
-          ['PU-3003B', '300Kg', 'Ø6mm × 30m', '속도 12~18m/min / 삼상 220/380V / 모터 1.5HP×4P / 자중 33Kg', 650000, ASSET_BASE + 'official/elec_pu.jpg'],
-          ['PU-5003B', '500Kg', 'Ø8mm × 30m', '속도 14~20m/min / 삼상 220/380V / 모터 2.5HP×4P / 자중 47Kg', 980000, ASSET_BASE + 'official/elec_pu.jpg']
+          ['PU-200B', '200Kg', 'Ø6mm × 30m', '속도 12~18m/min / 단상 220V / 모터 0.8HP×4P / 자중 28Kg / 치수 210×265×474', ASSET_BASE + 'official/elec_pu.jpg'],
+          ['PU-250B', '250Kg', 'Ø6mm × 30m', '속도 12~18m/min / 단상 220V / 모터 1.1HP×4P / 자중 32Kg / 치수 210×265×527', ASSET_BASE + 'official/elec_pu.jpg'],
+          ['PU-300B', '300Kg', 'Ø6mm × 30m', '속도 12~18m/min / 단상 220V / 모터 1.5HP×4P / 자중 33Kg / 치수 210×265×527', ASSET_BASE + 'official/elec_pu.jpg'],
+          ['PU-500B', '500Kg', 'Ø8mm × 30m', '속도 14~20m/min / 단상 220V / 모터 2.5HP×4P / 자중 47Kg / 치수 220×288×625', ASSET_BASE + 'official/elec_pu.jpg'],
+          ['PU-3003B', '300Kg', 'Ø6mm × 30m', '속도 12~18m/min / 삼상 220/380V / 모터 1.5HP×4P / 자중 33Kg', ASSET_BASE + 'official/elec_pu.jpg'],
+          ['PU-5003B', '500Kg', 'Ø8mm × 30m', '속도 14~20m/min / 삼상 220/380V / 모터 2.5HP×4P / 자중 47Kg', ASSET_BASE + 'official/elec_pu.jpg']
         ]
       },
       {
@@ -4270,8 +4296,8 @@
         img: ASSET_BASE + 'official/elec_fu_3p.jpg',
         cadImg: ASSET_BASE + 'duke_cwg_dim.jpg',
         models: [
-          ['FU-300B', '300Kg', 'Ø7mm × 40m', '속도 14~20m/min / 단상220V·삼상겸용 / 모터 2.0HP×4P / 자중 40Kg', 780000, ASSET_BASE + 'official/elec_fu_300b.jpg'],
-          ['FU-500B', '500Kg', 'Ø8mm × 50m', '속도 18~24m/min / 단상220V·삼상겸용 / 모터 2.5HP×4P / 자중 57Kg', 1150000, ASSET_BASE + 'official/elec_fu_300b.jpg']
+          ['FU-300B', '300Kg', 'Ø7mm × 40m', '속도 14~20m/min / 단상220V·삼상겸용 / 모터 2.0HP×4P / 자중 40Kg', ASSET_BASE + 'official/elec_fu_300b.jpg'],
+          ['FU-500B', '500Kg', 'Ø8mm × 50m', '속도 18~24m/min / 단상220V·삼상겸용 / 모터 2.5HP×4P / 자중 57Kg', ASSET_BASE + 'official/elec_fu_300b.jpg']
         ]
       },
       {
@@ -4281,18 +4307,18 @@
         img: ASSET_BASE + 'official/elec_gx.jpg',
         cadImg: ASSET_BASE + 'CP_dim.jpg',
         models: [
-          ['GX-100', '100Kg', 'Ø4mm × 24m', '속도 25m/min / 모터 300W / 단상 220V / 초소형 10Kg', 420000, ASSET_BASE + 'official/elec_gx.jpg'],
-          ['GX-200', '200Kg', 'Ø5mm × 45m', '속도 16m/min / 모터 1,200W / 단상 220V / 자중 16Kg', 520000, ASSET_BASE + 'official/elec_gx.jpg'],
-          ['GX-201', '200Kg', 'Ø5mm × 70m', '속도 16m/min / 모터 1,200W / 단상 220V / 롱드럼 19Kg', 560000, ASSET_BASE + 'official/elec_gx.jpg'],
-          ['GX-202', '200Kg', 'Ø5mm × 75m', '속도 37m/min (초고속) / 모터 2,300W / 단상 220V / 21Kg', 640000, ASSET_BASE + 'official/elec_gx.jpg'],
-          ['GX-252', '250Kg', 'Ø5mm × 75m', '속도 30m/min (고속) / 모터 2,300W / 단상 220V / 21Kg', 670000, ASSET_BASE + 'official/elec_gx.jpg'],
-          ['GX-300', '300Kg', 'Ø6mm × 30m', '속도 25m/min / 모터 2,300W / 단상 220V / 18Kg', 690000, ASSET_BASE + 'official/elec_gx.jpg'],
-          ['GX-301', '300Kg', 'Ø7mm × 40m', '속도 25m/min / 모터 2,300W / 단상 220V / 22Kg', 730000, ASSET_BASE + 'official/elec_gx.jpg'],
-          ['GXR-200', '200Kg', 'Ø5mm × 45m', '마그네트 브레이크형 / 속도 16m/min / 단상 220V / 16Kg', 580000, ASSET_BASE + 'official/elec_gxr.jpg'],
-          ['GXR-202', '200Kg', 'Ø5mm × 75m', '마그네트 브레이크형 / 속도 37m/min / 단상 220V / 21Kg', 680000, ASSET_BASE + 'official/elec_gxr.jpg'],
-          ['GXR-252', '250Kg', 'Ø5mm × 75m', '마그네트 브레이크형 / 속도 30m/min / 단상 220V / 21Kg', 710000, ASSET_BASE + 'official/elec_gxr.jpg'],
-          ['GXR-300', '300Kg', 'Ø6mm × 30m', '마그네트 브레이크형 / 속도 25m/min / 단상 220V / 18Kg', 740000, ASSET_BASE + 'official/elec_gxr.jpg'],
-          ['GXR-301', '300Kg', 'Ø7mm × 40m', '마그네트 브레이크형 / 속도 25m/min / 단상 220V / 22Kg', 780000, ASSET_BASE + 'official/elec_gxr.jpg']
+          ['GX-100', '100Kg', 'Ø4mm × 24m', '속도 25m/min / 모터 300W / 단상 220V / 초소형 10Kg', ASSET_BASE + 'official/elec_gx.jpg'],
+          ['GX-200', '200Kg', 'Ø5mm × 45m', '속도 16m/min / 모터 1,200W / 단상 220V / 자중 16Kg', ASSET_BASE + 'official/elec_gx.jpg'],
+          ['GX-201', '200Kg', 'Ø5mm × 70m', '속도 16m/min / 모터 1,200W / 단상 220V / 롱드럼 19Kg', ASSET_BASE + 'official/elec_gx.jpg'],
+          ['GX-202', '200Kg', 'Ø5mm × 75m', '속도 37m/min (초고속) / 모터 2,300W / 단상 220V / 21Kg', ASSET_BASE + 'official/elec_gx.jpg'],
+          ['GX-252', '250Kg', 'Ø5mm × 75m', '속도 30m/min (고속) / 모터 2,300W / 단상 220V / 21Kg', ASSET_BASE + 'official/elec_gx.jpg'],
+          ['GX-300', '300Kg', 'Ø6mm × 30m', '속도 25m/min / 모터 2,300W / 단상 220V / 18Kg', ASSET_BASE + 'official/elec_gx.jpg'],
+          ['GX-301', '300Kg', 'Ø7mm × 40m', '속도 25m/min / 모터 2,300W / 단상 220V / 22Kg', ASSET_BASE + 'official/elec_gx.jpg'],
+          ['GXR-200', '200Kg', 'Ø5mm × 45m', '마그네트 브레이크형 / 속도 16m/min / 단상 220V / 16Kg', ASSET_BASE + 'official/elec_gxr.jpg'],
+          ['GXR-202', '200Kg', 'Ø5mm × 75m', '마그네트 브레이크형 / 속도 37m/min / 단상 220V / 21Kg', ASSET_BASE + 'official/elec_gxr.jpg'],
+          ['GXR-252', '250Kg', 'Ø5mm × 75m', '마그네트 브레이크형 / 속도 30m/min / 단상 220V / 21Kg', ASSET_BASE + 'official/elec_gxr.jpg'],
+          ['GXR-300', '300Kg', 'Ø6mm × 30m', '마그네트 브레이크형 / 속도 25m/min / 단상 220V / 18Kg', ASSET_BASE + 'official/elec_gxr.jpg'],
+          ['GXR-301', '300Kg', 'Ø7mm × 40m', '마그네트 브레이크형 / 속도 25m/min / 단상 220V / 22Kg', ASSET_BASE + 'official/elec_gxr.jpg']
         ]
       },
       {
@@ -4302,21 +4328,21 @@
         img: ASSET_BASE + 'official/elec_cp_e.jpg',
         cadImg: ASSET_BASE + 'CP_dim.jpg',
         models: [
-          ['CP-200', '200Kg', 'Ø6mm × 30m', '컴업 정품 테이블 윈치 / 단상 220V / 전자식 브레이크 / 0.6kW', 620000, ASSET_BASE + 'official/elec_cp_e.jpg'],
-          ['CP-250', '250Kg', 'Ø6mm × 30m', '컴업 정품 테이블 윈치 / 단상 220V / 전자식 브레이크', 680000, ASSET_BASE + 'official/elec_cp_e.jpg'],
-          ['CP-300', '300Kg', 'Ø6mm × 30m', '컴업 정품 테이블 윈치 / 단상 220V / 전자식 브레이크', 750000, ASSET_BASE + 'official/elec_cp_e.jpg'],
-          ['CP-500', '500Kg', 'Ø7mm × 60m', '속도 10~15m/min / 모터 1.8kW×4P / 단상 220V / 55Kg', 1250000, ASSET_BASE + 'official/elec_cp_h.jpg'],
-          ['CP-500T', '500Kg', 'Ø7mm × 60m', '속도 10~15m/min / 모터 1.8kW×4P / 삼상 220/380V / 54Kg', 1280000, ASSET_BASE + 'official/elec_cp_h.jpg'],
-          ['CP-900T', '900Kg', 'Ø10mm × 30m', '속도 12~16m/min / 모터 3.0kW×4P / 삼상 220/380V / 100Kg', 2150000, ASSET_BASE + 'official/elec_cp_h.jpg'],
-          ['CWG-10077', '300Kg', 'Ø7mm × 40m', '컴업 CWG 단상 220V 전동윈치 / 1.5kW×4P / 14~23m/min / 자중 42kg', 950000, ASSET_BASE + 'official/elec_cwg1.jpg'],
-          ['CWG-10151', '500Kg', 'Ø9mm × 60m', '컴업 CWG 단상 220V 전동윈치 / 1.5kW×4P / 18~23m/min / 자중 120kg', 1350000, ASSET_BASE + 'official/elec_cwg1.jpg'],
-          ['CWG-30075', '300Kg', 'Ø6mm × 30m', '컴업 CWG 삼상 220/380V 전동윈치 / 0.75kW×4P / 10~15m/min / 자중 31kg', 950000, ASSET_BASE + 'official/elec_cwg1.jpg'],
-          ['CWG-30151', '500Kg', 'Ø9mm × 60m', '컴업 CWG 삼상 220/380V 전동윈치 / 1.5kW×4P / 18~23m/min / 자중 120kg', 1350000, ASSET_BASE + 'official/elec_cwg1.jpg'],
-          ['CWG-30375', '1,000Kg (1톤)', 'Ø10mm × 60m', '컴업 CWG 삼상 220/380V 산업용 중량 윈치 (CWG30375)', 2800000, ASSET_BASE + 'official/elec_cwg2.jpg'],
-          ['CWG-30565', '1,100Kg', 'Ø12mm × 100m', '컴업 CWG 삼상 220/380V 산업용 중량 윈치 (CWG30565)', 3600000, ASSET_BASE + 'official/elec_cwg2.jpg'],
-          ['CWG-30750', '2,000Kg (2톤)', 'Ø16mm × 100m', '컴업 CWG 삼상 220/380V 산업용 중량 윈치 (CWG30750)', 5200000, ASSET_BASE + 'official/elec_cwg2.jpg'],
-          ['CWG-31500', '3,000Kg (3톤)', 'Ø18mm × 150m', '컴업 CWG 삼상 220/380V 산업용 중량 윈치 (CWG31500)', 7600000, ASSET_BASE + 'official/elec_cwg2.jpg'],
-          ['CWG-34000', '5,000Kg (5톤)', 'Ø22mm × 200m', '컴업 CWG 삼상 220/380V 초고하중 플랜트 윈치 (CWG34000)', 12500000, ASSET_BASE + 'official/elec_cwg2.jpg']
+          ['CP-200', '200Kg', 'Ø6mm × 30m', '컴업 정품 테이블 윈치 / 단상 220V / 전자식 브레이크 / 0.6kW', ASSET_BASE + 'official/elec_cp_e.jpg'],
+          ['CP-250', '250Kg', 'Ø6mm × 30m', '컴업 정품 테이블 윈치 / 단상 220V / 전자식 브레이크', ASSET_BASE + 'official/elec_cp_e.jpg'],
+          ['CP-300', '300Kg', 'Ø6mm × 30m', '컴업 정품 테이블 윈치 / 단상 220V / 전자식 브레이크', ASSET_BASE + 'official/elec_cp_e.jpg'],
+          ['CP-500', '500Kg', 'Ø7mm × 60m', '속도 10~15m/min / 모터 1.8kW×4P / 단상 220V / 55Kg', ASSET_BASE + 'official/elec_cp_h.jpg'],
+          ['CP-500T', '500Kg', 'Ø7mm × 60m', '속도 10~15m/min / 모터 1.8kW×4P / 삼상 220/380V / 54Kg', ASSET_BASE + 'official/elec_cp_h.jpg'],
+          ['CP-900T', '900Kg', 'Ø10mm × 30m', '속도 12~16m/min / 모터 3.0kW×4P / 삼상 220/380V / 100Kg', ASSET_BASE + 'official/elec_cp_h.jpg'],
+          ['CWG-10077', '300Kg', 'Ø7mm × 40m', '컴업 CWG 단상 220V 전동윈치 / 1.5kW×4P / 14~23m/min / 자중 42kg', ASSET_BASE + 'official/elec_cwg1.jpg'],
+          ['CWG-10151', '500Kg', 'Ø9mm × 60m', '컴업 CWG 단상 220V 전동윈치 / 1.5kW×4P / 18~23m/min / 자중 120kg', ASSET_BASE + 'official/elec_cwg1.jpg'],
+          ['CWG-30075', '300Kg', 'Ø6mm × 30m', '컴업 CWG 삼상 220/380V 전동윈치 / 0.75kW×4P / 10~15m/min / 자중 31kg', ASSET_BASE + 'official/elec_cwg1.jpg'],
+          ['CWG-30151', '500Kg', 'Ø9mm × 60m', '컴업 CWG 삼상 220/380V 전동윈치 / 1.5kW×4P / 18~23m/min / 자중 120kg', ASSET_BASE + 'official/elec_cwg1.jpg'],
+          ['CWG-30375', '1,000Kg (1톤)', 'Ø10mm × 60m', '컴업 CWG 삼상 220/380V 산업용 중량 윈치 (CWG30375)', ASSET_BASE + 'official/elec_cwg2.jpg'],
+          ['CWG-30565', '1,100Kg', 'Ø12mm × 100m', '컴업 CWG 삼상 220/380V 산업용 중량 윈치 (CWG30565)', ASSET_BASE + 'official/elec_cwg2.jpg'],
+          ['CWG-30750', '2,000Kg (2톤)', 'Ø16mm × 100m', '컴업 CWG 삼상 220/380V 산업용 중량 윈치 (CWG30750)', ASSET_BASE + 'official/elec_cwg2.jpg'],
+          ['CWG-31500', '3,000Kg (3톤)', 'Ø18mm × 150m', '컴업 CWG 삼상 220/380V 산업용 중량 윈치 (CWG31500)', ASSET_BASE + 'official/elec_cwg2.jpg'],
+          ['CWG-34000', '5,000Kg (5톤)', 'Ø22mm × 200m', '컴업 CWG 삼상 220/380V 초고하중 플랜트 윈치 (CWG34000)', ASSET_BASE + 'official/elec_cwg2.jpg']
         ]
       },
       {
@@ -4326,14 +4352,14 @@
         img: ASSET_BASE + 'official/elec_kt_plug.jpg',
         cadImg: ASSET_BASE + 'DU_dim.jpg',
         models: [
-          ['KT-200', '200Kg', 'Ø6mm × 30m', '플러그 타입 기본형 / 단상 220V', 420000, ASSET_BASE + 'official/elec_kt_plug.jpg'],
-          ['KT-300', '300Kg', 'Ø6mm × 30m', '플러그 타입 기본형 / 단상 220V', 460000, ASSET_BASE + 'official/elec_kt_plug.jpg'],
-          ['KT-450M', '450Kg', 'Ø7mm × 30m', '고용량 마그네트 브레이크형 / 단상 220V', 680000, ASSET_BASE + 'official/elec_kt_hc.jpg'],
-          ['KT-500', '500Kg', 'Ø8mm × 30m', '고용량 표준형 / 단상 220V', 750000, ASSET_BASE + 'official/elec_kt_hc.jpg'],
-          ['KT-500T', '500Kg', 'Ø8mm × 30m', '고용량 삼상형 / 삼상 220/380V', 780000, ASSET_BASE + 'official/elec_kt_hc.jpg'],
-          ['KT-500M', '500Kg', 'Ø8mm × 30m', '고용량 마그네트 브레이크형 / 단상 220V', 820000, ASSET_BASE + 'official/elec_kt_hc.jpg'],
-          ['KT-1000', '1,000Kg (1톤)', 'Ø10mm × 50m', '대용량 단상 윈치 / 단상 220V', 1650000, ASSET_BASE + 'official/elec_kt_hc.jpg'],
-          ['KT-1000T', '1,000Kg (1톤)', 'Ø10mm × 50m', '대용량 삼상 윈치 / 삼상 220/380V', 1680000, ASSET_BASE + 'official/elec_kt_hc.jpg']
+          ['KT-200', '200Kg', 'Ø6mm × 30m', '플러그 타입 기본형 / 단상 220V', ASSET_BASE + 'official/elec_kt_plug.jpg'],
+          ['KT-300', '300Kg', 'Ø6mm × 30m', '플러그 타입 기본형 / 단상 220V', ASSET_BASE + 'official/elec_kt_plug.jpg'],
+          ['KT-450M', '450Kg', 'Ø7mm × 30m', '고용량 마그네트 브레이크형 / 단상 220V', ASSET_BASE + 'official/elec_kt_hc.jpg'],
+          ['KT-500', '500Kg', 'Ø8mm × 30m', '고용량 표준형 / 단상 220V', ASSET_BASE + 'official/elec_kt_hc.jpg'],
+          ['KT-500T', '500Kg', 'Ø8mm × 30m', '고용량 삼상형 / 삼상 220/380V', ASSET_BASE + 'official/elec_kt_hc.jpg'],
+          ['KT-500M', '500Kg', 'Ø8mm × 30m', '고용량 마그네트 브레이크형 / 단상 220V', ASSET_BASE + 'official/elec_kt_hc.jpg'],
+          ['KT-1000', '1,000Kg (1톤)', 'Ø10mm × 50m', '대용량 단상 윈치 / 단상 220V', ASSET_BASE + 'official/elec_kt_hc.jpg'],
+          ['KT-1000T', '1,000Kg (1톤)', 'Ø10mm × 50m', '대용량 삼상 윈치 / 삼상 220/380V', ASSET_BASE + 'official/elec_kt_hc.jpg']
         ]
       },
       {
@@ -4343,18 +4369,18 @@
         img: ASSET_BASE + 'official/mini_yamagata.jpg',
         cadImg: ASSET_BASE + 'DU_dim.jpg',
         models: [
-          ['YT-180', '180Kg', 'Ø5mm × 30m', '속도 23m/min / 모터 1.2kW / 단상 220V / 자중 16Kg', 310000, ASSET_BASE + 'official/mini_yamagata.jpg'],
-          ['YT-250', '250Kg', 'Ø5mm × 30m', '속도 23m/min / 모터 1.3kW / 단상 220V / 자중 17Kg', 340000, ASSET_BASE + 'official/mini_yamagata.jpg'],
-          ['YT-300', '300Kg', 'Ø5mm × 30m', '속도 16m/min / 모터 1.3kW / 단상 220V / 자중 21Kg', 390000, ASSET_BASE + 'official/mini_yamagata.jpg'],
-          ['YT-360', '360Kg', 'Ø6mm × 30m', '속도 15m/min / 모터 1.3kW / 단상 220V / 자중 27Kg', 450000, ASSET_BASE + 'official/mini_yamagata.jpg'],
-          ['YT-500', '500Kg', 'Ø7mm × 30m', '속도 12m/min / 모터 1.3kW / 단상 220V / 자중 28Kg', 520000, ASSET_BASE + 'official/mini_yamagata.jpg'],
-          ['FY-230', '230Kg', 'Ø5mm × 30m', '후지야마 / 속도 18m/min / 모터 1,200W / 단상 220V / 16Kg', 310000, ASSET_BASE + 'official/mini_fujiyama.jpg'],
-          ['FY-250', '250Kg', 'Ø5mm × 30m', '후지야마 / 속도 18m/min / 모터 1,300W / 단상 220V / 17Kg', 330000, ASSET_BASE + 'official/mini_fujiyama.jpg'],
-          ['KW-250', '250Kg', 'Ø5mm × 30m', '쿠마모토 / 속도 16m/min / 모터 1,300W / 단상 220V / 16Kg', 330000, ASSET_BASE + 'official/mini_kumamoto.jpg'],
-          ['KW-250-2', '250Kg', 'Ø5mm × 30m', '쿠마모토 2홀 분리형 / 속도 16m/min / 단상 220V', 350000, ASSET_BASE + 'official/mini_kumamoto.jpg'],
-          ['AT-80', '80Kg', 'Ø4mm × 25m', '아키타 초경량 미니윈치 / 단상 220V / 자중 10Kg', 260000, ASSET_BASE + 'official/mini_akita.jpg'],
-          ['AT-200', '200Kg', 'Ø5mm × 30m', '아키타 / 속도 18m/min / 단상 220V / 자중 15Kg', 320000, ASSET_BASE + 'official/mini_akita.jpg'],
-          ['AT-280', '280Kg', 'Ø5mm × 30m', '아키타 / 속도 15m/min / 단상 220V / 자중 17Kg', 360000, ASSET_BASE + 'official/mini_akita.jpg']
+          ['YT-180', '180Kg', 'Ø5mm × 30m', '속도 23m/min / 모터 1.2kW / 단상 220V / 자중 16Kg', ASSET_BASE + 'official/mini_yamagata.jpg'],
+          ['YT-250', '250Kg', 'Ø5mm × 30m', '속도 23m/min / 모터 1.3kW / 단상 220V / 자중 17Kg', ASSET_BASE + 'official/mini_yamagata.jpg'],
+          ['YT-300', '300Kg', 'Ø5mm × 30m', '속도 16m/min / 모터 1.3kW / 단상 220V / 자중 21Kg', ASSET_BASE + 'official/mini_yamagata.jpg'],
+          ['YT-360', '360Kg', 'Ø6mm × 30m', '속도 15m/min / 모터 1.3kW / 단상 220V / 자중 27Kg', ASSET_BASE + 'official/mini_yamagata.jpg'],
+          ['YT-500', '500Kg', 'Ø7mm × 30m', '속도 12m/min / 모터 1.3kW / 단상 220V / 자중 28Kg', ASSET_BASE + 'official/mini_yamagata.jpg'],
+          ['FY-230', '230Kg', 'Ø5mm × 30m', '후지야마 / 속도 18m/min / 모터 1,200W / 단상 220V / 16Kg', ASSET_BASE + 'official/mini_fujiyama.jpg'],
+          ['FY-250', '250Kg', 'Ø5mm × 30m', '후지야마 / 속도 18m/min / 모터 1,300W / 단상 220V / 17Kg', ASSET_BASE + 'official/mini_fujiyama.jpg'],
+          ['KW-250', '250Kg', 'Ø5mm × 30m', '쿠마모토 / 속도 16m/min / 모터 1,300W / 단상 220V / 16Kg', ASSET_BASE + 'official/mini_kumamoto.jpg'],
+          ['KW-250-2', '250Kg', 'Ø5mm × 30m', '쿠마모토 2홀 분리형 / 속도 16m/min / 단상 220V', ASSET_BASE + 'official/mini_kumamoto.jpg'],
+          ['AT-80', '80Kg', 'Ø4mm × 25m', '아키타 초경량 미니윈치 / 단상 220V / 자중 10Kg', ASSET_BASE + 'official/mini_akita.jpg'],
+          ['AT-200', '200Kg', 'Ø5mm × 30m', '아키타 / 속도 18m/min / 단상 220V / 자중 15Kg', ASSET_BASE + 'official/mini_akita.jpg'],
+          ['AT-280', '280Kg', 'Ø5mm × 30m', '아키타 / 속도 15m/min / 단상 220V / 자중 17Kg', ASSET_BASE + 'official/mini_akita.jpg']
         ]
       },
       {
@@ -4364,20 +4390,20 @@
         img: ASSET_BASE + 'DU-250.jpg',
         cadImg: ASSET_BASE + 'DU_dim.jpg',
         models: [
-          ['DU-160', '160Kg', 'Ø4.8mm × 30m', 'DUKE 정품 전동 미니윈치 / 단상 220V / 100% 순동모터', 420000, ASSET_BASE + 'DU-200.jpg'],
-          ['DU-200', '200Kg', 'Ø5mm × 30m', 'DUKE 정품 전동 미니윈치 / 단상 220V / 자중 16Kg', 450000, ASSET_BASE + 'DU-200.jpg'],
-          ['DU-250', '250Kg', 'Ø5mm × 30m', 'DUKE 정품 전동 미니윈치 / 단상 220V / 자중 17.5Kg', 520000, ASSET_BASE + 'DU-250.jpg'],
-          ['DU-300', '300Kg', 'Ø6mm × 30m', 'DUKE 정품 전동 미니윈치 / 단상 220V / 자중 22Kg', 680000, ASSET_BASE + 'DU-250.jpg'],
-          ['DU-300A', '300Kg', 'Ø5mm × 60m', 'DUKE 고층 60m 장거리 윈치 / 단상 220V / 1.3kW', 740000, ASSET_BASE + 'official/mini_duke_du300a.jpg'],
-          ['DU-500', '500Kg', 'Ø7mm × 30m', 'DUKE 중량형 윈치 / 단상 220V / 자중 38Kg', 1150000, ASSET_BASE + 'DU-250.jpg'],
-          ['KIO-80', '80Kg', 'Ø4mm × 30m', '대만 KIO 정품 고속 미니윈치 / 단상 220V', 480000, ASSET_BASE + 'official/mini_kio.jpg'],
-          ['KIO-160', '160Kg', 'Ø4.8mm × 30m', '대만 KIO 정품 미니윈치 / 단상 220V', 550000, ASSET_BASE + 'official/mini_kio.jpg'],
-          ['KIO-200', '200Kg', 'Ø5mm × 30m', '대만 KIO 정품 미니윈치 / 단상 220V', 620000, ASSET_BASE + 'official/mini_kio.jpg'],
-          ['KIO-230', '230Kg', 'Ø5mm × 30m', '대만 KIO 정품 미니윈치 / 단상 220V', 660000, ASSET_BASE + 'official/mini_kio.jpg'],
-          ['KIO-300', '300Kg', 'Ø6mm × 30m', '대만 KIO 정품 미니윈치 / 단상 220V', 750000, ASSET_BASE + 'official/mini_kio.jpg'],
-          ['KIO-500', '500Kg', 'Ø7mm × 30m', '대만 KIO 중량형 윈치 / 단상 220V', 950000, ASSET_BASE + 'official/mini_kio.jpg'],
-          ['NS-250M', '250Kg', 'Ø5mm × 30m', '나가사키 마그네틱 브레이크형 / 유무선 겸용 / 단상 220V', 440000, ASSET_BASE + 'official/mini_nagasaki_m.jpg'],
-          ['NS-300M', '300Kg', 'Ø5mm × 30m', '나가사키 마그네틱 브레이크형 / 유무선 겸용 / 단상 220V', 480000, ASSET_BASE + 'official/mini_nagasaki_m.jpg']
+          ['DU-160', '160Kg', 'Ø4.8mm × 30m', 'DUKE 정품 전동 미니윈치 / 단상 220V / 100% 순동모터', ASSET_BASE + 'DU-200.jpg'],
+          ['DU-200', '200Kg', 'Ø5mm × 30m', 'DUKE 정품 전동 미니윈치 / 단상 220V / 자중 16Kg', ASSET_BASE + 'DU-200.jpg'],
+          ['DU-250', '정확한 모델·제원 확인 필요', '명판 확인 필요', 'DU-250 전용 제조사 제원서와 명판 확인', ASSET_BASE + 'DU-250.jpg'],
+          ['DU-300', '300Kg', 'Ø6mm × 30m', 'DUKE 정품 전동 미니윈치 / 단상 220V / 자중 22Kg', ASSET_BASE + 'DU-250.jpg'],
+          ['DU-300A', '300Kg', 'Ø5mm × 60m', 'DUKE 고층 60m 장거리 윈치 / 단상 220V / 1.3kW', ASSET_BASE + 'official/mini_duke_du300a.jpg'],
+          ['DU-500', '500Kg', 'Ø7mm × 30m', 'DUKE 중량형 윈치 / 단상 220V / 자중 38Kg', ASSET_BASE + 'DU-250.jpg'],
+          ['KIO-80', '80Kg', 'Ø4mm × 30m', '대만 KIO 정품 고속 미니윈치 / 단상 220V', ASSET_BASE + 'official/mini_kio.jpg'],
+          ['KIO-160', '160Kg', 'Ø4.8mm × 30m', '대만 KIO 정품 미니윈치 / 단상 220V', ASSET_BASE + 'official/mini_kio.jpg'],
+          ['KIO-200', '200Kg', 'Ø5mm × 30m', '대만 KIO 정품 미니윈치 / 단상 220V', ASSET_BASE + 'official/mini_kio.jpg'],
+          ['KIO-230', '230Kg', 'Ø5mm × 30m', '대만 KIO 정품 미니윈치 / 단상 220V', ASSET_BASE + 'official/mini_kio.jpg'],
+          ['KIO-300', '300Kg', 'Ø6mm × 30m', '대만 KIO 정품 미니윈치 / 단상 220V', ASSET_BASE + 'official/mini_kio.jpg'],
+          ['KIO-500', '500Kg', 'Ø7mm × 30m', '대만 KIO 중량형 윈치 / 단상 220V', ASSET_BASE + 'official/mini_kio.jpg'],
+          ['NS-250M', '250Kg', 'Ø5mm × 30m', '나가사키 마그네틱 브레이크형 / 유무선 겸용 / 단상 220V', ASSET_BASE + 'official/mini_nagasaki_m.jpg'],
+          ['NS-300M', '300Kg', 'Ø5mm × 30m', '나가사키 마그네틱 브레이크형 / 유무선 겸용 / 단상 220V', ASSET_BASE + 'official/mini_nagasaki_m.jpg']
         ]
       },
       {
@@ -4387,9 +4413,9 @@
         img: ASSET_BASE + 'official/hoist_lk_da.jpg',
         cadImg: ASSET_BASE + 'duke_cwg_dim.jpg',
         models: [
-          ['DU-500K', '500Kg (0.5톤)', 'G80 로드체인 Ø6.3mm', '종혁산업 Power-UP 단상 220V 전동 체인호이스트 / 기본양정 4m / 전자식 브레이크', 780000, ASSET_BASE + 'thumbs/hoist_sphase_du_series_179.jpg'],
-          ['DU-1000K', '1,000Kg (1톤)', 'G80 로드체인 Ø7.1mm', '종혁산업 Power-UP 단상 220V 전동 체인호이스트 / 기본양정 4m / 전자식 브레이크', 950000, ASSET_BASE + 'official/hoist_du_1000k.jpg'],
-          ['SHOCK-STAR', '전용량 호환', 'R·S·T 3상 결선형', '호이스트·크레인 출발 충격 및 화물 흔들림 방지 소프트스타트(쇼크레스타)', 180000, ASSET_BASE + 'official/hoist_shockstar.jpg']
+          ['DU-500K', '정확한 모델·제원 확인 필요', '명판 확인 필요', '정확한 제조사 제원과 명판 확인', ORA_NO_IMG_SVG],
+          ['DU-1000K', '1,000Kg (1톤)', 'G80 로드체인 Ø7.1mm', '종혁산업 Power-UP 단상 220V 전동 체인호이스트 / 기본양정 4m / 전자식 브레이크', ASSET_BASE + 'official/hoist_du_1000k.jpg'],
+          ['SHOCK-STAR', '전용량 호환', 'R·S·T 3상 결선형', '호이스트·크레인 출발 충격 및 화물 흔들림 방지 소프트스타트(쇼크레스타)', ASSET_BASE + 'official/hoist_shockstar.jpg']
         ]
       },
       {
@@ -4399,20 +4425,20 @@
         img: ASSET_BASE + 'official/chain_vtal.jpg',
         cadImg: ASSET_BASE + 'pulley_hc_dim.jpg',
         models: [
-          ['VC-005', '0.5톤 (500Kg)', '로드체인 5×15mm', 'V-TAL 수동 체인블럭 / 표준양정 2.5m / 자중 9.5Kg', 85000, ASSET_BASE + 'official/chain_vtal.jpg'],
-          ['VC-010', '1톤 (1,000Kg)', '로드체인 6×18mm', 'V-TAL 수동 체인블럭 / 표준양정 2.5m / 자중 11.5Kg', 105000, ASSET_BASE + 'official/chain_vtal.jpg'],
-          ['VC-020', '2톤 (2,000Kg)', '로드체인 6×18mm (2줄)', 'V-TAL 수동 체인블럭 / 표준양정 3m / 자중 18.5Kg', 155000, ASSET_BASE + 'official/chain_vtal.jpg'],
-          ['VC-030', '3톤 (3,000Kg)', '로드체인 8×24mm (2줄)', 'V-TAL 수동 체인블럭 / 표준양정 3m / 자중 29Kg', 210000, ASSET_BASE + 'official/chain_vtal.jpg'],
-          ['VC-050', '5톤 (5,000Kg)', '로드체인 9×27mm (2줄)', 'V-TAL 수동 체인블럭 / 표준양정 3m / 자중 41Kg', 320000, ASSET_BASE + 'official/chain_vtal.jpg'],
-          ['LX-075', '0.75톤 (750Kg)', '로드체인 6×18mm (1.5m)', '쌍용 MAX 레바블럭 / 테스트하중 1.12톤', 98000, ASSET_BASE + 'official/lever_max.jpg'],
-          ['LX-150', '1.5톤 (1,500Kg)', '로드체인 7×21mm (1.5m)', '쌍용 MAX 레바블럭 / 테스트하중 2.25톤', 135000, ASSET_BASE + 'official/lever_max.jpg'],
-          ['LX-300', '3.0톤 (3,000Kg)', '로드체인 10×30mm (1.5m)', '쌍용 MAX 레바블럭 / 테스트하중 4.5톤', 210000, ASSET_BASE + 'official/lever_max.jpg'],
-          ['TIL-S15', '1,500Kg (1.5톤)', '전용 와이어 Ø11mm', 'SUPER TIL 와이어로프 루퍼(수동 만능윈치) / 무제한 양정', 280000, ASSET_BASE + 'official/wr_til_s.jpg'],
-          ['TIL-S30', '3,000Kg (3.0톤)', '전용 와이어 Ø16mm', 'SUPER TIL 와이어로프 루퍼 / 중량물 견인·인양', 420000, ASSET_BASE + 'official/wr_til_s.jpg'],
-          ['PML-300', '300Kg', '네오디뮴 영구자석', '무전원 마그네틱 리프터 (철판·환봉 인양 / 안전율 3.5배)', 210000, ASSET_BASE + 'official/mag_pml.jpg'],
-          ['PML-600', '600Kg', '네오디뮴 영구자석', '무전원 마그네틱 리프터 (철판·환봉 인양 / 안전율 3.5배)', 290000, ASSET_BASE + 'official/mag_pml.jpg'],
-          ['PML-1000', '1,000Kg (1톤)', '네오디뮴 영구자석', '무전원 마그네틱 리프터 (철판·환봉 인양 / 안전율 3.5배)', 450000, ASSET_BASE + 'official/mag_pml.jpg'],
-          ['PML-2000', '2,000Kg (2톤)', '네오디뮴 영구자석', '무전원 마그네틱 리프터 (철판·환봉 인양 / 안전율 3.5배)', 820000, ASSET_BASE + 'official/mag_pml.jpg']
+          ['VC-005', '0.5톤 (500Kg)', '로드체인 5×15mm', 'V-TAL 수동 체인블럭 / 표준양정 2.5m / 자중 9.5Kg', ASSET_BASE + 'official/chain_vtal.jpg'],
+          ['VC-010', '1톤 (1,000Kg)', '로드체인 6×18mm', 'V-TAL 수동 체인블럭 / 표준양정 2.5m / 자중 11.5Kg', ASSET_BASE + 'official/chain_vtal.jpg'],
+          ['VC-020', '2톤 (2,000Kg)', '로드체인 6×18mm (2줄)', 'V-TAL 수동 체인블럭 / 표준양정 3m / 자중 18.5Kg', ASSET_BASE + 'official/chain_vtal.jpg'],
+          ['VC-030', '3톤 (3,000Kg)', '로드체인 8×24mm (2줄)', 'V-TAL 수동 체인블럭 / 표준양정 3m / 자중 29Kg', ASSET_BASE + 'official/chain_vtal.jpg'],
+          ['VC-050', '5톤 (5,000Kg)', '로드체인 9×27mm (2줄)', 'V-TAL 수동 체인블럭 / 표준양정 3m / 자중 41Kg', ASSET_BASE + 'official/chain_vtal.jpg'],
+          ['LX-075', '0.75톤 (750Kg)', '로드체인 6×18mm (1.5m)', '쌍용 MAX 레바블럭 / 테스트하중 1.12톤', ASSET_BASE + 'official/lever_max.jpg'],
+          ['LX-150', '1.5톤 (1,500Kg)', '로드체인 7×21mm (1.5m)', '쌍용 MAX 레바블럭 / 테스트하중 2.25톤', ASSET_BASE + 'official/lever_max.jpg'],
+          ['LX-300', '3.0톤 (3,000Kg)', '로드체인 10×30mm (1.5m)', '쌍용 MAX 레바블럭 / 테스트하중 4.5톤', ASSET_BASE + 'official/lever_max.jpg'],
+          ['TIL-S15', '1,500Kg (1.5톤)', '전용 와이어 Ø11mm', 'SUPER TIL 와이어로프 루퍼(수동 만능윈치) / 무제한 양정', ASSET_BASE + 'official/wr_til_s.jpg'],
+          ['TIL-S30', '3,000Kg (3.0톤)', '전용 와이어 Ø16mm', 'SUPER TIL 와이어로프 루퍼 / 중량물 견인·인양', ASSET_BASE + 'official/wr_til_s.jpg'],
+          ['PML-300', '300Kg', '네오디뮴 영구자석', '무전원 마그네틱 리프터 (철판·환봉 인양 / 안전율 3.5배)', ASSET_BASE + 'official/mag_pml.jpg'],
+          ['PML-600', '600Kg', '네오디뮴 영구자석', '무전원 마그네틱 리프터 (철판·환봉 인양 / 안전율 3.5배)', ASSET_BASE + 'official/mag_pml.jpg'],
+          ['PML-1000', '1,000Kg (1톤)', '네오디뮴 영구자석', '무전원 마그네틱 리프터 (철판·환봉 인양 / 안전율 3.5배)', ASSET_BASE + 'official/mag_pml.jpg'],
+          ['PML-2000', '2,000Kg (2톤)', '네오디뮴 영구자석', '무전원 마그네틱 리프터 (철판·환봉 인양 / 안전율 3.5배)', ASSET_BASE + 'official/mag_pml.jpg']
         ]
       },
       {
@@ -4422,15 +4448,15 @@
         img: ASSET_BASE + 'official/man_dutton_dlb.jpg',
         cadImg: ASSET_BASE + 'CP_dim.jpg',
         models: [
-          ['RKEP-3500U', '1,588kg (3,500LB)', 'Ø5.4mm × 12.8m', '런바(Runva) DC 12V/24V 차량·트레일러 윈치 / 감속비 170:1 / 자중 10kg', 480000, ASSET_BASE + 'official/dc_runva_3500u.jpg'],
-          ['DHC-1600', '726Kg (1,600LB)', 'Ø6mm × 19.8m', '컴업 DC 12V/24V 인양 겸용 호이스트 윈치 / 900W', 680000, ASSET_BASE + 'official/dc_comeup_dhc.jpg'],
-          ['DLB-1200', '544kg (1,200LB)', '와이어 별도', '미국 Dutton-Lainson 오토브레이크 수동윈치 / 감속비 5.4:1 / 자중 5.4kg', 95000, ASSET_BASE + 'official/man_dutton_dlb.jpg'],
-          ['DLB-1500', '680kg (1,500LB)', '와이어 별도', '미국 Dutton-Lainson 오토브레이크 수동윈치 / 감속비 5.4:1 / 자중 5.4kg', 115000, ASSET_BASE + 'official/man_dutton_dlb.jpg'],
-          ['DLB-2000', '900Kg (2,000LB)', '와이어 별도', 'Dutton-Lainson 오토브레이크 수동 핸드윈치 (미국 정품)', 145000, ASSET_BASE + 'official/man_dutton_dlb.jpg'],
-          ['BHW-1800', '817kg (1,800LB)', 'Ø7mm × 24m (별도)', '쌍용타이거 디스크 브레이크 수동윈치 / 감속비 5:1 / 자중 8.0kg', 95000, ASSET_BASE + 'official/man_sy_bhw.jpg'],
-          ['BHW-2600', '1,177kg (2,600LB)', 'Ø8mm × 18m (별도)', '쌍용타이거 디스크 브레이크 수동윈치 / 감속비 10:1 / 자중 10.3kg', 120000, ASSET_BASE + 'official/man_sy_bhw.jpg'],
-          ['HW-1200SR', '540Kg (1,200LB)', '올스텐 SUS304', '후지야마 스테인리스 브레이크 수동윈치 (방청/수산/식품공장)', 190000, ASSET_BASE + 'official/man_fujiyama_sts.jpg'],
-          ['HW-2600SR', '1,180Kg (2,600LB)', '올스텐 SUS304', '후지야마 스테인리스 브레이크 수동윈치', 290000, ASSET_BASE + 'official/man_fujiyama_sts.jpg']
+          ['RKEP-3500U', '1,588kg (3,500LB)', 'Ø5.4mm × 12.8m', '런바(Runva) DC 12V/24V 차량·트레일러 윈치 / 감속비 170:1 / 자중 10kg', ASSET_BASE + 'official/dc_runva_3500u.jpg'],
+          ['DHC-1600', '726Kg (1,600LB)', 'Ø6mm × 19.8m', '컴업 DC 12V/24V 인양 겸용 호이스트 윈치 / 900W', ASSET_BASE + 'official/dc_comeup_dhc.jpg'],
+          ['DLB-1200', '544kg (1,200LB)', '와이어 별도', '미국 Dutton-Lainson 오토브레이크 수동윈치 / 감속비 5.4:1 / 자중 5.4kg', ASSET_BASE + 'official/man_dutton_dlb.jpg'],
+          ['DLB-1500', '680kg (1,500LB)', '와이어 별도', '미국 Dutton-Lainson 오토브레이크 수동윈치 / 감속비 5.4:1 / 자중 5.4kg', ASSET_BASE + 'official/man_dutton_dlb.jpg'],
+          ['DLB-2000', '900Kg (2,000LB)', '와이어 별도', 'Dutton-Lainson 오토브레이크 수동 핸드윈치 (미국 정품)', ASSET_BASE + 'official/man_dutton_dlb.jpg'],
+          ['BHW-1800', '817kg (1,800LB)', 'Ø7mm × 24m (별도)', '쌍용타이거 디스크 브레이크 수동윈치 / 감속비 5:1 / 자중 8.0kg', ASSET_BASE + 'official/man_sy_bhw.jpg'],
+          ['BHW-2600', '1,177kg (2,600LB)', 'Ø8mm × 18m (별도)', '쌍용타이거 디스크 브레이크 수동윈치 / 감속비 10:1 / 자중 10.3kg', ASSET_BASE + 'official/man_sy_bhw.jpg'],
+          ['HW-1200SR', '540Kg (1,200LB)', '올스텐 SUS304', '후지야마 스테인리스 브레이크 수동윈치 (방청/수산/식품공장)', ASSET_BASE + 'official/man_fujiyama_sts.jpg'],
+          ['HW-2600SR', '1,180Kg (2,600LB)', '올스텐 SUS304', '후지야마 스테인리스 브레이크 수동윈치', ASSET_BASE + 'official/man_fujiyama_sts.jpg']
         ]
       },
       {
@@ -4440,17 +4466,17 @@
         img: ASSET_BASE + 'official/lift_stacker_man.jpg',
         cadImg: ASSET_BASE + 'spec_dimensions_cad.jpg',
         models: [
-          ['JH-2500', '2,500Kg (2.5톤)', '포크 550/685×1150mm', '표준 수동 핸드파레트 트럭 (고강도 우레탄 바퀴)', 320000, ASSET_BASE + 'official/lift_pallet.jpg'],
-          ['SYC-516', '500Kg', '양정 1,600mm (1.6m)', '수동 유압 스태커 (족답/핸들 겸용)', 720000, ASSET_BASE + 'official/lift_stacker_man.jpg'],
-          ['SYC-1016', '1,000Kg (1톤)', '양정 1,600mm (1.6m)', '수동 유압 스태커 표준형 (화물 상하차 주력)', 850000, ASSET_BASE + 'official/lift_stacker_man.jpg'],
-          ['SYC-1025', '1,000Kg (1톤)', '양정 2,500mm (2.5m)', '수동 유압 스태커 2단 마스트형', 1150000, ASSET_BASE + 'official/lift_stacker_man.jpg'],
-          ['SYC-2016', '2,000Kg (2톤)', '양정 1,600mm (1.6m)', '수동 유압 스태커 중량형', 1250000, ASSET_BASE + 'official/lift_stacker_man.jpg'],
-          ['SEF-4120', '400Kg', '양정 1,200mm (1.2m)', '전동 미니 스태커 (DC 12V 배터리 / 경량 크롬바디)', 1350000, ASSET_BASE + 'official/lift_stacker_mini.jpg'],
-          ['SEF-4150', '400Kg', '양정 1,500mm (1.5m)', '전동 미니 스태커 (DC 12V 배터리 / 1톤 트럭 상하차 최적)', 1450000, ASSET_BASE + 'official/lift_stacker_mini.jpg'],
-          ['EDYC-1025', '1,000Kg (1톤)', '양정 2,500mm (2.5m)', '전동 주행 + 전동 상승 스태커', 3900000, ASSET_BASE + 'official/lift_stacker_elec.jpg'],
-          ['EDYC-1530', '1,500Kg (1.5톤)', '양정 3,000mm (3.0m)', '전동 주행 + 전동 상승 스태커', 4600000, ASSET_BASE + 'official/lift_stacker_elec.jpg'],
-          ['JCPT-0807', '230Kg', '작업높이 7.8m', '전동 자주식 시저스 고소작업대 (딩리 정품 · 폭 0.76m)', 7600000, ASSET_BASE + 'official/lift_scissor.jpg'],
-          ['JCPT-1008HD', '230kg (안전하중)', '작업높이 10.0m (플랫폼 8.0m)', '딩리(Dingli) 협폭 0.81m 전동 자주식 시저스 리프트 / 2.27×0.81m(+0.9m 확장) / 2,140kg', 8500000, ASSET_BASE + 'official/lift_scissor.jpg']
+          ['JH-2500', '2,500Kg (2.5톤)', '포크 550/685×1150mm', '표준 수동 핸드파레트 트럭 (고강도 우레탄 바퀴)', ASSET_BASE + 'official/lift_pallet.jpg'],
+          ['SYC-516', '500Kg', '양정 1,600mm (1.6m)', '수동 유압 스태커 (족답/핸들 겸용)', ASSET_BASE + 'official/lift_stacker_man.jpg'],
+          ['SYC-1016', '1,000Kg (1톤)', '양정 1,600mm (1.6m)', '수동 유압 스태커 표준형 (화물 상하차 주력)', ASSET_BASE + 'official/lift_stacker_man.jpg'],
+          ['SYC-1025', '1,000Kg (1톤)', '양정 2,500mm (2.5m)', '수동 유압 스태커 2단 마스트형', ASSET_BASE + 'official/lift_stacker_man.jpg'],
+          ['SYC-2016', '2,000Kg (2톤)', '양정 1,600mm (1.6m)', '수동 유압 스태커 중량형', ASSET_BASE + 'official/lift_stacker_man.jpg'],
+          ['SEF-4120', '400Kg', '양정 1,200mm (1.2m)', '전동 미니 스태커 (DC 12V 배터리 / 경량 크롬바디)', ASSET_BASE + 'official/lift_stacker_mini.jpg'],
+          ['SEF-4150', '400Kg', '양정 1,500mm (1.5m)', '전동 미니 스태커 (DC 12V 배터리 / 1톤 트럭 상하차 최적)', ASSET_BASE + 'official/lift_stacker_mini.jpg'],
+          ['EDYC-1025', '1,000Kg (1톤)', '양정 2,500mm (2.5m)', '전동 주행 + 전동 상승 스태커', ASSET_BASE + 'official/lift_stacker_elec.jpg'],
+          ['EDYC-1530', '1,500Kg (1.5톤)', '양정 3,000mm (3.0m)', '전동 주행 + 전동 상승 스태커', ASSET_BASE + 'official/lift_stacker_elec.jpg'],
+          ['JCPT-0807', '230Kg', '작업높이 7.8m', '전동 자주식 시저스 고소작업대 (딩리 정품 · 폭 0.76m)', ASSET_BASE + 'official/lift_scissor.jpg'],
+          ['JCPT-1008HD', '230kg (안전하중)', '작업높이 10.0m (플랫폼 8.0m)', '딩리(Dingli) 협폭 0.81m 전동 자주식 시저스 리프트 / 2.27×0.81m(+0.9m 확장) / 2,140kg', ASSET_BASE + 'official/lift_scissor.jpg']
         ]
       },
       {
@@ -4460,12 +4486,12 @@
         img: ASSET_BASE + 'official/dc_comeup_dv9i.jpg',
         cadImg: ASSET_BASE + 'pulley_hc_dim.jpg',
         models: [
-          ['DV-9000', '4,082kg (9,000LB)', 'Ø8.3mm × 30.5m (A7×19)', '컴업(COMEUP) DC 12V(3,430W)/24V(1,940W) / 감속비 156:1 / IP68 / 자중 33kg', 1150000, ASSET_BASE + 'official/dc_comeup_dv9i.jpg'],
-          ['DV-15000', '6,804kg (15,000LB)', 'Ø11.1mm × 27m (6×29 IWRC)', '컴업(COMEUP) 대형 레카·셀프로더 DC 24V 구난윈치 / 감속비 315:1 / 자중 57kg', 1850000, ASSET_BASE + 'official/dc_comeup_dv12.jpg'],
-          ['CWG-5000', '5,000Kg (5톤)', 'Ø20mm × 100m', '컴업 초고하중 플랜트 전동윈치 / 삼상 380V / 320Kg', 12500000, ASSET_BASE + 'official/elec_cwg2.jpg'],
-          ['PCA-1274', '배력 2배 (파단 9톤)', 'Ø12~13mm 로프겸용', '캐나다 포터블 스윙 사이드 알루미늄·스텐 활차 도르래', 180000, ASSET_BASE + 'official/pulley_swing.jpg'],
-          ['PCA-1215M', '인장 3,300Kg', 'Ø12mm × 100m', '캐나다 더블브레이드 저신율 전용 폴리에스터 견인로프', 290000, ASSET_BASE + 'clean_rope_spool.jpg'],
-          ['PCA-1290', '직경 50cm 통과', '고강도 폴리머', '산림·원목 견인 시 걸림 방지 스키딩 콘 (견인 고깔)', 260000, ASSET_BASE + 'single_5000_forester.jpg']
+          ['DV-9000', '4,082kg (9,000LB)', 'Ø8.3mm × 30.5m (A7×19)', '컴업(COMEUP) DC 12V(3,430W)/24V(1,940W) / 감속비 156:1 / 자중 33kg', ASSET_BASE + 'official/dc_comeup_dv9i.jpg'],
+          ['DV-15000', '6,804kg (15,000LB)', 'Ø11.1mm × 27m (6×29 IWRC)', '컴업(COMEUP) 대형 레카·셀프로더 DC 24V 구난윈치 / 감속비 315:1 / 자중 57kg', ASSET_BASE + 'official/dc_comeup_dv12.jpg'],
+          ['CWG-5000', '5,000Kg (5톤)', 'Ø20mm × 100m', '컴업 초고하중 플랜트 전동윈치 / 삼상 380V / 320Kg', ASSET_BASE + 'official/elec_cwg2.jpg'],
+          ['PCA-1274', '배력 2배 (파단 9톤)', 'Ø12~13mm 로프겸용', '캐나다 포터블 스윙 사이드 알루미늄·스텐 활차 도르래', ASSET_BASE + 'official/pulley_swing.jpg'],
+          ['PCA-1215M', '인장 3,300Kg', 'Ø12mm × 100m', '캐나다 더블브레이드 저신율 전용 폴리에스터 견인로프', ASSET_BASE + 'clean_rope_spool.jpg'],
+          ['PCA-1290', '직경 50cm 통과', '고강도 폴리머', '산림·원목 견인 시 걸림 방지 스키딩 콘 (견인 고깔)', ASSET_BASE + 'single_5000_forester.jpg']
         ]
       }
     ];
@@ -4477,8 +4503,20 @@
       'DHC-1600': true,
       'CWG-5000': true,
       'JH-2500': false,
-      'SHOCK-STAR': false
+      'SHOCK-STAR': false,
+      'DU-500K': false,
+      'DU-250': false
     };
+
+    // 공개 표시용 문구만 보정합니다. 원본 모델 레코드와 제원 값은 변경하지 않습니다.
+    function publicCatalogSeriesLabel(series) {
+      return series.replace('컴업 방수 특장구난(DV)', '컴업 특장·구난(DV)');
+    }
+    function publicCatalogSpecLabel(code, spec) {
+      return /^(DV-9000|DV-15000)$/i.test(code) && typeof spec === 'string'
+        ? spec.replace(/\s*\/\s*IP68(?=\s*\/|$)/i, '')
+        : spec;
+    }
 
     const CATALOG_ITEMS = [];
     SPLIT_SERIES_GROUPS.forEach(g => {
@@ -4489,15 +4527,16 @@
           : Boolean(g.liftSafe);
         CATALOG_ITEMS.push({
           cat: g.cat,
-          series: g.series,
+          series: publicCatalogSeriesLabel(g.series),
           liftSafe: isLiftSafe,
           code,
           cap: m[1],
           rope: m[2],
-          spec: m[3],
-          price: m[4] || 0,
-          img: safeHttpsImg(m[5] || g.img),
-          cadImg: safeHttpsImg(g.cadImg)
+          spec: publicCatalogSpecLabel(code, m[3]),
+          img: safeHttpsImg(m[4] || g.img),
+          cadImg: /^(PCW-5000(?:HS)?|PCW-3000LI|DU-500K|DU-250)$/.test(code) ? '' : safeHttpsImg(g.cadImg),
+          ...(code === 'PCW-3000LI' ? { oraSubCat: '배터리윈치' } : {}),
+          ...(['DU-500K', 'DU-250'].includes(code) ? { oraPendingVerification: true } : {})
         });
       });
     });
@@ -4550,6 +4589,10 @@
       } else if (rawSub) {
         if (['체인블럭','레바블럭','와이어로프윈치','트로리','클램프','도비/롤러','도르래/활차','영구자석리프터','삼각대','케이블바이스','체인타이다운'].includes(rawSub)) {
           main = '수동제품'; sub = rawSub;
+        } else if (rawSub === '배터리윈치') {
+          main = '윈치'; sub = '배터리윈치';
+        } else if (rawSub === '전동윈치 부속품') {
+          main = '윈치'; sub = '전동윈치 부속품';
         } else if (rawSub === '엔진윈치') {
           main = '윈치'; sub = '엔진·배터리윈치';
         } else if (['전동윈치','미니윈치','특수윈치','건축/구조윈치','수동윈치','DC윈치','DC호이스트','유압윈치'].includes(rawSub)) {
@@ -4663,10 +4706,9 @@
       view: 'card',
       cart: [],
       compare: [],
+      finderScope: '',
       minReqKg: 0
     };
-    let LAST_PHYSICS_REQ_KG = 900;
-    let LAST_PHYSICS_IS_VERTICAL = false;
 
     // ==================== HERO FLAGSHIP INTERACTIVE STAGE ====================
     function selectHeroStage(code, idx = 0) {
@@ -4823,8 +4865,28 @@
       `;
     }
 
+    function isSpecSelectorExcluded(item) {
+      const code = String(item?.code || '').toUpperCase().replace(/[\s_-]+/g, '');
+      return !item || item.oraAccessory === true || item.oraPendingVerification === true || /^(?:GG200AC|GG200ACW)$/.test(code);
+    }
+
+    function getVerifiedPhysicsPullKg(item) {
+      // A working single-line rating verified for this exact model; never parse display/family text.
+      if (isSpecSelectorExcluded(item)) return null;
+      const kg = item.oraVerifiedPullKg;
+      return Number.isFinite(kg) && kg > 0 ? kg : null;
+    }
+
+    function setPhysicsMatchButton(count, unavailableText = '') {
+      const available = !unavailableText && count > 0;
+      const button = document.getElementById('phyCatalogMatchBtn');
+      if (button) button.disabled = !available;
+      const badge = document.getElementById('phyMatchBtnTag');
+      if (badge) badge.textContent = unavailableText || `${count.toLocaleString('ko-KR')}종${available ? ' 보기 →' : ''}`;
+    }
+
     function calcFieldPhysics() {
-      const w = Math.max(10, Number(document.getElementById('phyWeight')?.value || 1200));
+      const w = Number(document.getElementById('phyWeight')?.value);
       const deg = Math.min(90, Math.max(0, Number(document.getElementById('phySlope')?.value || 30)));
       const mu = Math.max(0, Number(document.getElementById('phyFriction')?.value || 0.45));
       const pulley = Math.max(1, Number(document.getElementById('phyPulley')?.value || 1));
@@ -4836,43 +4898,70 @@
       const isVertical = deg >= 75 || document.getElementById('phyFriction')?.value === '0.00';
       const rawForce = isVertical ? w : w * (Math.sin(rad) + mu * Math.cos(rad));
       const safeReqSingle = Math.ceil((rawForce * 1.35) / pulley);
-      LAST_PHYSICS_REQ_KG = safeReqSingle;
-      LAST_PHYSICS_IS_VERTICAL = isVertical;
-
+      const box = document.getElementById('phyResultBox');
       const svgTag = document.getElementById('phySvgModeTag');
+      if (!Number.isFinite(w) || w < 10 || !Number.isFinite(safeReqSingle) || safeReqSingle <= 0) {
+        if (box) box.textContent = '계산할 수 없습니다. 대상물 중량과 계산 조건을 확인하세요.';
+        if (svgTag) svgTag.textContent = '입력 확인 필요';
+        const svg = document.getElementById('phyBlueprintSvg');
+        if (svg) svg.textContent = '';
+        setPhysicsMatchButton(0, '입력 확인');
+        return null;
+      }
+
       if (svgTag) svgTag.textContent = `${isVertical ? '수직 90° 인양' : '경사 ' + deg + '°'} · ${pulley}:1 ${pulley === 1 ? '단선' : '배력'}`;
       renderPhysicsBlueprintSvg(deg, w, safeReqSingle, pulley, isVertical);
 
-      const matched = CATALOG_ITEMS.filter(it => {
-        if (isVertical && !it.liftSafe) return false;
-        return parseKg(it.cap) >= safeReqSingle;
-      });
-      const rec = matched.slice(0, 3).map(m => m.code).join(' / ') || 'FU-3000 / CWG-31500';
-      const box = document.getElementById('phyResultBox');
+      const catalogAvailable = CATALOG_ITEMS.length > 0;
+      const supportsCandidateLookup = !isVertical && pulley === 1;
+      const verifiedPool = supportsCandidateLookup ? CATALOG_ITEMS.filter(it => getVerifiedPhysicsPullKg(it) !== null) : [];
+      const matched = verifiedPool.filter(it => getVerifiedPhysicsPullKg(it) >= safeReqSingle);
+      let unavailable = null;
+      if (isVertical) {
+        unavailable = { badge: '별도 검토', message: '수직 인양은 자동으로 기종을 선정하지 않습니다.' };
+      } else if (!supportsCandidateLookup) {
+        unavailable = { badge: '별도 검토', message: '도르래 배력을 적용한 경우에는 인장력 추정값만 표시합니다.' };
+      } else if (!catalogAvailable) {
+        unavailable = { badge: '조회 불가', message: '카탈로그를 확인할 수 없습니다. 잠시 후 다시 확인하세요.' };
+      } else if (verifiedPool.length === 0) {
+        unavailable = { badge: '검증 자료 없음', message: '이 계산에 사용할 검증된 개별 모델의 단선 견인 하중 자료가 없습니다.' };
+      }
       if (box) {
+        const summary = unavailable
+          ? `<b>후보 표시 안 함</b> · ${unavailable.message}`
+          : matched.length === 0
+          ? '<b>검증 자료 중 조건을 충족하는 모델 없음 (0종)</b> · 별도 검토가 필요합니다.'
+          : `검증된 단선 견인 제원 기준 후보 <b>${matched.length.toLocaleString('ko-KR')}종</b> · 예시: <b id="phyCandidateExamples"></b>`;
         box.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
-            <span style="font-size:14px;font-weight:800;color:var(--ink);">단선 1줄 최소 요구 인장력 (안전율 1.35x 포함)</span>
+            <span style="font-size:14px;font-weight:800;color:var(--ink);">계산상 최소 인장력 (안전율 1.35배 포함)</span>
             <span class="mono" style="font-size:19.5px;font-weight:800;color:var(--cobalt);">${safeReqSingle.toLocaleString()} kgf</span>
           </div>
           <div style="font-size:14px;color:var(--ink-body);">
-            판정: <b style="color:${isVertical ? 'var(--signal)' : 'var(--cobalt)'};">${isVertical ? '수직 공중 인양 (브레이크 내장 기종 필수)' : '경사·수평 견인'}</b> · 추천 모델: <b>${rec}</b>
+            계산 조건: <b>${isVertical ? '수직 공중 인양' : '경사·수평 견인'}</b> · ${summary}
           </div>`;
+        const examples = box.querySelector('#phyCandidateExamples');
+        if (examples) examples.textContent = matched.slice(0, 3).map(m => m.code).join(' / ');
       }
-      const badge = document.getElementById('phyMatchBtnTag');
-      if (badge) badge.textContent = `${matched.length}종 보기 →`;
+      setPhysicsMatchButton(matched.length, unavailable ? unavailable.badge : '');
+      return matched.length > 0 ? { minReqKg: safeReqSingle } : null;
     }
 
     function applyPhysicsFilterToCatalog() {
-      calcFieldPhysics();
-      STATE.direction = LAST_PHYSICS_IS_VERTICAL ? 'LIFT' : 'ALL';
-      STATE.minReqKg = LAST_PHYSICS_REQ_KG;
+      const result = calcFieldPhysics();
+      if (!result) return;
       STATE.cat = 'ALL';
-      STATE.cap = 'ALL';
+      STATE.subCat = 'ALL';
+      resetCatalogSearchAndFilters();
+      STATE.minReqKg = result.minReqKg;
       renderFilterBars();
       renderCatalog();
       scrollToSec('sec-catalog');
     }
+    window.addEventListener('oraCatalogReady', () => {
+      calcFieldPhysics();
+      updateFinderPreviewCount();
+    });
 
     // ==================== CATALOG, COMPARE, PDP, QUOTATION & INQUIRY ====================
     function parseKg(capStr) {
@@ -4886,9 +4975,8 @@
       if (lm) return Math.round(parseFloat(lm[1]) * 0.4536);
       return 0;
     }
-    function matchCap(item, capId) {
+    function matchCapKg(kg, capId) {
       if (capId === 'ALL') return true;
-      const kg = parseKg(item.cap);
       if (kg <= 0) return false;
       if (capId === 'LIGHT') return kg <= 260;
       if (capId === 'MID') return kg > 260 && kg <= 600;
@@ -4896,12 +4984,24 @@
       if (capId === 'HEAVY2') return kg > 1600;
       return true;
     }
+    function matchCap(item, capId) {
+      return capId === 'ALL' || matchCapKg(parseKg(item.cap), capId);
+    }
+    function matchScopedCatalogCap(item) {
+      if (STATE.finderScope && isSpecSelectorExcluded(item)) return false;
+      if (STATE.finderScope === 'verified-pull') {
+        const kg = getVerifiedPhysicsPullKg(item);
+        return kg !== null && matchCapKg(kg, STATE.cap);
+      }
+      return matchCap(item, STATE.cap);
+    }
     function toggleCommerceMode() {
       STATE.commerceMode = 'B2B';
       renderCatalog();
     }
+    let FINDER_DIRECTION = 'ALL';
     function setFinderDirection(dir) {
-      STATE.direction = dir;
+      FINDER_DIRECTION = dir;
       document.getElementById('dirBtnAll').classList.toggle('active', dir === 'ALL');
       const bLift = document.getElementById('dirBtnLift');
       bLift.classList.toggle('active', dir === 'LIFT');
@@ -4912,18 +5012,43 @@
     function updateFinderPreviewCount() {
       const cat = document.getElementById('finderCatSel').value;
       const cap = document.getElementById('finderCapSel').value;
-      const matched = CATALOG_ITEMS.filter(it => {
-        if (STATE.direction === 'LIFT' && !it.liftSafe) return false;
-        if (cat !== 'ALL' && it.cat !== cat) return false;
-        if (!matchCap(it, cap)) return false;
-        return true;
-      });
-      document.getElementById('finderMatchCountBadge').textContent = `${matched.length}종 보기 →`;
+      const route = LEGACY_CAT_ROUTE[cat] || { main: 'ALL', sub: 'ALL' };
+      const scope = cap === 'ALL' ? 'browse' : 'verified-pull';
+      let count = 0;
+      let unavailable = '';
+      if (FINDER_DIRECTION === 'LIFT') {
+        unavailable = '수직 인양 별도 검토';
+      } else if (!CATALOG_ITEMS.length) {
+        unavailable = '조회 불가';
+      } else {
+        const items = CATALOG_ITEMS.filter(it => {
+          if (isSpecSelectorExcluded(it)) return false;
+          const tx = resolveItemTaxonomy(it);
+          return (route.main === 'ALL' || tx.main === route.main) && (route.sub === 'ALL' || tx.sub === route.sub);
+        });
+        if (scope === 'browse') {
+          count = items.length;
+        } else {
+          const ratings = items.map(getVerifiedPhysicsPullKg).filter(kg => kg !== null);
+          if (items.length && !ratings.length) unavailable = '검증 자료 없음';
+          count = ratings.filter(kg => matchCapKg(kg, cap)).length;
+        }
+      }
+      const button = document.getElementById('finderCatalogMatchBtn');
+      if (button) button.disabled = !count;
+      const label = document.getElementById('finderCatalogMatchLabel');
+      if (label) label.textContent = scope === 'browse' ? '카탈로그 제품 보기' : '검증된 단선 견인 제원 기준';
+      document.getElementById('finderMatchCountBadge').textContent = unavailable || `${count.toLocaleString('ko-KR')}종${count ? ' 보기 →' : ''}`;
+      return { route, cap, scope, count };
     }
     function executeQuickFinder() {
-      const _fr = LEGACY_CAT_ROUTE[document.getElementById('finderCatSel').value] || { main: 'ALL', sub: 'ALL' }; STATE.cat = _fr.main; STATE.subCat = _fr.sub;
-      STATE.cap = document.getElementById('finderCapSel').value;
-      STATE.minReqKg = 0;
+      const result = updateFinderPreviewCount();
+      if (!result.count) return;
+      resetCatalogSearchAndFilters();
+      STATE.cat = result.route.main;
+      STATE.subCat = result.route.sub;
+      STATE.cap = result.cap;
+      STATE.finderScope = result.scope;
       renderFilterBars(); renderCatalog(); scrollToSec('sec-catalog');
     }
     window.dismissOraMobileKeyboard = function(inp) {
@@ -4945,7 +5070,7 @@
       const inp = document.getElementById('catalogSearchInput');
       document.querySelectorAll('.ora-ac-list').forEach(el => { el.style.display = 'none'; });
       if (typeof STATE !== 'undefined') {
-        STATE.cat = 'ALL'; STATE.subCat = 'ALL'; STATE.cap = 'ALL'; STATE.direction = 'ALL'; STATE.minReqKg = 0;
+        STATE.cat = 'ALL'; STATE.subCat = 'ALL'; STATE.cap = 'ALL'; STATE.direction = 'ALL'; STATE.minReqKg = 0; STATE.finderScope = '';
       }
       if (typeof renderFilterBars === 'function') renderFilterBars();
       if (typeof renderCatalog === 'function') renderCatalog();
@@ -4980,7 +5105,7 @@
       if (catInp) catInp.value = q;
       document.querySelectorAll('.ora-ac-list').forEach(el => { el.style.display = 'none'; });
       window.dismissOraMobileKeyboard(heroInp);
-      STATE.cat = 'ALL'; STATE.subCat = 'ALL'; STATE.cap = 'ALL'; STATE.direction = 'ALL'; STATE.minReqKg = 0;
+      STATE.cat = 'ALL'; STATE.subCat = 'ALL'; STATE.cap = 'ALL'; STATE.direction = 'ALL'; STATE.minReqKg = 0; STATE.finderScope = '';
       renderFilterBars(); renderCatalog(); scrollToSec('sec-catalog');
     }
     function focusCatalogSearchMobile() {
@@ -5001,7 +5126,7 @@
     function resetCatalogSearchAndFilters() {
       STATE.cap = 'ALL';
       STATE.direction = 'ALL';
-      STATE.minReqKg = 0;
+      STATE.minReqKg = 0; STATE.finderScope = '';
       const inp = document.getElementById('catalogSearchInput');
       if (inp) inp.value = '';
       const sortSel = document.getElementById('catalogSortSel');
@@ -5051,7 +5176,7 @@
       STATE.subCat = route.sub;
       STATE.cap = 'ALL';
       STATE.direction = 'ALL';
-      STATE.minReqKg = 0;
+      STATE.minReqKg = 0; STATE.finderScope = '';
       const inp = document.getElementById('catalogSearchInput');
       if (inp) {
         inp.value = route.matched ? '' : String(catId || '').trim();
@@ -5424,7 +5549,7 @@
         const soA = Number(a.it.sortOrder || 99999);
         const soB = Number(b.it.sortOrder || 99999);
         if (soA !== soB) return soA - soB;
-        return Number(b.it.erpSales1yCount || 0) - Number(a.it.erpSales1yCount || 0);
+        return Number(a.it.catalogTieOrder || Number.MAX_SAFE_INTEGER) - Number(b.it.catalogTieOrder || Number.MAX_SAFE_INTEGER);
       });
       return finalPool.map(x => x.it);
     };
@@ -5432,14 +5557,16 @@
     function getFilteredCatalog() {
       const kwRaw = (document.getElementById('catalogSearchInput')?.value || '').trim();
       const sortMode = document.getElementById('catalogSortSel')?.value || 'DEFAULT';
+      // A browsing flag is not verified vertical eligibility for either selector.
+      if ((STATE.finderScope || STATE.minReqKg > 0) && (STATE.direction === 'LIFT' || sortMode === 'LIFT_ONLY')) return [];
 
       const basePool = CATALOG_ITEMS.filter(it => {
         if ((STATE.direction === 'LIFT' || sortMode === 'LIFT_ONLY') && !it.liftSafe) return false;
         const tx = resolveItemTaxonomy(it);
         if (STATE.cat !== 'ALL' && tx.main !== STATE.cat) return false;
         if (STATE.subCat !== 'ALL' && tx.sub !== STATE.subCat) return false;
-        if (!matchCap(it, STATE.cap)) return false;
-        if (STATE.minReqKg > 0 && parseKg(it.cap) < STATE.minReqKg) return false;
+        if (!matchScopedCatalogCap(it)) return false;
+        if (STATE.minReqKg > 0 && (getVerifiedPhysicsPullKg(it) ?? 0) < STATE.minReqKg) return false;
         return true;
       });
 
@@ -5449,8 +5576,8 @@
       if (kwRaw && !res.length && (STATE.cat !== 'ALL' || STATE.subCat !== 'ALL')) {
         const allEligible = CATALOG_ITEMS.filter(it => {
           if ((STATE.direction === 'LIFT' || sortMode === 'LIFT_ONLY') && !it.liftSafe) return false;
-          if (!matchCap(it, STATE.cap)) return false;
-          if (STATE.minReqKg > 0 && parseKg(it.cap) < STATE.minReqKg) return false;
+          if (!matchScopedCatalogCap(it)) return false;
+          if (STATE.minReqKg > 0 && (getVerifiedPhysicsPullKg(it) ?? 0) < STATE.minReqKg) return false;
           return true;
         });
         const broadRes = window.oraSmartSearch(allEligible, kwRaw);
@@ -5472,7 +5599,7 @@
           const soA = Number(a.sortOrder || 99999);
           const soB = Number(b.sortOrder || 99999);
           if (soA !== soB) return soA - soB;
-          return Number(b.erpSales1yCount || 0) - Number(a.erpSales1yCount || 0);
+          return Number(a.catalogTieOrder || Number.MAX_SAFE_INTEGER) - Number(b.catalogTieOrder || Number.MAX_SAFE_INTEGER);
         });
       }
       return res;
@@ -5486,15 +5613,15 @@
       if (!list.length) {
         box.innerHTML = `<div style="background:#fff;border:1px solid var(--line);border-radius:8px;padding:48px;text-align:center;">
           <h3 style="font-size:19.5px;margin-bottom:12px;">선택하신 조건에 일치하는 세부 모델이 없습니다.</h3>
-          <button type="button" class="view-btn active" onclick="STATE.cat='ALL';STATE.subCat='ALL';STATE.cap='ALL';STATE.direction='ALL';STATE.minReqKg=0;document.getElementById('catalogSearchInput').value='';document.getElementById('catalogSortSel').value='DEFAULT';renderFilterBars();renderCatalog();">전체 ${CATALOG_ITEMS.length}종 초기화</button>
+          <button type="button" class="view-btn active" onclick="STATE.cat='ALL';STATE.subCat='ALL';STATE.cap='ALL';STATE.direction='ALL';STATE.minReqKg=0;STATE.finderScope='';document.getElementById('catalogSearchInput').value='';document.getElementById('catalogSortSel').value='DEFAULT';renderFilterBars();renderCatalog();">전체 ${CATALOG_ITEMS.length}종 초기화</button>
         </div>`;
         return;
       }
 
       const minBanner = STATE.minReqKg > 0
         ? `<div style="background:var(--cobalt-soft);border:1px solid var(--cobalt-line);border-radius:6px;padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:16px;flex-wrap:wrap;gap:8px;">
-            <span><b>물리 계산기 필터 적용 중:</b> 단선 인장력 <b class="mono">${STATE.minReqKg.toLocaleString()} kgf 이상</b>${STATE.direction === 'LIFT' ? ' · 수직인양 가능 기종' : ''}</span>
-            <button type="button" class="view-btn" style="height:32px;" onclick="STATE.minReqKg=0;STATE.direction='ALL';renderCatalog()">필터 해제</button>
+            <span><b>물리 계산기 후보 필터:</b> 검증된 단선 견인 하중 <b class="mono">${STATE.minReqKg.toLocaleString()} kgf 이상</b></span>
+            <button type="button" class="view-btn" style="height:32px;" onclick="STATE.minReqKg=0;STATE.finderScope='';STATE.direction='ALL';renderCatalog()">필터 해제</button>
           </div>` : '';
 
       if (STATE.view === 'table') {
@@ -5605,7 +5732,7 @@
                 : `<div class="prod-code">${safeCode}</div>
               <div class="prod-series" title="${escapeHtmlOra(cleanSeries)}">${escapeHtmlOra(cleanSeries)}</div>`}
               <div class="prod-cap-clean">
-                <span class="k">정격하중</span>
+                <span class="k">${it.oraAccessory ? '하중' : /^(PCW-5000(?:HS)?|PCW-3000LI)$/.test(it.code) ? '최대 견인력' : '정격하중'}</span>
                 <span class="v">${escapeHtmlOra(it.cap)}</span>
               </div>
             </div>
@@ -5743,7 +5870,7 @@
             <tr><th>실물 사진</th>${items.map(it => `<td style="text-align:center;"><img src="${escapeHtmlOra(it.img)}" style="height:96px;object-fit:contain;" /></td>`).join('')}${emptyCells('')}</tr>
             <tr><th>정격하중</th>${items.map(it => `<td class="mono" style="text-align:center;font-weight:900;font-size:16.5px;color:var(--cobalt);">${escapeHtmlOra(it.cap)}</td>`).join('')}${emptyCells('-')}</tr>
             <tr><th>권장 안전하중</th>${items.map(it => { const kg = parseKg(it.cap); return `<td class="mono" style="text-align:center;">${kg > 0 ? Math.round(kg/1.5).toLocaleString() + ' kg 이하 (1.5x)' : '상세 제원 참조'}</td>`; }).join('')}${emptyCells('-')}</tr>
-            <tr><th>수직 인양 가능</th>${items.map(it => `<td style="text-align:center;font-weight:700;color:${it.liftSafe ? 'var(--ok)' : 'var(--signal)'};">${it.liftSafe ? '가능 (브레이크 내장)' : '수평 견인·운반 전용'}</td>`).join('')}${emptyCells('-')}</tr>
+            <tr><th>수직 인양 가능</th>${items.map(it => `<td style="text-align:center;font-weight:700;color:${it.liftSafe ? 'var(--ok)' : 'var(--signal)'};">${it.oraAccessory ? '해당 없음 (부속품)' : it.oraPendingVerification ? '제원 확인 필요' : it.liftSafe ? '가능 (브레이크 내장)' : '수평 견인·운반 전용'}</td>`).join('')}${emptyCells('-')}</tr>
             <tr><th>로프·체인 / 주요규격</th>${items.map(it => `<td class="mono" style="text-align:center;">${escapeHtmlOra(it.rope)}</td>`).join('')}${emptyCells('-')}</tr>
             <tr><th>상세 사양</th>${items.map(it => `<td style="font-size:15px;">${escapeHtmlOra(it.spec)}</td>`).join('')}${emptyCells('-')}</tr>
             <tr><th>공급가 안내</th>${items.map(() => `<td style="text-align:center;font-weight:800;color:#9A3412;">전화·상담 별도 문의</td>`).join('')}${emptyCells('-')}</tr>
@@ -5778,20 +5905,21 @@
 
     let CURRENT_PDP_ITEM = null;
     const PDP_ADDON_CATALOG = [
-      { id: 'pdpOptRemote', code: 'OPT-REMOTE', name: '무선 리모컨 세트', price: 150000 },
-      { id: 'pdpOptPulley', code: 'OPT-PULLEY', name: '2배 배력 스내치활차', price: 120000 },
-      { id: 'pdpOptRope', code: 'OPT-ROPE', name: '로프/와이어 연장', price: 180000 },
-      { id: 'pdpOptBracket', code: 'OPT-BRACKET', name: '전용 거치 브라켓', price: 90000 }
+      { id: 'pdpOptRemote', code: 'OPT-REMOTE', name: '무선 리모컨 세트' },
+      { id: 'pdpOptPulley', code: 'OPT-PULLEY', name: '2배 배력 스내치활차' },
+      { id: 'pdpOptRope', code: 'OPT-ROPE', name: '로프/와이어 연장' },
+      { id: 'pdpOptBracket', code: 'OPT-BRACKET', name: '전용 거치 브라켓' }
     ];
     function getSelectedPdpOptions() {
-      return PDP_ADDON_CATALOG.filter(o => document.getElementById(o.id)?.checked).map(o => ({ code: o.code, name: o.name, price: o.price }));
+      return PDP_ADDON_CATALOG.filter(o => document.getElementById(o.id)?.checked).map(o => ({ code: o.code, name: o.name }));
     }
-    function openProductDetailByCode(code) {
+    function openProductDetailByCode(code, options = {}) {
       if (typeof window.renderEnhancedProductDetailModal === 'function') {
-        return window.renderEnhancedProductDetailModal(code);
+        return window.renderEnhancedProductDetailModal(code, options);
       }
       const normC = String(code || '').replace(/[-_\s]/g, '').toUpperCase();
-      const it = CATALOG_ITEMS.find(x => x.code === code) || CATALOG_ITEMS.find(x => String(x.code || '').replace(/[-_\s]/g, '').toUpperCase() === normC) || CATALOG_ITEMS[0];
+      const it = CATALOG_ITEMS.find(x => x.code === code) || CATALOG_ITEMS.find(x => String(x.code || '').replace(/[-_\s]/g, '').toUpperCase() === normC) ;
+      if (!it) return;
       CURRENT_PDP_ITEM = it;
       document.getElementById('pdpModalTitle').textContent = `[${it.code}] ${it.series} 상세 제원표`;
       document.getElementById('pdpModalBody').innerHTML = `
@@ -5803,7 +5931,7 @@
             <h2 class="mono" style="font-size:30px;font-weight:800;color:var(--ink);">${escapeHtmlOra(it.code)}</h2>
             <div style="font-size:16.5px;color:var(--ink-muted);margin-bottom:14px;">${escapeHtmlOra(it.series)}</div>
             <div style="background:var(--concrete);border-left:4px solid var(--cobalt);padding:14px;font-size:16.5px;line-height:1.8;margin-bottom:16px;">
-              <div><b>정격 하중:</b> <span class="mono" style="color:var(--cobalt);font-weight:900;">${escapeHtmlOra(it.cap)}</span></div>
+              <div><b>${/^(PCW-5000(?:HS)?|PCW-3000LI)$/.test(it.code) ? '최대 견인력' : '정격 하중'}:</b> <span class="mono" style="color:var(--cobalt);font-weight:900;">${escapeHtmlOra(it.cap)}</span></div>
               <div><b>로프/체인:</b> <span class="mono">${escapeHtmlOra(it.rope)}</span></div>
               <div><b>핵심 제원:</b> ${escapeHtmlOra(it.spec)}</div>
               <div><b>공급가 안내:</b> 전화·상담 별도 문의 (1600-5157)</div>
@@ -5811,6 +5939,8 @@
             <a href="tel:1600-5157" class="btn-primary-corp pdp-tel-btn" onclick="if(window.innerWidth>=1121){event.preventDefault();return false;}" style="width:100%;height:46px;justify-content:center;text-decoration:none;font-size:16.5px;">📞 전화상담 1600-5157</a>
           </div>
         </div>`;
+      document.getElementById('pdpModal').dataset.productCode = it.code;
+      window.__oraWriteProductRoute(it.code, options.fromUrl);
       openModalById('pdpModal');
     }
     function openInstantOfficialQuote(code) {
@@ -5901,7 +6031,7 @@
         return {
           badge: '오라테크 현장 검토 · 특장차·구난 DC 윈치',
           codes: [primary, sub],
-          text: `• ${calcNote}\n• 추천 기종: 외장형 콘 브레이크·IP68 방수 구조의 [${primary}] (대용량/대안 [${sub}]).\n• 차량 배터리 전압(12V/24V) 확인 및 시동을 켠 상태에서 작업하십시오. (상담 1600-5157)`
+          text: `• ${calcNote}\n• 추천 기종: 차량용 DC 구난·견인 윈치 [${primary}] (대안 [${sub}]). 방수 적용 범위와 조작기 구성은 모델별 제원을 확인해 주세요.\n• 차량 배터리 전압(12V/24V) 확인 및 시동을 켠 상태에서 작업하십시오. (상담 1600-5157)`
         };
       }
 
@@ -5912,7 +6042,7 @@
           return {
             badge: '오라테크 현장 검토 · 실내·밀폐공간 수직 인양',
             codes: [model, 'CP-500'],
-            text: `• 밀폐·실내 공간 수직 인양에는 매연이 없고 마그네틱 자동 브레이크가 탑재된 단상 220V [${model}]을 권장합니다.\n• 30m 이상 연장선 사용 시 전압 강하 방지를 위해 3.5sq 이상 굵은 전선을 끝까지 풀어서 사용하십시오.`
+            text: `• 밀폐·실내 공간 수직 인양용 단상 220V 후보는 [${model}]입니다. 제동 방식과 전원 주파수는 모델별 제원을 확인해 주세요.\n• 30m 이상 연장선 사용 시 전압 강하 방지를 위해 3.5sq 이상 굵은 전선을 끝까지 풀어서 사용하십시오.`
           };
         }
         const useApw = weightKg > 1000;
@@ -5974,7 +6104,7 @@
         return {
           badge: '오라테크 현장 검토 · 단상 220V 고속 수직 양중',
           codes: [primary, alt, 'CP-500'],
-          text: `• ${wNote}단상 220V 건축·비계·옥상 수직 양중에는 정전 시 자동 잠금 마그네틱 브레이크와 상한 리미트가 탑재된 [${primary}] (대안 [${alt}])을 권장합니다.\n• 30m 이상 연장 릴선 사용 시 전압 강하 방지를 위해 3.5sq 이상 전선을 끝까지 풀어서 연결하십시오.\n• 무선리모컨·거치대 세트 상담: 1600-5157`
+          text: `• ${wNote}단상 220V 건축·비계·옥상 수직 양중 후보는 [${primary}] (대안 [${alt}])입니다. 제동 방식과 안전장치 구성은 모델별 제원을 확인해 주세요.\n• 30m 이상 연장 릴선 사용 시 전압 강하 방지를 위해 3.5sq 이상 전선을 끝까지 풀어서 연결하십시오.\n• 무선리모컨·거치대 세트 상담: 1600-5157`
         };
       }
 
@@ -6096,8 +6226,34 @@
     }
     const ORA_AD_ATTR = captureAdAttribution();
 
-    async function deliverPublicInquiryToServer(payload, onRetry) {
-      const journey = typeof window.getOraVisitorJourney === 'function' ? window.getOraVisitorJourney() : null;
+    // Discard the retired quote cache without reading, parsing, or migrating customer data.
+    try { localStorage.removeItem('ora_web_quotes'); } catch (_) {}
+
+    function readPublicInquiryReceipt(data, requestId) {
+      // The manager returns the saved record's WEB id both at the top level and in inquiry.
+      if (typeof data.id === 'string' && /^WEB-[A-Z0-9]{5}-[A-Z0-9]{2}$/.test(data.id)) {
+        if (data.id === String(requestId) || (data.inquiry != null && data.inquiry.id !== data.id)) return '';
+        return data.id;
+      }
+      // An unrecognized generic id or an echo of our request id is not proof of receipt.
+      const nested = data.receipt && typeof data.receipt === 'object' ? data.receipt : null;
+      const candidates = [data.receiptNumber, data.receiptNo, data.receiptId, data.inquiryId,
+        nested?.number, nested?.id, data.receipt];
+      for (const candidate of candidates) {
+        if (typeof candidate !== 'string' && !(Number.isSafeInteger(candidate) && candidate > 0)) continue;
+        const value = String(candidate).trim();
+        if (value === String(requestId) || !/^[\p{L}\p{N}][\p{L}\p{N}_.:/-]{0,79}$/u.test(value)) continue;
+        if (/^(?:0+|true|false|null|undefined|nan|none|unknown|pending|n\/a|ok|success)$/i.test(value)) continue;
+        return value;
+      }
+      return '';
+    }
+
+    async function deliverPublicInquiryToServer(payload) {
+      let journey = null;
+      try {
+        if (typeof window.getOraVisitorJourney === 'function') journey = window.getOraVisitorJourney();
+      } catch (_) {}
       const enriched = {
         ...payload,
         company: payload.company || payload.client || '',
@@ -6111,55 +6267,78 @@
         journey,
         landingUrl: ORA_AD_ATTR.landingUrl || window.location.href
       };
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 25000);
       try {
-        const stored = JSON.parse(localStorage.getItem('ora_web_quotes') || '[]');
-        stored.unshift(enriched);
-        localStorage.setItem('ora_web_quotes', JSON.stringify(stored.slice(0, 50)));
-      } catch (_) {}
-      for (let attempt = 1; attempt <= 2; attempt++) {
-        try {
-          if (attempt === 2 && typeof onRetry === 'function') onRetry();
-          const ctrl = new AbortController();
-          const tid = setTimeout(() => ctrl.abort(), attempt === 1 ? 12000 : 20000);
-          const res = await fetch(`${API_BASE}/api/public/quote-inquiry`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(enriched), signal: ctrl.signal
-          });
-          clearTimeout(tid);
-          if (res.ok) { const j = await res.json().catch(() => ({ ok: true })); if (j.ok !== false) return { delivered: true, data: j }; }
-        } catch (_) {}
-        if (attempt === 1) await new Promise(r => setTimeout(r, 1500));
+        // An ambiguous response can arrive after acceptance. Do not retry without idempotency.
+        const response = await fetch(API_BASE + '/api/public/quote-inquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(enriched),
+          signal: controller.signal
+        });
+        const data = await response.json().catch(() => null);
+        if (response.ok && data?.ok === true) {
+          const receipt = readPublicInquiryReceipt(data, payload.id);
+          return receipt ? { state: 'confirmed', receipt, data } : { state: 'acknowledged' };
+        }
+        if (data?.ok === false && (response.ok ||
+            (response.status >= 400 && response.status < 500 && response.status !== 408 && response.status !== 409))) {
+          return { state: 'rejected' };
+        }
+      } catch (_) {
+        // A network error is not proof that the server did not receive the inquiry.
+      } finally {
+        clearTimeout(timer);
       }
-      return { delivered: false };
+      return { state: 'unknown' };
     }
-    function buildInquiryMailtoLink(p) {
-      const subj = `[오라테크 견적문의] ${p.client} (${p.tel || ''})`;
-      const body = `업체명: ${p.client}\n연락처: ${p.tel || ''}\n내용: ${p.memo || ''}\n\n` + (p.lines || []).map(l => `- ${l.code} ${l.name} × ${l.qty}`).join('\n');
-      return `mailto:orawinch@naver.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-    }
+
     async function submitHqInquiry() {
+      const fb = document.getElementById('hqInquiryFeedback'), btn = document.getElementById('hqInqSubmitBtn');
+      if (!fb || !btn || btn.disabled) return;
       const client = document.getElementById('hqInqClient').value.trim(), tel = document.getElementById('hqInqTel').value.trim();
       const email = (document.getElementById('hqInqEmail')?.value || '').trim();
-      const sendEmailCopy = document.getElementById('hqInqSendCopy') ? document.getElementById('hqInqSendCopy').checked : true;
+      const sendEmailCopy = document.getElementById('hqInqSendCopy')?.checked === true;
       const model = document.getElementById('hqInqModel').value.trim() || '기술/견적 상담', memo = document.getElementById('hqInqMemo').value.trim();
-      const fb = document.getElementById('hqInquiryFeedback'), btn = document.getElementById('hqInqSubmitBtn');
       if (!client || !tel) { showOraToast('업체명(담당자)과 회신 연락처를 입력해 주세요.', 'warn'); return; }
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showOraToast('이메일 형식을 정확히 입력해 주세요.', 'warn'); return; }
-      if (document.getElementById('hqPrivacyAgree') && !document.getElementById('hqPrivacyAgree').checked) { showOraToast('개인정보 수집·이용에 동의해 주세요.', 'warn'); return; }
+      if (!document.getElementById('hqPrivacyAgree')?.checked) { showOraToast('개인정보 수집·이용에 동의해 주세요.', 'warn'); return; }
+      if (sendEmailCopy && !email) { showOraToast('사본을 받으려면 회신 이메일을 입력해 주세요.', 'warn'); return; }
       const payload = { id: Date.now(), date: new Date().toISOString().slice(0,10), source: 'www.orawinch.co.kr (온라인문의)', client, tel, email, sendEmailCopy, model, memo, lines: [{ code: model, name: model, qty: 1, price: 0 }], status: '신규접수' };
-      if (btn) { btn.disabled = true; btn.textContent = '담당 엔지니어 전송 중...'; }
-      const r = await deliverPublicInquiryToServer(payload, () => { if (btn) btn.textContent = '서버 연결 재시도 중... (잠시만요)'; });
-      if (btn) { btn.disabled = false; btn.textContent = '담당자 즉시 견적 접수'; }
-      if (r.delivered) {
-        if (window.fireAllAdConversions) window.fireAllAdConversions('lead', 1); else if (window.fireNaverConversion) window.fireNaverConversion('lead', 1);
-        fb.style.display = 'block'; fb.style.background = '#ECFDF5'; fb.style.border = '1px solid #10B981'; fb.style.color = '#065F46';
-        const mailNote = (email && r.data?.emailSent?.customer) ? `<br/>📧 입력하신 이메일(<b>${escapeHtmlOra(email)}</b>)로 접수 확인 메일을 발송했습니다.` : (email ? `<br/>📧 기재하신 이메일(<b>${escapeHtmlOra(email)}</b>)로 담당자가 견적 회신드립니다.` : '');
-        fb.innerHTML = `<b>[${escapeHtmlOra(client)}]</b> 제품·견적 문의가 오라테크 담당자에게 실시간 접수되었습니다. 담당 엔지니어가 신속히 회신드리겠습니다. (직통 <b style="white-space:nowrap;">1600-5157</b>)${mailNote}`;
-        showOraToast('담당자에게 실시간 접수 완료!', 'ok');
-      } else {
-        fb.style.display = 'block'; fb.style.background = '#FEF3C7'; fb.style.border = '1px solid #F59E0B'; fb.style.color = '#78350F';
-        fb.innerHTML = `외부 서버 연결 지연으로 임시 보관되었습니다. 빠른 회신을 위해 <a href="tel:1600-5157"><b style="white-space:nowrap;">1600-5157</b></a> / <b style="white-space:nowrap;">02-2266-0989</b> 또는 <a href="${buildInquiryMailtoLink(payload)}"><b>이메일 발송</b></a>을 이용해 주세요.`;
+      const originalLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '온라인 문의 전송 중...';
+      fb.style.display = 'none';
+      fb.textContent = '';
+      let result;
+      try { result = await deliverPublicInquiryToServer(payload); }
+      catch (_) { result = { state: 'unknown' }; }
+      finally { btn.disabled = false; btn.textContent = originalLabel; }
+
+      fb.style.display = 'block';
+      if (result.state === 'confirmed') {
+        fb.style.background = '#ECFDF5'; fb.style.border = '1px solid #10B981'; fb.style.color = '#065F46';
+        const mailNote = sendEmailCopy && result.data?.emailSent?.customer === true
+          ? '<br/>요청하신 이메일로 접수 확인 사본을 발송했습니다.' : '';
+        fb.innerHTML = '<b>온라인 문의가 접수되었습니다.</b> 접수번호: <b>' + escapeHtmlOra(result.receipt) +
+          '</b>. 접수번호를 보관해 주세요.' + mailNote;
+        try {
+          if (typeof window.fireAllAdConversions === 'function') window.fireAllAdConversions('lead', 1);
+          else if (typeof window.fireNaverConversion === 'function') window.fireNaverConversion('lead', 1);
+        } catch (_) {}
+        showOraToast('온라인 문의 접수 완료', 'ok');
+        return;
       }
+
+      fb.style.background = '#FEF3C7'; fb.style.border = '1px solid #F59E0B'; fb.style.color = '#78350F';
+      const statusText = result.state === 'acknowledged'
+        ? '서버가 응답했지만 접수번호를 확인하지 못했습니다. 중복 접수를 피하려면 다시 보내기 전에 전화로 확인해 주세요.'
+        : result.state === 'rejected'
+          ? '서버에서 이 문의를 접수하지 않았다고 응답했습니다. 내용을 확인한 뒤 다시 시도하거나 전화로 문의해 주세요.'
+          : '온라인 문의의 접수 여부를 확인하지 못했습니다. 중복 접수를 피하려면 다시 보내기 전에 전화로 확인해 주세요.';
+      fb.innerHTML = statusText + ' <a href="tel:1600-5157"><b>1600-5157 전화상담</b></a> · ' +
+        '<a href="mailto:orawinch@naver.com"><b>이메일 문의</b></a>';
     }
 
     // ==================== 카카오톡 사진상담 & 최근 본 모델 퀵바 ====================
@@ -6762,29 +6941,8 @@
     renderCatalog();
     renderCompareDock();
     renderInstallGallery();
-    // SEO 전용 URL(/product/PU-200B, /orawinch/product/PU-200B) 또는 해시(#model=...) 진입 시 즉시 해당 제품 오픈 (새로고침 시에는 메인 유지)
-    window.addEventListener('DOMContentLoaded', () => {
-      if (typeof window.__isOraPageReload === 'function' && window.__isOraPageReload()) {
-        window.__INITIAL_PRODUCT_CODE = '';
-        if (typeof window.__cleanOraProductUrl === 'function') window.__cleanOraProductUrl();
-        return;
-      }
-      let targetCode = String(window.__INITIAL_PRODUCT_CODE || '').trim();
-      if (!targetCode) {
-        const pm = location.pathname.match(/\/product\/([^/?#]+)/i);
-        if (pm && pm[1]) targetCode = decodeURIComponent(pm[1]);
-      }
-      if (!targetCode) {
-        const hm = location.hash.match(/#model=([^&]+)/i);
-        if (hm && hm[1]) targetCode = decodeURIComponent(hm[1]);
-      }
-      if (targetCode) {
-        const hit = CATALOG_ITEMS.find(x => String(x.code || '').toUpperCase() === targetCode.toUpperCase());
-        if (hit) setTimeout(() => openProductDetailByCode(hit.code), 120);
-      }
-    });
   </script>
-  <script>(function(){var s=document.createElement('script');var r=(location.protocol==='file:')?'.':(/github\.io$/i.test(location.hostname||'')?'/orawinch':'');s.src=r+'/orawinch-pdp-data.js?v=20261214b';document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');var r=(location.protocol==='file:')?'.':(/github\.io$/i.test(location.hostname||'')?'/orawinch':'');s.src=r+'/orawinch-pdp-data.js?v=20261214c-public1';s.onerror=function(){window.__oraCatalogRouteSettled=true;window.__oraOpenProductFromUrl();};document.body.appendChild(s);})();</script>
 
   <script>
     window.clearOraKeywordLanding = function () {
@@ -6808,7 +6966,6 @@
         const sp = new URLSearchParams(window.location.search || '');
         const cat = (sp.get('cat') || '').trim();
         const q = (sp.get('q') || sp.get('n_keyword') || sp.get('utm_term') || '').trim();
-        const model = (sp.get('model') || sp.get('product') || '').trim();
         let didScrollToCatalog = false;
 
         const showLandingBar = (labelText, matchedCount) => {
@@ -6860,21 +7017,6 @@
           window.addEventListener('oraCatalogReady', () => {
             applyUrlLandingFilter(!didScrollToCatalog);
           }, { once: true });
-        }
-        if (model && typeof openProductDetailByCode === 'function') {
-          if (typeof window.__isOraPageReload === 'function' && window.__isOraPageReload()) {
-            if (typeof window.__cleanOraProductUrl === 'function') window.__cleanOraProductUrl();
-          } else {
-            let didOpenModel = false;
-            const tryOpenModel = () => {
-              if (didOpenModel) return;
-              if (typeof CATALOG_ITEMS === 'undefined' || !CATALOG_ITEMS.length) return;
-              didOpenModel = true;
-              openProductDetailByCode(model.toUpperCase());
-            };
-            setTimeout(tryOpenModel, 380);
-            window.addEventListener('oraCatalogReady', tryOpenModel, { once: true });
-          }
         }
       } catch (_) {}
     });
@@ -7022,7 +7164,7 @@
               STATE.subCat = 'ALL';
               STATE.cap = 'ALL';
               STATE.direction = 'ALL';
-              STATE.minReqKg = 0;
+              STATE.minReqKg = 0; STATE.finderScope = '';
             }
             if (typeof renderFilterBars === 'function') renderFilterBars();
             if (typeof renderCatalog === 'function') renderCatalog();

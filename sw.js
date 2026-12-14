@@ -1,5 +1,5 @@
-// 오라테크 Service Worker (v1)
-const CACHE_NAME = 'ora-pwa-orawinch-v1';
+// 오라테크 Service Worker (v2)
+const CACHE_NAME = 'ora-pwa-orawinch-v2';
 const APP_KEY = 'orawinch';
 const PRECACHE_URLS = ["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
