@@ -448,7 +448,7 @@
       ],
       applications: ['대경목 산림 벌목', '급경사 임업 집재', '고하중 오프로드 견인'],
       safetyTips: ['2행정 전용 오일과 휘발유를 권장 비율(50:1)로 정확히 혼합해 사용하세요.'],
-      accessories: ['PCA-1215M (Ø12mm×100m 로프)', 'PCA-1274 (스윙도르래)'],
+      accessories: ['PCA-1274 (스윙도르래)'],
       youtube: [{ id: 'oMYkLW_G-tQ', title: 'Portable Winch PCW-4500 공식 현장 시연' }],
       gallery: ['official/eng_pcw4500.jpg', 'PCW4500-Collection.jpg', 'work_site_pcw4500.jpg'],
       links: [{ label: '오라테크 기존 카탈로그', url: 'http://www.orawinch.co.kr/products/winch/engine/portable/PCW4500/r01.htm' }]
@@ -610,6 +610,16 @@
     const code = String(item.code || '');
     const slug = String(item.oraSlug || '');
     const baseAsset = getAssetBase();
+    if (item.oraPcaRope) {
+      return {
+        maker: 'Portable Winch Co.', origin: '캐나다',
+        tagline: '저신율 더블브레이드 폴리에스터 견인 로프',
+        specs: [['모델 코드', code], ['지름 × 길이', item.rope], ['재질과 파단강도', item.spec]],
+        highlights: ['제조사 표기 규격입니다. 공급 여부와 실제 구성은 견적 시 확인하세요.'],
+        safetyTips: ['최소 파단강도는 허용 작업하중이나 윈치의 견인력이 아닙니다. 사용 전 장비별 허용 로프 규격을 확인하세요.'],
+        gallery: [], youtube: []
+      };
+    }
     if (item.oraAccessory) {
       const winch = code === 'GG-200AC-W';
       return {
@@ -629,6 +639,12 @@
     if (ov) {
       return {
         ...ov,
+        ...(['PCW-5000', 'PCW-4500'].includes(code) ? {
+          accessories: [
+            ...CATALOG_ITEMS.filter(x => x.oraPcaRope).map(x => `${x.code} (${x.rope} 로프)`),
+            ...(ov.accessories || [])
+          ]
+        } : {}),
         gallery: (ov.gallery || []).map(p => (p.startsWith('http') || p.startsWith('/') || p.startsWith('./') ? p : baseAsset + p)),
         youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(code + ' winch')}`
       };
@@ -2215,7 +2231,9 @@
     const isVerifiedPCW = Boolean(VERIFIED_PCW_DOCS[it.code]);
     const isBatteryPCW = it.code === 'PCW-3000LI';
     const puDrawing = it.code === 'PU-200B' ? detailZoomItems.find(d => /\/dt_5a9a90b07e2e\.jpg(?:\?|$)/.test(d.src)) : null;
-    const makerLink = ({
+    const makerLink = it.oraPcaRope
+      ? 'https://www.portablewinch.ca/products/double-braided-polyester-ropes-o-12-mm'
+      : ({
       'DU_SERIES': 'https://www.jhlift.co.kr/product/list021.html?cate_no=32',
       'DU-시리즈': 'https://sylift.net/product/250',
       'GG-200AC': 'https://sylift.net/product/246',
@@ -2312,7 +2330,7 @@
               </div>
             ` : ''}
             <div class="pdp-hero-trust-card">
-              <div class="pdp-hero-trust-row">✓ 오라테크 공식 검수 · 국내 직영 A/S · 부품 상시 보유</div>
+              <div class="pdp-hero-trust-row">${it.oraPcaRope ? '제조사 규격 기준 · 공급 여부 별도 문의' : '✓ 오라테크 공식 검수 · 국내 직영 A/S · 부품 상시 보유'}</div>
               <div class="pdp-hero-trust-sub">현장 하중·전원(단상/삼상/DC)·양정 조건을 알려주시면 담당 엔지니어가 최적 사양을 무료로 검토해 드립니다. (직통 1600-5157)</div>
               <div class="pdp-hero-trust-actions">
                 ${heroZoomItems.length ? `<button type="button" class="pdp-hero-trust-btn" onclick="const m=document.getElementById('pdpHeroMainImg');openOraImgZoom(m.dataset.rawSrc||m.src, '${esc(it.code)} 대표 사진', window.__CURRENT_PDP_ZOOM_GALLERY, Number(m.dataset.zoomIdx||0))">🔍 사진 크게 보기 (${heroZoomItems.length}장)</button>` : ''}
@@ -2327,6 +2345,7 @@
           <div style="display:flex;flex-direction:column;justify-content:space-between;">
             <div>
               <div class="pdp-ed-eyebrow">${esc(it.oraAccessory ? '부속품' : isBatteryPCW ? '배터리윈치' : it.cat)} · ${(() => {
+                if (it.oraPcaRope) return '견인 로프';
                 if (it.oraAccessory) return '장비 제어용 무선리모컨';
                 if (it.oraPendingVerification) return '모델·용도 확인 필요';
                 const sub = String(it.oraSubCat || '');
@@ -2531,11 +2550,11 @@
           <div class="pdp-ed-footer-grid">
             <div class="pdp-ed-footer-item">
               <b>출고 및 화물 발송</b>
-              <span>평일 오후 3시 이전 주문·입금 확인 시 당일 택배 및 경동화물 상차 출고</span>
+              <span>${it.oraPcaRope ? '모델별 공급 여부와 출고일은 견적 시 확인하세요.' : '평일 오후 3시 이전 주문·입금 확인 시 당일 택배 및 경동화물 상차 출고'}</span>
             </div>
             <div class="pdp-ed-footer-item">
               <b>자체 A/S · 부품 수급</b>
-              <span>서울 중구 청계천로 110 본사 매장 운영 · 소모품·핵심 부품 상시 보유</span>
+              <span>서울 중구 청계천로 110 본사 매장 운영${it.oraPcaRope ? '' : ' · 소모품·핵심 부품 상시 보유'}</span>
             </div>
             <div class="pdp-ed-footer-item">
               <b>견적서 · 세금계산서</b>
