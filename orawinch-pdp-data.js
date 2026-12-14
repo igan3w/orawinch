@@ -20,8 +20,13 @@
   function getApiBase() {
     return typeof API_BASE !== 'undefined' ? API_BASE : '';
   }
+  function getStaticRoot() {
+    if (typeof STATIC_ROOT !== 'undefined') return STATIC_ROOT;
+    if (typeof location !== 'undefined' && /github\.io$/i.test(location.hostname || '')) return '/orawinch';
+    return '';
+  }
   function getAssetBase() {
-    return typeof ASSET_BASE !== 'undefined' ? ASSET_BASE : '/ora_assets/';
+    return typeof ASSET_BASE !== 'undefined' ? ASSET_BASE : (getStaticRoot() + '/ora_assets/');
   }
 
   // orawinch.co.kr 원본 HTTP 이미지를 안전 HTTPS 프록시로 변환
@@ -30,6 +35,12 @@
   window.proxyOraImg = function (url) {
     if (!url) return '';
     const s = String(url).trim();
+    if (s.startsWith('https://oratech-manager.onrender.com/ora_assets/')) {
+      return `${getAssetBase()}${s.slice('https://oratech-manager.onrender.com/ora_assets/'.length)}`;
+    }
+    if (s.startsWith('ora_assets/')) {
+      return `${getAssetBase()}${s.slice('ora_assets/'.length)}`;
+    }
     if (/^https?:\/\/(www\.)?jhlift\.or\.kr\/web\/product\/big\//i.test(s)) {
       const api = getApiBase() || 'https://oratech-manager.onrender.com';
       return api + '/api/orawinch-img?u=' + encodeURIComponent(s);
@@ -486,8 +497,8 @@
       safetyTips: ['수직 인양 시 반드시 인양용 저신율 로프와 PCS 브레이크 작동 상태를 작업 전 테스트하세요.'],
       accessories: ['인양용 저신율 로프', '전용 스윙 도르래', '철탑 고정용 마운트 브라켓'],
       youtube: [{ id: 'QVz3yP8sFcI', title: 'Portable Winch PCH-1000 수직인양 호이스트 공식 시연' }],
-      gallery: ['official/eng_pcw5000.jpg', 'PCW5000-Collection.jpg'],
-      links: [{ label: 'Portable Winch Industrial PCH1000', url: 'https://www.portablewinch.com/' }]
+      gallery: ['official/eng_pch1000.jpg', 'official/eng_pch1000_2.jpg'],
+      links: []
     },
     'PCH-2000': {
       maker: 'Portable Winch Co. (캐나다 대형 산업용 호이스트)',
@@ -509,18 +520,20 @@
       safetyTips: ['중량물 인양 장비이므로 견고한 앵커 포인트 확보 후 작업하세요.'],
       accessories: ['Ø16mm급 산업용 로프', '대형 스내치 블록'],
       youtube: [{ id: '8bDLNndkw4k', title: 'Portable Winch PCH-2000 대형 호이스트 공식 시연' }],
-      gallery: ['official/eng_pcw5000.jpg', 'PCW5000-Collection.jpg'],
-      links: [{ label: 'Portable Winch Industrial PCH2000', url: 'https://www.portablewinch.com/' }]
+      gallery: ['official/eng_pch2000.jpg', 'official/eng_pch2000_2.jpg'],
+      links: []
     },
     'APW-6000': {
-      maker: 'Portable Winch / STIHL AP 배터리 호환 라인',
-      origin: '캐나다 / 독일 STIHL 배터리 시스템 호환',
-      tagline: '독일 STIHL AP 프로 배터리 직결! 최대 1,500kg 고출력 친환경 무선 윈치',
+      maker: 'Portable Winch Co. (캐나다 · 독일 STIHL AP 배터리 협업)',
+      origin: '캐나다 (독일 STIHL 36V AP 배터리 시스템)',
+      tagline: '독일 STIHL 36V AP 프로 배터리 직결 · 단선 1,500kg 고출력 무매연 무선 캡스턴 윈치',
       specs: [
+        ['구동 모터 / 전압', '3.0 kW 브러시리스 전동 모터 / 독일 STIHL 36V AP 시스템'],
         ['배터리 호환', 'STIHL AP 시리즈 (AP 300 S / AP 500 S 프로 배터리 호환)'],
-        ['최대 견인력', '최대 1,500 kg (3,300 LB · 배력 활용 시 3톤+)'],
-        ['적용 로프', '고강도 저신율 합성로프'],
-        ['특장점', '기존 STIHL 임업 장비(체인톱·예초기) 보유 현장 배터리 100% 공유 가능']
+        ['최대 수평 견인력', '단선 1,500 kg (3,300 LB · 2:1 도르래 배력 시 최대 3,000 kg)'],
+        ['견인 속도 / 본체 중량', '3단 속도 제어 (최대 16 m/min) / 본체 13.3 kg (배터리 별도)'],
+        ['적용 로프', '고강도 저신율 더블브레이드 합성로프 (길이 무제한)'],
+        ['특장점', '기존 STIHL 임업 장비(체인톱·예초기) 보유 현장 배터리 100% 공유 가능 · 수평/경사 견인 전용']
       ],
       highlights: [
         '산림·조경 현장에서 널리 쓰이는 독일 STIHL AP 배터리 규격을 그대로 공유해 추가 충전기·배터리 중복 비용을 줄여줍니다.',
@@ -562,7 +575,7 @@
     },
     'VF-155': {
       maker: 'DOCMA S.r.l. (이탈리아 산림장비 명가)',
-      origin: '이탈리아 (엔진: Honda GX-50 / Solo)',
+      origin: '이탈리아 (100% Made in Italy · 2행정 가솔린 엔진)',
       tagline: '도크마 특허 자동 정렬 가이드(AUTO) + 고강도 다이니마 섬유로프 대응 초경량 플래그십',
       specs: [
         ['구동 엔진', '이탈리아 DOCMA 50.8cc 2행정 고출력 산림 전용 엔진 (자동권취 초경량)'],
@@ -634,15 +647,54 @@
       ? [{ label: '오라테크 기존 공식 원문 페이지', url: item.oraDetailUrl }]
       : [];
 
-    // 1. Power-UP PU / FU / GG / PW / SB / SL / CED / K-300 전동윈치
-    if (/^(PU|FU|GG|PW1|PW2|SB|SL|CED|CEP|K-300|TX-1000T|LM-500)/i.test(code) || slug.startsWith('winch/electric/')) {
-      const isHeavy = /^FU-|SB|TX-1000|LM-500/i.test(code);
-      const is3p = /3B$|1060|1100|2000|3000|5000|10000|TX-1000T|LM-500/i.test(code);
+    // 0. 엔진 · 무선 배터리 캡스턴/산림 윈치 폴백 (VF150_AUT, PCW/PCH/APW 등 비하이픈 코드 누락 방지)
+    if (slug.startsWith('winch/engine/') || /^(PCW|PCH|APW|VF)/i.test(code)) {
+      const isDocma = /^VF/i.test(code) || slug.includes('docma');
+      const isApw = /^APW/i.test(code);
+      return {
+        maker: isDocma ? 'DOCMA (이탈리아)' : 'Portable Winch (캐나다)',
+        origin: isDocma ? '이탈리아 (100% Made in Italy)' : (isApw ? '캐나다 (독일 STIHL 36V AP 배터리 협업)' : '캐나다 (Portable Winch 정품)'),
+        tagline: isDocma
+          ? '이탈리아 도크마 자동 권취·제동 산림 엔진윈치 — 벌목·재선충·험지 장거리 견인 특화'
+          : (isApw ? '독일 STIHL 36V AP 프로 배터리 직결 · 단선 1,500kg 무매연 무선 캡스턴 윈치' : '캐나다 포터블 캡스턴 윈치 — 로프 길이 제한 없는 일정 견인력'),
+        specs: [
+          ['제조사 / 브랜드', isDocma ? 'DOCMA S.r.l. (이탈리아)' : 'Portable Winch Co. (캐나다)'],
+          ['모델 코드', code],
+          ['품명 / 시리즈', item.series],
+          ['정격 견인력', item.cap],
+          ['적용 로프 / 와이어', item.rope],
+          ['핵심 기술 제원', item.spec]
+        ],
+        highlights: isDocma
+          ? [
+              '본체 일체형 드럼 및 특허 자동 로프 정렬 가이드(Automatic 모델)로 로프 꼬임 없이 신속한 원목 집재·회수가 가능합니다.',
+              '손을 놓으면 즉시 작동하는 자동 제동 브레이크 시스템으로 경사지 하중 밀림을 안전하게 방지합니다.'
+            ]
+          : [
+              '캡스턴 마찰 드럼 구조로 드럼 층수에 따른 힘 손실(감쇠) 없이 100m 이상 장거리에서도 정격 견인력을 끝까지 일정하게 유지합니다.'
+            ],
+        applications: ['산림 벌목·원목 집재', '송배전·통신 케이블 포설', '무전원 야외·산악 중량물 견인'],
+        safetyTips: ['수평·경사 견인 전용 기종은 인명 및 공중 수직 인양에 사용할 수 없습니다(수직 인양은 PCH-1000/2000 선택).'],
+        accessories: ['스윙 도르래 (2배 배력 활차)', '저신율 더블브레이드 로프', '앵커 슬링 벨트'],
+        youtube: [],
+        youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(code + ' winch')}`,
+        gallery: [item.img],
+        links: extraLink
+      };
+    }
+
+    // 1. Power-UP PU / FU / GG / PW / SB / SL / CED / K-300 전동윈치 (PULLEY-* 수동 도르래 오매칭 원천 차단)
+    if (!/^PULLEY/i.test(code) && item.oraSubCat !== '도르래/활차' && item.cat !== '수동하역제품' && (/^(PU-|PU$|FU-|FU$|FU-1P|FU-3P|GG|PW1|PW2|SB$|SL$|CED|CEP|K-300|TX-1000T|LM-500)/i.test(code) || slug.startsWith('winch/electric/'))) {
+      const isHeavy = /^FU-|FU-3P|SB|TX-1000|LM-500/i.test(code);
+      const is3p = /3B$|FU-3P|1060|1100|2000|3000|5000|10000|TX-1000T|LM-500/i.test(code);
       const isComeup = /^(GX|GXR|CP|CWG|CEP)/i.test(code);
+      const isK300 = /^K-300/i.test(code);
+      const isPowerUp = /^(PU|FU)/i.test(code);
       if (!isComeup && !/^KT/i.test(code)) {
+        const resolvedMaker = isK300 ? '엘레판트 (ELEPHANT · 일본)' : (isPowerUp ? '종혁산업 (Power-UP)' : ((item.oraMaker && item.oraMaker !== '오라테크 공식공급') ? item.oraMaker : '오라테크 산업용 전동윈치'));
         return {
-          maker: /^K-300/i.test(code) ? 'ELEPHANT (엘레판트 전동윈치)' : 'Power-UP / 오라테크 산업용 전동윈치',
-          origin: '대만 / 한국 산업 표준 규격',
+          maker: resolvedMaker,
+          origin: isK300 ? '일본 (Japan 정품)' : '한국 / 대만 산업 표준 규격',
           tagline: isHeavy
             ? '플랜트·조선·토목·특수 현장 연속 작업용 고하중 산업용 전동윈치'
             : '건설·공장·화물 승강 표준형 고정식 전동윈치 (실측 제원·외형 치수표 제공)',
@@ -675,10 +727,10 @@
       }
     }
 
-    // 2. COMEUP 대만 컴업 (GX/GXR, CP, CWG, DHC, DV, CEP)
-    if (/^(GX|GXR|CP|CWG|DHC|DV|CEP)/i.test(code)) {
+    // 2. COMEUP 대만 컴업 (GX/GXR, CP, CWG, DHC, DV, CEP, CABLEPULLER, CRT-2510)
+    if (/^(GX|GXR|CP|CWG|DHC|DV|CEP|CABLEPULLER|CRT-2510)/i.test(code)) {
       const isDv = /^DV-/i.test(code);
-      const isDhc = /^DHC-/i.test(code);
+      const isDhc = /^DHC/i.test(code);
       const isGx = /^GX/i.test(code);
       const isCwg = /^CWG-/i.test(code);
       return {
@@ -782,11 +834,12 @@
       };
     }
 
-    // 4. 유압윈치 (Hydraulic Winch)
-    if (slug.startsWith('winch/oil/')) {
+    // 4. 유압윈치 (Hydraulic Winch — Runva RKH / HV / YAK / BISON / NVH 전체 포함)
+    if (slug.startsWith('winch/oil/') || item.oraSubCat === '유압윈치' || /^(RKH|HV-\d|YAK-\d|BISON$|NVH$)/i.test(code)) {
+      const hydMaker = /^RKH/i.test(code) ? 'Runva (런바)' : ((item.oraMaker && item.oraMaker !== '오라테크 공식공급') ? item.oraMaker : '산업·선박·특장차용 고토크 유압윈치');
       return {
-        maker: '산업·선박·특장차용 고토크 유압윈치 (COMEUP / Runva / 국내 특주)',
-        origin: '대만 / 한국 산업 유압 표준 규격',
+        maker: hydMaker,
+        origin: '글로벌 산업 유압 표준 규격 (오라테크 국내 검수·A/S)',
         tagline: '과열 부담 적음 · 장시간 연속 운전 가능! 렉카·크레인·어선·준설선 전용 유압 모터 구동 윈치',
         specs: [
           ['모델 코드', code],
@@ -810,8 +863,8 @@
       };
     }
 
-    // 5. KT 전동윈치
-    if (/^KT/i.test(code)) {
+    // 5. KT 전동윈치 (KT-10 휴대용 삼발이 수동 크레인 오분류 방지 & isShock 크래시 제거)
+    if (!/^KT-10(\b|$)/i.test(code) && item.cat !== '수동하역제품' && (/^KT-(200|300|450|500|750|1000)/i.test(code) || /^KT_(PLUG|HC)$/i.test(code) || slug.includes('winch/electric/kt'))) {
       return {
         maker: 'KT 산업용 전동윈치 (오라테크 국내 공급)',
         origin: '대만 / 한국 산업 표준',
@@ -820,7 +873,6 @@
           ['모델 코드', code],
           ['정격 하중', item.cap],
           ['와이어 로프', item.rope],
-          ['기본 양정', isShock ? '해당 없음 (제어기)' : (/DU-700|CK500/i.test(code) ? '기본 3m (연장 주문 가능)' : '표준 4m (현장 맞춤 양정 연장 가능)')],
           ['세부 사양', item.spec],
           ['제어/브레이크', /M$/i.test(code) ? '고용량 마그네트 전자 브레이크 (정밀 제동)' : '플러그 타입 탈부착 제어 스위치 + 자동 브레이크']
         ],
@@ -869,19 +921,26 @@
       return links;
     }
 
-    // 6. 미니·특수·건축구조 윈치
-    if (/^(DU-|KIO-|YT-|FY-|KW-|AT-|NS-)/i.test(code) && !/K$/i.test(code) || slug.startsWith('winch/mini/') || slug.startsWith('winch/special/') || slug.startsWith('winch/structure/')) {
-      const brandLabel = code.startsWith('DU-') ? 'DUKE (대만 Chi Zong Machine 정품)'
+    // 6. 미니·특수·건축구조 윈치 (종혁 Power-UP 단상 체인호이스트 DU-500K/1000K/700/800/KS/시리즈 절대 혼입 금지 — 대만 DUKE 와이어 미니윈치만 화이트리스트 매칭)
+    const isDukeMiniWire = /^DU-(160|200|203|210|212|240|250|250A|300|300A|500|500A)$/i.test(code) || /^DUKE/i.test(code);
+    const isHoistItem = item.cat === '호이스트' || slug.startsWith('hoist/') || /^DU-(\d+K|700|800|KS|시리즈|SERIES)/i.test(code);
+    if (!isHoistItem && (isDukeMiniWire || /^(KIO-|YT-|FY-|KW-|AT-|NS-)/i.test(code) || slug.startsWith('winch/mini/') || slug.startsWith('winch/special/') || slug.startsWith('winch/structure/'))) {
+      const hasVerifiedMaker = Boolean(item.oraMaker && item.oraMaker !== '오라테크 공식공급');
+      const brandLabel = isDukeMiniWire ? 'DUKE (대만 Chi Zong Machine 정품)'
         : code.startsWith('KIO-') ? 'KIO Winch (대만 Chi Yeah Industrial 정품)'
-        : code.startsWith('NS-') ? '나가사키 (NAGASAKI 마그네트 브레이크)'
-        : code.startsWith('YT-') ? '야마가타 (YAMAGATA 고속 미니윈치)'
+        : hasVerifiedMaker ? item.oraMaker
+        : code.startsWith('NS-') ? 'NAGASAKI (나가사키)'
+        : code.startsWith('YT-') ? 'YAMAGATA (야마가타)'
         : code.startsWith('FY-') ? '후지야마 (FUJIYAMA)'
-        : code.startsWith('KW-') ? '쿠마모토 (KUMAMOTO)'
-        : code.startsWith('AT-') ? '아키타 (AKITA 초경량 미니윈치)'
+        : code.startsWith('KW-') ? 'KUMAMOTO (쿠마모토)'
+        : code.startsWith('AT-') ? 'AKITA (아키타)'
         : `오라테크 ${item.series || '미니·특수·건축용 윈치'}`;
+      const miniOrigin = (isDukeMiniWire || code.startsWith('KIO-') || /COMEUP/i.test(brandLabel))
+        ? '대만 (Taiwan 정품)'
+        : (/LK호이스트|대산|극동|쌍용/.test(brandLabel) ? '대한민국' : '아시아 전문 제조 / 오라테크 직영 검수');
       return {
         maker: brandLabel,
-        origin: code.startsWith('DU-') || code.startsWith('KIO-') ? '대만 (Taiwan 정품)' : '아시아 전문 제조 / 오라테크 직영 검수',
+        origin: miniOrigin,
         tagline: '단상 220V 가정용 콘센트 직결 · 고층 비계·옥상·인테리어·특수현장 고속 양중 윈치',
         specs: [
           ['제조사 / 브랜드', brandLabel],
@@ -940,18 +999,25 @@
       };
     }
 
-    // 8. 전동 호이스트 (DUKE, LK, 극동 KD, LG/삼성, 쇼크레스타, 부품)
-    if (item.cat === '호이스트' || /^LK-/i.test(code) || slug.startsWith('hoist/')) {
-      const isShock = code === 'SHOCK-STAR';
+    // 8. 전동 호이스트 (종혁 Power-UP DU-*K/700/800/KS, LK, 대산, 극동, LGM, 삼성, 엘레판트, 키토, 쇼크레스타, 부품)
+    if (item.cat === '호이스트' || /^LK-/i.test(code) || slug.startsWith('hoist/') || isHoistItem) {
+      const isShock = code === 'SHOCK-STAR' || code === 'PARTS05';
+      const isHoistPart = isShock || item.oraSubCat === '호이스트부품' || slug.includes('hoist/parts/');
+      const hoistMaker = (item.oraMaker && item.oraMaker !== '오라테크 공식공급')
+        ? item.oraMaker
+        : isShock ? '쇼크레스타 (SHOCK-STAR)'
+        : /^DU-(\d+K|700|800|KS|시리즈|SERIES)/i.test(code) ? '종혁산업 (Power-UP)'
+        : slug.includes('/kd/') ? '극동호이스트 (KUKDONG)'
+        : slug.includes('/lgm/') ? 'LGM호이스트'
+        : slug.includes('/samsung/') ? '삼성호이스트'
+        : slug.includes('/ss/') ? '쌍용리프트'
+        : ((code.startsWith('DS-') || slug.startsWith('daesan/')) ? '대산 (DAESAN)' : ((code.startsWith('LK-') || slug.includes('/lk/')) ? 'LK호이스트 ((주)엘케이)' : ((item.oraSubCat === '호이스트(쌍용)' || slug.startsWith('sy_')) ? '쌍용리프트' : '오라테크 취급 정품 (전동 호이스트)')));
+      const hoistOrigin = /키토|KITO|엘레판트|ELEPHANT/i.test(hoistMaker)
+        ? '일본 (Japan 정품)'
+        : (/LK호이스트|대산|극동|삼성호이스트|LGM호이스트/.test(hoistMaker) ? '대한민국' : '한국 / 글로벌 산업용 규격');
       return {
-        maker: isShock ? '쇼크레스타 (SHOCK-STAR)'
-          : /^DU-\d+K/i.test(code) ? '종혁산업 (Power-UP)'
-          : slug.includes('/kd/') ? '극동호이스트 (KUKDONG)'
-          : slug.includes('/lgm/') ? 'LGM호이스트'
-          : slug.includes('/samsung/') ? '삼성호이스트'
-          : slug.includes('/ss/') ? '쌍용리프트'
-          : ((code.startsWith('DS-') || slug.startsWith('daesan/')) ? '대산 (DAESAN)' : ((code.startsWith('LK-') || slug.includes('/lk/')) ? 'LK호이스트 ((주)엘케이)' : ((item.oraSubCat === '호이스트(쌍용)' || slug.startsWith('sy_')) ? '쌍용리프트' : '오라테크 취급 정품 (전동 호이스트)'))),
-        origin: '한국 / 대만 산업용 규격',
+        maker: hoistMaker,
+        origin: hoistOrigin,
         tagline: isShock
           ? '호이스트·크레인 기동 충격 및 화물 흔들림(스웨이) 원천 차단 소프트스타트 제어기'
           : 'G80 고장력 합금 로드체인·와이어 · 과부하 보호 · 전자브레이크 탑재 산업용 전동 호이스트',
@@ -960,6 +1026,7 @@
           ['시리즈 / 구분', item.series],
           ['정격 하중', item.cap],
           ['로드체인 / 와이어', item.rope],
+          ['기본 양정', isHoistPart ? '해당 없음 (제어기·부속품)' : (/DU-700|CK500/i.test(code) ? '기본 3m (연장 주문 가능)' : '표준 4m (현장 맞춤 양정 연장 가능)')],
           ['세부 사양', item.spec],
           ['안전 장치', isShock ? '기동 가속시간(0.5~5초) 미세 조절 · 기어/모터 충격 보호' : '전자식 페일세이프 브레이크 + 상·하한 리미트 + 역상방지(삼상)']
         ],
@@ -980,29 +1047,39 @@
       };
     }
 
-    // 9. 수동하역제품 (체인블럭, 레바블럭, 루퍼, 영구자석, 클램프, 트로리, 도비롤러, 삼각대, 도르래)
+    // 9. 수동하역제품 (체인블럭, 레바블럭, 루퍼, 영구자석, 클램프, 트로리, 도비롤러, 삼각대, 도르래, 케이블바이스, 체인타이다운)
     if (item.cat === '수동하역제품' || slug.startsWith('manual/') || (slug.startsWith('daesan/') && item.cat !== '전동 호이스트')) {
-      const isMag = /^PML-/i.test(code) || slug.includes('magnetic');
-      const isTil = /^TIL-/i.test(code) || slug.includes('wirerope');
-      const isLever = /^LX-/i.test(code) || slug.includes('block_lever');
-      const isClamp = slug.includes('clamp');
-      const isTrolley = slug.includes('trolley');
-      const isDobi = slug.includes('dobi') || slug.includes('jaki');
-      const isPulley = slug.includes('dolelae') || slug.includes('tripod');
+      const isMag = /^PML-/i.test(code) || slug.includes('magnetic') || item.oraSubCat === '영구자석리프터';
+      const isTil = /^(TIL-|S_SERIES|SM_SERIES)/i.test(code) || slug.includes('wirerope') || slug.includes('wr_winch') || item.oraSubCat === '와이어로프윈치';
+      const isLever = /^LX-/i.test(code) || slug.includes('block_lever') || item.oraSubCat === '레바블럭';
+      const isClamp = slug.includes('clamp') || item.oraSubCat === '클램프';
+      const isTrolley = slug.includes('trolley') || item.oraSubCat === '트로리';
+      const isDobi = slug.includes('dobi') || slug.includes('jaki') || item.oraSubCat === '도비/롤러';
+      const isPulley = slug.includes('dolelae') || slug.includes('pulley') || slug.includes('tripod') || /^KT-10$/i.test(code) || item.oraSubCat === '도르래/활차' || item.oraSubCat === '삼각대';
+      const isVice = item.oraSubCat === '케이블바이스' || /VICE/i.test(code);
+      const isTieDown = item.oraSubCat === '체인타이다운' || /TIEDOWN/i.test(code);
       const isDaesanMan = code.startsWith('DS-') || slug.startsWith('daesan/');
+      const manMaker = (item.oraMaker && item.oraMaker !== '오라테크 공식공급')
+        ? item.oraMaker
+        : isDaesanMan ? '대산 (DAESAN)'
+        : (/엘레판트|엘레펀트|elephant|^C-21$/i.test(code + ' ' + String(item.oraName || '') + ' ' + String(item.series || '') + ' ' + slug) ? '엘레판트 (ELEPHANT · 일본)'
+        : (/키토|\bkito\b/i.test(code + ' ' + String(item.oraName || '') + ' ' + slug) ? '키토 (KITO · 일본)'
+        : isMag ? 'PML 네오디뮴 영구자석 리프터'
+        : isTil ? 'SUPER TIL (슈퍼틸)'
+        : isLever ? (/^LX-|MAX/i.test(code + ' ' + String(item.oraName || '')) ? 'MAX (쌍용 MAX)' : '오라테크 취급 정품 (수동 레바블럭)')
+        : isClamp ? '산업용 강판·H빔·드럼 리프팅 클램프'
+        : isTrolley ? 'I빔 / H빔 주행용 기어드·플레인 트로리'
+        : isDobi ? '중량물 이설 도비롤러 · 유압 자키'
+        : isPulley ? '중량물 스내치 도르래 · 삼각대(트라이포드)'
+        : isVice ? '전선·케이블 포설 인장 바이스'
+        : isTieDown ? '중량물 고박용 래칫 체인 타이다운'
+        : (/^VC-|V-?TAL/i.test(code + ' ' + String(item.oraName || '')) ? 'V-TAL (바이탈)' : '오라테크 취급 정품 (수동 체인블럭)')));
+      const manOrigin = /키토|KITO|엘레판트|ELEPHANT/i.test(manMaker)
+        ? '일본 (Japan 정품)'
+        : (/대산|SUPER TIL/.test(manMaker) ? '대한민국' : '한국 / 글로벌 산업 안전 규격 (안전율 3~4배)');
       return {
-        maker: isDaesanMan ? '대산 (DAESAN)'
-          : (/엘레판트|엘레펀트|elephant|^C-21$/i.test(code + ' ' + String(item.oraName || '') + ' ' + String(item.series || '') + ' ' + slug) ? '엘레판트 (ELEPHANT · 일본)'
-          : (/키토|\bkito\b/i.test(code + ' ' + String(item.oraName || '') + ' ' + slug) ? '키토 (KITO · 일본)'
-          : isMag ? 'PML 네오디뮴 영구자석 리프터'
-          : isTil ? 'SUPER TIL 수동 와이어로프 루퍼(만능윈치)'
-          : isLever ? (/^LX-|MAX/i.test(code + ' ' + String(item.oraName || '')) ? 'MAX (쌍용 MAX)' : '오라테크 취급 정품 (수동 레바블럭)')
-          : isClamp ? '산업용 강판·H빔·드럼 리프팅 클램프'
-          : isTrolley ? 'I빔 / H빔 주행용 기어드·플레인 트로리'
-          : isDobi ? '중량물 이설 도비롤러 · 유압 자키'
-          : isPulley ? '중량물 스내치 도르래 · 삼각대(트라이포드)'
-          : (/^VC-|V-?TAL/i.test(code + ' ' + String(item.oraName || '')) ? 'V-TAL (바이탈)' : '오라테크 취급 정품 (수동 체인블럭)'))),
-        origin: '한국 / 글로벌 산업 안전 규격 (안전율 3~4배)',
+        maker: manMaker,
+        origin: manOrigin,
         tagline: isMag
           ? '전기 ZERO · 정전 시 낙하 위험 ZERO! 고자력 네오디뮴 영구자석 철판·환봉 리프터'
           : isClamp
@@ -1085,9 +1162,13 @@
     const isPallet = /^JH-/i.test(code) || slug.includes('pallet');
     const isTable = slug.includes('table');
     const isDrum = slug.includes('drum');
+    const liftMaker = (item.oraMaker && item.oraMaker !== '오라테크 공식공급')
+      ? item.oraMaker
+      : ((/^ih_/i.test(slug)) ? 'Runva (런바)' : ((/^jh_/i.test(slug) || /jhlift\.or\.kr/i.test(String(item.oraMakerUrl || ''))) ? '종혁산업' : (isScissor ? '딩리 (DINGLI)' : '쌍용리프트')));
+    const liftOrigin = /Bishamon|비샤몬/i.test(liftMaker) ? '일본 (Japan 정품)' : '한국 / 글로벌 산업용 규격';
     return {
-      maker: (/^ih_/i.test(slug)) ? '런바 (Runva)' : ((/^jh_/i.test(slug) || /jhlift\.or\.kr/i.test(String(item.oraMakerUrl || ''))) ? '(주)종혁산업 (JONG HYUK · 리프트 전문 정품)' : (isScissor ? 'DINGLI / 쌍용리프트 (고소작업대 정품)' : '쌍용리프트')),
-      origin: '한국 / 글로벌 산업용 규격',
+      maker: liftMaker,
+      origin: liftOrigin,
       tagline: isScissor
         ? '실내외 천장 배관·전기·소방 공사 필수 — 24V 전동 자주식 시저스·수직 고소작업대'
         : isTable
@@ -1229,11 +1310,24 @@
       [/^LX-/i, 'manual/block_lever/max'],
       [/^TIL-/i, 'manual/wr_winch/s_series'],
       [/^PML-/i, 'magnetic_lift'],
-      [/^JH-2500/i, 'lift/hand/hand01']
+      [/^JH-2500/i, 'lift/hand/hand01'],
+      [/^SHOCK-STAR$/i, 'BORROW:PARTS05'],
+      [/^SYC-516$/i, 'BORROW:SYC-SERIES'],
+      [/^SEF-4150$/i, 'BORROW:SEF-4120-4150'],
+      [/^EDYC-(1025|1530)$/i, 'BORROW:EDYC-ZDYC'],
+      [/^JCPT-0807$/i, 'BORROW:JCPT-0807-AC'],
+      [/^JCPT-1008HD$/i, 'BORROW:JCPT-1008-AC']
     ];
     for (const [rx, sl] of slugRules) {
       if (rx.test(code)) {
-        if (sl.startsWith('CODE:')) {
+        if (sl.startsWith('BORROW:')) {
+          const targetCode = sl.slice(7).toUpperCase();
+          const hit = fullList.find(r => String(r.code || '').toUpperCase() === targetCode);
+          if (hit) {
+            item._borrowSpecOnly = true;
+            return hit;
+          }
+        } else if (sl.startsWith('CODE:')) {
           const targetCode = sl.slice(5).toUpperCase();
           const hit = fullList.find(r => String(r.code || '').toUpperCase() === targetCode);
           if (hit) return hit;
@@ -1310,11 +1404,25 @@
     return aliases.filter(Boolean).join(' ');
   }
 
+  async function fetchOraCatalogJsonWithFallback() {
+    const ver = '20261214a';
+    const isFile = typeof IS_FILE_LOCAL !== 'undefined' && IS_FILE_LOCAL;
+    const primaryUrl = isFile
+      ? `https://oratech-manager.onrender.com/ora_catalog_full.json?v=${ver}`
+      : `${getStaticRoot()}/ora_catalog_full.json?v=${ver}`;
+    try {
+      const r = await fetch(primaryUrl);
+      if (r && r.ok) return r;
+    } catch (_) {}
+    const backupBase = getApiBase() || 'https://oratech-manager.onrender.com';
+    return fetch(`${backupBase}/ora_catalog_full.json?v=${ver}`);
+  }
+
   async function bootstrapFullOraCatalog() {
     if (typeof CATALOG_ITEMS === 'undefined' || !Array.isArray(CATALOG_ITEMS)) return;
     try {
       const [res, cfgRes] = await Promise.all([
-        fetch(`${getApiBase()}/ora_catalog_full.json?v=20261212c`),
+        fetchOraCatalogJsonWithFallback(),
         fetch(`${getApiBase()}/api/public/homepage-config`).catch(() => null)
       ]);
       if (!res.ok) return;
@@ -1388,7 +1496,7 @@
           it.searchAlias = (buildSearchAliases(it.code, rec.name, rec.subCat, rec) + ' ' + recCodeAlias).trim();
           // 다중 모델 페이지가 아닌 1:1 단일 제품 페이지만 중복 제외 표시 (단, WBSR·HANDCAR 등 독립 모델은 절대 삼키지 않음)
           const recCodeUp = String(rec.code || '').toUpperCase();
-          const neverSwallow = (recCodeUp === 'WBSR' || recCodeUp === 'HANDCAR');
+          const neverSwallow = Boolean(it._borrowSpecOnly) || (recCodeUp === 'WBSR' || recCodeUp === 'HANDCAR');
           const isSeriesMatched = !neverSwallow && /^(PU|FU|CP|CWG|GX|GXR|KT|PCW|VF|APW|DU|KIO|YT|FY|KW|AT|NS|DV|DHC|RKEP|RKEX|RKED|RKEN|RKEXC|DLB|BHW|HW|VC|LX|TIL|PML|LK-DA|JH-)/i.test(it.code);
           if (isSeriesMatched) matchedRecordIds.add(rec.id);
         }
@@ -1422,7 +1530,7 @@
 
         const mappedCat = CAT_MAP_FROM_FULL[rec.cat] || '크레인/주문제작';
         const { cap, rope, spec } = extractCapAndRopeFromOra(rec);
-        const thumbBase = getApiBase() ? (getApiBase() + '/ora_assets/') : baseAsset;
+        const thumbBase = baseAsset;
         const detailImgs = (Array.isArray(rec.detailImgs) ? rec.detailImgs : []).map(d => (typeof d === 'string' ? { url: d, kind: 'detail' } : d)).filter(d => d && isRealDetailImg(d.url));
         const rawThumb = String(rec.thumbLocal || rec.thumb || (detailImgs[0] && detailImgs[0].url) || '').trim();
         const imgUrl = rawThumb ? (/^https?:\/\//i.test(rawThumb) ? window.proxyOraImg(rawThumb) : (thumbBase + rawThumb)) : window.ORA_NO_IMG_SVG;
@@ -2030,6 +2138,28 @@
     const _verifiedOraMaker = String(it.oraMaker || '').trim();
     if (_verifiedOraMaker && _verifiedOraMaker !== '오라테크 공식공급') {
       profile.maker = _verifiedOraMaker;
+      // 스펙표 내 제조사/브랜드 행 및 확정 원산지 화이트리스트 동기화 (대외무역법 준수: 검증된 정품 제조사만 단일 국가 표기)
+      if (Array.isArray(profile.specs)) {
+        profile.specs = profile.specs.map(row => {
+          if (Array.isArray(row) && /^제조사\s*\/\s*(브랜드|모델)$/.test(String(row[0] || '').trim())) {
+            return [row[0], row[0].includes('모델') ? `${_verifiedOraMaker} · ${it.code}` : _verifiedOraMaker];
+          }
+          return row;
+        });
+      }
+      if (/키토|\bKITO\b|엘레판트|\bELEPHANT\b|\bBishamon\b|비샤몬/i.test(_verifiedOraMaker)) {
+        profile.origin = '일본 (Japan 정품)';
+      } else if (/COMEUP|\bDUKE\b|\bKIO\b/i.test(_verifiedOraMaker)) {
+        profile.origin = '대만 (Taiwan 정품)';
+      } else if (/\bDOCMA\b/i.test(_verifiedOraMaker)) {
+        profile.origin = '이탈리아 (100% Made in Italy)';
+      } else if (/Portable Winch/i.test(_verifiedOraMaker)) {
+        profile.origin = /^APW/i.test(it.code) ? '캐나다 (독일 STIHL 36V AP 배터리 협업)' : '캐나다 (Portable Winch 정품)';
+      } else if (/Dutton-Lainson/i.test(_verifiedOraMaker)) {
+        profile.origin = '미국 (Made in USA)';
+      } else if (/LK호이스트|대산\s*\(DAESAN\)|극동호이스트|삼성호이스트|LGM호이스트|SUPER TIL/i.test(_verifiedOraMaker)) {
+        profile.origin = '대한민국';
+      }
     }
     const myGroupKey = typeof getGalleryGroupMeta === 'function' ? getGalleryGroupMeta(it).key : it.series;
     const siblings = CATALOG_ITEMS.filter(x => {
@@ -2424,7 +2554,7 @@
       const makerTxt = makerEl ? makerEl.textContent.trim() : (it.maker || '오라테크 취급 정품');
       const feats = Array.isArray(it.oraTextHints) && it.oraTextHints.length ? it.oraTextHints.slice(0, 8) : [];
       const dt = new Date().toLocaleDateString('ko-KR');
-      const url = 'https://igan3w.github.io/orawinch/?product=' + encodeURIComponent(it.code);
+      const url = 'https://www.orawinch.co.kr/?model=' + encodeURIComponent(it.code);
       const html = `<!doctype html><html lang="ko"><head><meta charset="UTF-8"><title>${esc(it.code)} 제품 제원서 — 오라테크</title>
         <style>
           @page { size: A4; margin: 14mm; }
@@ -2475,7 +2605,7 @@
         </div>
         <div class="ftr">
           <span>상호: 오라테크 | 사업자등록번호: 104-05-66181 | 대표전화: 1600-5157</span>
-          <span>www.orawinch.com</span>
+          <span>www.orawinch.co.kr</span>
         </div>
         <script>setTimeout(function(){ window.print(); }, 450);<\/script>
       </body></html>`;
