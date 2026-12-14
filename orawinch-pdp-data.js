@@ -1575,6 +1575,115 @@
   };
 
   // 제조사 공식 자료 탭 렌더러 (Specifications · Performance · Accessories · Package · Download)
+  function parseSubModelKpi(cleanCode, specStr) {
+    let capVal = '';
+    let ropeVal = '';
+    const s = String(specStr || '');
+
+    // 1. Check sibling item in CATALOG_ITEMS first for exact formatted cap/rope
+    try {
+      if (typeof CATALOG_ITEMS !== 'undefined' && Array.isArray(CATALOG_ITEMS) && cleanCode) {
+        const norm = v => String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        const target = norm(cleanCode);
+        const match = CATALOG_ITEMS.find(x => norm(x.code) === target);
+        if (match) {
+          if (match.cap && !/규격별|참조/.test(match.cap)) capVal = match.cap;
+          if (match.rope && !/상세|참조/.test(match.rope)) ropeVal = match.rope;
+        }
+      }
+    } catch (_) {}
+
+    // 2. Parse specStr tokens (e.g. "용량(kg) 1100 · 속도(m/min) 13~20 · 와이어(mm/m) 12x100")
+    const parts = s.split(/\s*[·|]\s*/).map(p => p.trim()).filter(Boolean);
+    for (const p of parts) {
+      if (!capVal && /(?:용량|하중|적재|능력|인양|견인)/.test(p)) {
+        const mKg = p.match(/(?:kg|㎏)[^\d]*([\d,]+(?:\.\d+)?(?:\s*[~-]\s*[\d,]+(?:\.\d+)?)?)/i) || p.match(/([\d,]+(?:\.\d+)?(?:\s*[~-]\s*[\d,]+(?:\.\d+)?)?)\s*(?:kg|㎏)/i);
+        const mTon = p.match(/(?:ton|톤|t)[^\d]*([\d,]+(?:\.\d+)?)/i) || p.match(/([\d,]+(?:\.\d+)?)\s*(?:ton|톤|t)/i);
+        const mNum = p.match(/([\d,]+(?:\.\d+)?(?:\s*[~-]\s*[\d,]+(?:\.\d+)?)?)$/);
+        if (mTon && !/kg/i.test(p)) {
+          capVal = `${mTon[1]}톤`;
+        } else if (mKg) {
+          const raw = mKg[1].replace(/,/g, '');
+          const n = Number(raw);
+          if (!isNaN(n) && n > 0) {
+            capVal = n >= 1000 && n % 1000 === 0 ? `${n.toLocaleString()}Kg (${n / 1000}톤)` : `${n.toLocaleString()}Kg`;
+          } else {
+            capVal = `${mKg[1]}Kg`;
+          }
+        } else if (mNum) {
+          const n = Number(mNum[1].replace(/,/g, ''));
+          if (!isNaN(n) && n > 0) {
+            capVal = n >= 1000 && n % 1000 === 0 ? `${n.toLocaleString()}Kg (${n / 1000}톤)` : `${n.toLocaleString()}Kg`;
+          } else {
+            capVal = mNum[1];
+          }
+        }
+      }
+      if (!ropeVal && /(?:와이어|로프|체인|양정|포크|높이|테이블|규격)/.test(p)) {
+        const mWire = p.match(/(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)/);
+        if (mWire && /(?:와이어|로프)/.test(p)) {
+          ropeVal = `Ø${mWire[1]}mm × ${mWire[2]}m`;
+        } else if (mWire && /체인/.test(p)) {
+          ropeVal = `체인 Ø${mWire[1]}mm × ${mWire[2]}m`;
+        } else {
+          const valOnly = p.replace(/^[^:\s]+(?:\([^)]*\))?\s*:?\s*/, '').trim();
+          if (valOnly) {
+            if (/양정/.test(p) && !/m|mm/i.test(valOnly)) ropeVal = `양정 ${valOnly}m`;
+            else ropeVal = valOnly;
+          }
+        }
+      }
+    }
+
+    // 3. Fallback: inspect CURRENT_PDP_ITEM.oraSpecTables for matching model column/row
+    try {
+      const it = typeof CURRENT_PDP_ITEM !== 'undefined' ? CURRENT_PDP_ITEM : null;
+      if (it && Array.isArray(it.oraSpecTables) && cleanCode && (!capVal || !ropeVal)) {
+        const norm = v => String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        const target = norm(cleanCode);
+        for (const tbl of it.oraSpecTables) {
+          if (!Array.isArray(tbl) || tbl.length < 2) continue;
+          // Case A: header row has model codes (columns = models)
+          const colIdx = tbl[0].findIndex(cell => norm(cell) === target);
+          if (colIdx > 0) {
+            for (let r = 1; r < tbl.length; r++) {
+              const lbl = String(tbl[r][0] || '');
+              const val = String(tbl[r][colIdx] || '').trim();
+              if (!val || val === '-') continue;
+              if (!capVal && /(?:용량|하중|적재|능력|인양)/.test(lbl)) {
+                const n = Number(val.replace(/,/g, ''));
+                capVal = (!isNaN(n) && n > 0 && /kg/i.test(lbl)) ? (n >= 1000 && n % 1000 === 0 ? `${n.toLocaleString()}Kg (${n / 1000}톤)` : `${n.toLocaleString()}Kg`) : val;
+              }
+              if (!ropeVal && /(?:와이어|로프|체인|포크|양정|높이)/.test(lbl)) {
+                const mw = val.match(/^(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)$/);
+                ropeVal = (mw && /(?:와이어|로프)/.test(lbl)) ? `Ø${mw[1]}mm × ${mw[2]}m` : val;
+              }
+            }
+          }
+          // Case B: first column has model codes (rows = models)
+          const rowIdx = tbl.findIndex((row, idx) => idx > 0 && norm(row[0]) === target);
+          if (rowIdx > 0) {
+            for (let c = 1; c < tbl[0].length; c++) {
+              const lbl = String(tbl[0][c] || '');
+              const val = String(tbl[rowIdx][c] || '').trim();
+              if (!val || val === '-') continue;
+              if (!capVal && /(?:용량|하중|적재|능력|인양)/.test(lbl)) {
+                const n = Number(val.replace(/,/g, ''));
+                capVal = (!isNaN(n) && n > 0 && /kg/i.test(lbl)) ? (n >= 1000 && n % 1000 === 0 ? `${n.toLocaleString()}Kg (${n / 1000}톤)` : `${n.toLocaleString()}Kg`) : val;
+              }
+              if (!ropeVal && /(?:와이어|로프|체인|포크|양정|높이)/.test(lbl)) {
+                const mw = val.match(/^(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)$/);
+                ropeVal = (mw && /(?:와이어|로프)/.test(lbl)) ? `Ø${mw[1]}mm × ${mw[2]}m` : val;
+              }
+            }
+          }
+        }
+      }
+    } catch (_) {}
+
+    return { capVal, ropeVal };
+  }
+
   window.selectPdpSubModel = function (code, spec) {
     const cleanCode = String(code || '').trim();
     window.__SELECTED_PDP_SUBMODEL = cleanCode;
@@ -1595,6 +1704,44 @@
       } else {
         box.style.display = 'none';
       }
+    }
+
+    // Dynamically update Hero Title, KPI strip (정격 하중 / 로프·체인), and basic spec table
+    const titleEl = document.getElementById('pdpHeroTitle');
+    const capEl = document.getElementById('pdpKpiCap');
+    const ropeEl = document.getElementById('pdpKpiRope');
+    if (!cleanCode) {
+      if (titleEl && titleEl.dataset.default) titleEl.textContent = titleEl.dataset.default;
+      if (capEl && capEl.dataset.default) capEl.textContent = capEl.dataset.default;
+      if (ropeEl && ropeEl.dataset.default) ropeEl.textContent = ropeEl.dataset.default;
+      return;
+    }
+
+    const { capVal, ropeVal } = parseSubModelKpi(cleanCode, spec);
+    if (titleEl) titleEl.textContent = cleanCode;
+    if (capEl && capVal) {
+      capEl.textContent = capVal;
+      capEl.style.background = '#DBEAFE';
+      setTimeout(() => { capEl.style.background = ''; }, 600);
+    }
+    if (ropeEl && ropeVal) {
+      ropeEl.textContent = ropeVal;
+      ropeEl.style.background = '#DBEAFE';
+      setTimeout(() => { ropeEl.style.background = ''; }, 600);
+    }
+
+    // Sync basic spec table rows if present inside PDP modal
+    const modal = document.getElementById('pdpModal');
+    if (modal) {
+      modal.querySelectorAll('table tr').forEach(tr => {
+        const th = tr.querySelector('th');
+        const td = tr.querySelector('td');
+        if (!th || !td) return;
+        const lbl = th.textContent.trim();
+        if (lbl === '모델 코드') td.textContent = cleanCode;
+        else if (lbl === '정격 하중' && capVal) td.textContent = capVal;
+        else if (/로프|와이어|체인|양정/.test(lbl) && !/기본 양정/.test(lbl) && ropeVal) td.textContent = ropeVal;
+      });
     }
   };
 
@@ -2042,7 +2189,7 @@
               })()}</div>
               ${(String(it.oraSubCat || '').startsWith('주문제작') || it.cat === '무대설치용장비') && (it.oraName || it.series)
                 ? `<h2 style="font-size:27px;font-weight:900;color:#093268;margin:0 0 8px 0;letter-spacing:-0.03em;line-height:1.28;">${esc(String(it.oraName || it.series).replace(/^\[[^\]]+\]\s*/, ''))}</h2>`
-                : `<h2 class="mono" style="font-size:36px;font-weight:900;color:#093268;margin:0 0 8px 0;letter-spacing:-0.03em;">${esc(it.code)}</h2>`}
+                : `<h2 id="pdpHeroTitle" data-default="${esc(it.code)}" class="mono" style="font-size:36px;font-weight:900;color:#093268;margin:0 0 8px 0;letter-spacing:-0.03em;">${esc(it.code)}</h2>`}
               <div style="font-size:18.5px;font-weight:700;color:#0E448A;line-height:1.58;margin-bottom:6px;">${esc(profile.tagline)}</div>
               <div style="font-size:16.5px;color:#5B6B82;">${esc(it.series)}</div>
               ${(() => {
@@ -2070,7 +2217,7 @@
               <div class="pdp-ed-kpi-strip">
                 <div class="pdp-ed-kpi-cell">
                   <div class="pdp-ed-kpi-lbl">정격 하중</div>
-                  <div class="pdp-ed-kpi-val mono" style="color:#0E448A;">${esc(it.cap)}</div>
+                  <div id="pdpKpiCap" data-default="${esc(it.cap)}" class="pdp-ed-kpi-val mono" style="color:#0E448A;transition:background .25s;">${esc(it.cap)}</div>
                 </div>
                 <div class="pdp-ed-kpi-cell">
                   <div class="pdp-ed-kpi-lbl">${(() => {
@@ -2081,7 +2228,7 @@
                     if (/밸런서|리모컨|주문제작|무대/.test(c)) return '적용 사양';
                     return '로프 / 체인';
                   })()}</div>
-                  <div class="pdp-ed-kpi-val mono">${esc(it.rope)}</div>
+                  <div id="pdpKpiRope" data-default="${esc(it.rope)}" class="pdp-ed-kpi-val mono" style="transition:background .25s;">${esc(it.rope)}</div>
                 </div>
                 <div class="pdp-ed-kpi-cell">
                   <div class="pdp-ed-kpi-lbl">제조사</div>
