@@ -2963,7 +2963,7 @@
           </div>
           <div class="hero-quick-box">
             <form class="hero-quick-form" onsubmit="event.preventDefault();runHeroQuickSearch();">
-              <input type="text" id="heroQuickSearchInput" class="hero-quick-input" placeholder="모델명·품목 바로 검색 (예: PCW-5000, 220V, 호이스트)" aria-label="빠른 제품 검색" />
+              <input type="text" id="heroQuickSearchInput" enterkeyhint="search" autocomplete="off" class="hero-quick-input" placeholder="모델명·품목 바로 검색 (예: PCW-5000, 220V, 호이스트)" aria-label="빠른 제품 검색" />
               <button type="submit" class="hero-quick-btn">바로 검색</button>
             </form>
             <div class="hero-quick-chips">
@@ -3476,7 +3476,7 @@
         <div class="cat-tabs" id="catalogCatTabs"></div>
         <div class="subcat-tabs" id="catalogSubTabs"></div>
         <div class="catalog-search-bar">
-          <input type="text" id="catalogSearchInput" class="search-input" placeholder="제품명·모델코드 검색 (예: 체인블럭, PCW-5000, 핸드파레트, 1톤)" oninput="renderCatalog()" />
+          <form action="javascript:void(0)" onsubmit="event.preventDefault(); const i=document.getElementById('catalogSearchInput'); if(i){i.blur();} if(typeof renderCatalog==='function'){renderCatalog();} return false;" style="flex:1;display:flex;min-width:0;margin:0;"><input type="search" enterkeyhint="search" autocomplete="off" id="catalogSearchInput" class="search-input" style="width:100%;" placeholder="제품명·모델코드 검색 (예: 체인블럭, PCW-5000, 핸드파레트, 1톤)" oninput="renderCatalog()" /></form>
           <button type="button" id="btnAdvFilterToggle" class="adv-filter-toggle" onclick="toggleCatalogAdvFilters()">상세필터 ▾</button>
         </div>
         <div id="catalogAdvFilters" class="adv-filter-panel">
@@ -6939,6 +6939,7 @@
             if (isOpen && activeIdx >= 0 && currentMatches[activeIdx]) {
               const it = currentMatches[activeIdx];
               closeBox();
+              try { inp.blur(); } catch (_) {}
               if (typeof window.openProductDetailByCode === 'function') window.openProductDetailByCode(it.code);
               return;
             }
@@ -6956,6 +6957,8 @@
             }
             if (typeof renderFilterBars === 'function') renderFilterBars();
             if (typeof renderCatalog === 'function') renderCatalog();
+            try { inp.blur(); } catch (_) {}
+            try { if (document.activeElement && document.activeElement !== document.body && document.activeElement.blur) document.activeElement.blur(); } catch (_) {}
             if (inputId === 'heroQuickSearchInput' && typeof scrollToSec === 'function') {
               scrollToSec('sec-catalog');
             }
