@@ -4552,11 +4552,15 @@
       { id: '무대설치용장비', label: '무대설비' }
     ];
 
+    // Navigation grouping only: product power source stays in oraSubCat and the PDP.
+    const ENGINE_WINCH_MIDDLE_ROUTE = { main: '윈치', sub: '엔진윈치' };
     const LEGACY_CAT_ROUTE = {
       'ALL': { main: 'ALL', sub: 'ALL' },
       '수동하역제품': { main: '수동제품', sub: 'ALL' },
       '수동제품': { main: '수동제품', sub: 'ALL' },
-      '엔진윈치': { main: '윈치', sub: '엔진·배터리윈치' },
+      '엔진윈치': ENGINE_WINCH_MIDDLE_ROUTE,
+      '배터리윈치': ENGINE_WINCH_MIDDLE_ROUTE,
+      '엔진·배터리윈치': ENGINE_WINCH_MIDDLE_ROUTE,
       '전동윈치': { main: '윈치', sub: '전동윈치' },
       '미니/특수윈치': { main: '윈치', sub: '미니윈치' },
       '수동/DC/유압윈치': { main: '윈치', sub: 'DC윈치' },
@@ -4589,12 +4593,10 @@
       } else if (rawSub) {
         if (['체인블럭','레바블럭','와이어로프윈치','트로리','클램프','도비/롤러','도르래/활차','영구자석리프터','삼각대','케이블바이스','체인타이다운'].includes(rawSub)) {
           main = '수동제품'; sub = rawSub;
-        } else if (rawSub === '배터리윈치') {
-          main = '윈치'; sub = '배터리윈치';
+        } else if (LEGACY_CAT_ROUTE[rawSub] === ENGINE_WINCH_MIDDLE_ROUTE) {
+          ({ main, sub } = ENGINE_WINCH_MIDDLE_ROUTE);
         } else if (rawSub === '전동윈치 부속품') {
           main = '윈치'; sub = '전동윈치 부속품';
-        } else if (rawSub === '엔진윈치') {
-          main = '윈치'; sub = '엔진·배터리윈치';
         } else if (['전동윈치','미니윈치','특수윈치','건축/구조윈치','수동윈치','DC윈치','DC호이스트','유압윈치'].includes(rawSub)) {
           main = '윈치'; sub = rawSub;
         } else if (rawSub.includes('호이스트')) {
@@ -4609,7 +4611,7 @@
           main = '제작윈치'; sub = rawSub;
         }
       } else {
-        if (/^(PCW|PCH|APW|VF)/.test(code)) { main = '윈치'; sub = '엔진·배터리윈치'; }
+        if (/^(PCW|PCH|APW|VF)/.test(code)) { ({ main, sub } = ENGINE_WINCH_MIDDLE_ROUTE); }
         else if (/^(PU-|FU-|GX|GXR|CP-|CWG-|KT-)/.test(code)) { main = '윈치'; sub = '전동윈치'; }
         else if (/^(YT-|FY-|KW-|AT-|KIO-|NS-)/.test(code) || /^DU-(160|200|250|300|300A|500)$/.test(code)) { main = '윈치'; sub = '미니윈치'; }
         else if (/^(DV-|RKEP-|DHC-)/.test(code)) { main = '윈치'; sub = 'DC윈치'; }
@@ -5140,7 +5142,7 @@
       renderCatalog();
     }
     function selectSubCategory(subId) {
-      STATE.subCat = subId;
+      STATE.subCat = LEGACY_CAT_ROUTE[subId] === ENGINE_WINCH_MIDDLE_ROUTE ? ENGINE_WINCH_MIDDLE_ROUTE.sub : subId;
       resetCatalogSearchAndFilters();
       renderFilterBars();
       renderCatalog();
@@ -5195,7 +5197,7 @@
     }
     const SUBCAT_ORDER = {
       '수동제품': ['체인블럭', '레바블럭', '와이어로프윈치', '트로리', '클램프', '삼각대', '도비/롤러', '케이블바이스', '체인타이다운', '도르래/활차', '영구자석리프터'],
-      '윈치': ['전동윈치', '미니윈치', '특수윈치', '엔진·배터리윈치', '건축/구조윈치', '수동윈치', 'DC윈치', 'DC호이스트', '유압윈치'],
+      '윈치': ['전동윈치', '미니윈치', '특수윈치', ENGINE_WINCH_MIDDLE_ROUTE.sub, '건축/구조윈치', '수동윈치', 'DC윈치', 'DC호이스트', '유압윈치'],
       '제작윈치': ['주문형', '기본형', '전동케이블포설', '엔진케이블포설'],
       '호이스트': ['호이스트(LK)', '호이스트(대산)', '호이스트(종혁)', '호이스트(극동)', '호이스트(LGM)', '호이스트(쌍용)', '호이스트(삼성)', '단상호이스트', '호이스트부품'],
       '운반·하역유압': ['핸드파레트', '유압스태커', '테이블리프트', '드럼리프트', '고소작업대', '공조리프트', '차량용리프트']
@@ -5719,7 +5721,7 @@
         return `<div class="prod-card">
           <div>
             <div class="prod-top">
-              <span class="prod-cat">${escapeHtmlOra(tx.sub || it.cat)}</span>
+              <span class="prod-cat">${escapeHtmlOra(it.oraSubCat === '배터리윈치' ? it.oraSubCat : (tx.sub || it.cat))}</span>
               <button type="button" class="btn-cmp-mini ${inCmp ? 'active' : ''}" onclick="toggleCompareModel('${safeCode}',event)">${inCmp ? '✓ 비교중' : '+ 비교'}</button>
             </div>
             <div class="prod-img-wrap" onclick="openProductDetailByCode('${safeCode}')">
@@ -6988,11 +6990,11 @@
 
         const applyUrlLandingFilter = (allowScroll) => {
           if (cat && typeof filterByCategory === 'function') {
-            filterByCategory(cat, { noScroll: !allowScroll });
+            const route = filterByCategory(cat, { noScroll: !allowScroll });
             const cnt = typeof getFilteredCatalog === 'function'
               ? getFilteredCatalog().length
               : (document.getElementById('catalogContainer')?.querySelectorAll('.prod-card, .gal-card, tr').length || 0);
-            showLandingBar(cat, cnt);
+            showLandingBar(route.sub === ENGINE_WINCH_MIDDLE_ROUTE.sub ? route.sub : cat, cnt);
             if (allowScroll) didScrollToCatalog = true;
           } else if (q) {
             const inp = document.getElementById('catalogSearchInput');
