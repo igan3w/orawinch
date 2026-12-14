@@ -12,7 +12,8 @@
     '수동하역·도르래': '수동하역제품',
     '운반·유압·리프트': '운반하역유압',
     '크레인 설비': '크레인/주문제작',
-    '주문제작·특수납품': '크레인/주문제작',
+    '주문제작·특수납품': '제작윈치',
+    '제작윈치': '제작윈치',
     '무대설치용장비': '무대설치용장비'
   };
 
@@ -910,7 +911,7 @@
     }
 
     // 7. 크레인 & 주문제작·특수납품
-    if (item.cat === '크레인/주문제작' || slug.startsWith('crane/') || slug.startsWith('winch/order_made/')) {
+    if (item.cat === '제작윈치' || item.cat === '크레인/주문제작' || slug.startsWith('crane/') || slug.startsWith('winch/order_made/')) {
       const isCrane = slug.startsWith('crane/');
       return {
         maker: '오라테크 자체 설계·제작·시공 사업부',
@@ -2175,7 +2176,7 @@
               <div class="pdp-ed-eyebrow">${esc(it.cat)} · ${(() => {
                 const sub = String(it.oraSubCat || '');
                 if (it.cat === '무대설치용장비' || /무대/.test(sub)) return '공연장·극장·강당 무대 전용 설비';
-                if (it.cat === '크레인/주문제작' || sub.startsWith('주문제작')) return sub === '크레인' ? '산업용 크레인·호이스트 설비' : '현장 맞춤형 주문제작';
+                if (it.cat === '제작윈치' || it.cat === '크레인/주문제작' || sub.startsWith('주문제작')) return sub === '크레인' ? '산업용 크레인·호이스트 설비' : '현장 맞춤형 주문제작';
                 if (it.cat === '운반하역유압' || it.cat === '운반·유압·리프트') {
                   if (/파레트/.test(sub)) return '파레트 운반·하역 장비';
                   if (/팜잭/.test(sub)) return '차량·현장 리프팅 잭';

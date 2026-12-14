@@ -4498,11 +4498,11 @@
       { id: 'ALL', label: '전체' },
       { id: '수동제품', label: '수동제품' },
       { id: '윈치', label: '윈치' },
+      { id: '제작윈치', label: '제작윈치' },
       { id: '호이스트', label: '호이스트' },
       { id: '크레인', label: '크레인' },
       { id: '운반·하역유압', label: '운반·유압' },
-      { id: '무대설치용장비', label: '무대설비' },
-      { id: '주문제작', label: '주문제작' }
+      { id: '무대설치용장비', label: '무대설비' }
     ];
 
     const LEGACY_CAT_ROUTE = {
@@ -4519,8 +4519,9 @@
       '운반하역유압': { main: '운반·하역유압', sub: 'ALL' },
       '운반·하역유압': { main: '운반·하역유압', sub: 'ALL' },
       '무대설치용장비': { main: '무대설치용장비', sub: 'ALL' },
-      '크레인/주문제작': { main: '주문제작', sub: 'ALL' },
-      '주문제작': { main: '주문제작', sub: 'ALL' }
+      '제작윈치': { main: '제작윈치', sub: 'ALL' },
+      '크레인/주문제작': { main: '제작윈치', sub: 'ALL' },
+      '주문제작': { main: '제작윈치', sub: 'ALL' }
     };
 
     function resolveItemTaxonomy(it) {
@@ -4551,8 +4552,8 @@
           main = '크레인'; sub = '크레인';
         } else if (['핸드파레트','전동핸드파레트','유압스태커','포크리프트','리치포크리프트','오더피커','테이블리프트','드럼리프트','고소작업대','공조리프트','차량용리프트','엔진리프트','팜잭/하이리프트'].includes(rawSub) || /운반·유압·리프트/.test(rawCat) || /리프트|파레트|스태커|오더피커/.test(rawSub)) {
           main = '운반·하역유압'; sub = rawSub;
-        } else if (rawSub.startsWith('주문제작')) {
-          main = '주문제작'; sub = rawSub;
+        } else if (rawSub.startsWith('주문제작') || rawCat === '제작윈치') {
+          main = '제작윈치'; sub = rawSub;
         } else {
           main = '주문제작'; sub = rawSub;
         }
@@ -5013,6 +5014,7 @@
     const SUBCAT_ORDER = {
       '수동제품': ['체인블럭', '레바블럭', '와이어로프윈치', '트로리', '클램프', '삼각대', '도비/롤러', '케이블바이스', '체인타이다운', '도르래/활차', '영구자석리프터'],
       '윈치': ['전동윈치', '미니윈치', '특수윈치', '엔진·배터리윈치', '건축/구조윈치', '수동윈치', 'DC윈치', 'DC호이스트', '유압윈치'],
+      '제작윈치': ['주문제작(주문형)', '주문제작(기본형)', '주문제작(전동케이블포설)', '주문제작(엔진케이블포설)'],
       '호이스트': ['호이스트(LK)', '호이스트(대산)', '호이스트(종혁)', '호이스트(극동)', '호이스트(LGM)', '호이스트(쌍용)', '호이스트(삼성)', '단상호이스트', '호이스트부품'],
       '운반·하역유압': ['핸드파레트', '유압스태커', '테이블리프트', '드럼리프트', '고소작업대', '공조리프트', '차량용리프트']
     };
@@ -5538,7 +5540,7 @@
               <img src="${escapeHtmlOra(it.img)}" alt="${safeCode}" loading="lazy" ${/jhlift\.or\.kr/i.test(String(it.img||'')) ? 'crossorigin="anonymous" onload="window.cleanJhLogoOnImg(this)"' : ''} onerror="window.handleOraImgError(this)" />
             </div>
             <div class="prod-body" onclick="openProductDetailByCode('${safeCode}')">
-              ${(tx.main === '주문제작' || tx.main === '무대설치용장비') && cleanSeries
+              ${(tx.main === '제작윈치' || tx.main === '주문제작' || tx.main === '무대설치용장비') && cleanSeries
                 ? `<div class="prod-code" style="font-size:15.5px;line-height:1.32;letter-spacing:-0.02em;" title="${escapeHtmlOra(cleanSeries)}">${escapeHtmlOra(cleanSeries)}</div>
               <div class="prod-series" title="${escapeHtmlOra(tx.sub + ' · ' + it.code)}">${escapeHtmlOra(tx.sub)} · ${safeCode}</div>`
                 : `<div class="prod-code">${safeCode}</div>
