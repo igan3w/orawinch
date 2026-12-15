@@ -366,7 +366,7 @@
       tagline: '9.5kg 배낭 휴대형 · 혼다 GX-35 360° 엔진 캡스턴 윈치',
       specs: [
         ['구동 엔진', 'Honda GX-35 4행정 360° 전방위 엔진 (35.8cc)'],
-        ['최대 직선 견인력', '700 kgf (1,550 lb) / 배력 시 최대 3,500 kgf'],
+        ['최대 직선 견인력', '700 kgf / 배력 시 최대 3,500 kgf'],
         ['견인 속도', '10 m/min (33 ft/min)'],
         ['기어박스 / 감속비', '200:1 알루미늄 합금 기어박스 (원심클러치 내장)'],
         ['적용 로프 규격', 'Ø10~12mm 더블브레이드 폴리에스터 로프'],
@@ -836,10 +836,7 @@
         youtube: [],
         youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(code + ' winch')}`,
         gallery: [item.img],
-        links: [
-          ...(isRunva ? [{ label: 'Runva 제조사 홈페이지', url: 'https://www.runvawinch.com.au/' }] : []),
-          ...extraLink
-        ]
+        links: extraLink
       };
     }
 
@@ -905,7 +902,7 @@
       const links = [{ label: 'LK 호이스트 공식 홈페이지', url: 'https://lk.co.kr/ko' }];
       if (/X-?WINCH/i.test(c) || s.includes('x-winch')) {
         links.push({ label: 'LK X-Winch 공식 제품안내', url: 'https://lk.co.kr/ko/catalogue/items/x-winch' });
-        links.push({ label: 'LK 제품인증자료 (ISO·CE)', url: 'https://lk.co.kr/ko/boards/certifications' });
+        links.push({ label: 'LK 제품인증자료 (KCs 안전인증 · ISO · CE)', url: 'https://lk.co.kr/ko/boards/certifications' });
         return links;
       }
       if (/^LK-LT/i.test(c) || s.includes('/lk/lt')) {
@@ -918,7 +915,7 @@
       } else {
         links.push({ label: 'LK 설계검사자료 전체 검색', url: 'https://lk.co.kr/ko/inspections' });
       }
-      links.push({ label: 'LK 제품인증자료 (ISO·CE 인증서)', url: 'https://lk.co.kr/ko/boards/certifications' });
+      links.push({ label: 'LK 제품인증자료 (KCs 안전인증 · ISO · CE 인증서)', url: 'https://lk.co.kr/ko/boards/certifications' });
       return links;
     }
 
@@ -1084,7 +1081,7 @@
         : isVice ? '전선·케이블 포설 인장 바이스'
         : isTieDown ? '중량물 고박용 래칫 체인 타이다운'
         : (/^VC-|V-?TAL/i.test(code + ' ' + String(item.oraName || '')) ? 'V-TAL (바이탈)' : '오라테크 취급 정품 (수동 체인블럭)')));
-      const manOrigin = /키토|KITO|엘레판트|ELEPHANT/i.test(manMaker)
+      const manOrigin = /키토|KITO|엘레판트|ELEPHANT|SUPERTOOL|슈퍼툴/i.test(manMaker)
         ? '일본 (Japan 정품)'
         : (/대산|SUPER TIL/.test(manMaker) ? '대한민국' : '한국 / 글로벌 산업 안전 규격 (안전율 3~4배)');
       return {
@@ -1124,12 +1121,15 @@
       const isDutton = /^DLB-/i.test(code) || slug.includes('dutton');
       const isSts = /^HW-/i.test(code) || /스텐|SUS/i.test(item.series);
       const isPca = /^PCA-/i.test(code);
+      const manualOraMaker = String(item.oraMaker || '').trim();
+      const isDomesticManual = /종혁산업|쌍용리프트/.test(manualOraMaker);
       return {
         maker: isDutton ? 'Dutton-Lainson (미국 네브래스카 1886년 설립 정품)'
           : isSts ? '후지야마 / 올스테인리스(SUS304) 방청 수동윈치'
           : isPca ? 'Portable Winch Co. (캐나다 순정 정품 액세서리)'
+          : (manualOraMaker && manualOraMaker !== '오라테크 공식공급') ? manualOraMaker
           : '쌍용타이거 (오토브레이크 수동 핸드윈치)',
-        origin: isDutton ? '미국 (Made in USA)' : isPca ? '캐나다 정품' : '대만 / 한국 산업 정품',
+        origin: isDutton ? '미국 (Made in USA)' : isPca ? '캐나다 정품' : isDomesticManual ? '대한민국' : '대만 / 한국 산업 정품',
         tagline: isSts
           ? '부식·염분·습기 완벽 차단! 수산·식품공장·양계장·정수장 전용 올스텐(SUS304) 오토브레이크 윈치'
           : isDutton
@@ -1363,7 +1363,7 @@
       const m = String(rec.name || '').match(/(\d+(?:\.\d+)?\s*(?:톤|ton|t|kg|lb))/i);
       if (m) cap = m[1];
       else cap = '상세 제원표 참조';
-    } else if (/^\d/.test(cap) && !/(kg|톤|ton|lb|t)/i.test(cap)) {
+    } else if (/^\d/.test(cap) && !/(kg|톤|ton|lb|t|v|w|kw|hp|cc|mm|cm|m|인치|inch|점식|bar|mpa|hz)/i.test(cap)) {
       cap = cap + ' kg';
     }
     let rope = '상세 도면·제원 참조';
@@ -2321,7 +2321,7 @@
           return row;
         });
       }
-      if (/키토|\bKITO\b|엘레판트|\bELEPHANT\b|\bBishamon\b|비샤몬/i.test(_verifiedOraMaker)) {
+      if (/키토|\bKITO\b|엘레판트|\bELEPHANT\b|\bBishamon\b|비샤몬|SUPERTOOL|슈퍼툴/i.test(_verifiedOraMaker)) {
         profile.origin = '일본 (Japan 정품)';
       } else if (/COMEUP|\bDUKE\b|\bKIO\b/i.test(_verifiedOraMaker)) {
         profile.origin = '대만 (Taiwan 정품)';
@@ -2331,7 +2331,7 @@
         profile.origin = /^APW/i.test(it.code) ? '캐나다 (독일 STIHL 36V AP 배터리 협업)' : '캐나다 (Portable Winch 정품)';
       } else if (/Dutton-Lainson/i.test(_verifiedOraMaker)) {
         profile.origin = '미국 (Made in USA)';
-      } else if (/LK호이스트|대산\s*\(DAESAN\)|극동호이스트|삼성호이스트|LGM호이스트|SUPER TIL/i.test(_verifiedOraMaker)) {
+      } else if (/LK호이스트|대산\s*\(DAESAN\)|극동호이스트|삼성호이스트|LGM호이스트|SUPER TIL/i.test(_verifiedOraMaker) || (String(it.oraSlug || '').toLowerCase().startsWith('winch/manual/') && /종혁산업|쌍용리프트/.test(_verifiedOraMaker))) {
         profile.origin = '대한민국';
       }
     }
