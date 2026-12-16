@@ -2344,12 +2344,20 @@
     const myGroupKey = typeof getGalleryGroupMeta === 'function' ? getGalleryGroupMeta(it).key : it.series;
     const siblings = isDsTr && Array.isArray(it.oraSubModels) && typeof dsDisplay === 'function'
       ? it.oraSubModels.map(m => dsDisplay(it, m))
-      : (it.oraAccessory || it.oraPendingVerification || ['DU-시리즈', 'DU-250', 'Y2-SERIES'].includes(it.code) ? [] : CATALOG_ITEMS.filter(x => {
-      if (x.oraAccessory || x.oraPendingVerification) return false;
-      if (hand || x.hand) return Boolean(hand && x.hand && hand.group === x.hand.group);
-      if (typeof getGalleryGroupMeta === 'function') return getGalleryGroupMeta(x).key === myGroupKey;
-      return x.series === it.series;
-    }).slice(0, 30));
+      : (it.oraAccessory || it.oraPendingVerification || ['DU-시리즈', 'DU-250', 'Y2-SERIES'].includes(it.code) ? [] : (() => {
+        const matched = CATALOG_ITEMS.filter(x => {
+          if (x.hidden || x.oraAccessory || x.oraPendingVerification) return false;
+          if (hand || x.hand) return Boolean(hand && x.hand && hand.group === x.hand.group);
+          if (typeof getGalleryGroupMeta === 'function') return getGalleryGroupMeta(x).key === myGroupKey;
+          return x.series === it.series;
+        });
+        if (matched.length <= 30) return matched;
+        const sliced = matched.slice(0, 30);
+        if (!sliced.some(x => x.code === it.code)) {
+          sliced[sliced.length - 1] = it;
+        }
+        return sliced;
+      })());
     const esc = typeof escapeHtmlOra === 'function' ? escapeHtmlOra : (s => String(s || ''));
 
     // 갤러리 목록 구성
