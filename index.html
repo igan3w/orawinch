@@ -4461,6 +4461,19 @@
       return `<span style="display:inline-block;position:relative;overflow:hidden;vertical-align:middle;max-width:100%;${size}${frame}"><img ${hero ? 'id="pdpHeroMainImg"' : ''} src="${escapeHtmlOra(it.img)}" alt="${escapeHtmlOra(it.code + ' · ' + it.hand.caption)}" style="position:absolute;top:0;max-width:none!important;max-height:none!important;transform:none!important;${photo}${crop ? 'height:auto!important;' : ''}"></span>`;
     }
 
+    function isDsTrolley(it) {
+      return Boolean(it && it.oraSubCat === '트로리' && it.oraRawCat === '수동하역·도르래' && it.oraId && ({ 'DS-DP-DG': 'DS-1650981791', 'DS-EXDP-EXDG': 'DS-1650981821' })[it.code] === it.oraId);
+    }
+    function dsKey(s) {
+      return String(s || '').trim().toUpperCase().replace(/[-_\s]/g, '');
+    }
+    function dsVariant(it, code) {
+      return isDsTrolley(it) ? (it.oraSubModels || []).find(m => dsKey(m.code) === dsKey(code)) || null : null;
+    }
+    function dsDisplay(it, m) {
+      return { ...it, parentCode: it.code, code: m.code, cap: m.cap, rope: `${m.type} · ${m.beam}`, spec: m.spec };
+    }
+
 
     const SPLIT_SERIES_GROUPS = [
       {
@@ -5229,7 +5242,11 @@
       return true;
     }
     function matchCap(item, capId) {
-      return capId === 'ALL' || matchCapKg(parseKg(item.cap), capId);
+      if (capId === 'ALL') return true;
+      if (isDsTrolley(item) && Array.isArray(item.oraSubModels) && item.oraSubModels.length) {
+        return item.oraSubModels.some(m => matchCapKg(parseKg(m.cap || m.spec), capId));
+      }
+      return matchCapKg(parseKg(item.cap), capId);
     }
     function matchScopedCatalogCap(item) {
       if (STATE.finderScope && isSpecSelectorExcluded(item)) return false;
@@ -5615,7 +5632,7 @@
 
     function splitCompoundKoreanToken(token) {
       // 예: "런바윈치" -> ["런바", "윈치"], "컴업호이스트" -> ["컴업", "호이스트"]
-      const suffixes = ['호이스트', '고소작업대', '스태커', '파레트', '팔레트', '크레인', '리프트', '윈치', '원치', '블럭', '블록', '도르래', '리모컨', '리모콘'];
+      const suffixes = ['호이스트', '고소작업대', '스태커', '파레트', '팔레트', '크레인', '리프트', '윈치', '원치', '블럭', '블록', '도르래', '트로리', '트롤리', '리모컨', '리모콘'];
       for (const sfx of suffixes) {
         if (token.length > sfx.length + 1 && token.endsWith(sfx)) {
           return [token.slice(0, -sfx.length), sfx];
@@ -5709,6 +5726,8 @@
           return before + ' ' + token + ' ';
         }).trim();
       if (!kwRaw) return items.slice();
+      const exactDsTrolley = items.filter(it => Boolean(dsVariant(it, kwRaw)));
+      if (exactDsTrolley.length === 1) return exactDsTrolley;
       const kwCompact = kwRaw.replace(/[\s\-_]/g, '');
       const isChosungOnly = /^[ㄱ-ㅎ\s]+$/.test(kwRaw);
       const isModelCodeQuery = /^[a-z0-9][a-z0-9\-_]{1,}$/i.test(kwRaw) && /[a-z]/i.test(kwRaw);
@@ -7005,7 +7024,7 @@
     renderCompareDock();
     renderInstallGallery();
   </script>
-  <script>(function(){var s=document.createElement('script');var r=(location.protocol==='file:')?'.':(/github\.io$/i.test(location.hostname||'')?'/orawinch':'');s.src=r+'/orawinch-pdp-data.js?v=20261216-hand-std1';s.onerror=function(){window.__oraCatalogRouteSettled=true;window.__oraOpenProductFromUrl();};document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');var r=(location.protocol==='file:')?'.':(/github\.io$/i.test(location.hostname||'')?'/orawinch':'');s.src=r+'/orawinch-pdp-data.js?v=20261216-ds-trolley1';s.onerror=function(){window.__oraCatalogRouteSettled=true;window.__oraOpenProductFromUrl();};document.body.appendChild(s);})();</script>
 
   <script>
     window.clearOraKeywordLanding = function () {

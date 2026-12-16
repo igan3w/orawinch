@@ -1091,6 +1091,42 @@
       const isVice = item.oraSubCat === '케이블바이스' || /VICE/i.test(code);
       const isTieDown = item.oraSubCat === '체인타이다운' || /TIEDOWN/i.test(code);
       const isDaesanMan = code.startsWith('DS-') || slug.startsWith('daesan/');
+      if (isTrolley && isDaesanMan && typeof isDsTrolley === 'function' && isDsTrolley(item)) {
+        const isEx = /EX/i.test(code);
+        return {
+          maker: item.oraMaker || '대산 (DAESAN)',
+          origin: '원산지 확인 필요 (공급 제품 명판·제조사 자료 기준 안내)',
+          tagline: item.spec || (isEx
+            ? '스파크 발생 위험 저감 동합금 휠 · 무전해 니켈도금 · 드롭스톱·고무범퍼 적용 방폭형 수동 트로리'
+            : '구상흑연주철 고내마모 휠 · 무주유 밀폐형 볼 베어링 적용 수동 플레인(DP)·기어(DG) 트로리'),
+          specs: [
+            ['모델 코드', code],
+            ['시리즈 / 품명', item.oraName || item.series],
+            ['정격 하중', item.cap],
+            ['표준 빔폭 · 방식', item.rope || '플레인·기어 / 표준 빔폭은 모델별 참조'],
+            ['세부 사양', item.spec],
+            ['자료 출처', isEx ? '대산이노텍 공식 방폭 카탈로그 36~37쪽' : '대산이노텍 공식 카탈로그 35쪽 및 통합 매뉴얼']
+          ],
+          highlights: Array.isArray(item.oraFeatures) && item.oraFeatures.length ? item.oraFeatures : [item.spec],
+          applications: isEx
+            ? ['습윤 환경 설비 정비', '식품공장 장비 교체', '부식 우려 구간 주행', '스파크 저감이 필요한 이송 작업']
+            : ['공장 I빔·H빔 레일 주행', '체인블럭·전동호이스트 결합', '금형·설비 부품 수평 이송', '정비용 장비 위치 조정'],
+          safetyTips: [
+            'I빔·H빔의 플랜지 폭과 레일 상태를 확인해 주세요. H빔은 높이도 해당 모델의 설치 조건에 맞아야 합니다.',
+            '조정 와셔와 스페이서는 모델별 조립도에 따라 중앙판 양쪽에 대칭으로 배치하고 잠금너트 체결 상태를 확인해 주세요.',
+            '빔 양끝에 이탈 방지 스토퍼가 없으면 설치하거나 운전하지 마세요. 휠의 마모·균열과 이탈 방지 장치의 손상 여부도 점검해 주세요.',
+            '트로리와 결합 호이스트 각각의 정격하중을 준수하고, 사선 인양·옆으로 당기기 및 사람 위 이송을 금지합니다.',
+            ...(isEx
+              ? ['드롭 스톱과 고무범퍼 손상 여부를 점검하고, 위험구역 사용 전 담당 전문가에게 해당 형식의 적합성·롤러 전도성·빔 등전위 연결을 확인받아 주세요.']
+              : ['플레인(DP)은 끝단에서 속도를 줄여 스토퍼 충돌을 피하고, 기어(DG)는 핸드체인 꼬임·걸림 시 무리하게 당기지 마세요.'])
+          ],
+          accessories: [],
+          youtube: [],
+          youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent('대산이노텍 ' + code)}`,
+          gallery: [item.img],
+          links: buildDaesanLinks(item.oraDetailUrl)
+        };
+      }
       const manMaker = (item.oraMaker && item.oraMaker !== '오라테크 공식공급')
         ? item.oraMaker
         : isDaesanMan ? '대산 (DAESAN)'
@@ -1457,6 +1493,14 @@
         return;
       }
     }
+    if (typeof isDsTrolley === 'function' && isDsTrolley(it)) {
+      it.liftSafe = false;
+      it.noEstimatedPullTable = true;
+      it.rope = '플레인·기어 / 표준 빔폭은 모델별 참조';
+      delete it._cachedHay;
+      delete it._cachedHayAlias;
+      return;
+    }
     const code = it.code;
     const raw = { oraDetailImgs: [], oraSpecTables: [], oraYoutubeIds: [], oraTextHints: [],
       oraPdfs: [], oraMakerTabs: null, oraFeatures: [], oraSubModels: [] };
@@ -1517,7 +1561,7 @@
   }
 
   async function fetchOraCatalogJson() {
-    const ver = '20261214c-public1';
+    const ver = '20261216-ds-trolley1';
     // Only the verified static export belongs in the public browser, including mirrors.
     const loc = typeof location === 'undefined' ? null : location;
     const localOrMirror = loc && (loc.protocol === 'file:' || /(^|\.)onrender\.com$/i.test(loc.hostname || ''));
@@ -1928,6 +1972,14 @@
 
   function getCategoryAddonOptions(it) {
     if (it.hand) return [];
+    if (typeof isDsTrolley === 'function' && isDsTrolley(it)) {
+      return [
+        { id: 'opt_ds_beam', name: '특수 빔폭(표준 외 I/H빔) 상담' },
+        { id: 'opt_ds_hoist', name: '체인블럭·호이스트 결합 사양 상담' },
+        { id: 'opt_ds_chain', name: '기어트로리 핸드체인 연장 상담' },
+        { id: 'opt_ds_doc', name: '적용 도면·카탈로그·서류 요청' }
+      ];
+    }
     const cat = String((it && it.cat) || '');
     const sub = String((it && it.oraSubCat) || '');
     if (cat === '운반하역유압' || cat === '운반·유압·리프트' || /파레트|스태커|테이블|드럼|고소|공조|리프트/.test(sub)) {
@@ -2119,7 +2171,7 @@
         const paddedRow = Array.from({ length: maxCols }, (_, idx) => (Array.isArray(row) && idx < row.length) ? row[idx] : '-');
         const cells = paddedRow.map((cell, cIdx) => {
           let cellText = cleanSpecCell(cell) || '-';
-          if (!it.hand && hasLetterDim && (isHead || cIdx === 0)) {
+          if (!it.hand && !(typeof isDsTrolley === 'function' && isDsTrolley(it)) && hasLetterDim && (isHead || cIdx === 0)) {
             cellText = annotateDimSymbol(cellText, tbl);
           }
           const val = esc(cellText);
@@ -2243,8 +2295,9 @@
     const hand = it.hand;
     const baseAsset = getAssetBase();
     const profile = buildRichProfileForItem(it);
+    const isDsTr = typeof isDsTrolley === 'function' && isDsTrolley(it);
     const _verifiedOraMaker = String(it.oraMaker || '').trim();
-    if (!hand && _verifiedOraMaker && _verifiedOraMaker !== '오라테크 공식공급') {
+    if (!hand && !isDsTr && _verifiedOraMaker && _verifiedOraMaker !== '오라테크 공식공급') {
       profile.maker = _verifiedOraMaker;
       // 스펙표 내 제조사/브랜드 행 및 확정 원산지 화이트리스트 동기화 (대외무역법 준수: 검증된 정품 제조사만 단일 국가 표기)
       if (Array.isArray(profile.specs)) {
@@ -2270,12 +2323,14 @@
       }
     }
     const myGroupKey = typeof getGalleryGroupMeta === 'function' ? getGalleryGroupMeta(it).key : it.series;
-    const siblings = it.oraAccessory || it.oraPendingVerification || ['DU-시리즈', 'DU-250', 'Y2-SERIES'].includes(it.code) ? [] : CATALOG_ITEMS.filter(x => {
+    const siblings = isDsTr && Array.isArray(it.oraSubModels) && typeof dsDisplay === 'function'
+      ? it.oraSubModels.map(m => dsDisplay(it, m))
+      : (it.oraAccessory || it.oraPendingVerification || ['DU-시리즈', 'DU-250', 'Y2-SERIES'].includes(it.code) ? [] : CATALOG_ITEMS.filter(x => {
       if (x.oraAccessory || x.oraPendingVerification) return false;
       if (hand || x.hand) return Boolean(hand && x.hand && hand.group === x.hand.group);
       if (typeof getGalleryGroupMeta === 'function') return getGalleryGroupMeta(x).key === myGroupKey;
       return x.series === it.series;
-    }).slice(0, 30);
+    }).slice(0, 30));
     const esc = typeof escapeHtmlOra === 'function' ? escapeHtmlOra : (s => String(s || ''));
 
     // 갤러리 목록 구성
@@ -2601,9 +2656,9 @@
             <div class="pdp-scroll-hint">← 표를 좌우로 밀어 전체 모델 사양을 비교하세요 →</div>
             <div class="pdp-table-scroll">
               <table class="pdp-ed-table pdp-ed-table--siblings">
-                <thead><tr><th>모델코드</th><th>${hand ? esc(hand.label) : '정격하중'}</th><th>${hand ? handRopeLabel(it) : '로프/체인'}</th><th>세부 사양</th><th style="text-align:center;">문의</th></tr></thead>
+                <thead><tr><th>모델코드</th><th>${hand ? esc(hand.label) : '정격하중'}</th><th>${hand ? handRopeLabel(it) : isDsTr ? '표준 빔폭 · 방식' : '로프/체인'}</th><th>세부 사양</th><th style="text-align:center;">문의</th></tr></thead>
                 <tbody>${siblings.map(s => `<tr style="${s.code === it.code ? 'background:#F0F6FF;font-weight:700;' : ''}">
-                  <td class="mono pdp-sib-code" onclick="openProductDetailByCode('${esc(s.code)}')">${esc(s.code)}</td>
+                  <td class="mono pdp-sib-code" onclick="${isDsTr ? `window.selectPdpSubModel('${esc(s.code)}', '${esc(s.spec || '')}')` : `openProductDetailByCode('${esc(s.code)}')`}">${esc(s.code)}</td>
                   <td class="mono pdp-sib-cap">${esc(s.cap)}</td>
                   <td class="mono pdp-sib-rope">${esc(s.rope)}</td>
                   <td class="pdp-sib-spec">${esc(s.spec)}</td>
@@ -2614,7 +2669,7 @@
           </div>
         ` : ''}
 
-        ${hand ? renderPdpQuestionsAndRefs(profile, esc) : ''}
+        ${(hand || isDsTr) ? renderPdpQuestionsAndRefs(profile, esc) : ''}
 
         ${(() => {
           const pdfLinks = (Array.isArray(it.oraPdfs) ? it.oraPdfs : []).map((p, idx) => {
