@@ -4877,9 +4877,14 @@
     }
 
     const CURATED_SERIES_RULES = [
-      [/^(PCW|PCH|APW)-?/i, 'PORTABLE_WINCH', 'PORTABLE Winch 엔진·배터리 윈치', '700Kg ~ 1톤 (배력 5톤)'],
+      [/^PCW-?/i, 'PCW_SERIES', 'PORTABLE Winch PCW 엔진·배터리 캡스턴 윈치', '700Kg ~ 1톤 (배력 5톤)'],
+      [/^PCH-?/i, 'PCH_SERIES', 'PORTABLE Winch PCH 수직 인양 호이스트', '450Kg ~ 900Kg'],
+      [/^APW-?/i, 'APW_SERIES', 'PORTABLE Winch APW 자동권취 배터리 윈치', '300Kg ~ 600Kg'],
       [/^VF-?/i, 'DOCMA_WINCH', 'Forest Winch DOCMA 산림용 윈치', '800Kg ~ 1.5톤'],
-      [/^RKH[DXNP]/i, 'RUNVA_HYD', 'Runva 유압 윈치 시리즈', '5톤 ~ 10톤'],
+      [/^RKHN-?/i, 'RUNVA_HYD_RKHN', 'Runva 유압 윈치 (RKHN 시리즈)', '7.2톤'],
+      [/^RKHD-?/i, 'RUNVA_HYD_RKHD', 'Runva 유압 윈치 (RKHD 시리즈)', '5톤 ~ 6.1톤'],
+      [/^RKHX-?/i, 'RUNVA_HYD_RKHX', 'Runva 유압 윈치 (RKHX 시리즈)', '6.1톤 ~ 10톤'],
+      [/^RKHP-?/i, 'RUNVA_HYD_RKHP', 'Runva 유압 윈치 (RKHP 시리즈)', '10톤'],
       [/^TOYOAS_/i, 'TOYOAS_MINI', 'TOYOAS(토요야스) 미니윈치', '상세 제원표 참조'],
       [/^HV-/i, 'HV_HYD', '유압구동윈치 (HV 시리즈)', '상세 제원표 참조'],
       [/^YAK-/i, 'YAK_HYD', '웜기어 유압윈치 (YAK 시리즈)', '상세 제원표 참조'],
@@ -4887,7 +4892,9 @@
       [/^FU-/, 'FU_SERIES', '파워-업 고급형 전동윈치 (FU 시리즈)', '300Kg ~ 10톤'],
       [/^GXR-/, 'GXR_SERIES', '컴-업 가벼운 윈치 마그네트형 (GXR)', '200Kg ~ 300Kg'],
       [/^GX-/, 'GX_SERIES', '컴-업 가벼운 고속 윈치 (GX 시리즈)', '100Kg ~ 300Kg'],
-      [/^CP-/, 'CP_SERIES', '컴-업 산업용 정격 윈치 (CP 시리즈)', '200Kg ~ 900Kg'],
+      [/^CP-HOOK/i, 'CP_HOOK', '컴-업 CP 후크형 전동윈치 (CP-HOOK)', '200Kg ~ 500Kg'],
+      [/^CP-(STD|200|250|300)/i, 'CP_STD', '컴-업 CP 보급형 전동윈치 (CP-STD)', '200Kg ~ 300Kg'],
+      [/^CP-(HD|500|750|900|1000)/i, 'CP_HD', '컴-업 CP 중하중 산업 윈치 (CP-HD)', '500Kg ~ 900Kg'],
       [/^CWG-/, 'CWG_SERIES', '컴-업 중하중 산업 윈치 (CWG 시리즈)', '300Kg ~ 5톤'],
       [/^KT-/, 'KT_SERIES', 'KT 전동윈치 (플러그·고용량)', '200Kg ~ 1톤'],
       [/^YT-/, 'YT_SERIES', '야마가타 220V 미니윈치 (YT 시리즈)', '180Kg ~ 500Kg'],
@@ -4896,10 +4903,14 @@
       [/^AT-/, 'AT_SERIES', '아키타 경량 미니윈치 (AT 시리즈)', '80Kg ~ 280Kg'],
       [/^DU-(160|200|250|300|300A|500)$/i, 'DU_MINI', 'DUKE 정품 전동 미니윈치 (DU 시리즈)', '160Kg ~ 500Kg'],
       [/^KIO-/, 'KIO_SERIES', '대만 KIO 고속 미니윈치 (KIO 시리즈)', '80Kg ~ 500Kg'],
-      [/^NS-/, 'NS_SERIES', '나가사키 브레이크 미니윈치 (NS 시리즈)', '250Kg ~ 300Kg'],
-      [/^DU-(500K|1000K|2000K|902K|700|800|KS|시리즈)/i, 'DU_HOIST', '파워-업(종혁) 단상 220V 체인호이스트', '250Kg ~ 2톤'],
-      [/^LK-(DA|DB|LT)/i, 'LK_HOIST', 'LK 공식 전동 체인호이스트 (DA · DB · LT 시리즈)', '0.5톤 ~ 20톤'],
-      [/^DS-(DL|DST|DSS|DSA|DSM|DSH|DSD)/i, 'DS_HOIST', '대산이노텍 전동 체인호이스트', '0.25톤 ~ 20톤'],
+      [/^NS-(M|\d+M)/i, 'NS_M_SERIES', '나가사키 NS-M 마그네틱 미니윈치 (2홀)', '250Kg ~ 300Kg'],
+      [/^NS-(W|\d+W)/i, 'NS_W_SERIES', '나가사키 NS-W 미니윈치 (2홀)', '250Kg ~ 300Kg'],
+      [/^NS-(A|\d+A)/i, 'NS_A_SERIES', '나가사키 NS-A 미니윈치 (1홀)', '250Kg ~ 300Kg'],
+      [/^DU-(500K|1000K|2000K|902K|KS)/i, 'DU_HOIST_K', '파워-업 단상 220V 체인호이스트 (K 시리즈)', '500Kg ~ 2톤'],
+      [/^DU-(700|800)/i, 'DU_HOIST_700', '파워-업 단상 체인호이스트 (DU-700/800)', '700Kg ~ 800Kg'],
+      [/^LK-DA/i, 'LK_DA_HOIST', 'LK 공식 전동 체인호이스트 (DA 시리즈)', '0.5톤 ~ 20톤'],
+      [/^LK-DB/i, 'LK_DB_HOIST', 'LK 공식 전동 체인호이스트 (DB 시리즈)', '0.5톤 ~ 10톤'],
+      [/^LK-LT/i, 'LK_LT_HOIST', 'LK 공식 전동 체인호이스트 (LT 시리즈)', '0.5톤 ~ 2톤'],
       [/^VC-/, 'VTAL_CB', 'V-TAL 수동 체인블럭', '0.5톤 ~ 5톤'],
       [/^LX-/, 'MAX_LB', '쌍용 MAX 레바블럭', '0.75톤 ~ 3톤'],
       [/^TIL-/, 'TIL_WR', 'SUPER TIL 와이어로프 윈치', '1.5톤 ~ 3톤'],
@@ -4915,11 +4926,13 @@
       if (it.hand) return { key: it.hand.group, title: it.series, capRange: it.hand.range };
       const code = String(it.code || '').toUpperCase();
       const sub = String(it.oraSubCat || '').trim();
-      if (sub === 'DC호이스트' && (/^RKE/i.test(code) || /^EWH-100U/i.test(code))) {
-        return { key: 'RUNVA_DC_HOIST', title: 'Runva 차량용 DC 호이스트', capRange: '1.6톤 ~ 4.5톤' };
+      if (sub === 'DC호이스트' && /^RKE/i.test(code)) {
+        const subPrefix = (code.match(/^(RKE[PXDN]C?)/i) || ['', 'RKE'])[1].toUpperCase();
+        return { key: 'RUNVA_DC_HOIST_' + subPrefix, title: `Runva 차량용 DC 호이스트 (${subPrefix})`, capRange: '1.6톤 ~ 4.5톤' };
       }
       if (/^RKE[PXDN]/i.test(code)) {
-        return { key: 'RUNVA_DC', title: 'Runva 차량용 DC 윈치', capRange: '1.6톤 ~ 8.4톤' };
+        const subPrefix = (code.match(/^(RKE[PXDN]C?)/i) || ['', 'RKE'])[1].toUpperCase();
+        return { key: 'RUNVA_DC_' + subPrefix, title: `Runva 차량용 DC 윈치 (${subPrefix})`, capRange: '1.6톤 ~ 8.4톤' };
       }
       for (const [re, key, title, capRange] of CURATED_SERIES_RULES) {
         if (re.test(code)) return { key, title, capRange };
@@ -7648,7 +7661,9 @@
       if (typeof CATALOG_ITEMS === 'undefined' || !Array.isArray(CATALOG_ITEMS) || !CATALOG_ITEMS.length) return null;
       const raw = String(rawCode || '').trim();
       if (!raw) return null;
-      const up = raw.toUpperCase();
+      const HERO_LEGACY_ALIAS = { 'FU-3P': 'FU-1060~FU-10000', 'FU-1P': 'FU-1060S/FU-1100S' };
+      const resolvedRaw = HERO_LEGACY_ALIAS[raw.toUpperCase()] || raw;
+      const up = resolvedRaw.toUpperCase();
       const norm = up.replace(/[-_\s]/g, '');
       return (
         CATALOG_ITEMS.find(x => String(x.code || '').toUpperCase() === up) ||
