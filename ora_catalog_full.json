@@ -2355,9 +2355,9 @@
     "subCat": "레바블럭",
     "cat": "수동하역·도르래",
     "slug": "daesan/1650349268",
-    "cap": "0.5톤 ~ 9톤",
+    "cap": "0.8톤 ~ 12톤",
     "liftSafe": true,
-    "specSummary": "대산이노텍(DAESAN) 레버호이스트 NDM 시리즈 · 0.5톤 ~ 9톤 · 단조 일체형 기어로 정밀도 및 내구성 증대",
+    "specSummary": "대산이노텍(DAESAN) 레버호이스트 NDM 시리즈 · 0.8톤 ~ 12톤 · 단조 일체형 기어로 정밀도 및 내구성 증대",
     "thumbLocal": "thumbs/ds-1650349268.png",
     "detailUrl": "https://www.daesaninotec.com/shop/item.php?it_id=1650349268",
     "detailImgs": [
@@ -2464,9 +2464,9 @@
     "subCat": "호이스트(대산)",
     "cat": "전동 호이스트",
     "slug": "daesan/1650629388",
-    "cap": "0.25톤 ~ 1톤 (스마트형)",
+    "cap": "125kg ~ 500kg (스마트형)",
     "liftSafe": true,
-    "specSummary": "대산이노텍(DAESAN) 스마트형 전동 체인호이스트 DL / EDL · 0.25톤 ~ 1톤 (스마트형) · 가변속 제어(특허등록)",
+    "specSummary": "대산이노텍(DAESAN) 스마트형 전동 체인호이스트 DL / EDL · 125kg ~ 500kg (스마트형) · 가변속 제어(특허등록)",
     "thumbLocal": "thumbs/ds-1650629388.png",
     "detailUrl": "https://www.daesaninotec.com/shop/item.php?it_id=1650629388",
     "detailImgs": [
@@ -2573,9 +2573,9 @@
     "subCat": "호이스트(대산)",
     "cat": "전동 호이스트",
     "slug": "daesan/1650982175",
-    "cap": "0.5톤 ~ 5톤 (컴팩트형)",
+    "cap": "0.5톤 ~ 2톤 (컴팩트형)",
     "liftSafe": true,
-    "specSummary": "대산이노텍(DAESAN) 컴팩트형 전동 체인호이스트 DST / EDST · 0.5톤 ~ 5톤 (컴팩트형) · 컴팩트한 디자인과 기능",
+    "specSummary": "대산이노텍(DAESAN) 컴팩트형 전동 체인호이스트 DST / EDST · 0.5톤 ~ 2톤 (컴팩트형) · 컴팩트한 디자인과 기능",
     "thumbLocal": "thumbs/ds-1650982175.png",
     "detailUrl": "https://www.daesaninotec.com/shop/item.php?it_id=1650982175",
     "detailImgs": [
@@ -8365,9 +8365,9 @@
     "subCat": "체인블럭",
     "cat": "수동하역·도르래",
     "slug": "daesan/1649830083",
-    "cap": "0.5톤 ~ 20톤 (방폭형)",
+    "cap": "1톤 ~ 10톤 (방폭형)",
     "liftSafe": true,
-    "specSummary": "대산이노텍(DAESAN) 방폭 체인블럭 EXDSN 시리즈 · 0.5톤 ~ 20톤 (방폭형) · 대산 방폭형 체인블럭 및 트로리는 폭발 및 화재 위험을 방지하기 위하여 후크, 로드체인 그리고 기타부품을 스파크 방지",
+    "specSummary": "대산이노텍(DAESAN) 방폭 체인블럭 EXDSN 시리즈 · 1톤 ~ 10톤 (방폭형) · 대산 방폭형 체인블럭 및 트로리는 폭발 및 화재 위험을 방지하기 위하여 후크, 로드체인 그리고 기타부품을 스파크 방지",
     "thumbLocal": "thumbs/ds-1649830083.png",
     "detailUrl": "https://www.daesaninotec.com/shop/item.php?it_id=1649830083",
     "detailImgs": [
@@ -8453,10 +8453,10 @@
     "subCat": "레바블럭",
     "cat": "수동하역·도르래",
     "slug": "daesan/1752632650",
-    "cap": "0.75톤 ~ 9톤",
+    "cap": "0.8톤 ~ 12톤",
     "liftSafe": true,
-    "specSummary": "대산이노텍(DAESAN) 레버호이스트 NDF 시리즈 · 0.75톤 ~ 9톤 · 단조 일체형 기어로 정밀도 및 내구성 증대",
-    "thumbLocal": "https://www.daesaninotec.com/data/desc/1752632650/NDF_ALL.jpg",
+    "specSummary": "대산이노텍(DAESAN) 레버호이스트 NDF 시리즈 · 0.8톤 ~ 12톤 · 단조 일체형 기어로 정밀도 및 내구성 증대",
+    "thumbLocal": "thumbs/ds-ndf.jpg",
     "detailUrl": "https://www.daesaninotec.com/shop/item.php?it_id=1752632650",
     "detailImgs": [
       {
@@ -8541,13 +8541,13 @@
   {
     "id": "DS-1650349821",
     "code": "DS-D1",
-    "name": "대산이노텍 초소형 레버호이스트 D1 시리즈",
+    "name": "대산이노텍 레버호이스트 D1 시리즈",
     "subCat": "레바블럭",
     "cat": "수동하역·도르래",
     "slug": "daesan/1650349821",
-    "cap": "0.25톤 ~ 0.5톤",
+    "cap": "0.8톤 ~ 12톤",
     "liftSafe": true,
-    "specSummary": "대산이노텍(DAESAN) 초소형 레버호이스트 D1 시리즈 · 0.25톤 ~ 0.5톤 · 레버의 강도 향상 프레스 공정에서 주름 공정 추가로 휨, 뒤틀림 강도를 향상 하였습니다.",
+    "specSummary": "대산이노텍(DAESAN) 레버호이스트 D1 시리즈 · 0.8톤 ~ 12톤 · 레버의 강도 향상 프레스 공정에서 주름 공정 추가로 휨, 뒤틀림 강도를 향상 하였습니다.",
     "thumbLocal": "thumbs/ds-1650349821.png",
     "detailUrl": "https://www.daesaninotec.com/shop/item.php?it_id=1650349821",
     "detailImgs": [
@@ -8636,9 +8636,9 @@
     "subCat": "와이어로프윈치",
     "cat": "수동하역·도르래",
     "slug": "daesan/1650982020",
-    "cap": "0.8톤 ~ 3.2톤",
+    "cap": "1.5톤 · 3톤",
     "liftSafe": true,
-    "specSummary": "대산이노텍(DAESAN) 수동 와이어로프윈치 DW 시리즈 · 0.8톤 ~ 3.2톤 · 본체와 와이어가 분리되어 있어 이동성을 극대화",
+    "specSummary": "대산이노텍(DAESAN) 수동 와이어로프윈치 DW 시리즈 · 1.5톤 · 3톤 · 본체와 와이어가 분리되어 있어 이동성을 극대화",
     "thumbLocal": "thumbs/ds-1650982020.png",
     "detailUrl": "https://www.daesaninotec.com/shop/item.php?it_id=1650982020",
     "detailImgs": [
@@ -8725,9 +8725,9 @@
     "subCat": "호이스트(대산)",
     "cat": "전동 호이스트",
     "slug": "daesan/1650982127",
-    "cap": "0.25톤 ~ 1톤 (전동트로리)",
+    "cap": "125kg ~ 500kg (전동트로리)",
     "liftSafe": true,
-    "specSummary": "대산이노텍(DAESAN) 스마트형 전동트로리 체인호이스트 DLM / EDLM · 0.25톤 ~ 1톤 (전동트로리) · 가변속 제어(특허등록)",
+    "specSummary": "대산이노텍(DAESAN) 스마트형 전동트로리 체인호이스트 DLM / EDLM · 125kg ~ 500kg (전동트로리) · 가변속 제어(특허등록)",
     "thumbLocal": "thumbs/ds-1650982127.png",
     "detailUrl": "https://www.daesaninotec.com/shop/item.php?it_id=1650982127",
     "detailImgs": [
@@ -8826,9 +8826,9 @@
     "subCat": "호이스트(대산)",
     "cat": "전동 호이스트",
     "slug": "daesan/1650982220",
-    "cap": "0.5톤 ~ 5톤 (전동트로리)",
+    "cap": "0.5톤 ~ 2톤 (전동트로리)",
     "liftSafe": true,
-    "specSummary": "대산이노텍(DAESAN) 컴팩트형 전동트로리 체인호이스트 DSTM / EDSTM · 0.5톤 ~ 5톤 (전동트로리) · 컴팩트한 디자인과 기능",
+    "specSummary": "대산이노텍(DAESAN) 컴팩트형 전동트로리 체인호이스트 DSTM / EDSTM · 0.5톤 ~ 2톤 (전동트로리) · 컴팩트한 디자인과 기능",
     "thumbLocal": "thumbs/ds-1650982220.png",
     "detailUrl": "https://www.daesaninotec.com/shop/item.php?it_id=1650982220",
     "detailImgs": [
@@ -8933,9 +8933,9 @@
     "subCat": "호이스트(대산)",
     "cat": "전동 호이스트",
     "slug": "daesan/1650982258",
-    "cap": "0.5톤 ~ 5톤 (컴팩트형)",
+    "cap": "0.5톤 ~ 2톤 (단상 컴팩트형)",
     "liftSafe": true,
-    "specSummary": "대산이노텍(DAESAN) 컴팩트형 전동 체인호이스트 DSS / EDSS · 0.5톤 ~ 5톤 (컴팩트형) · 컴팩트한 디자인과 기능",
+    "specSummary": "대산이노텍(DAESAN) 컴팩트형 전동 체인호이스트 DSS / EDSS · 0.5톤 ~ 2톤 (단상 컴팩트형) · 컴팩트한 디자인과 기능",
     "thumbLocal": "thumbs/ds-1650982258.png",
     "detailUrl": "https://www.daesaninotec.com/shop/item.php?it_id=1650982258",
     "detailImgs": [
@@ -9036,9 +9036,9 @@
     "subCat": "호이스트(대산)",
     "cat": "전동 호이스트",
     "slug": "daesan/1650982298",
-    "cap": "0.5톤 ~ 5톤 (전동트로리)",
+    "cap": "0.5톤 ~ 2톤 (단상 전동트로리)",
     "liftSafe": true,
-    "specSummary": "대산이노텍(DAESAN) 컴팩트형 전동트로리 체인호이스트 DSSM / EDSSM · 0.5톤 ~ 5톤 (전동트로리) · 컴팩트한 디자인과 기능",
+    "specSummary": "대산이노텍(DAESAN) 컴팩트형 전동트로리 체인호이스트 DSSM / EDSSM · 0.5톤 ~ 2톤 (단상 전동트로리) · 컴팩트한 디자인과 기능",
     "thumbLocal": "thumbs/ds-1650982298.png",
     "detailUrl": "https://www.daesaninotec.com/shop/item.php?it_id=1650982298",
     "detailImgs": [
@@ -9249,9 +9249,9 @@
     "subCat": "호이스트(대산)",
     "cat": "전동 호이스트",
     "slug": "daesan/1782691620",
-    "cap": "0.5톤 ~ 3톤 (식품·클린룸용)",
+    "cap": "0.5톤 ~ 2톤 (식품·클린룸용)",
     "liftSafe": true,
-    "specSummary": "대산이노텍(DAESAN) 식품용 전동 체인호이스트 (E)DSTF(M) / (E)DSSF(M) · 0.5톤 ~ 3톤 (식품·클린룸용) · NSF H1 식품등급 윤활유(VG 220) 사용 기어 및 로드체인 윤활에 NSF H1 등급 식품용 윤활유를 적용",
+    "specSummary": "대산이노텍(DAESAN) 식품용 전동 체인호이스트 (E)DSTF(M) / (E)DSSF(M) · 0.5톤 ~ 2톤 (식품·클린룸용) · NSF H1 식품등급 윤활유(VG 220) 사용 기어 및 로드체인 윤활에 NSF H1 등급 식품용 윤활유를 적용",
     "thumbLocal": "thumbs/ds-1782691620.png",
     "detailUrl": "https://www.daesaninotec.com/shop/item.php?it_id=1782691620",
     "detailImgs": [
@@ -9341,9 +9341,9 @@
     "subCat": "호이스트(대산)",
     "cat": "전동 호이스트",
     "slug": "daesan/1793767008",
-    "cap": "1톤 ~ 5톤 (울트라 로우헤드)",
+    "cap": "3톤 · 5톤 (울트라 로우헤드)",
     "liftSafe": true,
-    "specSummary": "대산이노텍(DAESAN) 울트라로우 전동 체인호이스트 DSHUM / EDSHUM · 1톤 ~ 5톤 (울트라 로우헤드) · 헤드룸 길이 최소화 설계 헤드룸 길이를 극한까지 줄인 구조로 최적의 작업공간을 확보",
+    "specSummary": "대산이노텍(DAESAN) 울트라로우 전동 체인호이스트 DSHUM / EDSHUM · 3톤 · 5톤 (울트라 로우헤드) · 헤드룸 길이 최소화 설계 헤드룸 길이를 극한까지 줄인 구조로 최적의 작업공간을 확보",
     "thumbLocal": "thumbs/ds-1793767008.png",
     "detailUrl": "https://www.daesaninotec.com/shop/item.php?it_id=1793767008",
     "detailImgs": [
@@ -9436,9 +9436,9 @@
     "subCat": "호이스트(대산)",
     "cat": "전동 호이스트",
     "slug": "daesan/1650982422",
-    "cap": "0.5톤 ~ 5톤 (로우헤드형)",
+    "cap": "1톤 ~ 5톤 (로우헤드형)",
     "liftSafe": true,
-    "specSummary": "대산이노텍(DAESAN) 로우헤드형 전동 체인호이스트 DSTHM·DSHM / EDSTHM·EDSHM · 0.5톤 ~ 5톤 (로우헤드형) · Hook를 횡행 레일의 하부에 최대 높이까지 권상 할 수 있어 구조물의 최단거리 제한된 건축물이나 선박등 기존의 높이",
+    "specSummary": "대산이노텍(DAESAN) 로우헤드형 전동 체인호이스트 DSTHM·DSHM / EDSTHM·EDSHM · 1톤 ~ 5톤 (로우헤드형) · Hook를 횡행 레일의 하부에 최대 높이까지 권상 할 수 있어 구조물의 최단거리 제한된 건축물이나 선박등 기존의 높이",
     "thumbLocal": "thumbs/ds-1650982422.png",
     "detailUrl": "https://www.daesaninotec.com/shop/item.php?it_id=1650982422",
     "detailImgs": [
@@ -9537,9 +9537,9 @@
     "subCat": "호이스트(대산)",
     "cat": "전동 호이스트",
     "slug": "daesan/1650982469",
-    "cap": "0.5톤 ~ 5톤 (트윈후크형)",
+    "cap": "1톤 ~ 5톤 (트윈후크형)",
     "liftSafe": true,
-    "specSummary": "대산이노텍(DAESAN) 트윈후크형 전동 체인호이스트 DSDHA / DSDHM · 0.5톤 ~ 5톤 (트윈후크형) · 한대의 모터로 두개의 후크가 작동되어 수평유지가 힘들었던 부피가 큰 제품, 길이가 긴 철강류, 고도의 수평이 요구되는",
+    "specSummary": "대산이노텍(DAESAN) 트윈후크형 전동 체인호이스트 DSDHA / DSDHM · 1톤 ~ 5톤 (트윈후크형) · 한대의 모터로 두개의 후크가 작동되어 수평유지가 힘들었던 부피가 큰 제품, 길이가 긴 철강류, 고도의 수평이 요구되는",
     "thumbLocal": "thumbs/ds-1650982469.png",
     "detailUrl": "https://www.daesaninotec.com/shop/item.php?it_id=1650982469",
     "detailImgs": [
@@ -35432,42 +35432,6 @@
     "maker": "엘레판트 (ELEPHANT · 일본)"
   },
   {
-    "id": "ORA-204",
-    "code": "DAESAN-DSN",
-    "name": "대산 체인블럭 DSN 시리즈",
-    "subCat": "체인블럭",
-    "cat": "수동하역·도르래",
-    "slug": "manual/block_chain/daesan",
-    "cap": "규격별 맞춤 견적",
-    "liftSafe": true,
-    "specSummary": "대산 체인블럭 DSN 시리즈 (체인블럭) · 대산 (DAESAN) 정품 · 출고 전 검수·세금계산서 발행·자체 A/S 지원",
-    "thumbLocal": "thumbs/manual_block_chain_daesan_203.jpg",
-    "detailUrl": "http://www.orawinch.co.kr/products/manual/block_chain/daesan/r01.htm",
-    "detailImgs": [
-      {
-        "url": "details_hq/dt_96ba2a94b570.jpg",
-        "kind": "detail"
-      },
-      {
-        "url": "details_hq/dt_2dd4601afd32.jpg",
-        "kind": "spec"
-      },
-      {
-        "url": "details_hq/dt_0271d2ce6766.jpg",
-        "kind": "spec"
-      }
-    ],
-    "specTables": [],
-    "textHints": [],
-    "youtubeIds": [],
-    "pdfs": [],
-    "searchAlias": "DAESAN",
-    "featured": false,
-    "priorityGroup": 4,
-    "sortOrder": 470,
-    "maker": "대산 (DAESAN)"
-  },
-  {
     "id": "ORA-205",
     "code": "BX",
     "name": "휴대용 드릴 체인블럭",
@@ -36066,78 +36030,6 @@
     "maker": "키토 (KITO · 일본)"
   },
   {
-    "id": "ORA-213",
-    "code": "DAESAN-LBD1",
-    "name": "대산 레바블럭 L/B D1 Type",
-    "subCat": "레바블럭",
-    "cat": "수동하역·도르래",
-    "slug": "manual/block_lever/daesan",
-    "cap": "규격별 맞춤 견적",
-    "liftSafe": true,
-    "specSummary": "대산 레바블럭 L/B D1 Type (레바블럭) · 대산 (DAESAN) 정품 · 출고 전 검수·세금계산서 발행·자체 A/S 지원",
-    "thumbLocal": "thumbs/manual_block_lever_daesan_212.jpg",
-    "detailUrl": "http://www.orawinch.co.kr/products/manual/block_lever/daesan/r01.htm",
-    "detailImgs": [
-      {
-        "url": "details_hq/dt_1da0414967f0.jpg",
-        "kind": "detail"
-      },
-      {
-        "url": "details_hq/dt_f7fb676ffab4.jpg",
-        "kind": "spec"
-      },
-      {
-        "url": "details_hq/dt_45145b3912e3.jpg",
-        "kind": "spec"
-      }
-    ],
-    "specTables": [],
-    "textHints": [],
-    "youtubeIds": [],
-    "pdfs": [],
-    "searchAlias": "DAESAN",
-    "featured": false,
-    "priorityGroup": 4,
-    "sortOrder": 479,
-    "maker": "대산 (DAESAN)"
-  },
-  {
-    "id": "ORA-214",
-    "code": "DAESAN-LBD3",
-    "name": "대산 레바블럭 L/B D3 Type",
-    "subCat": "레바블럭",
-    "cat": "수동하역·도르래",
-    "slug": "manual/block_lever/daesan",
-    "cap": "규격별 맞춤 견적",
-    "liftSafe": true,
-    "specSummary": "대산 레바블럭 L/B D3 Type (레바블럭) · 대산 (DAESAN) 정품 · 출고 전 검수·세금계산서 발행·자체 A/S 지원",
-    "thumbLocal": "thumbs/manual_block_lever_daesan_212.jpg",
-    "detailUrl": "http://www.orawinch.co.kr/products/manual/block_lever/daesan/r02.htm",
-    "detailImgs": [
-      {
-        "url": "details_hq/dt_fe3d8c6510aa.jpg",
-        "kind": "detail"
-      },
-      {
-        "url": "details_hq/dt_eb0a4d116039.jpg",
-        "kind": "spec"
-      },
-      {
-        "url": "details_hq/dt_6e4c1568800a.jpg",
-        "kind": "spec"
-      }
-    ],
-    "specTables": [],
-    "textHints": [],
-    "youtubeIds": [],
-    "pdfs": [],
-    "searchAlias": "DAESAN",
-    "featured": false,
-    "priorityGroup": 4,
-    "sortOrder": 480,
-    "maker": "대산 (DAESAN)"
-  },
-  {
     "id": "ORA-215",
     "code": "DL",
     "name": "미니 알루미늄 레바블럭 DL 시리즈",
@@ -36357,42 +36249,6 @@
     "priorityGroup": 4,
     "sortOrder": 483,
     "maker": "SUPER TIL (슈퍼틸)"
-  },
-  {
-    "id": "ORA-218",
-    "code": "DAESAN-WRW",
-    "name": "대산 와이어 로프 윈치",
-    "subCat": "와이어로프윈치",
-    "cat": "수동하역·도르래",
-    "slug": "manual/wr_winch/daesan",
-    "cap": "규격별 맞춤 견적",
-    "liftSafe": true,
-    "specSummary": "대산 와이어 로프 윈치 (와이어로프윈치) · 대산 (DAESAN) 정품 · 출고 전 검수·세금계산서 발행·자체 A/S 지원",
-    "thumbLocal": "thumbs/manual_wr_winch_daesan_217.jpg",
-    "detailUrl": "http://www.orawinch.co.kr/products/manual/wr_winch/daesan/r01.htm",
-    "detailImgs": [
-      {
-        "url": "details_hq/dt_ab71503c02b9.jpg",
-        "kind": "detail"
-      },
-      {
-        "url": "details_hq/dt_fa8c12a8de96.jpg",
-        "kind": "spec"
-      },
-      {
-        "url": "details_hq/dt_906870798440.jpg",
-        "kind": "spec"
-      }
-    ],
-    "specTables": [],
-    "textHints": [],
-    "youtubeIds": [],
-    "pdfs": [],
-    "searchAlias": "DAESAN",
-    "featured": false,
-    "priorityGroup": 4,
-    "sortOrder": 484,
-    "maker": "대산 (DAESAN)"
   },
   {
     "id": "ORA-219",
