@@ -36,6 +36,9 @@
           cur.forEach(function (v, k) {
             if (!target.searchParams.has(k)) target.searchParams.set(k, v);
           });
+          if (/^#(?:product|model)=/i.test(window.location.hash || '')) {
+            target.hash = window.location.hash;
+          }
           window.location.replace(target.toString());
         } catch (e) {
           window.location.replace('https://www.orawinch.co.kr/?cat=%EC%88%98%EB%8F%99%EC%9C%88%EC%B9%98');

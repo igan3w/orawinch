@@ -610,6 +610,31 @@
     const code = String(item.code || '');
     const slug = String(item.oraSlug || '');
     const baseAsset = getAssetBase();
+    if (item.hand) {
+      const h = item.hand;
+      const min = (h.data || []).find(([k]) => k === '브레이크 작동 최소 하중');
+      return {
+        maker: h.maker,
+        origin: h.maker === 'Dutton-Lainson' ? '미국 (Made in USA)' : '원산지 미확인 · 실물 표시 확인 필요',
+        tagline: h.intro,
+        specs: [
+          ['판매 코드', code],
+          ['시리즈 / 품명', h.series],
+          ...(h.data || []),
+          ['치수와 설치 공간', h.dimensions],
+          ['자료 출처', h.source]
+        ],
+        highlights: [h.note, h.dimensions],
+        safetyTips: [h.caution, ...(min ? [min.join(': ')] : [])],
+        applications: [h.use],
+        accessories: [],
+        youtube: [],
+        youtubeSearchUrl: '',
+        gallery: [],
+        links: Array.isArray(item.oraRefs) ? item.oraRefs : [],
+        questions: Array.isArray(h.questions) ? h.questions : []
+      };
+    }
     if (item.oraPcaRope) {
       return {
         maker: 'Portable Winch Co.', origin: '캐나다',
@@ -2068,7 +2093,9 @@
       const col0Letters = tbl.map(r => cleanSpecCell((Array.isArray(r) ? r[0] : '') || '')).filter(c => /^[A-Z](\(mm\))?$/.test(c)).length;
       const hasLetterDim = headLetters >= 3 || col0Letters >= 3;
       const isDimTbl = hasLetterDim || tbl.some(row => row.some(c => /^(A|B|C|D|E|M|K|R|치수|외형|mm)$/i.test(cleanSpecCell(c)) || /치수\(mm\)|외형/i.test(cleanSpecCell(c))));
-      const label = isDimTbl ? `외형 치수표 (단위: mm)` : `실측 상세 제원표 #${tIdx + 1}`;
+      const label = it.hand
+        ? esc(tbl[0][0] + ' · 원도면 단위 미표기')
+        : isDimTbl ? `외형 치수표 (단위: mm)` : `실측 상세 제원표 #${tIdx + 1}`;
       let hiCol = -1;
       let hiRow = -1;
       if (tbl[0] && Array.isArray(tbl[0])) {
@@ -2092,7 +2119,7 @@
         const paddedRow = Array.from({ length: maxCols }, (_, idx) => (Array.isArray(row) && idx < row.length) ? row[idx] : '-');
         const cells = paddedRow.map((cell, cIdx) => {
           let cellText = cleanSpecCell(cell) || '-';
-          if (hasLetterDim && (isHead || cIdx === 0)) {
+          if (!it.hand && hasLetterDim && (isHead || cIdx === 0)) {
             cellText = annotateDimSymbol(cellText, tbl);
           }
           const val = esc(cellText);
@@ -2105,15 +2132,17 @@
       }).join('');
 
       let cadInlineHtml = '';
-      if ((hasLetterDim || isDimTbl) && primaryCad && !cadShownOnce) {
+      const cad = it.hand ? specDiagrams.find(d => d.label === tbl[0][0]) : (!cadShownOnce && primaryCad);
+      if ((hasLetterDim || isDimTbl) && cad) {
         cadShownOnce = true;
+        const cadTitle = it.hand ? cad.label : '외형 치수 도면';
         cadInlineHtml = `
-          <div class="pdp-dim-cad-box" onclick="openOraImgZoom('${esc(primaryCad.src)}', '${esc(it.code)} 외형 치수 도면', window.__CURRENT_PDP_ZOOM_GALLERY, ${primaryCad.zoomIdx})">
+          <div class="pdp-dim-cad-box" onclick="openOraImgZoom('${esc(cad.src)}', '${esc(it.code)} ${esc(cadTitle)}', window.__CURRENT_PDP_ZOOM_GALLERY, ${cad.zoomIdx})">
             <div class="pdp-dim-cad-hdr">
-              <span>📐 외형 치수 기준 도면 (아래 표의 알파벳 기호 A·B·C... 위치 참고)</span>
+              <span>📐 ${it.hand ? esc(cadTitle) : '외형 치수 기준 도면 (아래 표의 알파벳 기호 A·B·C... 위치 참고)'}</span>
               <span class="pdp-dim-cad-zoom">클릭하여 크게 보기 🔍</span>
             </div>
-            <img src="${esc(primaryCad.src)}" alt="${esc(it.code)} 외형 치수 도면" loading="lazy" onerror="this.closest('.pdp-dim-cad-box').style.display='none'" />
+            <img src="${esc(cad.src)}" alt="${esc(it.code)} ${esc(cadTitle)}" loading="lazy" onerror="this.closest('.pdp-dim-cad-box').style.display='none'" />
           </div>
         `;
       }
@@ -2137,8 +2166,8 @@
     return `
       <div class="pdp-rich-section">
         <div class="pdp-sec-head">
-          <span><span class="pdp-sec-num">03</span>실측 제원표 · 외형 치수표 (mm)</span>
-          <span style="font-size:14px;color:#71717A;font-weight:600;">모델 ${esc(it.code)} 기준</span>
+          <span><span class="pdp-sec-num">03</span>${it.hand ? '도면별 치수표 · 원도면 단위 미표기' : '실측 제원표 · 외형 치수표 (mm)'}</span>
+          <span style="font-size:14px;color:#71717A;font-weight:600;">${it.hand && it.code === 'BHW' ? 'HW-1200 참고값' : '모델 ' + esc(it.code) + ' 기준'}</span>
         </div>
         ${htmlTables}
       </div>
@@ -2162,142 +2191,47 @@
     return alias.length === 1 ? alias[0] : null;
   };
 
-  // These eight products have different definitions of capacity and distinct
-  // reference drawings. Share one fact set between the PDP and its print sheet.
+  // Shared helpers for reviewed manual winches rendered through the standard PDP & A4 spec sheet.
+  const handRopeLabel = it => String((it && it.code) || '').startsWith('DLB-') ? '형식별 권취 용량' : '와이어 · 로프';
+  const handConsult = '이동할 물체의 무게와 이동 거리, 설치 공간을 알려주세요. 교체 시 명판과 고정 부위 사진도 보내주시면 사양과 납기를 안내드립니다.';
+  const isPdfRef = url => /\.pdf(?:[?#]|$)/i.test(String(url || ''));
+
   function handSpecRows(hand, esc) {
-    return hand.data.map(([key, value]) =>
+    return (hand.data || []).map(([key, value]) =>
       `<tr><th scope="row">${esc(key)}</th><td>${esc(value)}</td></tr>`
     ).join('');
   }
 
   function handReferences(hand, esc) {
-    return hand.links.map(([label, src]) =>
-      `<a class="pdp-ref-pill" href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`
+    return (hand.links || []).map(([label, src]) =>
+      `<a class="pdp-ref-pill" href="${esc(normImgUrl(src))}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`
     ).join('');
   }
 
-  function renderHandWinch(it, options) {
-    const esc = escapeHtmlOra, h = it.hand, code = esc(it.code);
-    const body = document.getElementById('pdpModalBody');
-    const modal = document.getElementById('pdpModal');
-    window.__SELECTED_PDP_SUBMODEL = '';
-    const drawings = h.drawings || [];
-    window.__CURRENT_PDP_ZOOM_GALLERY = [
-      {src: it.img, caption: h.caption},
-      ...drawings.map(d => ({src: d.src, caption: it.code + ' · ' + d.name}))
-    ];
-    const zoom = index => `const g=window.__CURRENT_PDP_ZOOM_GALLERY;openOraImgZoom(g[${index}].src,g[${index}].caption,g,${index})`;
-    const related = CATALOG_ITEMS.filter(row => row.hand && row.hand.group === h.group && row.code !== it.code);
-    const drawingHtml = drawings.map((d, i) => `
-      <figure class="hand-drawing">
-        <figcaption>${esc(d.name)}</figcaption>
-        <button type="button" aria-label="${esc(d.name)} 원본 확대" onclick="${zoom(i + 1)}">
-          <img src="${esc(d.src)}" alt="${code} ${esc(d.name)}" />
-          <span>원본 확대</span>
-        </button>
-        ${d.values ? `<table aria-label="${code} ${esc(d.name)} 수치">
-          <thead><tr>${d.values.map((_, j) => `<th scope="col">${String.fromCharCode(65 + j)}</th>`).join('')}</tr></thead>
-          <tbody><tr>${d.values.map(n => `<td>${n}</td>`).join('')}</tr></tbody>
-        </table>` : ''}
-      </figure>`).join('');
-    document.getElementById('pdpModalTitle').textContent = it.code + ' · 수동윈치';
-    body.innerHTML = `
-      <div class="pdp-ed-wrap hand-pdp">
-        <div class="pdp-ed-top">
-          <div class="hand-photos">
-            <button type="button" class="hand-main-photo" onclick="${zoom(0)}" aria-label="${code} 원본 사진 확대">
-              ${handWinchPhoto(it, h.crop === 'ratchet' ? 210 : 264, true)}
-              <span class="pdp-zoom-pill">원본 확대</span>
-            </button>
-            <p class="hand-caption">${esc(h.caption)}</p>
-            <div class="hand-actions">
-              <button type="button" class="pdp-hero-trust-btn" onclick="copyProductDirectLink('${code}')">제품 링크 복사</button>
-              <button type="button" class="pdp-hero-trust-btn" onclick="printProductSpecSheet('${code}')">제원서 인쇄 / PDF</button>
-            </div>
-          </div>
-          <section>
-            <h2 class="mono">${code}</h2>
-            <h3>${esc(h.title)}</h3>
-            <p>${esc(h.intro)}</p>
-            <div class="hand-kpis">
-              <div>${esc(h.label)}<strong>${esc(h.cap)}</strong></div>
-              <div>${it.code.startsWith('DLB-') ? '형식별 권취 용량' : '와이어 · 로프'}<strong>${esc(h.rope)}</strong></div>
-            </div>
-            <p class="hand-note">${esc(h.note)}</p>
-            <div class="hand-actions">
-              <a href="tel:1600-5157" class="pdp-tel-btn">전화 상담 1600-5157</a>
-              <button type="button" class="btn-primary-corp" onclick="requestConsultFromPdp('${code}')">이 모델 견적 문의</button>
-            </div>
-          </section>
+  function renderPdpQuestionsAndRefs(p, esc) {
+    const q = Array.isArray(p.questions) ? p.questions : [];
+    const links = Array.isArray(p.links) ? p.links : [];
+    const faqHtml = q.length ? `
+      <div class="pdp-rich-section">
+        <div class="pdp-sec-head"><span><span class="pdp-sec-num">07</span>자주 묻는 질문</span></div>
+        <div style="display:grid;gap:10px;">
+          ${q.map(([question, answer]) => `
+            <details class="pdp-ed-col-box" open style="padding:14px 16px;">
+              <summary style="cursor:pointer;font-size:15.5px;font-weight:800;color:#093268;line-height:1.45;">${esc(question)}</summary>
+              <p style="margin:8px 0 0;font-size:15px;color:#334155;line-height:1.68;">${esc(answer)}</p>
+            </details>
+          `).join('')}
         </div>
-        <section class="pdp-rich-section">
-          <h3 class="pdp-sec-head"><span><span class="pdp-sec-num">01</span>${code} 제원${it.code === 'BHW' ? ' · 제품군 예시' : ''}</span></h3>
-          <table class="hand-spec" aria-label="${code} 제원표"><tbody>${handSpecRows(h, esc)}</tbody></table>
-          <p class="hand-note">${esc(h.caution)}</p>
-          ${related.length ? `<div class="hand-related"><b>같은 시리즈 살펴보기</b>${related.map(row =>
-            `<button type="button" class="view-btn" onclick="openProductDetailByCode('${esc(row.code)}')">${esc(row.code)} ↗</button>`
-          ).join('')}</div>` : ''}
-        </section>
-        <section class="pdp-rich-section">
-          <h3 class="pdp-sec-head"><span><span class="pdp-sec-num">02</span>치수와 설치 공간</span></h3>
-          <p>${esc(h.dimensions)}</p>
-          ${drawingHtml ? `<div class="hand-drawings">${drawingHtml}</div>` : ''}
-          <p class="hand-caption">자료: ${esc(h.source)}</p>
-          <div class="hand-related">${handReferences(h, esc)}</div>
-        </section>
-        <section class="pdp-rich-section">
-          <h3 class="pdp-sec-head"><span><span class="pdp-sec-num">03</span>자주 묻는 질문</span></h3>
-          ${h.questions.map(([q, a]) => `<h4>${esc(q)}</h4><p>${esc(a)}</p>`).join('')}
-        </section>
-        <section class="pdp-rich-section">
-          <h3>오라테크에 문의하실 때</h3>
-          <p>이동할 물체의 무게와 이동 거리, 설치할 공간을 알려주세요. 기존 장비를 교체하신다면 명판과 고정 부위 사진도 도움이 됩니다. 와이어 포함 여부와 납기도 함께 안내해 드립니다.</p>
-          <div class="hand-actions"><a href="tel:1600-5157" class="pdp-tel-btn">대표전화 1600-5157</a>
-            <button type="button" class="btn-primary-corp" onclick="requestConsultFromPdp('${code}')">${code} 견적 문의</button>
-          </div>
-        </section>
-      </div>
-      <div class="pdp-mobile-cta-bar">
-        <a class="pdp-mobile-cta-call" href="tel:1600-5157">1600-5157 전화</a>
-        <button type="button" class="pdp-mobile-cta-quote" onclick="requestConsultFromPdp('${code}')">이 모델 견적 문의</button>
-      </div>`;
-    modal.dataset.productCode = it.code;
-    window.__oraWriteProductRoute(it.code, options.fromUrl);
-    openModalById('pdpModal');
-    body.scrollTop = 0;
+      </div>` : '';
+    const refHtml = links.length ? `
+      <div class="pdp-rich-section">
+        <div class="pdp-sec-head"><span>공식 참고 자료 (${links.length}건)</span></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          ${links.map(({ label, url }) => `<a class="pdp-ref-pill" href="${esc(normImgUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join('')}
+        </div>
+      </div>` : '';
+    return faqHtml + refHtml;
   }
-
-  function printHandWinch(it, esc) {
-    const w = window.open('', '_blank', 'width=900,height=850');
-    if (!w) { alert('팝업 차단을 해제한 뒤 다시 눌러주세요.'); return; }
-    const h = it.hand;
-    const url = 'https://www.orawinch.co.kr/#product=' + encodeURIComponent(it.code);
-    w.document.open();
-    w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
-      <title>오라테크 · ${esc(it.code)} 제원서</title>
-      <style>
-        @page {size:A4;margin:15mm} body{font:10pt/1.55 "Malgun Gothic",sans-serif;color:#17243b;margin:0;word-break:keep-all}
-        header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0e448a;padding-bottom:10px}
-        header div{width:70%}h1{font-size:21pt;margin:0;color:#093268} h2{font-size:13pt;margin:13px 0 4px}
-        table{width:100%;border-collapse:collapse;margin-top:14px} th,td{border:1px solid #bdcadc;text-align:left;padding:5px 9px}
-        th{width:32%;background:#f1f5f9} a{margin-right:12px;color:#093268} p{margin:5px 0}footer{margin-top:15px;border-top:1px solid #bdcadc;padding-top:10px}
-      </style></head><body>
-      <header><div>오라테크 · 수동윈치 제원서<h1>${esc(it.code)}</h1><b>${esc(h.title)}</b><p>${esc(h.caption)}</p></div>
-        ${handWinchPhoto(it, 102)}</header>
-      <p>${esc(h.note)}</p>
-      <table><tbody>${handSpecRows(h, esc)}</tbody></table>
-      <h2>치수와 설치 공간</h2><p>${esc(h.dimensions)}</p>
-      ${(h.drawings || []).filter(d => d.values).map(d =>
-        `<p><b>${esc(d.name)}</b> · ${d.values.map((n, j) => String.fromCharCode(65+j) + ' ' + n).join(' / ')}</p>`
-      ).join('')}
-      <h2>작업 전 확인</h2><p>${esc(h.caution)}</p>
-      <h2>자료 · ${esc(h.source)}</h2>${handReferences(h, esc)}
-      <footer>오라테크 · 1600-5157 · <a href="${url}">${url}</a></footer>
-      </body></html>`);
-    w.onload = () => w.print();
-    w.document.close();
-  }
-
 
   window.renderEnhancedProductDetailModal = function (code, options = {}) {
     const it = window.findOraCatalogItemByCode(code);
@@ -2306,11 +2240,11 @@
     try { CURRENT_PDP_ITEM = it; } catch (_) {}
     if (window.fireNaverConversion) window.fireNaverConversion('view_content');
 
-    if (it.hand) return renderHandWinch(it, options);
+    const hand = it.hand;
     const baseAsset = getAssetBase();
     const profile = buildRichProfileForItem(it);
     const _verifiedOraMaker = String(it.oraMaker || '').trim();
-    if (_verifiedOraMaker && _verifiedOraMaker !== '오라테크 공식공급') {
+    if (!hand && _verifiedOraMaker && _verifiedOraMaker !== '오라테크 공식공급') {
       profile.maker = _verifiedOraMaker;
       // 스펙표 내 제조사/브랜드 행 및 확정 원산지 화이트리스트 동기화 (대외무역법 준수: 검증된 정품 제조사만 단일 국가 표기)
       if (Array.isArray(profile.specs)) {
@@ -2338,6 +2272,7 @@
     const myGroupKey = typeof getGalleryGroupMeta === 'function' ? getGalleryGroupMeta(it).key : it.series;
     const siblings = it.oraAccessory || it.oraPendingVerification || ['DU-시리즈', 'DU-250', 'Y2-SERIES'].includes(it.code) ? [] : CATALOG_ITEMS.filter(x => {
       if (x.oraAccessory || x.oraPendingVerification) return false;
+      if (hand || x.hand) return Boolean(hand && x.hand && hand.group === x.hand.group);
       if (typeof getGalleryGroupMeta === 'function') return getGalleryGroupMeta(x).key === myGroupKey;
       return x.series === it.series;
     }).slice(0, 30);
@@ -2370,7 +2305,7 @@
     }
     const heroZoomItems = uniqHero.map((u, i) => ({
       src: u,
-      zoomIdx: pushZoomItem(u, `${it.code} 대표 사진 #${i + 1}`)
+      zoomIdx: pushZoomItem(u, hand ? hand.caption : `${it.code} 대표 사진 #${i + 1}`)
     }));
     const detailZoomItems = proxiedDetailImgs.map((d) => ({
       ...d,
@@ -2441,7 +2376,7 @@
             ${detailZoomItems.map((d, idx) => `
               <figure class="pdp-detail-img-card" onclick="openOraImgZoom('${esc(d.src)}', '${esc(d.caption)}', window.__CURRENT_PDP_ZOOM_GALLERY, ${d.zoomIdx})">
                 <div class="pdp-detail-img-box">
-                  <img src="${esc(d.src)}" alt="${esc(d.caption)}" loading="lazy" onload="if(this.naturalWidth>0 && this.naturalHeight/this.naturalWidth>1.8){this.classList.add('is-tall-sheet');var p=this.parentElement&&this.parentElement.querySelector('.pdp-zoom-pill');if(p)p.textContent='긴 상세 · 나눠보기';}" onerror="var fg=this.closest('figure');if(fg){fg.style.display='none';var g=fg.parentElement;var c=document.getElementById('pdpDetailImgCnt');if(g&&c){c.textContent=g.querySelectorAll('figure:not([style*=\"display: none\"])').length;}}" />
+                  <img src="${esc(d.src)}" alt="${esc(d.caption)}" loading="lazy" onload="if(this.naturalWidth>0 && this.naturalHeight/this.naturalWidth>1.8){this.classList.add('is-tall-sheet');var p=this.parentElement&&this.parentElement.querySelector('.pdp-zoom-pill');if(p)p.textContent='긴 상세 · 나눠보기';}" onerror="var fg=this.closest('figure');if(fg){fg.style.display='none';var g=fg.parentElement;var c=document.getElementById('pdpDetailImgCnt');if(g&&c){c.textContent=g.querySelectorAll('figure:not([style*=&quot;display: none&quot;])').length;}}" />
                   <span class="pdp-zoom-pill">원본 확대</span>
                 </div>
                 <figcaption>${esc(d.label || '실물 상세 사진')} #${idx + 1}</figcaption>
@@ -2452,6 +2387,7 @@
       `
       : '';
 
+    const addons = (hand || it.oraAccessory || it.oraPendingVerification || isVerifiedPCW) ? [] : getCategoryAddonOptions(it);
     const oraSpecHtml = renderOraSpecTablesHtml(it, esc, detailZoomItems);
     const makerTabsHtml = renderMakerOfficialTabsHtml(it, esc);
 
@@ -2464,8 +2400,8 @@
         <div class="pdp-ed-top">
           <div class="pdp-hero-left">
             ${heroZoomItems.length ? `
-            <div class="pdp-hero-stage" style="cursor:zoom-in;" title="클릭 시 원본 확대" onclick="const m=document.getElementById('pdpHeroMainImg');openOraImgZoom(m.dataset.rawSrc||m.src, '${esc(it.code)} 대표 사진', window.__CURRENT_PDP_ZOOM_GALLERY, Number(m.dataset.zoomIdx||0))">
-              <img id="pdpHeroMainImg" src="${esc(heroZoomItems[0].src)}" data-raw-src="${esc(heroZoomItems[0].src)}" data-zoom-idx="${heroZoomItems[0].zoomIdx}" alt="${esc(it.code)}" ${/jhlift\.or\.kr/i.test(String(heroZoomItems[0].src || '')) ? 'crossorigin="anonymous" onload="window.cleanJhLogoOnImg && window.cleanJhLogoOnImg(this)"' : ''} onerror="window.handleOraImgError && window.handleOraImgError(this)" />
+            <div class="pdp-hero-stage" style="cursor:zoom-in;" title="클릭 시 원본 확대" onclick="const m=document.getElementById('pdpHeroMainImg');openOraImgZoom(m.dataset.rawSrc||m.src, '${esc(hand ? hand.caption : (it.code + ' 대표 사진'))}', window.__CURRENT_PDP_ZOOM_GALLERY, Number(m.dataset.zoomIdx||0))">
+              ${hand && hand.crop ? handWinchPhoto(it, hand.crop === 'ratchet' ? 210 : 264, true) : `<img id="pdpHeroMainImg" src="${esc(heroZoomItems[0].src)}" data-raw-src="${esc(heroZoomItems[0].src)}" data-zoom-idx="${heroZoomItems[0].zoomIdx}" alt="${esc(it.code)}" ${/jhlift\.or\.kr/i.test(String(heroZoomItems[0].src || '')) ? 'crossorigin="anonymous" onload="window.cleanJhLogoOnImg && window.cleanJhLogoOnImg(this)"' : ''} onerror="window.handleOraImgError && window.handleOraImgError(this)" />`}
               <span class="pdp-zoom-pill" style="bottom:10px;right:10px;">클릭 확대</span>
             </div>
             ` : `<div class="pdp-hero-stage"><img src="${esc(window.ORA_NO_IMG_SVG)}" alt="${esc(it.code)} 확인된 제품 사진 준비 중" /></div>`}
@@ -2479,10 +2415,10 @@
               </div>
             ` : ''}
             <div class="pdp-hero-trust-card">
-              <div class="pdp-hero-trust-row">${it.oraPcaRope ? '제조사 규격 기준 · 공급 여부 별도 문의' : '✓ 오라테크 공식 검수 · 국내 직영 A/S · 부품 상시 보유'}</div>
-              <div class="pdp-hero-trust-sub">현장 하중·전원(단상/삼상/DC)·양정 조건을 알려주시면 담당 엔지니어가 최적 사양을 무료로 검토해 드립니다. (직통 1600-5157)</div>
+              <div class="pdp-hero-trust-row">${hand ? esc(hand.caption) : it.oraPcaRope ? '제조사 규격 기준 · 공급 여부 별도 문의' : '✓ 오라테크 공식 검수 · 국내 직영 A/S · 부품 상시 보유'}</div>
+              <div class="pdp-hero-trust-sub">${hand ? handConsult : '현장 하중·전원(단상/삼상/DC)·양정 조건을 알려주시면 담당 엔지니어가 최적 사양을 무료로 검토해 드립니다. (직통 1600-5157)'}</div>
               <div class="pdp-hero-trust-actions">
-                ${heroZoomItems.length ? `<button type="button" class="pdp-hero-trust-btn" onclick="const m=document.getElementById('pdpHeroMainImg');openOraImgZoom(m.dataset.rawSrc||m.src, '${esc(it.code)} 대표 사진', window.__CURRENT_PDP_ZOOM_GALLERY, Number(m.dataset.zoomIdx||0))">🔍 사진 크게 보기 (${heroZoomItems.length}장)</button>` : ''}
+                ${heroZoomItems.length ? `<button type="button" class="pdp-hero-trust-btn" onclick="const m=document.getElementById('pdpHeroMainImg');openOraImgZoom(m.dataset.rawSrc||m.src, '${esc(hand ? hand.caption : (it.code + ' 대표 사진'))}', window.__CURRENT_PDP_ZOOM_GALLERY, Number(m.dataset.zoomIdx||0))">🔍 사진 크게 보기 (${heroZoomItems.length}장)</button>` : ''}
                 ${puDrawing ? `<button type="button" class="pdp-hero-trust-btn" onclick="openOraImgZoom('${esc(puDrawing.src)}', 'PU-200B 외형 치수 도면', window.__CURRENT_PDP_ZOOM_GALLERY, ${puDrawing.zoomIdx})">📐 PU-200B 외형 치수 도면</button>` : ''}
                 <button type="button" class="pdp-hero-trust-btn" onclick="copyProductDirectLink('${esc(it.code)}')">🔗 이 제품 링크 복사</button>
                 <button type="button" class="pdp-hero-trust-btn" onclick="printProductSpecSheet('${esc(it.code)}')">📄 제품 제원서(PDF)</button>
@@ -2494,6 +2430,7 @@
           <div style="display:flex;flex-direction:column;justify-content:space-between;">
             <div>
               <div class="pdp-ed-eyebrow">${esc(it.oraAccessory ? '부속품' : isBatteryPCW ? '배터리윈치' : it.cat)} · ${(() => {
+                if (hand) return esc(hand.use);
                 if (it.oraPcaRope) return '견인 로프';
                 if (it.oraAccessory) return '장비 제어용 무선리모컨';
                 if (it.oraPendingVerification) return '모델·용도 확인 필요';
@@ -2540,11 +2477,12 @@
 
               <div class="pdp-ed-kpi-strip">
                 <div class="pdp-ed-kpi-cell">
-                  <div class="pdp-ed-kpi-lbl">${isVerifiedPCW ? '최대 견인력' : '정격 하중'}</div>
+                  <div class="pdp-ed-kpi-lbl">${hand ? esc(hand.label) : isVerifiedPCW ? '최대 견인력' : '정격 하중'}</div>
                   <div id="pdpKpiCap" data-default="${esc(it.cap)}" class="pdp-ed-kpi-val mono" style="color:#0E448A;transition:background .25s;">${esc(it.cap)}</div>
                 </div>
                 <div class="pdp-ed-kpi-cell">
                   <div class="pdp-ed-kpi-lbl">${(() => {
+                    if (hand) return handRopeLabel(it);
                     const c = (it.oraSubCat || it.cat || '') + ' ' + (it.series || '');
                     if (/핸드파레트|파레트|파렛트|스태커|포크리프트/.test(c)) return '포크 · 양정';
                     if (/테이블|리프트|고소작업|대차|드럼/.test(c)) return '규격 · 상승높이';
@@ -2570,11 +2508,11 @@
                 </div>
               ` : ''}
 
-              ${!it.oraAccessory && !it.oraPendingVerification && !isVerifiedPCW ? `
+              ${addons.length ? `
               <div style="margin:0 0 18px 0;">
                 <div style="font-size:15.5px;font-weight:700;color:#334155;margin-bottom:8px;">함께 문의할 현장 옵션 선택</div>
                 <div class="pdp-opt-grid">
-                  ${getCategoryAddonOptions(it).map(o => `<label style="border:1px solid #DCE6F2;border-radius:4px;padding:8px 11px;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:15.5px;color:#1E293B;background:#F5F9FF;"><input type="checkbox" id="${o.id}" /> ${esc(o.name)}</label>`).join('')}
+                  ${addons.map(o => `<label style="border:1px solid #DCE6F2;border-radius:4px;padding:8px 11px;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:15.5px;color:#1E293B;background:#F5F9FF;"><input type="checkbox" id="${o.id}" /> ${esc(o.name)}</label>`).join('')}
                 </div>
               </div>
               ` : ''}
@@ -2620,7 +2558,7 @@
         <!-- SECTION 02: 표준 기술 사양표 -->
         <div class="pdp-rich-section">
           <div class="pdp-sec-head">
-            <span><span class="pdp-sec-num">02</span>표준 기술 사양표</span>
+            <span><span class="pdp-sec-num">02</span>표준 기술 사양표${hand && it.code === 'BHW' ? ' · 제품군 예시' : ''}</span>
             <span style="font-size:14px;color:#71717A;font-weight:600;">${esc(profile.origin)}</span>
           </div>
           <div class="pdp-table-scroll">
@@ -2663,7 +2601,7 @@
             <div class="pdp-scroll-hint">← 표를 좌우로 밀어 전체 모델 사양을 비교하세요 →</div>
             <div class="pdp-table-scroll">
               <table class="pdp-ed-table pdp-ed-table--siblings">
-                <thead><tr><th>모델코드</th><th>정격하중</th><th>로프/체인</th><th>세부 사양</th><th style="text-align:center;">문의</th></tr></thead>
+                <thead><tr><th>모델코드</th><th>${hand ? esc(hand.label) : '정격하중'}</th><th>${hand ? handRopeLabel(it) : '로프/체인'}</th><th>세부 사양</th><th style="text-align:center;">문의</th></tr></thead>
                 <tbody>${siblings.map(s => `<tr style="${s.code === it.code ? 'background:#F0F6FF;font-weight:700;' : ''}">
                   <td class="mono pdp-sib-code" onclick="openProductDetailByCode('${esc(s.code)}')">${esc(s.code)}</td>
                   <td class="mono pdp-sib-cap">${esc(s.cap)}</td>
@@ -2676,16 +2614,18 @@
           </div>
         ` : ''}
 
+        ${hand ? renderPdpQuestionsAndRefs(profile, esc) : ''}
+
         ${(() => {
           const pdfLinks = (Array.isArray(it.oraPdfs) ? it.oraPdfs : []).map((p, idx) => {
             if (typeof p === 'string') return { label: `공식 카탈로그·도면 PDF #${idx + 1}`, url: p };
             if (p && p.url) return { label: p.label || `공식 카탈로그·도면 PDF #${idx + 1}`, url: p.url };
             return null;
-          }).filter(lk => lk && /\.pdf(\?|$)/i.test(String(lk.url || '')));
+          }).filter(lk => lk && isPdfRef(lk.url));
           if (!pdfLinks.length) return '';
           return `
             <div class="pdp-rich-section">
-              <div class="pdp-sec-head"><span>${isVerifiedPCW ? '제조사 공식 자료 PDF' : '공식 인증서 · 외형도 · 전기도면 · 카탈로그 PDF'} (${pdfLinks.length}종)</span></div>
+              <div class="pdp-sec-head"><span>${(hand || isVerifiedPCW) ? '제조사 공식 자료 PDF' : '공식 인증서 · 외형도 · 전기도면 · 카탈로그 PDF'} (${pdfLinks.length}종)</span></div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 ${pdfLinks.map(lk => `<a href="${esc(lk.url)}" target="_blank" rel="noopener" class="pdp-ref-pill pdp-ref-pill--pdf">📄 ${esc(lk.label)} ↗</a>`).join('')}
               </div>
@@ -2699,15 +2639,15 @@
           <div class="pdp-ed-footer-grid">
             <div class="pdp-ed-footer-item">
               <b>출고 및 화물 발송</b>
-              <span>${it.oraPcaRope ? '모델별 공급 여부와 출고일은 견적 시 확인하세요.' : '평일 오후 3시 이전 주문·입금 확인 시 당일 택배 및 경동화물 상차 출고'}</span>
+              <span>${(hand || it.oraPcaRope) ? '모델별 공급 여부와 출고일은 견적 시 확인하세요.' : '평일 오후 3시 이전 주문·입금 확인 시 당일 택배 및 경동화물 상차 출고'}</span>
             </div>
             <div class="pdp-ed-footer-item">
-              <b>자체 A/S · 부품 수급</b>
-              <span>서울 중구 청계천로 110 본사 매장 운영${it.oraPcaRope ? '' : ' · 소모품·핵심 부품 상시 보유'}</span>
+              <b>${hand ? '정비 · 부품 문의' : '자체 A/S · 부품 수급'}</b>
+              <span>서울 중구 청계천로 110 본사 매장 운영${(hand || it.oraPcaRope) ? '' : ' · 소모품·핵심 부품 상시 보유'}</span>
             </div>
             <div class="pdp-ed-footer-item">
               <b>견적서 · 세금계산서</b>
-              <span>전자세금계산서 당일 발행 · 관공서·기업 품의용 정식 견적서 및 규격서 지원</span>
+              <span>${hand ? '견적서와 규격서 등 필요한 서류를 말씀해 주세요.' : '전자세금계산서 당일 발행 · 관공서·기업 품의용 정식 견적서 및 규격서 지원'}</span>
             </div>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid #C3D4E9;font-size:16.5px;">
@@ -2722,6 +2662,13 @@
       </div>
     `;
 
+    if (hand && heroZoomItems.length) {
+      const main = document.getElementById('pdpHeroMainImg');
+      if (main) {
+        main.dataset.rawSrc = heroZoomItems[0].src;
+        main.dataset.zoomIdx = String(heroZoomItems[0].zoomIdx);
+      }
+    }
     const modal = document.getElementById('pdpModal');
     if (modal) {
       modal.dataset.productCode = it.code;
@@ -2748,15 +2695,16 @@
       const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
       const it = (typeof CATALOG_ITEMS !== 'undefined' ? CATALOG_ITEMS : []).find(x => String(x.code || '').toUpperCase() === String(code || '').toUpperCase());
       if (!it) { alert('제품 정보를 찾을 수 없습니다.'); return; }
-      if (it.hand) return printHandWinch(it, esc);
+      const hand = it.hand;
       const heroEl = document.getElementById('pdpHeroMainImg');
-      const imgSrc = (heroEl && heroEl.src) ? heroEl.src : (it.img || '');
+      const imgSrc = (!hand && heroEl && heroEl.src) ? heroEl.src : (it.img || '');
       const cleanName = String(it.oraName || it.series || it.code).replace(/^\[[^\]]+\]\s*/, '');
       const makerEl = document.querySelector('.pdp-ed-kpi-strip .pdp-ed-kpi-cell:nth-child(3) .pdp-ed-kpi-val');
-      const makerTxt = makerEl ? makerEl.textContent.trim() : (it.maker || '오라테크 취급 정품');
-      const feats = Array.isArray(it.oraTextHints) && it.oraTextHints.length ? it.oraTextHints.slice(0, 8) : [];
+      const makerTxt = hand ? hand.maker : (makerEl ? makerEl.textContent.trim() : (it.maker || '오라테크 취급 정품'));
+      const feats = !hand && Array.isArray(it.oraTextHints) && it.oraTextHints.length ? it.oraTextHints.slice(0, 8) : [];
       const dt = new Date().toLocaleDateString('ko-KR');
       const url = 'https://www.orawinch.co.kr/?model=' + encodeURIComponent(it.code);
+      const handDrawingValues = d => (d.values || []).map((n, i) => String.fromCharCode(65 + i) + '&nbsp;' + esc(String(n))).join(' · ');
       const html = `<!doctype html><html lang="ko"><head><meta charset="UTF-8"><title>${esc(it.code)} 제품 제원서 — 오라테크</title>
         <style>
           @page { size: A4; margin: 14mm; }
@@ -2778,9 +2726,18 @@
           .box ul { margin:0; padding-left:18px; font-size:13px; color:#334155; }
           .ftr { border-top:1.5px solid #CBD5E1; padding-top:10px; margin-top:20px; display:flex; justify-content:space-between; font-size:12px; color:#475569; }
           @media print { .no-print { display:none; } }
+          ${hand ? `
+          body { font-size:12px; line-height:1.45; word-break:keep-all; overflow-wrap:anywhere; }
+          .hdr, .hero, table, .box { margin-bottom:10px; } .hero { gap:14px; } .hero table { margin:0; }
+          table { font-size:12px; } th, td { padding:5px 8px; } th { width:148px; } .hero th { width:104px; }
+          .photo { padding:8px; } .sub, .ftr { font-size:11px; } .name, .code, .box h3 { margin-bottom:4px; }
+          .box { padding:9px 12px; } .box h3 { font-size:13.5px; } .ftr { margin-top:10px; padding-top:8px; }
+          .hero, .box, tr, .ftr { break-inside:avoid; } .box a { display:inline-block; margin-right:10px; color:#093268; }
+          .dims { display:flex; align-items:center; gap:10px; margin-top:6px; } .dims img { width:88px; height:54px; object-fit:contain; }
+          ` : ''}
         </style></head><body>
         <div class="no-print" style="background:#0B2A5B;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-          <span>📄 A4 1페이지 제품 제원서 — 인쇄 대화상자에서 <b>PDF로 저장</b>을 선택하세요.</span>
+          <span>📄 ${hand ? '오라테크 제품 제원서' : 'A4 1페이지 제품 제원서'} — 인쇄 대화상자에서 <b>PDF로 저장</b>을 선택하세요.</span>
           <button onclick="window.print()" style="background:#fff;color:#0B2A5B;border:none;padding:6px 14px;border-radius:6px;font-weight:800;cursor:pointer;">🖨️ 인쇄 / PDF 저장</button>
         </div>
         <div class="hdr">
@@ -2788,33 +2745,50 @@
           <div class="meta">발행일: ${dt}<br>직통상담: <b>1600-5157</b></div>
         </div>
         <div class="hero">
-          <div class="photo"><img src="${imgSrc}" alt="${esc(it.code)}" /></div>
+          <div class="photo">${hand ? `<a href="${esc(normImgUrl(it.img))}" target="_blank" rel="noopener noreferrer" aria-label="원본 사진 확대">${hand.crop ? handWinchPhoto({ ...it, img: normImgUrl(it.img) }, 150) : `<img src="${esc(normImgUrl(it.img))}" alt="${esc(it.code)}" />`}</a><div class="sub">${esc(hand.caption)}</div>` : `<img src="${imgSrc}" alt="${esc(it.code)}" />`}</div>
           <div>
             <div class="code">${esc(it.code)}</div>
             <div class="name">${esc(cleanName)}</div>
             <table>
               <tr><th>품목 구분</th><td>${esc(it.oraSubCat || it.cat)}</td></tr>
-              <tr><th>정격 하중</th><td><b>${esc(it.cap || '상세 제원표 참조')}</b></td></tr>
-              <tr><th>${/핸드파레트|파레트|파렛트|스태커|포크리프트/.test((it.oraSubCat||it.cat||'')+' '+(it.series||'')) ? '포크 · 양정' : (/테이블|리프트|고소작업|대차|드럼/.test((it.oraSubCat||it.cat||'')+' '+(it.series||'')) ? '규격 · 상승높이' : (/트로리|트롤리|클램프|마그넷|도비|롤러|크레인|밸런서|리모컨|주문제작|무대/.test((it.oraSubCat||it.cat||'')+' '+(it.series||'')) ? '적용 규격 · 사양' : '로프 / 체인'))}</th><td>${esc(it.rope || '상세 도면·제원 참조')}</td></tr>
+              <tr><th>${hand ? esc(hand.label) : '정격 하중'}</th><td><b>${esc(it.cap || '상세 제원표 참조')}</b></td></tr>
+              <tr><th>${hand ? handRopeLabel(it) : (/핸드파레트|파레트|파렛트|스태커|포크리프트/.test((it.oraSubCat||it.cat||'')+' '+(it.series||'')) ? '포크 · 양정' : (/테이블|리프트|고소작업|대차|드럼/.test((it.oraSubCat||it.cat||'')+' '+(it.series||'')) ? '규격 · 상승높이' : (/트로리|트롤리|클램프|마그넷|도비|롤러|크레인|밸런서|리모컨|주문제작|무대/.test((it.oraSubCat||it.cat||'')+' '+(it.series||'')) ? '적용 규격 · 사양' : '로프 / 체인')))}</th><td>${esc(it.rope || '상세 도면·제원 참조')}</td></tr>
               <tr><th>제조사</th><td>${esc(makerTxt)}</td></tr>
             </table>
           </div>
         </div>
-        ${it.spec ? `<div class="box"><h3>📋 주요 사양 요약</h3><div style="font-size:13.5px;color:#334155;">${esc(it.spec)}</div></div>` : ''}
+        ${hand ? `
+          <table><tbody>${handSpecRows(hand, esc)}</tbody></table>
+          <div class="box"><h3>📐 치수와 설치 공간</h3><div>${esc(hand.dimensions)}</div>
+            ${(hand.drawings || []).map(d => `<div class="dims"><img src="${esc(normImgUrl(d.src))}" alt="${esc(d.name)}"><div><b>${esc(d.name)}</b>${d.values && d.values.length ? `<br>${handDrawingValues(d)}` : ''}</div></div>`).join('')}
+          </div>
+          <div class="box"><h3>⚠️ 작업 전 확인</h3><div>${esc(hand.note)}</div><div style="margin-top:4px;">${esc(hand.caution)}</div>
+            <div style="margin-top:6px;font-size:11.5px;color:#475569;">자료: ${esc(hand.source)}</div>
+            <div style="margin-top:4px;">${handReferences(hand, esc)}</div>
+          </div>
+        ` : (it.spec ? `<div class="box"><h3>📋 주요 사양 요약</h3><div style="font-size:13.5px;color:#334155;">${esc(it.spec)}</div></div>` : '')}
         ${feats.length ? `<div class="box"><h3>✅ 주요 특징 및 적용 포인트</h3><ul>${feats.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
         <div class="box"><h3>📞 현장 맞춤 견적 · 기술 검토 안내</h3>
-          <div style="font-size:13px;color:#334155;">현장 하중·전원(단상 220V / 삼상 380V / DC)·양정 조건을 알려주시면 담당 엔지니어가 최적 사양과 납기를 무료로 검토해 드립니다.<br>온라인 상세보기: ${url}</div>
+          <div style="font-size:13px;color:#334155;">${hand ? handConsult : '현장 하중·전원(단상 220V / 삼상 380V / DC)·양정 조건을 알려주시면 담당 엔지니어가 최적 사양과 납기를 무료로 검토해 드립니다.'}<br>온라인 상세보기: ${url}</div>
         </div>
         <div class="ftr">
           <span>상호: 오라테크 | 사업자등록번호: 104-05-66181 | 대표전화: 1600-5157</span>
           <span>www.orawinch.co.kr</span>
         </div>
-        <script>setTimeout(function(){ window.print(); }, 450);<\/script>
+        ${hand ? '<script>window.addEventListener("load",function(){window.print()},{once:true});<\/script>' : '<script>setTimeout(function(){ window.print(); }, 450);<\/script>'}
       </body></html>`;
       const w = window.open('', '_blank', 'width=900,height=1050');
       if (!w) { alert('팝업 차단을 해제한 뒤 다시 눌러주세요.'); return; }
       w.document.open();
       w.document.write(html);
+      if (hand) {
+        w.document.querySelector('.photo a')?.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || !window.openOraImgZoom || !document.getElementById('oraImgZoomModal')) return;
+          event.preventDefault();
+          window.focus();
+          window.openOraImgZoom(it.img, hand.caption, [{ src: it.img, caption: hand.caption }], 0);
+        });
+      }
       w.document.close();
     } catch (e) {
       alert('제원서 생성 오류: ' + e.message);
