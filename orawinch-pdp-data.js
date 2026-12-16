@@ -1001,8 +1001,17 @@
     }
 
     // 7. 크레인 & 주문제작·특수납품
-    if (item.cat === '제작윈치' || item.cat === '크레인/주문제작' || slug.startsWith('crane/') || slug.startsWith('winch/order_made/')) {
-      const isCrane = slug.startsWith('crane/');
+    const _rawName = String(item.oraName || item.series || '');
+    const _isWinchStacker = /윈치스테커|윈치스태커|핸드윈치형리프트|포크리프트/.test(_rawName);
+    const _isCraneLike = !(_isWinchStacker) && (
+      item.oraRawCat === '크레인 설비' ||
+      item.oraSubCat === '크레인' ||
+      item.oraSubCat === '건축/구조윈치' ||
+      slug.startsWith('crane/') ||
+      /크레인|갠트리|겐트리|붐대/.test(_rawName)
+    );
+    if (item.cat === '제작윈치' || item.cat === '크레인/주문제작' || slug.startsWith('winch/order_made/') || _isCraneLike) {
+      const isCrane = _isCraneLike;
       return {
         maker: '오라테크 자체 설계·제작·시공 사업부',
         origin: '대한민국 (오라테크 맞춤 엔지니어링)',
@@ -1080,7 +1089,14 @@
     }
 
     // 9. 수동하역제품 (체인블럭, 레바블럭, 루퍼, 영구자석, 클램프, 트로리, 도비롤러, 삼각대, 도르래, 케이블바이스, 체인타이다운)
-    if (item.cat === '수동하역제품' || slug.startsWith('manual/') || (slug.startsWith('daesan/') && item.cat !== '전동 호이스트')) {
+    if (
+      item.cat === '수동하역제품' ||
+      item.cat === '수동하역·도르래' ||
+      item.oraRawCat === '수동하역·도르래' ||
+      /^(체인블럭|레바블럭|트로리|클램프|도르래\/활차|삼각대|케이블바이스|체인타이다운|영구자석리프터)$/.test(String(item.oraSubCat || '')) ||
+      slug.startsWith('manual/') ||
+      (slug.startsWith('daesan/') && item.cat !== '전동 호이스트')
+    ) {
       const isMag = /^PML-/i.test(code) || slug.includes('magnetic') || item.oraSubCat === '영구자석리프터';
       const isTil = /^(TIL-|S_SERIES|SM_SERIES)/i.test(code) || slug.includes('wirerope') || slug.includes('wr_winch') || item.oraSubCat === '와이어로프윈치';
       const isLever = /^LX-/i.test(code) || slug.includes('block_lever') || item.oraSubCat === '레바블럭';
@@ -1228,8 +1244,112 @@
     }
 
     // 11. 운반하역유압 (파레트트럭, 수동/전동 스태커, 테이블리프트, 드럼운반, 고소작업대, 공조리프트, 대차)
+    // 무대설치용장비 전용 프로파일
+    if (item.cat === '무대설치용장비' || item.oraRawCat === '무대설치용장비' || /^STAGE-/i.test(code)) {
+      const isConsol = /CONSOL|콘솔|컨트롤러|제어반/i.test(code + ' ' + _rawName);
+      const isAcc = /ACC|부속|액세서리/i.test(code + ' ' + _rawName);
+      return {
+        maker: item.oraMaker || '오라테크',
+        origin: '제조사·구성별 상이 (견적 시 안내)',
+        tagline: isConsol
+          ? '공연장·컨벤션·방송 스튜디오용 무대 호이스트 통합 제어 콘솔·컨트롤러'
+          : isAcc
+            ? '무대 트러스·리깅·호이스트 설치 전용 인증 부속품 및 액세서리'
+            : '공연장·전시장·방송국 트러스 상부 설치 전용 저소음 무대 모터·체인호이스트',
+        specs: [
+          ['모델 코드', code],
+          ['시리즈 / 품명', item.series],
+          ['정격 하중 / 규격', item.cap],
+          ['세부 사양', item.spec]
+        ],
+        highlights: [
+          '무대 트러스·조명·음향 리깅 환경에 맞춘 정밀 동기 제어 및 안전 브레이크 구성을 지원합니다.',
+          '현장 트러스 하중, 제어 채널 수, 양정 길이에 맞춰 맞춤 견적과 기술 도면을 안내해 드립니다.'
+        ],
+        applications: ['공연장·문화예술회관 무대 리깅', '방송 스튜디오·전시장 조명/음향 설치', '컨벤션·다목적 홀 트러스 인양'],
+        safetyTips: ['무대 상부 인양 장비는 설치 전 구조 하중 검토와 2차 안전와이어 체결을 반드시 병행하세요.'],
+        accessories: ['동기 제어 컨트롤러', '리깅 샤클·슬링', '전용 전원/제어 케이블'],
+        youtube: [],
+        youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(item.series + ' ' + code)}`,
+        gallery: [item.img],
+        links: extraLink
+      };
+    }
+
+    // 케이블 윈치 / 케이블플러 / 윈치카트 / 미니·전동·엔진 윈치 전용 폴백 (스태커 템플릿 오매칭 원천 차단)
+    const _isWinchFallback = !_isWinchStacker && (
+      item.cat === '전동윈치' ||
+      item.cat === '미니/특수윈치' ||
+      item.cat === '수동/DC/유압윈치' ||
+      item.oraRawCat === '산업용 전동윈치' ||
+      item.oraRawCat === '미니·특수윈치' ||
+      /^(전동윈치|미니윈치|엔진윈치|배터리윈치)$/.test(String(item.oraSubCat || '')) ||
+      /윈치|케이블플러|WINCH/i.test(_rawName)
+    );
+    if (_isWinchFallback) {
+      const isCablePuller = /케이블\s*윈치|케이블플러|H-2500|HC-3500/i.test(code + ' ' + _rawName);
+      const isWinchCart = /윈치카트|유리구르마|GC-300/i.test(code + ' ' + _rawName);
+      const isEngineRope = /엔진\s*로프|JW3000/i.test(code + ' ' + _rawName);
+      const isMiniRc = /무선리모컨|MINI-RC/i.test(code + ' ' + _rawName);
+      const isMiniWinch = !isCablePuller && !isWinchCart && !isEngineRope && !isMiniRc && (
+        item.cat === '미니/특수윈치' || item.oraSubCat === '미니윈치' || /미니윈치|TY-100|PA-300|PA-500|SY-TY/i.test(code + ' ' + _rawName)
+      );
+      return {
+        maker: item.oraMaker || '오라테크 공식공급',
+        origin: '제조사별 상이 (하단 제원표 확인)',
+        tagline: isCablePuller
+          ? '전력·통신 지중 관로 케이블 포설·견인 전용 고토크 케이블 윈치'
+          : isWinchCart
+            ? '유리·석재·판재·건자재 현장 이동 및 양중 작업용 이동식 윈치카트'
+            : isEngineRope
+              ? '전기 없는 야외·산림·관로 현장에서 즉시 사용하는 엔진 구동 로프 윈치'
+              : isMiniRc
+                ? '단상 미니윈치 원격 제어용 전용 무선 리모컨 세트'
+                : isMiniWinch
+                  ? '단상 220V 콘센트 직결 · 소형 경량 현장 양중용 미니 전동윈치'
+                  : '산업·건설 현장 자재 견인 및 인양 작업용 전동윈치',
+        specs: [
+          ['모델 코드', code],
+          ['시리즈 / 품명', item.series],
+          ['정격 하중', item.cap],
+          ['로프 / 체인', item.rope],
+          ['세부 사양', item.spec]
+        ],
+        highlights: isCablePuller ? [
+          '지중 전력선·통신선 관로 포설 및 장거리 케이블 견인 작업에 맞춘 안정적인 구동력과 장력 제어를 제공합니다.',
+          '하단 상세 제원·치수 이미지를 클릭하면 정격 견인력, 와이어 규격, 외형 치수를 크게 확인하실 수 있습니다.'
+        ] : isWinchCart ? [
+          '대형 유리·석재·건축 자재를 현장 내에서 안전하게 이동·거치하며 윈치 작업과 연계할 수 있습니다.',
+          '하단 상세 제원표를 통해 적재 하중과 차체 규격을 확인하실 수 있습니다.'
+        ] : [
+          '현장 전원(단상/삼상)과 작업 하중·양정 조건에 맞춰 안정적인 인양·견인 성능을 제공합니다.',
+          '하단 원본 제원표·치수 도면을 클릭해 상세 사양을 확인하고 담당 엔지니어와 맞춤 상담을 받으실 수 있습니다.'
+        ],
+        applications: isCablePuller
+          ? ['지중 전력·통신 케이블 관로 포설', '변전소·공장 간선 케이블 견인', '전기·토목 시공 현장']
+          : isWinchCart
+            ? ['건축 현장 유리·석재·창호 운반', '실내외 자재 이동 및 설치']
+            : isEngineRope
+              ? ['산림·벌목·전원 없는 야외 견인', '농임업·토목·장비 회수']
+              : ['건설·인테리어 현장 자재 양중', '공장·창고 화물 인양 및 견인'],
+        safetyTips: isCablePuller ? [
+          '케이블 견인 전 본체 앵커 고정 상태와 와이어로프·가이드 롤러 정렬을 반드시 점검하세요.',
+          '정격 견인 하중을 초과하지 않도록 하고, 작업 반경 내 인원 접근을 통제하세요.'
+        ] : [
+          '정격 하중을 초과해 사용하지 마시고, 작업 전 와이어로프 손상·브레이크 작동 상태를 점검하세요.'
+        ],
+        accessories: isCablePuller
+          ? ['스내치 활차 (배력 도르래)', '케이블 그립·스위벨', '연장 와이어로프', '무선 리모컨']
+          : ['무선 리모컨 세트', '2배 배력 스내치활차', '연장 와이어로프', '전용 거치 브라켓'],
+        youtube: [],
+        youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(item.series + ' ' + code)}`,
+        gallery: [item.img],
+        links: extraLink
+      };
+    }
+
     const isScissor = /^JCPT-/i.test(code) || slug.includes('sy_work');
-    const isElecStacker = /^(SEF|EDYC)-/i.test(code) || /전동/.test(item.series);
+    const isElecStacker = /^(SEF|EDYC)-/i.test(code) || (/전동/.test(item.series) && !/윈치|호이스트|크레인/.test(item.series));
     const isPallet = /^JH-/i.test(code) || slug.includes('pallet');
     const isTable = slug.includes('table');
     const isDrum = slug.includes('drum');
