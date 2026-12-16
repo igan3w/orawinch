@@ -7300,6 +7300,17 @@
     (function () {
       const ANALYTICS_URL = (typeof API_BASE !== 'undefined' && API_BASE ? API_BASE : 'https://oratech-manager.onrender.com') + '/api/public/analytics/event';
       const J_KEY = 'ora_visitor_journey_v1';
+      const SID_KEY = 'ora_visitor_sid_v1';
+      const getSessionId = () => {
+        try {
+          let sid = sessionStorage.getItem(SID_KEY);
+          if (!sid) {
+            sid = 's_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+            sessionStorage.setItem(SID_KEY, sid);
+          }
+          return sid;
+        } catch (_) { return ''; }
+      };
       const getDevice = () => (window.innerWidth < 768 ? 'mobile' : 'pc');
       const readJourney = () => {
         try {
@@ -7356,6 +7367,8 @@
             key: k || 'general',
             name: n,
             device: j.device,
+            sessionId: getSessionId(),
+            referrer: String(j.referrer || document.referrer || '').slice(0, 140),
             utmSource: j.utmSource || '',
             utmCampaign: j.utmCampaign || '',
             adKeyword: j.adKeyword || ''
