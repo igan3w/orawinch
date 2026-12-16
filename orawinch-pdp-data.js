@@ -1410,7 +1410,16 @@
           const hit = fullList.find(r => String(r.code || '').toUpperCase() === targetCode);
           if (hit) return hit;
         } else {
-          const hit = fullList.find(r => String(r.slug || '').toLowerCase().includes(sl.toLowerCase()));
+          const slLow = sl.toLowerCase();
+          const hitExact = fullList.find(r => {
+            const rs = String(r.slug || '').toLowerCase().replace(/^\/+|\/+$/g, '');
+            return rs === slLow || rs.endsWith('/' + slLow);
+          });
+          if (hitExact) return hitExact;
+          const hit = fullList.find(r => {
+            const rs = String(r.slug || '').toLowerCase();
+            return rs.includes(slLow) && !(slLow === 'winch/electric/gx' && rs.includes('winch/electric/gxr'));
+          });
           if (hit) return hit;
         }
       }
@@ -1561,7 +1570,7 @@
   }
 
   async function fetchOraCatalogJson() {
-    const ver = '20261216-ds-trolley1';
+    const ver = '20261216-hide-sync1';
     // Only the verified static export belongs in the public browser, including mirrors.
     const loc = typeof location === 'undefined' ? null : location;
     const localOrMirror = loc && (loc.protocol === 'file:' || /(^|\.)onrender\.com$/i.test(loc.hostname || ''));
@@ -1574,11 +1583,11 @@
     try {
       const [res, cfgRes] = await Promise.all([
         fetchOraCatalogJson(),
-        fetch(`${getApiBase()}/api/public/homepage-config`).catch(() => null)
+        fetch(`${getApiBase()}/api/public/homepage-config?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
       ]);
       if (!res.ok) return;
-      let fullList = await res.json();
-      if (!Array.isArray(fullList) || !fullList.length) return;
+      const rawFullList = await res.json();
+      if (!Array.isArray(rawFullList) || !rawFullList.length) return;
 
       let adminCfg = null;
       if (cfgRes && cfgRes.ok) {
@@ -1602,17 +1611,27 @@
           if (sub) sub.textContent = sc.heroSubtitle;
         }
       }
-      // 숨김/삭제 처리된 제품 필터링 (fullList + 기존 큐레이션 목록)
-      fullList = fullList.filter(r => {
-        if (r.hidden) return false;
+      // 숨김/삭제 처리된 제품 필터링 (fullList + 기존 큐레이션 개별 모델까지 시리즈 단위로 연동 차단)
+      const isRecHiddenOrDeleted = (r) => {
+        if (!r) return false;
+        if (r.hidden) return true;
         const c = String(r.code || '').toUpperCase();
         const id = String(r.id || '').toUpperCase();
-        return !hiddenSet.has(c) && !hiddenSet.has(id) && !deletedSet.has(c) && !deletedSet.has(id);
-      });
+        return hiddenSet.has(c) || hiddenSet.has(id) || deletedSet.has(c) || deletedSet.has(id);
+      };
       for (let i = CATALOG_ITEMS.length - 1; i >= 0; i--) {
-        const c = String(CATALOG_ITEMS[i].code || '').toUpperCase();
-        if (hiddenSet.has(c) || deletedSet.has(c)) CATALOG_ITEMS.splice(i, 1);
+        const it = CATALOG_ITEMS[i];
+        const c = String(it.code || '').toUpperCase();
+        if (hiddenSet.has(c) || deletedSet.has(c)) {
+          CATALOG_ITEMS.splice(i, 1);
+          continue;
+        }
+        const parentRec = findMatchingOraRecordForCurated(it, rawFullList);
+        if (parentRec && !it._borrowSpecOnly && isRecHiddenOrDeleted(parentRec)) {
+          CATALOG_ITEMS.splice(i, 1);
+        }
       }
+      const fullList = rawFullList.filter(r => !isRecHiddenOrDeleted(r));
 
       const baseAsset = getAssetBase();
       const matchedRecordIds = new Set();

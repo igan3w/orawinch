@@ -26857,7 +26857,8 @@
       }
     ],
     "searchAlias": "GX-100 GX-200 GX-201 GX-202 GX-252 GX-300 GX-301",
-    "maker": "COMEUP (대만)"
+    "maker": "COMEUP (대만)",
+    "hidden": true
   },
   {
     "id": "ORA-013",
