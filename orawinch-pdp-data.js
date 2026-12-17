@@ -625,6 +625,8 @@
       origin: p?.origin || '세부 사양은 모델 자료 확인',
       makerLabel: p?.makerLabel === '브랜드' ? '브랜드' : '제조사',
       photoOnly: p?.photoOnly === true,
+      mediaTitle: typeof p?.mediaTitle === 'string' ? p.mediaTitle : '',
+      mediaNotice: typeof p?.mediaNotice === 'string' ? p.mediaNotice : '',
       specNotice: typeof p?.specNotice === 'string' ? p.specNotice : '',
       consultNote: typeof p?.consultNote === 'string' ? p.consultNote : '',
       tagline: p?.tagline || (partKind ? fallbackPart + '입니다.' : item.oraName || item.series || item.code),
@@ -1781,7 +1783,7 @@
   }
 
   async function fetchOraCatalogJson() {
-    const ver = '20261217-fujiyama1-public1';
+    const ver = '20261217-fujiyama2-public1';
     // Only the verified static export belongs in the public browser, including mirrors.
     const loc = typeof location === 'undefined' ? null : location;
     const localOrMirror = loc && (loc.protocol === 'file:' || /(^|\.)onrender\.com$/i.test(loc.hostname || ''));
@@ -2355,7 +2357,7 @@
       const isDimTbl = hasLetterDim || tbl.some(row => row.some(c => /^(A|B|C|D|E|M|K|R|치수|외형|mm)$/i.test(cleanSpecCell(c)) || /치수\(mm\)|외형/i.test(cleanSpecCell(c))));
       const label = it.hand
         ? esc(tbl[0][0] + ' · 원도면 단위 미표기')
-        : isDimTbl ? `외형 치수표 (단위: mm)` : `실측 상세 제원표 #${tIdx + 1}`;
+        : isDimTbl ? `외형 치수표 (단위: mm)` : it.oraPdpReview?.specTableTitle ? esc(it.oraPdpReview.specTableTitle) : `실측 상세 제원표 #${tIdx + 1}`;
       let hiCol = -1;
       let hiRow = -1;
       if (tbl[0] && Array.isArray(tbl[0])) {
@@ -2426,9 +2428,10 @@
     return `
       <div class="pdp-rich-section">
         <div class="pdp-sec-head">
-          <span><span class="pdp-sec-num">03</span>${it.hand ? '도면별 치수표 · 원도면 단위 미표기' : '실측 제원표 · 외형 치수표 (mm)'}</span>
+          <span><span class="pdp-sec-num">03</span>${it.hand ? '도면별 치수표 · 원도면 단위 미표기' : it.oraPdpReview?.specTableTitle ? esc(it.oraPdpReview.specTableTitle) : '실측 제원표 · 외형 치수표 (mm)'}</span>
           <span style="font-size:14px;color:#71717A;font-weight:600;">${it.hand && it.code === 'BHW' ? 'HW-1200 참고값' : '모델 ' + esc(it.code) + ' 기준'}</span>
         </div>
+        ${it.oraPdpReview?.specTableNotice ? `<p style="padding:0 16px;color:#44566e;">${esc(it.oraPdpReview.specTableNotice)}</p>` : ''}
         ${htmlTables}
       </div>
     `;
@@ -2647,7 +2650,7 @@
       ? `
         <div class="pdp-rich-section">
           <div class="pdp-sec-head">
-            <span><span class="pdp-sec-num">04</span>${profile.photoOnly ? '실물 상세 사진' : '실물 상세 사진 · 외형 치수 도면'} (<span id="pdpDetailImgCnt">${detailZoomItems.length}</span>장)</span>
+            <span><span class="pdp-sec-num">04</span>${profile.mediaTitle ? esc(profile.mediaTitle) : profile.photoOnly ? '실물 상세 사진' : '실물 상세 사진 · 외형 치수 도면'} (<span id="pdpDetailImgCnt">${detailZoomItems.length}</span>장)</span>
             <span style="font-size:14px;color:#71717A;font-weight:600;">이미지를 클릭하면 원본 크기로 확대됩니다</span>
           </div>
           <div class="pdp-detail-img-grid${detailZoomItems.length === 1 ? ' single' : ''}">
@@ -2697,10 +2700,11 @@
               </div>
             ` : ''}
             <div class="pdp-hero-trust-card">
+              ${profile.mediaNotice ? `<p style="font-size:13px;font-weight:600;color:#44566e;margin:0 0 8px;">${esc(profile.mediaNotice)}</p>` : ''}
               <div class="pdp-hero-trust-row">${hand ? esc(hand.caption) : it.oraPcaRope ? '제조사 규격 기준 · 공급 여부 별도 문의' : '오라테크 공급 상담 · 모델별 정비 및 부품 문의'}</div>
               <div class="pdp-hero-trust-sub">${hand ? handConsult : (profile.consultNote ? esc(profile.consultNote) : '현장 하중·전원(단상/삼상/DC)·양정 조건을 알려주시면 담당 엔지니어가 최적 사양을 무료로 검토해 드립니다. (직통 1600-5157)')}</div>
               <div class="pdp-hero-trust-actions">
-                ${heroZoomItems.length ? `<button type="button" class="pdp-hero-trust-btn" onclick="const m=document.getElementById('pdpHeroMainImg');openOraImgZoom(m.dataset.rawSrc||m.src, '${esc(hand ? hand.caption : (it.code + ' 대표 사진'))}', window.__CURRENT_PDP_ZOOM_GALLERY, Number(m.dataset.zoomIdx||0))">🔍 사진 크게 보기 (${heroZoomItems.length}장)</button>` : ''}
+                ${heroZoomItems.length ? `<button type="button" class="pdp-hero-trust-btn" onclick="const m=document.getElementById('pdpHeroMainImg');openOraImgZoom(m.dataset.rawSrc||m.src, '${esc(hand ? hand.caption : (it.code + ' 대표 사진'))}', window.__CURRENT_PDP_ZOOM_GALLERY, Number(m.dataset.zoomIdx||0))">🔍 사진 크게 보기 (${profile.mediaTitle || profile.mediaNotice ? allZoomGallery.length : heroZoomItems.length}장)</button>` : ''}
                 ${puDrawing ? `<button type="button" class="pdp-hero-trust-btn" onclick="openOraImgZoom('${esc(puDrawing.src)}', 'PU-200B 외형 치수 도면', window.__CURRENT_PDP_ZOOM_GALLERY, ${puDrawing.zoomIdx})">📐 PU-200B 외형 치수 도면</button>` : ''}
                 <button type="button" class="pdp-hero-trust-btn" onclick="copyProductDirectLink('${esc(it.code)}')">🔗 이 제품 링크 복사</button>
                 <button type="button" class="pdp-hero-trust-btn" onclick="printProductSpecSheet('${esc(it.code)}')">📄 제품 제원서(PDF)</button>
@@ -3061,7 +3065,7 @@
           <div class="meta">발행일: ${dt}<br>직통상담: <b>1600-5157</b></div>
         </div>
         <div class="hero">
-          <div class="photo">${hand ? `<a href="${esc(normImgUrl(it.img))}" target="_blank" rel="noopener noreferrer" aria-label="원본 사진 확대">${hand.crop ? handWinchPhoto({ ...it, img: normImgUrl(it.img) }, 150) : `<img src="${esc(normImgUrl(it.img))}" alt="${esc(it.code)}" />`}</a><div class="sub">${esc(hand.caption)}</div>` : `<img src="${imgSrc}" alt="${esc(it.code)}" />`}</div>
+          <div class="photo">${hand ? `<a href="${esc(normImgUrl(it.img))}" target="_blank" rel="noopener noreferrer" aria-label="원본 사진 확대">${hand.crop ? handWinchPhoto({ ...it, img: normImgUrl(it.img) }, 150) : `<img src="${esc(normImgUrl(it.img))}" alt="${esc(it.code)}" />`}</a><div class="sub">${esc(hand.caption)}</div>` : `<img src="${imgSrc}" alt="${esc(it.code)}" />${profile?.mediaNotice ? `<div class="sub">${esc(profile.mediaNotice)}</div>` : ''}`}</div>
           <div>
             <div class="code">${esc(displayCode)}</div>
             <div class="name">${esc(cleanName)}</div>
