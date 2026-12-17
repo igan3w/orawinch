@@ -6504,9 +6504,36 @@
     function captureAdAttribution() {
       try {
         const sp = new URLSearchParams(window.location.search || '');
-        const adKeyword = (sp.get('n_keyword') || sp.get('utm_term') || sp.get('query') || '').trim();
-        const utmSource = (sp.get('utm_source') || (sp.get('n_media') ? 'naver_powerlink' : '') || '').trim();
-        const utmCampaign = (sp.get('utm_campaign') || sp.get('n_campaign') || '').trim();
+        const refStr = String(document.referrer || '');
+        const refLower = refStr.toLowerCase();
+        const hasNaverAdParam = Boolean(
+          sp.get('NaPm') || sp.get('napm') || sp.get('n_media') || sp.get('n_query') ||
+          sp.get('n_ad') || sp.get('n_ad_group') || sp.get('n_keyword_id') || sp.get('n_keyword') ||
+          sp.get('n_campaign_type') || sp.get('n_rank') || sp.get('n_match') ||
+          sp.get('NVKWD') || sp.get('NVADID') || sp.get('NVAR') || sp.get('NVADR')
+        );
+        const hasNaverAdRef = /adcr\.naver\.com|ad\.search\.naver\.com|searchad\.naver\.com/i.test(refLower);
+        const hasGoogleAdParam = Boolean(sp.get('gclid') || sp.get('gbraid') || sp.get('wbraid') || /googleadservices\.com/i.test(refLower));
+        const hasKakaoAdParam = Boolean(sp.get('k_media') || sp.get('k_keyword') || sp.get('d_keyword') || sp.get('kakao_ad'));
+        let refQuery = '';
+        if (refStr && /naver\.com/i.test(refLower)) {
+          try {
+            const ru = new URL(refStr);
+            refQuery = (ru.searchParams.get('query') || ru.searchParams.get('n_query') || '').trim();
+          } catch (_) {}
+        }
+        const adKeyword = (
+          sp.get('n_keyword') || sp.get('n_query') || sp.get('NVKWD') ||
+          sp.get('utm_term') || sp.get('k_keyword') || sp.get('d_keyword') ||
+          sp.get('query') || ((hasNaverAdParam || hasNaverAdRef) ? refQuery : '') || ''
+        ).trim();
+        const inferredSource =
+          (hasNaverAdParam || hasNaverAdRef) ? 'naver_powerlink'
+          : hasGoogleAdParam ? 'google_ads'
+          : hasKakaoAdParam ? 'kakao_ad'
+          : (sp.get('utm_medium') && /cpc|paid|ad|ppc/i.test(sp.get('utm_medium')) ? ('paid_' + sp.get('utm_medium').toLowerCase()) : '');
+        const utmSource = (sp.get('utm_source') || inferredSource || '').trim();
+        const utmCampaign = (sp.get('utm_campaign') || sp.get('n_campaign') || sp.get('n_ad_group') || sp.get('n_campaign_type') || '').trim();
         const prev = JSON.parse(sessionStorage.getItem('ora_ad_attribution') || '{}');
         const next = {
           adKeyword: adKeyword || prev.adKeyword || '',
