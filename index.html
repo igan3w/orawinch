@@ -2872,6 +2872,124 @@
       body.ora-kw-landing-active #sec-catalog .sec-head { margin-bottom: 10px; }
       body.ora-kw-landing-active #sec-catalog .sec-desc { display: none; }
     }
+    /* ==================== PC 분류 필터 가독성·크기 대폭 개선 (769px 이상) ==================== */
+    @media (min-width: 769px) {
+      #sec-catalog .catalog-toolbar {
+        padding: 18px 20px;
+        border: 1.5px solid #BFDBFE;
+        border-radius: 14px;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+        margin-bottom: 20px;
+      }
+      #sec-catalog .cat-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-bottom: 14px;
+        margin-bottom: 14px;
+        border-bottom: 1.5px solid #E2E8F0;
+      }
+      #sec-catalog .c-tab {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 12px 18px;
+        border-radius: 10px;
+        border: 1.5px solid #CBD5E1;
+        background: #FFFFFF;
+        color: #0F172A;
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        gap: 8px;
+        min-height: 48px;
+        white-space: nowrap;
+      }
+      #sec-catalog .c-tab:hover {
+        border-color: var(--cobalt);
+        color: var(--cobalt);
+        background: #EFF6FF;
+        transform: translateY(-1px);
+      }
+      #sec-catalog .c-tab.active {
+        background: var(--cobalt);
+        border-color: var(--cobalt);
+        color: #FFFFFF;
+        box-shadow: 0 6px 14px rgba(17, 85, 176, 0.28);
+      }
+      #sec-catalog .c-tab .cnt {
+        font-size: 14px;
+        font-weight: 800;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #EFF6FF;
+        color: #1155B0;
+        opacity: 1;
+        line-height: 1.25;
+      }
+      #sec-catalog .c-tab.active .cnt {
+        background: rgba(255, 255, 255, 0.22);
+        color: #FFFFFF;
+      }
+      #sec-catalog .subcat-tabs.show {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)) !important;
+        gap: 9px !important;
+        padding: 12px !important;
+        margin-bottom: 14px !important;
+        background: #F4F8FF;
+        border: 1px solid #DBEAFE;
+        border-radius: 11px;
+      }
+      #sec-catalog .sc-tab {
+        padding: 11px 14px !important;
+        border-radius: 9px !important;
+        border: 1.5px solid #CBD5E1;
+        background: #FFFFFF;
+        color: #1E293B;
+        font-size: 15.5px !important;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        min-height: 44px;
+        gap: 6px !important;
+      }
+      #sec-catalog .sc-tab:hover {
+        border-color: var(--cobalt);
+        color: var(--cobalt);
+        background: #EFF6FF;
+      }
+      #sec-catalog .sc-tab.active {
+        background: #0F294A;
+        border-color: #0F294A;
+        color: #FFFFFF;
+        box-shadow: 0 4px 10px rgba(15, 41, 74, 0.22);
+      }
+      #sec-catalog .sc-tab .cnt {
+        font-size: 13.5px !important;
+        font-weight: 800;
+        opacity: 0.9;
+      }
+      #sec-catalog .catalog-search-bar {
+        gap: 10px;
+      }
+      #sec-catalog .catalog-search-bar .search-input {
+        height: 46px;
+        font-size: 16px;
+        padding: 0 16px;
+        border-width: 1.5px;
+      }
+      #sec-catalog .catalog-search-bar button[type="submit"] {
+        height: 46px !important;
+        padding: 0 22px !important;
+        font-size: 16px !important;
+      }
+      #sec-catalog .adv-filter-toggle {
+        height: 46px;
+        padding: 0 16px;
+        font-size: 15.5px;
+        border-width: 1.5px;
+      }
+    }
+
 </style>
 </head>
 <body>
