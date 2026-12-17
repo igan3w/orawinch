@@ -6222,10 +6222,12 @@
               ${it.hand && it.hand.crop ? handWinchPhoto(it, 144) : `<img src="${escapeHtmlOra(it.img)}" alt="${safeCode}" loading="lazy" ${/jhlift\.or\.kr/i.test(String(it.img||'')) ? 'crossorigin="anonymous" onload="window.cleanJhLogoOnImg(this)"' : ''} onerror="window.handleOraImgError(this)" />`}
             </div>
             <div class="prod-body" onclick="openProductDetailByCode('${safeCode}')">
-              ${(tx.main === '제작윈치' || tx.main === '주문제작' || tx.main === '무대설치용장비') && cleanSeries
-                ? `<div class="prod-code" style="font-size:15.5px;line-height:1.32;letter-spacing:-0.02em;" title="${escapeHtmlOra(cleanSeries)}">${escapeHtmlOra(cleanSeries)}</div>
+              ${(tx.sub === '호이스트부품' && /^(GG-200AC|GG-600AC|PARTS0[1-6])$/i.test(String(it.code || '').trim())) && cleanSeries
+                ? `<div class="prod-code" style="font-size:17px;line-height:1.32;letter-spacing:-0.02em;" title="${escapeHtmlOra(cleanSeries)}">${escapeHtmlOra(cleanSeries)}</div>`
+                : (tx.main === '제작윈치' || tx.main === '주문제작' || tx.main === '무대설치용장비') && cleanSeries
+                  ? `<div class="prod-code" style="font-size:15.5px;line-height:1.32;letter-spacing:-0.02em;" title="${escapeHtmlOra(cleanSeries)}">${escapeHtmlOra(cleanSeries)}</div>
               <div class="prod-series" title="${escapeHtmlOra(tx.sub + ' · ' + it.code)}">${escapeHtmlOra(tx.sub)} · ${safeCode}</div>`
-                : `<div class="prod-code">${safeCode}</div>
+                  : `<div class="prod-code">${safeCode}</div>
               <div class="prod-series" title="${escapeHtmlOra(cleanSeries)}" aria-label="${escapeHtmlOra(cleanSeries)}">${escapeHtmlOra(cardSeries)}</div>`}
               <div class="prod-cap-clean">
                 <span class="k">${escapeHtmlOra(displayOraCapacityLabel(it))}</span>
@@ -6235,7 +6237,7 @@
           </div>
           <div class="prod-foot">
             <button type="button" class="pf-btn" onclick="openProductDetailByCode('${safeCode}')">상세·도면 보기</button>
-            <button type="button" class="pf-btn quote" onclick="prefillDivisionInquiry('${safeCode} 단가·재고·납기 상담 문의')">견적 문의</button>
+            <button type="button" class="pf-btn quote" onclick="prefillDivisionInquiry('${(tx.sub === '호이스트부품' && /^(GG-200AC|GG-600AC|PARTS0[1-6])$/i.test(String(it.code || '').trim())) && cleanSeries ? escapeHtmlOra(cleanSeries) : safeCode} 단가·재고·납기 상담 문의')">견적 문의</button>
           </div>
         </div>`;
       }).join('')}</div>`;

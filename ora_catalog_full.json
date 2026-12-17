@@ -29427,6 +29427,27 @@
     }
   },
   {
+    "id": "SY-246",
+    "code": "GG-200AC",
+    "slug": "sy_246",
+    "cat": "전동 호이스트",
+    "subCat": "호이스트부품",
+    "name": "단상호이스트 무선리모컨",
+    "liftSafe": false,
+    "thumbLocal": "",
+    "makerUrl": "https://sylift.net/product/246",
+    "detailImgs": [],
+    "searchAlias": "단상호이스트 무선리모컨 SY-246 GG-200AC",
+    "youtubeIds": [],
+    "features": [],
+    "featured": false,
+    "priorityGroup": 2,
+    "sortOrder": 255,
+    "cap": "해당 없음 (부속품)",
+    "specSummary": "GG-200AC(30X7) 단상호이스트용 무선리모컨 · AC 220V · 2점식",
+    "maker": "오라테크 (호이스트/윈치 전용)"
+  },
+  {
     "id": "SY-245",
     "code": "KG-SERIES",
     "slug": "sy_245",
@@ -29796,6 +29817,73 @@
       }
     ],
     "maker": "LK호이스트 ((주)엘케이)"
+  },
+  {
+    "id": "SY-257",
+    "code": "GG-600AC",
+    "slug": "sy_257",
+    "cat": "전동 호이스트",
+    "subCat": "호이스트부품",
+    "name": "삼상 호이스트 무선 리모컨",
+    "liftSafe": false,
+    "thumbLocal": "catalog_ext/sy_a69ed9c541e9.jpg",
+    "makerUrl": "https://sylift.net/product/257",
+    "detailImgs": [
+      {
+        "url": "catalog_ext/sy_a69ed9c541e9.jpg",
+        "kind": "detail",
+        "caption": "삼상 호이스트 무선 리모컨 제품 사진"
+      },
+      {
+        "url": "catalog_ext/sy_515cc5e4928a.png",
+        "kind": "spec",
+        "caption": "삼상 호이스트 무선 리모컨 상세 제원·치수 자료"
+      }
+    ],
+    "searchAlias": "삼상 호이스트 무선 리모컨 SY-257 GG-600AC",
+    "youtubeIds": [],
+    "features": [],
+    "featured": false,
+    "priorityGroup": 2,
+    "sortOrder": 262,
+    "cap": "해당 없음 (부속품)",
+    "specSummary": "삼상 호이스트용 무선 리모컨 · 최대 6점식 및 53채널 수신기 표기",
+    "maker": "KIO (대만)",
+    "pdpReview": {
+      "tagline": "삼상 호이스트용 무선 리모컨",
+      "eyebrow": "장비 제어용 리모컨",
+      "specs": [
+        [
+          "모델 코드",
+          "GG-600AC"
+        ],
+        [
+          "제어 규격",
+          "최대 6점식 및 53채널 수신기 표기"
+        ],
+        [
+          "호환성",
+          "장비·수신기 모델과 전원 명판 확인"
+        ]
+      ],
+      "applications": [],
+      "highlights": [],
+      "safetyTips": [
+        "리모컨은 인양·견인 장비가 아닙니다. 호환 장비와 수신기 전원·단자 사양을 먼저 확인하세요."
+      ],
+      "accessories": [],
+      "links": [
+        {
+          "label": "공급사 제품 자료",
+          "url": "https://sylift.net/product/257"
+        }
+      ],
+      "noAddons": true,
+      "capLabel": "품목의 하중",
+      "ropeLabel": "제어 규격",
+      "rope": "최대 6점식 및 53채널 수신기 표기"
+    },
+    "accessoryKind": "remote"
   },
   {
     "id": "SY-256",
@@ -43722,6 +43810,653 @@
       "links": [],
       "noAddons": true
     }
+  },
+  {
+    "id": "ORA-193",
+    "code": "PARTS01",
+    "name": "트로리바",
+    "subCat": "호이스트부품",
+    "cat": "전동 호이스트",
+    "slug": "hoist/parts/parts01",
+    "cap": "해당 없음 (단독 장비가 아닌 부속품)",
+    "liftSafe": false,
+    "specSummary": "주행 설비에 전원을 공급하는 트로리바 · 적용 장비 및 규격 확인",
+    "thumbLocal": "thumbs/hoist_parts_parts01_192.jpg",
+    "detailUrl": "http://www.orawinch.co.kr/products/hoist/parts/parts01/r01.htm",
+    "detailImgs": [
+      {
+        "url": "details_hq/dt_99118e59a02d.jpg",
+        "kind": "detail"
+      },
+      {
+        "url": "details_hq/dt_bde7b7971a9f.jpg",
+        "kind": "detail"
+      },
+      {
+        "url": "details_hq/dt_51569929b629.jpg",
+        "kind": "detail"
+      },
+      {
+        "url": "details_hq/dt_984fb75fe2c5.jpg",
+        "kind": "detail"
+      },
+      {
+        "url": "details_hq/dt_24960686fadf.jpg",
+        "kind": "detail"
+      },
+      {
+        "url": "details_hq/dt_6513c3f7e3ce.jpg",
+        "kind": "detail"
+      }
+    ],
+    "specTables": [
+      [
+        [
+          "번호",
+          "명 칭",
+          "비 고"
+        ],
+        [
+          "1",
+          "트로리바 (TROLLEY-BAR)",
+          "60A, 90A, 200A, 300A, 500A, 800A, 1000A, 1200A"
+        ],
+        [
+          "2",
+          "집진기 (COLLECTOR)",
+          "구동기기에 부착되어 TROLLEY BAR로부터 집전함."
+        ],
+        [
+          "3",
+          "연결덮개 (JOINT COVER)",
+          "BAR연결부분 COVER"
+        ],
+        [
+          "4",
+          "연결단자 (JOINT KEEPER)",
+          "전류용량 60A이상 또는 온도변화가 심한 장소에서 설치 시 사용"
+        ],
+        [
+          "5",
+          "전원인입기 (POWER PEEDER)",
+          "BAR에 전원을 연결해줌"
+        ],
+        [
+          "6",
+          "끝마개 (END CAP)",
+          "BAR 끝부분에 끼워준다."
+        ],
+        [
+          "7",
+          "앵글 (HANGER BRACKET)",
+          "ANGLE로 제작"
+        ],
+        [
+          "8",
+          "고정자 (HAGER CLAMP)",
+          "TROLLEY BAR를 BRACKET에 고정시켜줌"
+        ],
+        [
+          "9",
+          "사각봉 (MOUNTING BAR)",
+          "COLLECTOR을 고정시킨다."
+        ],
+        [
+          "10",
+          "격리대 (EXPANSION SECTION)",
+          "주위 온도변화로 BAR가 팽창될 때 BAR의 휘어짐을 방지함."
+        ]
+      ],
+      [
+        [
+          "유용허용전류(A)",
+          "길이(mm)",
+          "중량(kg)",
+          "품번(Item No)"
+        ],
+        [
+          "60A",
+          "3000",
+          "2800",
+          "DST-3-06"
+        ],
+        [
+          "90A",
+          "3000",
+          "3100",
+          "DST-3-09"
+        ],
+        [
+          "200A",
+          "3000",
+          "3200",
+          "DST-3-20"
+        ],
+        [
+          "300A",
+          "3000",
+          "3400",
+          "DST-3-30"
+        ],
+        [
+          "500A",
+          "3000",
+          "5500",
+          "DST-3-50"
+        ],
+        [
+          "750A",
+          "6000",
+          "-",
+          "DST-3-75"
+        ],
+        [
+          "800~1200A",
+          "6000",
+          "-",
+          "DST-3-100"
+        ]
+      ],
+      [
+        [
+          "주위온도(설치시)",
+          "Gep Setting"
+        ],
+        [
+          "10˚c",
+          "13mm"
+        ],
+        [
+          "20˚c",
+          "19mm"
+        ],
+        [
+          "30˚c",
+          "25mm"
+        ]
+      ]
+    ],
+    "textHints": [],
+    "youtubeIds": [],
+    "pdfs": [],
+    "featured": false,
+    "priorityGroup": 4,
+    "sortOrder": 460,
+    "maker": "오라테크 공식공급",
+    "pdpReview": {
+      "tagline": "주행 설비에 전원을 공급하는 트로리바",
+      "eyebrow": "호이스트 설비용 부속품",
+      "capLabel": "용도",
+      "ropeLabel": "호환 확인",
+      "rope": "적용 전류, 극수, 설치 길이, 집전기",
+      "specs": [
+        [
+          "모델 코드",
+          "PARTS01"
+        ],
+        [
+          "용도",
+          "부속품 · 단독 인양·견인 장비가 아닙니다."
+        ],
+        [
+          "호환 확인",
+          "적용 전류, 극수, 설치 길이, 집전기"
+        ]
+      ],
+      "applications": [],
+      "highlights": [
+        "트로리바 및 연결·전원 인입·집전에 사용하는 부속품 구성은 아래 원본 제원표를 확인하세요."
+      ],
+      "safetyTips": [
+        "부속품 단독 표기가 아닌, 조립 장비와 설치 조건 전체의 허용 사양을 확인하세요."
+      ],
+      "accessories": [],
+      "links": [],
+      "noAddons": true
+    },
+    "accessoryKind": "part"
+  },
+  {
+    "id": "ORA-194",
+    "code": "PARTS02",
+    "name": "콤팩트바",
+    "subCat": "호이스트부품",
+    "cat": "전동 호이스트",
+    "slug": "hoist/parts/parts02",
+    "cap": "해당 없음 (단독 장비가 아닌 부속품)",
+    "liftSafe": false,
+    "specSummary": "이동 장비용 콤팩트바 전원 공급 부품 · 적용 장비 및 규격 확인",
+    "thumbLocal": "thumbs/hoist_parts_parts02_193.jpg",
+    "detailUrl": "http://www.orawinch.co.kr/products/hoist/parts/parts02/r01.htm",
+    "detailImgs": [
+      {
+        "url": "details_hq/dt_05a40081bca2.jpg",
+        "kind": "spec"
+      },
+      {
+        "url": "details_hq/dt_18d14407f30c.jpg",
+        "kind": "detail"
+      },
+      {
+        "url": "details_hq/dt_6490682069b7.jpg",
+        "kind": "detail"
+      },
+      {
+        "url": "details_hq/dt_7837566e149c.jpg",
+        "kind": "detail"
+      },
+      {
+        "url": "details_hq/dt_6ee436c3004a.jpg",
+        "kind": "detail"
+      },
+      {
+        "url": "details_hq/dt_1d6e5a8d59df.jpg",
+        "kind": "detail"
+      }
+    ],
+    "specTables": [
+      [
+        [
+          "품번",
+          "규격",
+          "정격"
+        ],
+        [
+          "DS5690bS",
+          "5.5sq",
+          "75"
+        ],
+        [
+          "DS5691bD",
+          "5.5sq",
+          "100"
+        ],
+        [
+          "DS5693N",
+          "8sq",
+          "-"
+        ],
+        [
+          "DS5694N",
+          "8sq",
+          "-"
+        ],
+        [
+          "DS5695N",
+          "8sq",
+          "-"
+        ]
+      ],
+      [
+        [
+          "품번",
+          "정격",
+          "A",
+          "B",
+          "C",
+          "중량(kg)"
+        ],
+        [
+          "DS5773",
+          "3P용",
+          "72",
+          "65",
+          "56",
+          "0.06"
+        ],
+        [
+          "DS5774",
+          "4P용",
+          "92",
+          "84",
+          "76",
+          "0.07"
+        ],
+        [
+          "DS5775",
+          "5P용",
+          "112",
+          "104",
+          "96",
+          "0.08"
+        ]
+      ],
+      [
+        [
+          "품번",
+          "정격",
+          "A",
+          "중량(kg)"
+        ],
+        [
+          "DS5613",
+          "3P600V90A",
+          "65",
+          "0.21"
+        ],
+        [
+          "DS5615",
+          "5P600V90A",
+          "10",
+          "0.32"
+        ]
+      ]
+    ],
+    "textHints": [],
+    "youtubeIds": [],
+    "pdfs": [],
+    "featured": false,
+    "priorityGroup": 4,
+    "sortOrder": 461,
+    "maker": "오라테크 공식공급",
+    "pdpReview": {
+      "tagline": "이동 장비용 콤팩트바 전원 공급 부품",
+      "eyebrow": "호이스트 설비용 부속품",
+      "capLabel": "용도",
+      "ropeLabel": "호환 확인",
+      "rope": "적용 전압·전류, 극수, 연결·집전 부품",
+      "specs": [
+        [
+          "모델 코드",
+          "PARTS02"
+        ],
+        [
+          "용도",
+          "부속품 · 단독 인양·견인 장비가 아닙니다."
+        ],
+        [
+          "호환 확인",
+          "적용 전압·전류, 극수, 연결·집전 부품"
+        ]
+      ],
+      "applications": [],
+      "highlights": [
+        "품번별 설치 치수와 적용 규격은 아래 원본 제원표를 확인하세요."
+      ],
+      "safetyTips": [
+        "부속품 단독 표기가 아닌, 조립 장비와 설치 조건 전체의 허용 사양을 확인하세요."
+      ],
+      "accessories": [],
+      "links": [],
+      "noAddons": true
+    },
+    "accessoryKind": "part"
+  },
+  {
+    "id": "ORA-195",
+    "code": "PARTS03",
+    "name": "횡행트랙(철트랙)",
+    "subCat": "호이스트부품",
+    "cat": "전동 호이스트",
+    "slug": "hoist/parts/parts03",
+    "cap": "해당 없음 (단독 장비가 아닌 부속품)",
+    "liftSafe": false,
+    "specSummary": "횡행용 철트랙 부품 · 적용 장비 및 규격 확인",
+    "thumbLocal": "thumbs/hoist_parts_parts03_194.jpg",
+    "detailUrl": "http://www.orawinch.co.kr/products/hoist/parts/parts03/r01.htm",
+    "detailImgs": [
+      {
+        "url": "details_hq/dt_7bc89a99ee0f.jpg",
+        "kind": "detail"
+      },
+      {
+        "url": "details_hq/dt_45c1761792af.jpg",
+        "kind": "detail"
+      },
+      {
+        "url": "details_hq/dt_536459ca0752.jpg",
+        "kind": "detail"
+      },
+      {
+        "url": "details_hq/dt_684d53e3c2ea.jpg",
+        "kind": "detail"
+      }
+    ],
+    "specTables": [],
+    "textHints": [],
+    "youtubeIds": [],
+    "pdfs": [],
+    "featured": false,
+    "priorityGroup": 4,
+    "sortOrder": 462,
+    "maker": "오라테크 공식공급",
+    "pdpReview": {
+      "tagline": "횡행용 철트랙 부품",
+      "eyebrow": "호이스트 설비용 부속품",
+      "capLabel": "용도",
+      "ropeLabel": "호환 확인",
+      "rope": "장착 위치, 레일 치수, 주행 부품과의 호환",
+      "specs": [
+        [
+          "모델 코드",
+          "PARTS03"
+        ],
+        [
+          "용도",
+          "부속품 · 단독 인양·견인 장비가 아닙니다."
+        ],
+        [
+          "호환 확인",
+          "장착 위치, 레일 치수, 주행 부품과의 호환"
+        ]
+      ],
+      "applications": [],
+      "highlights": [
+        "사용할 장비와 설치 구조에 맞는 트랙을 확인하세요."
+      ],
+      "safetyTips": [
+        "부속품 단독 표기가 아닌, 조립 장비와 설치 조건 전체의 허용 사양을 확인하세요."
+      ],
+      "accessories": [],
+      "links": [],
+      "noAddons": true
+    },
+    "accessoryKind": "part"
+  },
+  {
+    "id": "ORA-196",
+    "code": "PARTS04",
+    "name": "캐리스타",
+    "subCat": "호이스트부품",
+    "cat": "전동 호이스트",
+    "slug": "hoist/parts/parts04",
+    "cap": "해당 없음 (단독 장비가 아닌 부속품)",
+    "liftSafe": false,
+    "specSummary": "호이스트 설비용 캐리스타 부품 · 적용 장비 및 규격 확인",
+    "thumbLocal": "thumbs/hoist_parts_parts04_195.jpg",
+    "detailUrl": "http://www.orawinch.co.kr/products/hoist/parts/parts04/r01.htm",
+    "detailImgs": [
+      {
+        "url": "details_hq/dt_9f1933bbd05f.jpg",
+        "kind": "detail"
+      }
+    ],
+    "specTables": [],
+    "textHints": [],
+    "youtubeIds": [],
+    "pdfs": [],
+    "featured": false,
+    "priorityGroup": 4,
+    "sortOrder": 463,
+    "maker": "오라테크 공식공급",
+    "pdpReview": {
+      "tagline": "호이스트 설비용 캐리스타 부품",
+      "eyebrow": "호이스트 설비용 부속품",
+      "capLabel": "용도",
+      "ropeLabel": "호환 확인",
+      "rope": "장착 장비의 모델과 부품 치수",
+      "specs": [
+        [
+          "모델 코드",
+          "PARTS04"
+        ],
+        [
+          "용도",
+          "부속품 · 단독 인양·견인 장비가 아닙니다."
+        ],
+        [
+          "호환 확인",
+          "장착 장비의 모델과 부품 치수"
+        ]
+      ],
+      "applications": [],
+      "highlights": [
+        "장착 장비와 필요한 구성은 상세 사진을 확인하세요."
+      ],
+      "safetyTips": [
+        "부속품 단독 표기가 아닌, 조립 장비와 설치 조건 전체의 허용 사양을 확인하세요."
+      ],
+      "accessories": [],
+      "links": [],
+      "noAddons": true
+    },
+    "accessoryKind": "part"
+  },
+  {
+    "id": "ORA-197",
+    "code": "PARTS05",
+    "name": "소프트스타트(쇼크레스타)",
+    "subCat": "호이스트부품",
+    "cat": "전동 호이스트",
+    "slug": "hoist/parts/parts05",
+    "cap": "해당 없음 (단독 장비가 아닌 부속품)",
+    "liftSafe": false,
+    "specSummary": "호이스트·크레인 기동 충격 완화용 소프트스타트 · 적용 장비 및 규격 확인",
+    "thumbLocal": "thumbs/hoist_parts_parts05_196.jpg",
+    "detailUrl": "http://www.orawinch.co.kr/products/hoist/parts/parts05/r01.htm",
+    "detailImgs": [
+      {
+        "url": "details_hq/dt_618bf46f6d6b.jpg",
+        "kind": "detail"
+      },
+      {
+        "url": "details_hq/dt_a6b4cc28d2c3.jpg",
+        "kind": "detail"
+      },
+      {
+        "url": "details_hq/dt_bcd0928d2037.jpg",
+        "kind": "detail"
+      }
+    ],
+    "specTables": [],
+    "textHints": [],
+    "youtubeIds": [],
+    "pdfs": [],
+    "featured": false,
+    "priorityGroup": 4,
+    "sortOrder": 464,
+    "maker": "쇼크레스타 (SHOCK-STAR)",
+    "pdpReview": {
+      "tagline": "호이스트·크레인 기동 충격 완화용 소프트스타트",
+      "eyebrow": "호이스트 설비용 제어 부품",
+      "capLabel": "용도",
+      "ropeLabel": "호환 확인",
+      "rope": "적용 모터, 전원, 제어반 호환",
+      "specs": [
+        [
+          "모델 코드",
+          "PARTS05"
+        ],
+        [
+          "용도",
+          "부속품 · 단독 인양·견인 장비가 아닙니다."
+        ],
+        [
+          "호환 확인",
+          "적용 모터, 전원, 제어반 호환"
+        ]
+      ],
+      "applications": [],
+      "highlights": [
+        "제어 부품입니다. 적용 전원과 모터를 확인하세요."
+      ],
+      "safetyTips": [
+        "부속품 단독 표기가 아닌, 조립 장비와 설치 조건 전체의 허용 사양을 확인하세요."
+      ],
+      "accessories": [],
+      "links": [],
+      "noAddons": true
+    },
+    "accessoryKind": "part"
+  },
+  {
+    "id": "ORA-198",
+    "code": "PARTS06",
+    "name": "새들(엔드캐리지)",
+    "subCat": "호이스트부품",
+    "cat": "전동 호이스트",
+    "slug": "hoist/parts/parts06",
+    "cap": "해당 없음 (단독 장비가 아닌 부속품)",
+    "liftSafe": false,
+    "specSummary": "크레인 주행용 새들(엔드캐리지) · 적용 장비 및 규격 확인",
+    "thumbLocal": "thumbs/hoist_parts_parts06_197.jpg",
+    "detailUrl": "http://www.orawinch.co.kr/products/hoist/parts/parts06/r01.htm",
+    "detailImgs": [
+      {
+        "url": "details_hq/dt_228726cc5e5f.jpg",
+        "kind": "detail"
+      },
+      {
+        "url": "details_hq/dt_608d4c8be33a.jpg",
+        "kind": "detail"
+      },
+      {
+        "url": "details_hq/dt_15ce216eb1e4.jpg",
+        "kind": "detail"
+      },
+      {
+        "url": "details_hq/dt_565fb21c8851.jpg",
+        "kind": "detail"
+      },
+      {
+        "url": "details_hq/dt_9f81f77850cf.jpg",
+        "kind": "detail"
+      },
+      {
+        "url": "details_hq/dt_bca6192a71d7.jpg",
+        "kind": "detail"
+      }
+    ],
+    "specTables": [],
+    "textHints": [],
+    "youtubeIds": [],
+    "pdfs": [],
+    "featured": false,
+    "priorityGroup": 4,
+    "sortOrder": 465,
+    "maker": "오라테크 공식공급",
+    "pdpReview": {
+      "tagline": "크레인 주행용 새들(엔드캐리지)",
+      "eyebrow": "크레인 주행 부품",
+      "capLabel": "용도",
+      "ropeLabel": "호환 확인",
+      "rope": "레일·빔과의 호환, 실제 설치 조건",
+      "specs": [
+        [
+          "모델 코드",
+          "PARTS06"
+        ],
+        [
+          "용도",
+          "부속품 · 단독 인양·견인 장비가 아닙니다."
+        ],
+        [
+          "호환 확인",
+          "레일·빔과의 호환, 실제 설치 조건"
+        ]
+      ],
+      "applications": [],
+      "highlights": [
+        "크레인 주행 계통의 부품입니다. 사용 장비와 레일의 접속 치수를 확인하세요."
+      ],
+      "safetyTips": [
+        "부속품 단독 표기가 아닌, 조립 장비와 설치 조건 전체의 허용 사양을 확인하세요."
+      ],
+      "accessories": [],
+      "links": [],
+      "noAddons": true
+    },
+    "accessoryKind": "part"
   },
   {
     "id": "ORA-199",
