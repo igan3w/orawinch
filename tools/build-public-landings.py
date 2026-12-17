@@ -24,7 +24,7 @@ nav a{margin-right:1em}footer{border-top:1px solid #d6e1ec;margin-top:1.5rem;pad
 def rel_page(kind, key):
     return f'{kind}/{quote(key, safe="")}/'
 
-def markup(kind, key, title, tag, lead, note, params, links):
+def markup(kind, key, title, tag, lead, note, params, links, action_title=None):
     canonical = f'{ORIGIN}/{rel_page(kind, key)}'
     description = f'{title}. {lead}'
     schema = {'@context': 'https://schema.org', '@type': 'Product' if kind == 'product' else 'CollectionPage',
@@ -34,7 +34,7 @@ def markup(kind, key, title, tag, lead, note, params, links):
     ld = json.dumps(schema, ensure_ascii=False).replace('<', r'\u003c')
     action = '../../?' + urlencode(params)
     nav = ''.join(f'<a href="../../{esc(path)}">{esc(label)}</a>' for path, label in links)
-    action_title = '상세 제원·도면 보기' if kind == 'product' else '이 분류의 전체 제품 보기'
+    action_title = action_title or ('상세 제원·도면 보기' if kind == 'product' else '이 분류의 전체 제품 보기')
     return f'''<!doctype html>
 <html lang="ko">
 <head>
@@ -103,9 +103,9 @@ def main():
         raise ValueError('unsafe or duplicate category key')
     product_names = {row[0]: row[1] for row in products}
     outputs = {}
-    for code, title, tag, lead, note, category in products:
+    for code, title, tag, lead, note, category, *detail_label in products:
         links = [(rel_page('category', category), cat_keys[category])] if category else []
-        outputs[ROOT / 'product' / code / 'index.html'] = markup('product', code, title, tag, lead, note, {'product': code}, links)
+        outputs[ROOT / 'product' / code / 'index.html'] = markup('product', code, title, tag, lead, note, {'product': code}, links, *(detail_label or [None]))
     for key, filter_name, title, lead, note, picks in categories:
         links = [(rel_page('product', code), product_names[code]) for code in picks]
         outputs[ROOT / 'category' / key / 'index.html'] = markup('category', key, title, filter_name, lead, note, {'cat': filter_name}, links)

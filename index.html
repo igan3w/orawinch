@@ -18,7 +18,7 @@
   <meta name="naver-site-verification" content="9b7aa981070ea9034dcc9b8efaabb30ed424356f" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.orawinch.co.kr/" />
-  <script src="./ora-product-routing.js?v=20261214-route1"></script>
+  <script src="./ora-product-routing.js?v=20261217-route2"></script>
   <meta name="keywords" content="오라테크, 전동윈치, 호이스트, LK호이스트, 대산이노텍, 쌍용리프트, 종혁산업, 런바윈치, 컴업윈치, 체인블럭, 레바블럭, 포크리프트, 테이블리프트, 핸드파레트, DC윈치, 유압윈치, 크레인" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ko_KR" />
@@ -6233,7 +6233,7 @@
             </div>
           </div>
           <div class="prod-foot">
-            <button type="button" class="pf-btn" onclick="openProductDetailByCode('${safeCode}')">상세·도면 보기</button>
+            <button type="button" class="pf-btn" onclick="openProductDetailByCode('${safeCode}')">${it.oraPdpReview?.photoOnly ? '상세 보기' : '상세·도면 보기'}</button>
             <button type="button" class="pf-btn quote" onclick="prefillDivisionInquiry('${(tx.sub === '호이스트부품' && /^(GG-200AC|GG-600AC|PARTS0[1-6])$/i.test(String(it.code || '').trim())) && cleanSeries ? escapeHtmlOra(cleanSeries) : safeCode} 단가·재고·납기 상담 문의')">견적 문의</button>
           </div>
         </div>`;
@@ -7266,7 +7266,7 @@
     renderCompareDock();
     renderInstallGallery();
   </script>
-  <script>(function(){var s=document.createElement('script');var r=(location.protocol==='file:')?'.':(/github\.io$/i.test(location.hostname||'')?'/orawinch':'');s.src=r+'/orawinch-pdp-data.js?v=20261217-pdp-verified1';s.onerror=function(){window.__oraCatalogRouteSettled=true;window.__oraOpenProductFromUrl();};document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');var r=(location.protocol==='file:')?'.':(/github\.io$/i.test(location.hostname||'')?'/orawinch':'');s.src=r+'/orawinch-pdp-data.js?v=20261217-fujiyama1-public1';s.onerror=function(){window.__oraCatalogRouteSettled=true;window.__oraOpenProductFromUrl();};document.body.appendChild(s);})();</script>
 
   <script>
     window.clearOraKeywordLanding = function () {
