@@ -330,11 +330,11 @@
       tagline: '360° 혼다 GX-50 + 원심클러치 + 자동 로프그립 브레이크 내장 1톤 포터블 윈치',
       specs: [
         ['구동 엔진', 'Honda GX-50 4행정 360° 전방위 경사엔진 (47.9cc)'],
-        ['최대 직선 견인력', '1,000 kgf (2,200 lb) / 배력 시 최대 4,000 kgf'],
+        ['최대 직선 견인력', '단선 1,000 kg / 제조사 지정 복선 구성 2,000 kg'],
         ['견인 속도', '13.4 m/min (44 ft/min)'],
         ['기어박스 / 감속비', '고토크 200:1 알루미늄 합금 기어박스'],
         ['핵심 안전장치', '원심 클러치(무부하 시 드럼 정지) + 자동 로프그립(역주행 방지)'],
-        ['적용 로프 규격', 'Ø10~12mm 더블브레이드 저신율 폴리에스터 로프'],
+        ['적용 로프 규격', '제조사 제원서 Ø10~13 mm 저신율 이중편조 폴리에스터 · 로프 안전 조건은 적용 설명서 확인'],
         ['제품 자중 / 외형 치수', '12.0 kg / 420 × 300 × 285 mm (PCW-5000 대비 4kg 경량)']
       ],
       highlights: [
@@ -346,9 +346,9 @@
       applications: ['경사지 방향성 벌목', '원목 견인 (역주행 방지 필수 현장)', '단독 1인 산림 관리', '수렵·험지 차량 구난'],
       safetyTips: [
         '자동 로프그립 해제 시 장력이 걸린 로프 반동에 주의하며 천천히 제어 해제하세요.',
-        '최적 로프 직경은 Ø10mm 또는 Ø12mm 더블브레이드 폴리에스터입니다.'
+        '로프 직경 및 최소 파단강도는 출고형 설명서를 함께 확인하세요.'
       ],
-      accessories: ['PCA-1205M (Ø10mm×50m 로프)', 'PCA-1274 (스윙도르래)', 'PCA-1290 (스키딩 콘)', 'PCA-0104 (전용 하드 운반케이스)'],
+      accessories: ['PCA-1205M (Ø10mm×50m 로프)', 'PCA-1274 (스윙도르래)', 'PCA-1290 (스키딩 콘)', 'PCA-0104 (등짐 운반 프레임)'],
       youtube: [
         { id: 'Ga3i_zCDUcs', title: 'PCW-4000 소개 및 로프그립 시연' },
         { id: '12hSnHHZwBE', title: 'PCW-4000 산림 벌목 현장 테스트' },
@@ -366,19 +366,19 @@
       tagline: '9.5kg 배낭 휴대형 · 혼다 GX-35 360° 엔진 캡스턴 윈치',
       specs: [
         ['구동 엔진', 'Honda GX-35 4행정 360° 전방위 엔진 (35.8cc)'],
-        ['최대 직선 견인력', '700 kgf / 배력 시 최대 3,500 kgf'],
+        ['최대 직선 견인력', '단선 700 kg / 제조사 지정 복선 구성 1,400 kg'],
         ['견인 속도', '10 m/min (33 ft/min)'],
-        ['기어박스 / 감속비', '200:1 알루미늄 합금 기어박스 (원심클러치 내장)'],
-        ['적용 로프 규격', 'Ø10~12mm 더블브레이드 폴리에스터 로프'],
+        ['기어박스 / 감속비', '200:1 알루미늄 합금 기어박스 · 직결 구동(클러치 없음)'],
+        ['적용 로프 규격', '제조사 제원서 Ø10~13 mm 저신율 이중편조 폴리에스터 · 로프 안전 조건은 적용 설명서 확인'],
         ['제품 자중 / 외형 치수', '9.5 kg / 350 × 289 × 261 mm (배낭 수납 가능)']
       ],
       highlights: [
         '9.5kg 경량 설계로 전용 배낭 프레임에 메고 차량이 못 들어가는 깊은 산속·계곡·송전탑 진입로까지 혼자 운반할 수 있습니다.',
-        '작은 체구에도 700kg 직선 견인(도르래 2배 시 1.4톤)을 발휘하며, 혼다 GX-35 360도 엔진이라 경사 상태에서도 시동 꺼짐이 없습니다.'
+        '제조사 제원 기준 최대 단선 견인력은 700 kg입니다. 호환 부자재를 사용한 제조사 복선 사양과 구분하세요.'
       ],
       applications: ['차량 진입 불가 산악 작업', 'ATV·보트·소형 장비 견인', '경량 벌목·조경 작업', '산악 구조대 백팩 장비'],
-      safetyTips: ['전용 배낭 캐리어(PCA-0104/0106)와 함께 사용하면 산악 이동 시 안전합니다.'],
-      accessories: ['PCA-1205M (Ø10mm×50m 로프)', 'PCA-1274 (스윙도르래)', 'PCA-0104 (운반 케이스)'],
+      safetyTips: ['직결 구동 방식으로 공회전 중에도 드럼이 회전합니다. 견인 전용이며 인양용으로 사용하지 마세요.'],
+      accessories: ['PCA-1205M (Ø10mm×50m 로프)', 'PCA-1274 (스윙도르래)', 'PCA-0104 (등짐 운반 프레임)'],
       youtube: [
         { id: 'xdWxAJzQAzk', title: 'PCW-3000 현장 시연' },
         { id: 'WWln_Z0RFj4', title: 'PCW-3000 9.5kg 배낭 휴대 및 작업' }
@@ -438,7 +438,7 @@
       specs: [
         ['구동 엔진', 'Maruyama CER500W 2행정 고출력 엔진 (50cc)'],
         ['최대 직선 견인력', '1,200 kgf (PCW 시리즈 중 최고 단선 출력)'],
-        ['견인 속도', '12 ~ 18 m/min'],
+        ['견인 속도', '최대 12.2 m/min'],
         ['적용 로프 규격', 'Ø10~12mm 더블브레이드 폴리에스터 로프'],
         ['핵심 특장점', '2행정 특유의 강한 순간 토크 · 경사지 오일 제한 없음']
       ],
@@ -484,17 +484,17 @@
         ['구동 엔진', 'Honda GX-160 4행정 상업용 엔진 (163cc)'],
         ['정격 수직 인양 하중', '450 kg (단선) / 900 kg (2:1 도르래 배력)'],
         ['최대 수평 견인력', '1,150 kgf (2,530 lb)'],
-        ['권상 속도', '20 ~ 22 m/min (108mm 초대형 캡스턴 드럼)'],
+        ['권상 속도', '20 m/min (기본 Ø108mm 캡스턴 드럼)'],
         ['핵심 안전장치', '대형 PCS 자동 로프 포착 브레이크 시스템'],
         ['제품 자중', '34.5 kg']
       ],
       highlights: [
-        '108mm 대형 캡스턴 드럼과 혼다 GX-160 고출력 엔진으로 단선 450kg 수직 인양과 분당 22m 고속 권상을 동시에 실현합니다.',
+        '108mm 대형 캡스턴 드럼과 혼다 GX-160 고출력 엔진으로 단선 450kg 수직 인양과 공표 속도는 20 m/min입니다.',
         '초고압 송전선로·통신 타워·풍력발전소·교량 보수 등 대형 현장 수직 인양 작업에 적합합니다.'
       ],
       applications: ['초고압 송전탑 중량 자재 인양', '통신 타워 대형 장비 설치', '플랜트·교량 무전원 수직 양중'],
       safetyTips: ['중량물 인양 장비이므로 견고한 앵커 포인트 확보 후 작업하세요.'],
-      accessories: ['Ø16mm급 산업용 로프', '대형 스내치 블록'],
+      accessories: ['제조사 인양용 권장 Ø12mm 저신율 이중편조 폴리에스터 로프 (아이 스플라이스·심블)', '대형 스내치 블록'],
       youtube: [{ id: '8bDLNndkw4k', title: 'Portable Winch PCH-2000 대형 호이스트 공식 시연' }],
       gallery: ['official/eng_pch2000.jpg', 'official/eng_pch2000_2.jpg'],
       links: []
@@ -513,10 +513,10 @@
       ],
       highlights: [
         '산림·조경 현장에서 널리 쓰이는 독일 STIHL AP 배터리 규격을 그대로 공유해 추가 충전기·배터리 중복 비용을 줄여줍니다.',
-        '매연·소음 없이 최대 1,500kg급 강력한 견인력을 발휘합니다.'
+        '배터리 구동 방식으로, 제조사 공표 최대 단선 견인력은 1,500kg입니다.'
       ],
       applications: ['STIHL 배터리 보유 조경·산림조합', '친환경 저소음 공원 관리', '도심지 수목 제거·견인'],
-      safetyTips: ['STIHL AP 300 S 이상 고용량 배터리 사용 시 최대 출력을 안정적으로 유지합니다.'],
+      safetyTips: ['AP 300 S는 ECO 전용입니다. 3단 속도 작동은 AP 500 S 등 제조사 지원 목록을 확인하세요.'],
       accessories: ['STIHL AP 프로 배터리', '전용 합성로프 & 스윙활차'],
       youtube: [{ id: 'Og7ohQypHgw', title: 'APW-6000 공식 현장 시연 영상' }],
       gallery: ['official/eng_apw6000.jpg', 'apw6000_main_prod.jpg', 'feature_apw6000_mech.jpg', 'spec_table_apw6000.jpg'],
@@ -606,6 +606,44 @@
   };
 
   // ==================== 전 제품군(380종+) 자동 프로파일 빌더 ====================
+  function reviewedPdpProfile(item) {
+    const p = item.oraPdpReview && typeof item.oraPdpReview === 'object' ? item.oraPdpReview : null;
+    const partKind = item.oraAccessoryKind || (item.oraAccessory && !/^GG-200AC(?:-W)?$/.test(item.code) ? 'part' : '');
+    if (!p && !partKind) return null;
+    const a = key => Array.isArray(p?.[key]) ? p[key] : [];
+    const fallbackPart = partKind === 'remote' ? '장비 제어용 리모컨' : '장비에 맞춰 사용하는 부속품';
+    const specs = a('specs').length ? a('specs') : [
+      ['모델 코드', item.code],
+      ['시리즈 / 품명', item.oraName || item.series],
+      [p?.capLabel || (partKind ? '인양·견인 정격' : '규격'), item.cap],
+      ...(partKind ? [['호환 확인', '장비 모델과 실제 부품 규격을 확인해 주세요.']] : (item.spec ? [['세부 사양', item.spec]] : []))
+    ];
+    const youtube = a('youtube').filter(v => v && /^[A-Za-z0-9_-]{11}$/.test(String(v.id || '')) && typeof v.title === 'string' && v.title.trim());
+    const links = a('links').filter(l => l && typeof l.label === 'string' && /^https:\/\//i.test(String(l.url || '')));
+    return {
+      maker: p?.maker || item.oraMaker || '공급 사양 확인',
+      origin: p?.origin || '세부 사양은 모델 자료 확인',
+      tagline: p?.tagline || (partKind ? fallbackPart + '입니다.' : item.oraName || item.series || item.code),
+      eyebrow: p?.eyebrow || (partKind ? fallbackPart : ''),
+      capLabel: p?.capLabel || (partKind ? '인양·견인 정격' : ''),
+      ropeLabel: p?.ropeLabel || (partKind ? '적용 사양' : ''),
+      categoryLabel: p?.categoryLabel || (partKind ? fallbackPart : ''),
+      reviewedContent: true,
+      noAddons: partKind || (p && p.noAddons !== false),
+      reviewedVideo: Boolean(p && Array.isArray(p.youtube)),
+      specs,
+      highlights: a('highlights').length ? a('highlights') : [partKind ? '장착 장비와 함께 사용할 때의 규격을 확인해 주세요.' : '아래 제품 제원과 모델별 자료를 확인해 주세요.'],
+      safetyTips: a('safetyTips').length ? a('safetyTips') : [partKind ? '장비에 맞는 부속품인지 확인한 뒤 사용해 주세요.' : '사용 전 모델별 용도와 명판의 제한 사항을 확인해 주세요.'],
+      applications: a('applications'),
+      accessories: a('accessories'),
+      youtube,
+      youtubeSearchUrl: '',
+      gallery: [],
+      links,
+      questions: a('questions')
+    };
+  }
+
   function buildRichProfileForItem(item) {
     const code = String(item.code || '');
     const slug = String(item.oraSlug || '');
@@ -645,6 +683,8 @@
         gallery: [], youtube: []
       };
     }
+    const reviewedContent = reviewedPdpProfile(item);
+    if (reviewedContent) return reviewedContent;
     if (item.oraAccessory) {
       const winch = code === 'GG-200AC-W';
       return {
@@ -794,7 +834,7 @@
         ] : [
           '전 세계 60개국 이상에 수출되는 대만 COMEUP 정품으로 기어 가공 정밀도, 모터 수명, 브레이크 신뢰성이 뛰어납니다.',
           isGx ? '분당 최대 30~37m의 빠른 권상 속도로 고층 건축 현장 자재 인양 작업 시간을 크게 줄여줍니다.' : '긴 드럼·고토크 감속비 설계로 공장·플랜트·호이스트 연속 작업에 적합합니다.',
-          '오라테크에서 컴업 순정 부품(솔레노이드, 카본브러시, 콘브레이크 패드, 유무선 리모컨)을 상시 공급합니다.'
+          '컴업 부품은 모델명과 명판을 기준으로 호환과 공급 여부를 안내합니다.'
         ],
         applications: isDv
           ? ['셀프로더·구난차·레카 특장차', '오프로드·산악 4×4 구조', '중장비 트레일러 상하차']
@@ -1061,7 +1101,7 @@
         origin: hoistOrigin,
         tagline: isShock
           ? '호이스트·크레인 기동 충격 및 화물 흔들림(스웨이) 원천 차단 소프트스타트 제어기'
-          : 'G80 고장력 합금 로드체인·와이어 · 과부하 보호 · 전자브레이크 탑재 산업용 전동 호이스트',
+          : '산업용 전동 호이스트 · 로드체인과 보호장치 사양은 모델별 제조사 자료 확인',
         specs: [
           ['모델 코드', code],
           ['시리즈 / 구분', item.series],
@@ -1160,12 +1200,12 @@
         : (/^VC-|V-?TAL/i.test(code + ' ' + String(item.oraName || '')) ? 'V-TAL (바이탈)' : '오라테크 취급 정품 (수동 체인블럭)')));
       const manOrigin = /키토|KITO|엘레판트|ELEPHANT|SUPERTOOL|슈퍼툴/i.test(manMaker)
         ? '일본 (Japan 정품)'
-        : (/대산|SUPER TIL/.test(manMaker) ? '대한민국' : '한국 / 글로벌 산업 안전 규격 (안전율 3~4배)');
+        : (/대산|SUPER TIL/.test(manMaker) ? '대한민국' : '제조사 및 공급 사양 확인');
       return {
         maker: manMaker,
         origin: manOrigin,
         tagline: isMag
-          ? '전기 ZERO · 정전 시 낙하 위험 ZERO! 고자력 네오디뮴 영구자석 철판·환봉 리프터'
+          ? '무전원 영구자석 리프터 · 소재와 형상별 허용하중은 제조사 자료 확인'
           : isClamp
             ? '철판 수직·수평 이송 및 H빔 클램핑 전용 고장력 안전 잠금 리프팅 클램프'
             : isDobi
@@ -1177,7 +1217,7 @@
           ['정격 하중', item.cap],
           ['핵심 사양', item.rope],
           ['세부 제원', item.spec],
-          ['안전율 / 특징', '산업 안전 부하 테스트 합격 · 하단 원본 제원표·외형 치수 도면 클릭 확대 가능']
+          ['제원 · 안전 자료', '해당 모델의 제조사 설명서와 적용 조건을 확인해 주세요.']
         ],
         highlights: [
           '전기 공급이 없는 야외·선박·기계실·협소 공간에서도 즉시 투입 가능한 고신뢰 수동 하역 장비입니다.',
@@ -1611,8 +1651,55 @@
     return aliases.filter(Boolean).join(' ');
   }
 
+  // 검수 프로필 및 부속품 정보는 정확히 같은 카탈로그 행에만 연결합니다.
+  // 큐레이션에 모델 고유 정보가 있으면 원자료 라인업 프로필보다 우선합니다.
+  function applyCatalogPdpReview(it, rec, newCatalogItem = false) {
+    const sameModel = rec && (newCatalogItem || String(rec.code || '').toUpperCase() === String(it.code || '').toUpperCase());
+    if (sameModel) {
+      if (!it.oraPdpReview && rec.pdpReview && typeof rec.pdpReview === 'object' && !Array.isArray(rec.pdpReview)) {
+        it.oraPdpReview = rec.pdpReview;
+      }
+      if (!it.oraAccessoryKind && /^(?:remote|part)$/.test(rec.accessoryKind || '')) {
+        it.oraAccessoryKind = rec.accessoryKind;
+      }
+      if (rec.pendingVerification === true) it.oraPendingVerification = true;
+      if (rec.pdpReview && rec.liftSafe === false) it.liftSafe = false;
+    }
+    if (/^(?:remote|part)$/.test(it.oraAccessoryKind || '')) {
+      it.oraAccessory = true;
+      it.liftSafe = false;
+      it.noEstimatedPullTable = true;
+    }
+    if (it.oraPendingVerification) {
+      it.liftSafe = false;
+      it.noEstimatedPullTable = true;
+    }
+    if (typeof it.oraPdpReview?.rope === 'string') it.rope = it.oraPdpReview.rope;
+  }
+
   // 한정된 검증 모델에만 적용하며, 이전 백업 JSON도 제외된 자료를 복원하지 못하게 합니다.
   function applyVerifiedPdpItem(it) {
+    // Exact curated record: filter only the confirmed borrowed/mixed materials.
+    const w1 = it.oraW1Audit;
+    if (w1) {
+      if (w1.hideMakerTabs) it.oraMakerTabs = null;
+      if (w1.disableVariants) it.oraSubModels = [];
+      if (Array.isArray(w1.subModels)) it.oraSubModels = w1.subModels.slice();
+      if (Array.isArray(w1.tables)) it.oraSpecTables = w1.tables.map(t => t.map(r => r.slice()));
+      if (w1.clearOldLink) it.oraDetailUrl = '';
+      if (w1.skipImages || w1.onlyImages) {
+        const keep = src => {
+          const key = String(src || '').split('?')[0].split('/').pop();
+          return key && (!w1.skipImages || !w1.skipImages.includes(key)) &&
+            (!w1.onlyImages || w1.onlyImages.includes(key));
+        };
+        for (const name of ['oraDetailImgs']) {
+          if (Array.isArray(it[name])) it[name] = it[name].filter(d => keep(typeof d === 'string' ? d : d?.url));
+        }
+        if (it.cadImg && !keep(it.cadImg)) it.cadImg = '';
+      }
+    }
+    applyCatalogPdpReview(it, null);
     if (typeof handWinchItem === 'function') {
       const reviewed = handWinchItem(it.code);
       if (reviewed) {
@@ -1690,7 +1777,7 @@
   }
 
   async function fetchOraCatalogJson() {
-    const ver = '20261216-hide-sync1';
+    const ver = '20261217-pdp-verified1';
     // Only the verified static export belongs in the public browser, including mirrors.
     const loc = typeof location === 'undefined' ? null : location;
     const localOrMirror = loc && (loc.protocol === 'file:' || /(^|\.)onrender\.com$/i.test(loc.hostname || ''));
@@ -1777,6 +1864,7 @@
           it.oraFeatures = Array.isArray(rec.features) ? rec.features : [];
           it.oraSubModels = Array.isArray(rec.subModels) ? rec.subModels : [];
           it.oraMakerUrl = rec.makerUrl || rec.jhRefUrl || '';
+          applyCatalogPdpReview(it, rec);
           it.priorityGroup = Number(rec.priorityGroup || (rec.featured ? 1 : 4));
           it.sortOrder = Number(rec.sortOrder || 9999);
           it.featured = Boolean(rec.featured || it.priorityGroup === 1);
@@ -1856,6 +1944,7 @@
           oraMakerUrl: rec.makerUrl || rec.jhRefUrl || '',
           searchAlias: (buildSearchAliases(uniqueCode, rec.name, rec.subCat) + (rec.searchAlias ? (' ' + rec.searchAlias) : '')).trim()
         });
+        applyCatalogPdpReview(CATALOG_ITEMS[CATALOG_ITEMS.length - 1], rec, true);
       }
 
       CATALOG_ITEMS.forEach(applyVerifiedPdpItem);
@@ -1897,7 +1986,14 @@
 
   window.switchPdpVideo = function (ytId, btnEl) {
     const iframe = document.getElementById('pdpYoutubeFrame');
-    if (iframe) iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?rel=0`;
+    if (iframe) {
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?rel=0`;
+      if (btnEl?.textContent) iframe.title = btnEl.textContent.trim();
+    }
+    const direct = document.getElementById('pdpVerifiedYoutubeDirect');
+    if (direct && /^[A-Za-z0-9_-]{11}$/.test(String(ytId || ''))) {
+      direct.href = `https://www.youtube.com/watch?v=${ytId}`;
+    }
     document.querySelectorAll('.pdp-yt-tab').forEach(b => b.classList.remove('active'));
     if (btnEl) btnEl.classList.add('active');
   };
@@ -1937,176 +2033,145 @@
   };
 
   // 제조사 공식 자료 탭 렌더러 (Specifications · Performance · Accessories · Package · Download)
-  function parseSubModelKpi(cleanCode, specStr) {
-    let capVal = '';
-    let ropeVal = '';
-    const s = String(specStr || '');
-
-    // 1. Check sibling item in CATALOG_ITEMS first for exact formatted cap/rope
-    try {
-      if (typeof CATALOG_ITEMS !== 'undefined' && Array.isArray(CATALOG_ITEMS) && cleanCode) {
-        const norm = v => String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-        const target = norm(cleanCode);
-        const parent = typeof CURRENT_PDP_ITEM !== 'undefined' ? CURRENT_PDP_ITEM : null;
-        const localOnly = parent && ['DU_SERIES', 'DU-시리즈', 'Y2-SERIES'].includes(parent.code);
-        const match = localOnly ? null : CATALOG_ITEMS.find(x => norm(x.code) === target);
-        if (match) {
-          if (match.cap && !/규격별|참조/.test(match.cap)) capVal = match.cap;
-          if (match.rope && !/상세|참조/.test(match.rope)) ropeVal = match.rope;
-        }
-      }
-    } catch (_) {}
-
-    // 2. Parse specStr tokens (e.g. "용량(kg) 1100 · 속도(m/min) 13~20 · 와이어(mm/m) 12x100")
-    const parts = s.split(/\s*[·|]\s*/).map(p => p.trim()).filter(Boolean);
-    for (const p of parts) {
-      if (!capVal && /(?:용량|하중|적재|능력|인양|견인)/.test(p)) {
-        const mKg = p.match(/(?:kg|㎏)[^\d]*([\d,]+(?:\.\d+)?(?:\s*[~-]\s*[\d,]+(?:\.\d+)?)?)/i) || p.match(/([\d,]+(?:\.\d+)?(?:\s*[~-]\s*[\d,]+(?:\.\d+)?)?)\s*(?:kg|㎏)/i);
-        const mTon = p.match(/(?:ton|톤|t)[^\d]*([\d,]+(?:\.\d+)?)/i) || p.match(/([\d,]+(?:\.\d+)?)\s*(?:ton|톤|t)/i);
-        const mNum = p.match(/([\d,]+(?:\.\d+)?(?:\s*[~-]\s*[\d,]+(?:\.\d+)?)?)$/);
-        if (mTon && !/kg/i.test(p)) {
-          capVal = `${mTon[1]}톤`;
-        } else if (mKg) {
-          const raw = mKg[1].replace(/,/g, '');
-          const n = Number(raw);
-          if (!isNaN(n) && n > 0) {
-            capVal = n >= 1000 && n % 1000 === 0 ? `${n.toLocaleString()}Kg (${n / 1000}톤)` : `${n.toLocaleString()}Kg`;
-          } else {
-            capVal = `${mKg[1]}Kg`;
-          }
-        } else if (mNum) {
-          const n = Number(mNum[1].replace(/,/g, ''));
-          if (!isNaN(n) && n > 0) {
-            capVal = n >= 1000 && n % 1000 === 0 ? `${n.toLocaleString()}Kg (${n / 1000}톤)` : `${n.toLocaleString()}Kg`;
-          } else {
-            capVal = mNum[1];
-          }
-        }
-      }
-      if (!ropeVal && /(?:와이어|로프|체인|양정|포크|높이|테이블|규격)/.test(p)) {
-        const mWire = p.match(/(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)/);
-        if (mWire && /(?:와이어|로프)/.test(p)) {
-          ropeVal = `Ø${mWire[1]}mm × ${mWire[2]}m`;
-        } else if (mWire && /체인/.test(p)) {
-          ropeVal = `체인 Ø${mWire[1]}mm × ${mWire[2]}m`;
-        } else {
-          const valOnly = p.replace(/^[^:\s]+(?:\([^)]*\))?\s*:?\s*/, '').trim();
-          if (valOnly) {
-            if (/양정/.test(p) && !/m|mm/i.test(valOnly)) ropeVal = `양정 ${valOnly}m`;
-            else ropeVal = valOnly;
-          }
-        }
-      }
-    }
-
-    // 3. Fallback: inspect CURRENT_PDP_ITEM.oraSpecTables for matching model column/row
-    try {
-      const it = typeof CURRENT_PDP_ITEM !== 'undefined' ? CURRENT_PDP_ITEM : null;
-      if (it && Array.isArray(it.oraSpecTables) && cleanCode && (!capVal || !ropeVal)) {
-        const norm = v => String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-        const target = norm(cleanCode);
-        for (const tbl of it.oraSpecTables) {
-          if (!Array.isArray(tbl) || tbl.length < 2) continue;
-          // Case A: header row has model codes (columns = models)
-          const colIdx = tbl[0].findIndex(cell => norm(cell) === target);
-          if (colIdx > 0) {
-            for (let r = 1; r < tbl.length; r++) {
-              const lbl = String(tbl[r][0] || '');
-              const val = String(tbl[r][colIdx] || '').trim();
-              if (!val || val === '-') continue;
-              if (!capVal && /(?:용량|하중|적재|능력|인양)/.test(lbl)) {
-                const n = Number(val.replace(/,/g, ''));
-                capVal = (!isNaN(n) && n > 0 && /kg/i.test(lbl)) ? (n >= 1000 && n % 1000 === 0 ? `${n.toLocaleString()}Kg (${n / 1000}톤)` : `${n.toLocaleString()}Kg`) : val;
-              }
-              if (!ropeVal && /(?:와이어|로프|체인|포크|양정|높이)/.test(lbl)) {
-                const mw = val.match(/^(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)$/);
-                ropeVal = (mw && /(?:와이어|로프)/.test(lbl)) ? `Ø${mw[1]}mm × ${mw[2]}m` : val;
-              }
-            }
-          }
-          // Case B: first column has model codes (rows = models)
-          const rowIdx = tbl.findIndex((row, idx) => idx > 0 && norm(row[0]) === target);
-          if (rowIdx > 0) {
-            for (let c = 1; c < tbl[0].length; c++) {
-              const lbl = String(tbl[0][c] || '');
-              const val = String(tbl[rowIdx][c] || '').trim();
-              if (!val || val === '-') continue;
-              if (!capVal && /(?:용량|하중|적재|능력|인양)/.test(lbl)) {
-                const n = Number(val.replace(/,/g, ''));
-                capVal = (!isNaN(n) && n > 0 && /kg/i.test(lbl)) ? (n >= 1000 && n % 1000 === 0 ? `${n.toLocaleString()}Kg (${n / 1000}톤)` : `${n.toLocaleString()}Kg`) : val;
-              }
-              if (!ropeVal && /(?:와이어|로프|체인|포크|양정|높이)/.test(lbl)) {
-                const mw = val.match(/^(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)$/);
-                ropeVal = (mw && /(?:와이어|로프)/.test(lbl)) ? `Ø${mw[1]}mm × ${mw[2]}m` : val;
-              }
-            }
-          }
-        }
-      }
-    } catch (_) {}
-
-    return { capVal, ropeVal };
+  // Only offer actual product models, not row labels from old catalog tables.
+  function pdpSubModels(it) {
+    const modelRows = Array.isArray(it?.oraSubModels) ? it.oraSubModels : [];
+    const sourceHeaders = /^(?:형식|사양|용량|높이|포크\/플랫폼 규격|승강높이|전체높이|자체중량|조작방식|브레이크|Percentage Duty Cycle|Br[ae]+k[ae] System|Type of Brake|Rope Rewinding|Cable winding|Weight|Textile Cord Diameter)(?:\s*\([^)]*\))?$/i;
+    return modelRows.filter(m => m && String(m.code || '').trim() && !sourceHeaders.test(String(m.code).trim()));
   }
 
-  window.selectPdpSubModel = function (code, spec) {
-    const cleanCode = String(code || '').trim();
+  const variantCapLabel = /^(?:정격\s*(?:(?:수직\s*)?인양\s*)?하중|허용\s*(?:(?:작업|적재)\s*)?하중|안전\s*사용\s*하중|적재\s*(?:용량|하중)|(?:정격\s*)?용량|최대\s*견인력)(?:\s*\(\s*(kgf|kg|㎏|lb|t|ton|톤)\s*\))?$/i;
+  const variantRopeLabel = /^(?:와이어(?:로프)?(?:\s*규격|\s*길이)?|로프(?:\s*규격|\s*길이)?|(?:로드\s*)?체인(?:\s*규격|\s*길이)?|기본\s*양정|양정|상승높이|승강높이|높이|표준\s*(?:I|H)?빔\s*폭|포크(?:\s*길이|\s*규격)?)(?:\s*\((mm\s*[×x/]\s*m|mm|m)\))?$/i;
+  const explicitCapUnit = /\d\s*(?:kgf|kg|㎏|lbs?|ton|톤|t)(?![a-z%°])/i;
+  const normalizeModel = value => String(value ?? '').trim().toUpperCase().replace(/[\s_-]+/g, '');
+  const unpublishedVariantCap = '해당 모델의 제조사 제원 확인';
+  const unpublishedVariantRope = '해당 모델의 규격 자료 확인';
+
+  function variantField(label, value, capacity) {
+    const m = String(label ?? '').trim().match(capacity ? variantCapLabel : variantRopeLabel);
+    const text = String(value ?? '').trim();
+    if (!m || !/\d/.test(text) || /파단|조작|수조력|자중|시험|최소\s*부하/i.test(text)) return '';
+    if (capacity) {
+      if (/\bkgf?\s*\/\s*(?:mm|cm|m)\b|\b(?:lbf?|lbs)\s*(?:[·*]\s*)?ft\b/i.test(text)) return '';
+      if (explicitCapUnit.test(text)) return text;
+      if (m[1] && /^[\d,.]+(?:\s*[~–-]\s*[\d,.]+)?$/.test(text)) return text + ' ' + m[1];
+      return '';
+    }
+    if (m[1] && /^[\d,.]+(?:\s*[~–-]\s*[\d,.]+)?$/.test(text) && /^(m|mm)$/i.test(m[1])) return text + ' ' + m[1];
+    // A value like 4 × 12 in a chain-dimension column may have no metres at all.
+    return /(?:\d\s*(?:mm|m|인치|″)(?![a-z])|[ØΦφ]\s*\d)/i.test(text) ? text : '';
+  }
+
+  function resolvePdpSubModel(it, code) {
+    const model = pdpSubModels(it).find(m => String(m.code).trim() === String(code || '').trim());
+    if (!model) return null;
+
+    const cap = new Set(), rope = new Set();
+    const add = (label, value) => {
+      const cv = variantField(label, value, true), rv = variantField(label, value, false);
+      if (cv) cap.add(cv);
+      if (rv) rope.add(rv);
+    };
+    const matchCode = value => normalizeModel(value) === normalizeModel(model.code);
+    const tables = Array.isArray(it.oraSpecTables) ? it.oraSpecTables : [];
+    for (const table of tables) {
+      if (!Array.isArray(table) || !Array.isArray(table[0]) || table.length < 2) continue;
+      const head = table[0];
+      const column = head.findIndex((cell, c) => c > 0 && matchCode(cell));
+      for (const row of table.slice(1)) {
+        if (!Array.isArray(row)) continue;
+        if (column > 0) add(row[0], row[column]);
+        if (matchCode(row[0])) head.slice(1).forEach((label, n) => add(label, row[n + 1]));
+      }
+    }
+    // The exact per-variant text can supply a labeled unit when the original table does not.
+    const hints = String(model.spec || '').split(/\s*[·|]\s*/);
+    const fromHints = capacity => {
+      const pattern = capacity ? variantCapLabel : variantRopeLabel;
+      const candidates = new Set();
+      for (const hint of hints) {
+        for (const cut of Array.from(hint.matchAll(/[:：\s](?=\s*[\dØΦφ])/g), m => m.index)) {
+          const label = hint.slice(0, cut).replace(/[:：]\s*$/, '').trim();
+          const value = hint.slice(cut + 1).trim();
+          if (!pattern.test(label)) continue;
+          const clean = variantField(label, value, capacity);
+          if (clean) candidates.add(clean);
+          break;
+        }
+      }
+      return candidates.size === 1 ? [...candidates][0] : '';
+    };
+    const structured = val => typeof val === 'string' ? val.trim() : '';
+    const explicitCap = structured(model.cap);
+    const explicitRope = structured(model.rope) || structured(model.beam);
+    const capVal = explicitCap || (!it.oraPendingVerification && !it.oraAccessory && !it.oraAccessoryKind
+      ? (cap.size === 1 ? [...cap][0] : cap.size === 0 ? fromHints(true) : '') : '');
+    const ropeVal = explicitRope || (!it.oraPendingVerification
+      ? (rope.size === 1 ? [...rope][0] : rope.size === 0 ? fromHints(false) : '') : '');
+    return { code: String(model.code).trim(), spec: String(model.spec || ''), capVal, ropeVal };
+  }
+
+  function currentPdpVariant(it) {
+    const modal = document.getElementById('pdpModal');
+    if (!modal || modal.style.display === 'none' || modal.dataset.productCode !== it?.code) return null;
+    return resolvePdpSubModel(it, window.__SELECTED_PDP_SUBMODEL);
+  }
+
+  function pdpSummaryRole(label) {
+    const clean = String(label ?? '').trim();
+    if (/^(?:모델 코드|모델코드)$/.test(clean)) return 'code';
+    if (/^정격\s*하중$/.test(clean)) return 'cap';
+    if (/^로프\s*\/\s*체인$/.test(clean)) return 'rope';
+    return '';
+  }
+
+  window.selectPdpSubModel = function (code) {
+    const it = window.CURRENT_PDP_ITEM;
+    const modal = document.getElementById('pdpModal');
+    if (!modal || !it || modal.dataset.productCode !== it.code) return;
+    const variant = resolvePdpSubModel(it, code);
+    const cleanCode = variant?.code || '';
     window.__SELECTED_PDP_SUBMODEL = cleanCode;
-    document.querySelectorAll('#pdpSubModelPills .pdp-submodel-pill').forEach(btn => {
-      const isMatch = cleanCode && btn.dataset.code === cleanCode;
+
+    modal.querySelectorAll('#pdpSubModelPills .pdp-submodel-pill').forEach(btn => {
+      const isMatch = Boolean(cleanCode && btn.dataset.code === cleanCode);
       btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', String(isMatch));
       btn.style.background = isMatch ? '#0E448A' : '#FFFFFF';
       btn.style.color = isMatch ? '#FFFFFF' : '#1E293B';
       btn.style.borderColor = isMatch ? '#0E448A' : '#CBD5E1';
     });
-    const sel = document.getElementById('pdpSubModelSelect');
+    const sel = modal.querySelector('#pdpSubModelSelect');
     if (sel && sel.value !== cleanCode) sel.value = cleanCode;
-    const box = document.getElementById('pdpSubModelSpecBox');
+
+    const box = modal.querySelector('#pdpSubModelSpecBox');
     if (box) {
-      if (cleanCode) {
-        box.style.display = 'flex';
-        box.innerHTML = `<span style="font-weight:800;color:#0E448A;font-family:var(--mono,monospace);white-space:nowrap;">✓ ${cleanCode}</span><span style="color:#334155;">${spec ? String(spec) : '선택됨 — 아래 견적 상담 버튼 클릭 시 모델명이 자동 입력됩니다'}</span>`;
-      } else {
-        box.style.display = 'none';
+      box.replaceChildren();
+      box.style.display = variant ? 'flex' : 'none';
+      if (variant) {
+        const codeText = document.createElement('span');
+        codeText.style.cssText = 'font-weight:800;color:#0E448A;font-family:var(--mono,monospace);white-space:nowrap;';
+        codeText.textContent = '✓ ' + cleanCode;
+        const valueText = document.createElement('span');
+        valueText.style.color = '#334155';
+        valueText.textContent = variant.spec || '선택한 모델은 상담 및 제품 제원서에 반영됩니다.';
+        box.append(codeText, valueText);
       }
     }
 
-    // Dynamically update Hero Title, KPI strip (정격 하중 / 로프·체인), and basic spec table
-    const titleEl = document.getElementById('pdpHeroTitle');
-    const capEl = document.getElementById('pdpKpiCap');
-    const ropeEl = document.getElementById('pdpKpiRope');
-    if (!cleanCode) {
-      if (titleEl && titleEl.dataset.default) titleEl.textContent = titleEl.dataset.default;
-      if (capEl && capEl.dataset.default) capEl.textContent = capEl.dataset.default;
-      if (ropeEl && ropeEl.dataset.default) ropeEl.textContent = ropeEl.dataset.default;
-      return;
-    }
-
-    const { capVal, ropeVal } = parseSubModelKpi(cleanCode, spec);
-    if (titleEl) titleEl.textContent = cleanCode;
-    if (capEl && capVal) {
-      capEl.textContent = capVal;
-      capEl.style.background = '#DBEAFE';
-      setTimeout(() => { capEl.style.background = ''; }, 600);
-    }
-    if (ropeEl && ropeVal) {
-      ropeEl.textContent = ropeVal;
-      ropeEl.style.background = '#DBEAFE';
-      setTimeout(() => { ropeEl.style.background = ''; }, 600);
-    }
-
-    // Sync basic spec table rows if present inside PDP modal
-    const modal = document.getElementById('pdpModal');
-    if (modal) {
-      modal.querySelectorAll('table tr').forEach(tr => {
-        const th = tr.querySelector('th');
-        const td = tr.querySelector('td');
-        if (!th || !td) return;
-        const lbl = th.textContent.trim();
-        if (lbl === '모델 코드') td.textContent = cleanCode;
-        else if (lbl === '정격 하중' && capVal) td.textContent = capVal;
-        else if (/로프|와이어|체인|양정/.test(lbl) && !/기본 양정/.test(lbl) && ropeVal) td.textContent = ropeVal;
-      });
-    }
+    const values = variant ? { code: cleanCode, cap: variant.capVal || unpublishedVariantCap,
+      rope: variant.ropeVal || unpublishedVariantRope } : {};
+    const update = (target, role) => {
+      if (target) target.textContent = values[role] ?? target.dataset.default ?? '';
+    };
+    update(modal.querySelector('#pdpHeroTitle'), 'code');
+    update(modal.querySelector('#pdpKpiCap'), 'cap');
+    update(modal.querySelector('#pdpKpiRope'), 'rope');
+    // Never rewrite original tables, manufacturer tabs or the family comparison.
+    modal.querySelectorAll('.pdp-ed-table--2col [data-pdp-summary-role]')
+      .forEach(cell => update(cell, cell.dataset.pdpSummaryRole));
+    const note = modal.querySelector('#pdpSummaryScope');
+    if (note) note.textContent = variant ? cleanCode + ' · 나머지 항목은 기본 표시 기준' : '';
   };
 
   function getCategoryAddonOptions(it) {
@@ -2493,7 +2558,7 @@
       })
       .filter(d => d.src);
 
-    const heroCandidates = [it.img, ...(profile.gallery || [])].filter(u => u && !/^data:image\/svg\+xml/i.test(u));
+    const heroCandidates = [it.img, ...(profile.gallery || []), ...(it.oraW1Audit?.heroExtra || []).map(path => baseAsset + path)].filter(u => u && !/^data:image\/svg\+xml/i.test(u));
     const uniqHero = [...new Set(heroCandidates)];
     const allZoomGallery = [];
     const seenZoomNorm = new Map();
@@ -2535,7 +2600,7 @@
     // 유튜브 영상 통합
     const ytMap = new Map();
     (profile.youtube || []).forEach(v => ytMap.set(v.id, v));
-    (it.oraYoutubeIds || []).forEach((id, i) => {
+    if (!profile.reviewedVideo) (it.oraYoutubeIds || []).forEach((id, i) => {
       if (!ytMap.has(id)) ytMap.set(id, { id, title: `${it.code} 현장 작동 영상 #${i + 1}` });
     });
     const ytList = [...ytMap.values()];
@@ -2544,14 +2609,18 @@
       ? `
         <div class="pdp-rich-section">
           <div class="pdp-sec-head">
-            <span><span class="pdp-sec-num">05</span>현장 작동 참고 영상 (${ytList.length})</span>
-            <a href="${esc(profile.youtubeSearchUrl)}" target="_blank" rel="noopener" class="pdp-ext-link">유튜브에서 더 보기 ↗</a>
+            <span><span class="pdp-sec-num">05</span>${profile.reviewedVideo ? '영상 자료' : '현장 작동 참고 영상'} (${ytList.length})</span>
+            ${profile.reviewedVideo
+              ? `<a id="pdpVerifiedYoutubeDirect" href="https://www.youtube.com/watch?v=${encodeURIComponent(ytList[0].id)}" target="_blank" rel="noopener" class="pdp-ext-link">유튜브에서 보기 ↗</a>`
+              : (profile.youtubeSearchUrl ? `<a href="${esc(profile.youtubeSearchUrl)}" target="_blank" rel="noopener" class="pdp-ext-link">유튜브에서 더 보기 ↗</a>` : '')}
+
           </div>
           ${ytList.length > 1 ? `
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
               ${ytList.map((v, idx) => `<button type="button" class="pdp-yt-tab ${idx === 0 ? 'active' : ''}" onclick="switchPdpVideo('${esc(v.id)}', this)">${esc(v.title)}</button>`).join('')}
             </div>
           ` : ''}
+          ${profile.reviewedVideo && ytList.length === 1 ? `<div class="pdp-video-label">${esc(ytList[0].title)}</div>` : ''}
           <div class="pdp-yt-wrap">
             <iframe id="pdpYoutubeFrame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytList[0].id)}?rel=0" title="${esc(ytList[0].title || (it.code + ' 작동 영상'))}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
@@ -2589,7 +2658,7 @@
       `
       : '';
 
-    const addons = (hand || it.oraAccessory || it.oraPendingVerification || isVerifiedPCW) ? [] : getCategoryAddonOptions(it);
+    const addons = (hand || it.oraAccessory || it.oraPendingVerification || isVerifiedPCW || profile.noAddons) ? [] : getCategoryAddonOptions(it);
     const oraSpecHtml = renderOraSpecTablesHtml(it, esc, detailZoomItems);
     const makerTabsHtml = renderMakerOfficialTabsHtml(it, esc);
 
@@ -2617,7 +2686,7 @@
               </div>
             ` : ''}
             <div class="pdp-hero-trust-card">
-              <div class="pdp-hero-trust-row">${hand ? esc(hand.caption) : it.oraPcaRope ? '제조사 규격 기준 · 공급 여부 별도 문의' : '✓ 오라테크 공식 검수 · 국내 직영 A/S · 부품 상시 보유'}</div>
+              <div class="pdp-hero-trust-row">${hand ? esc(hand.caption) : it.oraPcaRope ? '제조사 규격 기준 · 공급 여부 별도 문의' : '오라테크 공급 상담 · 모델별 정비 및 부품 문의'}</div>
               <div class="pdp-hero-trust-sub">${hand ? handConsult : '현장 하중·전원(단상/삼상/DC)·양정 조건을 알려주시면 담당 엔지니어가 최적 사양을 무료로 검토해 드립니다. (직통 1600-5157)'}</div>
               <div class="pdp-hero-trust-actions">
                 ${heroZoomItems.length ? `<button type="button" class="pdp-hero-trust-btn" onclick="const m=document.getElementById('pdpHeroMainImg');openOraImgZoom(m.dataset.rawSrc||m.src, '${esc(hand ? hand.caption : (it.code + ' 대표 사진'))}', window.__CURRENT_PDP_ZOOM_GALLERY, Number(m.dataset.zoomIdx||0))">🔍 사진 크게 보기 (${heroZoomItems.length}장)</button>` : ''}
@@ -2633,6 +2702,7 @@
             <div>
               <div class="pdp-ed-eyebrow">${esc(it.oraAccessory ? '부속품' : isBatteryPCW ? '배터리윈치' : it.cat)} · ${(() => {
                 if (hand) return esc(hand.use);
+                if (profile.eyebrow) return esc(profile.eyebrow);
                 if (it.oraPcaRope) return '견인 로프';
                 if (it.oraAccessory) return '장비 제어용 무선리모컨';
                 if (it.oraPendingVerification) return '모델·용도 확인 필요';
@@ -2657,7 +2727,7 @@
               <div style="font-size:16.5px;color:#5B6B82;">${esc(it.series)}</div>
               ${(() => {
                 window.__SELECTED_PDP_SUBMODEL = '';
-                const sms = Array.isArray(it.oraSubModels) ? it.oraSubModels : [];
+                const sms = pdpSubModels(it);
                 if (sms.length < 2) return '';
                 return `
                   <div style="margin:14px 0 4px 0;padding:12px 14px;background:#F8FAFC;border:1px solid #DCE6F2;border-radius:8px;">
@@ -2666,11 +2736,11 @@
                       <span style="font-size:12.5px;color:#64748B;">모델을 클릭하거나 선택해 견적 문의</span>
                     </div>
                     <div id="pdpSubModelPills" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-                      ${sms.map(m => `<button type="button" class="pdp-submodel-pill" data-code="${esc(m.code)}" onclick="window.selectPdpSubModel('${esc(m.code)}', '${esc(m.spec || '')}')" style="padding:5px 11px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;color:#1E293B;font-size:13.5px;font-weight:700;font-family:var(--mono,monospace);cursor:pointer;transition:all .15s;">${esc(m.code)}</button>`).join('')}
+                      ${sms.map(m => `<button type="button" class="pdp-submodel-pill" data-code="${esc(m.code)}" aria-pressed="false" onclick="window.selectPdpSubModel(this.dataset.code)" style="padding:5px 11px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;color:#1E293B;font-size:13.5px;font-weight:700;font-family:var(--mono,monospace);cursor:pointer;transition:all .15s;">${esc(m.code)}</button>`).join('')}
                     </div>
-                    <select id="pdpSubModelSelect" onchange="const opt=this.options[this.selectedIndex]; window.selectPdpSubModel(this.value, opt ? (opt.dataset.spec || '') : '');" style="width:100%;height:42px;padding:0 12px;border:1px solid #CBD5E1;border-radius:6px;background:#FFFFFF;color:#0F172A;font-size:14.5px;font-weight:700;cursor:pointer;">
+                    <select id="pdpSubModelSelect" onchange="window.selectPdpSubModel(this.value);" style="width:100%;height:42px;padding:0 12px;border:1px solid #CBD5E1;border-radius:6px;background:#FFFFFF;color:#0F172A;font-size:14.5px;font-weight:700;cursor:pointer;">
                       <option value="">세부 모델을 선택해주세요 (전체 ${sms.length}종)</option>
-                      ${sms.map(m => `<option value="${esc(m.code)}" data-spec="${esc(m.spec || '')}">${esc(m.code)}${m.spec ? ' — ' + esc(m.spec) : ''}</option>`).join('')}
+                      ${sms.map(m => `<option value="${esc(m.code)}">${esc(m.code)}${m.spec ? ' — ' + esc(m.spec) : ''}</option>`).join('')}
                     </select>
                     <div id="pdpSubModelSpecBox" style="display:none;margin-top:8px;padding:8px 10px;border-radius:6px;background:#EFF6FF;border:1px solid #BFDBFE;font-size:13.5px;align-items:center;gap:8px;flex-wrap:wrap;"></div>
                   </div>
@@ -2679,12 +2749,13 @@
 
               <div class="pdp-ed-kpi-strip">
                 <div class="pdp-ed-kpi-cell">
-                  <div class="pdp-ed-kpi-lbl">${hand ? esc(hand.label) : isVerifiedPCW ? '최대 견인력' : '정격 하중'}</div>
+                  <div class="pdp-ed-kpi-lbl">${hand ? esc(hand.label) : profile.capLabel ? esc(profile.capLabel) : isVerifiedPCW ? '최대 견인력' : '정격 하중'}</div>
                   <div id="pdpKpiCap" data-default="${esc(it.cap)}" class="pdp-ed-kpi-val mono" style="color:#0E448A;transition:background .25s;">${esc(it.cap)}</div>
                 </div>
                 <div class="pdp-ed-kpi-cell">
                   <div class="pdp-ed-kpi-lbl">${(() => {
                     if (hand) return handRopeLabel(it);
+                    if (profile.ropeLabel) return esc(profile.ropeLabel);
                     const c = (it.oraSubCat || it.cat || '') + ' ' + (it.series || '');
                     if (/핸드파레트|파레트|파렛트|스태커|포크리프트/.test(c)) return '포크 · 양정';
                     if (/테이블|리프트|고소작업|대차|드럼/.test(c)) return '규격 · 상승높이';
@@ -2700,7 +2771,7 @@
                 </div>
                 <div class="pdp-ed-kpi-cell">
                   <div class="pdp-ed-kpi-lbl">품목 구분</div>
-                  <div class="pdp-ed-kpi-val" style="font-size:16px;font-weight:700;">${esc(it.oraSubCat || it.cat)}</div>
+                  <div class="pdp-ed-kpi-val" style="font-size:16px;font-weight:700;">${esc(profile.categoryLabel || it.oraSubCat || it.cat)}</div>
                 </div>
               </div>
 
@@ -2760,13 +2831,16 @@
         <!-- SECTION 02: 표준 기술 사양표 -->
         <div class="pdp-rich-section">
           <div class="pdp-sec-head">
-            <span><span class="pdp-sec-num">02</span>표준 기술 사양표${hand && it.code === 'BHW' ? ' · 제품군 예시' : ''}</span>
+            <span><span class="pdp-sec-num">02</span>표준 기술 사양표${hand && it.code === 'BHW' ? ' · 제품군 예시' : ''} <small id="pdpSummaryScope" style="font-size:.76em;font-weight:600;color:#5B6B82;"></small></span>
             <span style="font-size:14px;color:#71717A;font-weight:600;">${esc(profile.origin)}</span>
           </div>
           <div class="pdp-table-scroll">
             <table class="pdp-ed-table pdp-ed-table--2col">
               <tbody>
-                ${(profile.specs || []).map(([k, v]) => `<tr><th>${esc(k)}</th><td style="font-weight:600;">${esc(v)}</td></tr>`).join('')}
+                ${(profile.specs || []).map(([k, v]) => {
+                  const role = pdpSummaryRole(k);
+                  return `<tr><th>${esc(k)}</th><td ${role ? `data-pdp-summary-role="${role}" data-default="${esc(v)}"` : ''} style="font-weight:600;">${esc(v)}</td></tr>`;
+                }).join('')}
               </tbody>
             </table>
           </div>
@@ -2778,12 +2852,21 @@
         <!-- SECTION 03: 실측 제원표 · 외형 치수표(mm) -->
         ${oraSpecHtml}
 
-        <!-- 드럼 권취 층수별 유효 견인력 & 도르래 배력표 (제조사 공식 퍼포먼스 표가 없을 때만 표시) -->
-        ${(!it.noEstimatedPullTable && typeof parseKg === 'function' && parseKg(it.cap) > 0 && /윈치/.test(it.cat) && !(it.oraMakerTabs && it.oraMakerTabs.performance && it.oraMakerTabs.performance.rows && it.oraMakerTabs.performance.rows.length)) ? `
+        <!-- 층별·배력 안내: 임의 계수로 제조사 제원을 생성하지 않음 -->
+        ${(!it.noEstimatedPullTable && /윈치/.test(it.cat) && !(it.oraMakerTabs?.performance?.rows?.length)
+          && ((typeof parseKg === 'function' && parseKg(it.cap) > 0) || it.oraPendingVerification || it.oraAccessory || it.oraAccessoryKind)) ? `
           <div class="pdp-rich-section">
-            <div class="pdp-sec-head"><span><span class="pdp-sec-num">03-B</span>드럼 권취 층수별 유효 견인력 및 도르래 배력표</span></div>
-            <div class="pdp-scroll-hint">← 표를 좌우로 밀어 전체 항목을 확인하세요 →</div>
-            <div class="pdp-table-scroll">${typeof buildLayerPullTable === 'function' ? buildLayerPullTable(it) : ''}</div>
+            <div class="pdp-sec-head"><span><span class="pdp-sec-num">03-B</span>${/^(?:JW-?3000|PCW-|PCH-)/i.test(it.code) ? '캡스턴 성능 및 작업 조건 확인' : '드럼 권취 층수별 성능 및 도르래 배력 확인'}</span></div>
+            <div class="pdp-table-scroll">
+              <table class="eng-table" style="border:1px solid var(--line);margin-top:8px;">
+                <thead><tr><th>항목</th><th>확인 기준</th></tr></thead>
+                <tbody><tr><td><b>작업 사양</b></td><td>${it.oraAccessory || it.oraAccessoryKind
+                  ? '부속품은 독립적으로 견인하거나 인양하는 장비가 아닙니다. 호환 모델과 적용 조건을 확인해 주세요.'
+                  : /^(?:JW-?3000|PCW-|PCH-)/i.test(it.code)
+                    ? '캡스턴의 허용하중과 작업 방향은 장비와 로프 구성에 따라 달라집니다. 제조사 자료를 확인해 주세요.'
+                    : '권취 층별 허용하중과 배력은 장비·로프·작업 조건에 따라 달라집니다. 해당 모델의 제조사 성능표를 확인해 주세요.'}</td></tr></tbody>
+              </table>
+            </div>
           </div>
         ` : ''}
 
@@ -2816,7 +2899,7 @@
           </div>
         ` : ''}
 
-        ${(hand || isDsTr) ? renderPdpQuestionsAndRefs(profile, esc) : ''}
+        ${(hand || isDsTr || it.oraPdpReview || it.oraAccessoryKind) ? renderPdpQuestionsAndRefs(profile, esc) : ''}
 
         ${(() => {
           const pdfLinks = (Array.isArray(it.oraPdfs) ? it.oraPdfs : []).map((p, idx) => {
@@ -2841,15 +2924,15 @@
           <div class="pdp-ed-footer-grid">
             <div class="pdp-ed-footer-item">
               <b>출고 및 화물 발송</b>
-              <span>${(hand || it.oraPcaRope) ? '모델별 공급 여부와 출고일은 견적 시 확인하세요.' : '평일 오후 3시 이전 주문·입금 확인 시 당일 택배 및 경동화물 상차 출고'}</span>
+              <span>재고, 발송 방법과 출고일은 모델별로 안내합니다.</span>
             </div>
             <div class="pdp-ed-footer-item">
-              <b>${hand ? '정비 · 부품 문의' : '자체 A/S · 부품 수급'}</b>
-              <span>서울 중구 청계천로 110 본사 매장 운영${(hand || it.oraPcaRope) ? '' : ' · 소모품·핵심 부품 상시 보유'}</span>
+              <b>정비 · 부품 문의</b>
+              <span>서울 중구 청계천로 110 본사 매장 운영 · 적용 부품과 공급 여부는 모델별 문의</span>
             </div>
             <div class="pdp-ed-footer-item">
               <b>견적서 · 세금계산서</b>
-              <span>${hand ? '견적서와 규격서 등 필요한 서류를 말씀해 주세요.' : '전자세금계산서 당일 발행 · 관공서·기업 품의용 정식 견적서 및 규격서 지원'}</span>
+              <span>견적서와 규격서 등 필요한 서류를 말씀해 주세요.</span>
             </div>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid #C3D4E9;font-size:16.5px;">
@@ -2860,7 +2943,7 @@
       </div>
       <div class="pdp-mobile-cta-bar">
         <a class="pdp-mobile-cta-call" href="tel:1600-5157">📞 1600-5157 전화</a>
-        <button type="button" class="pdp-mobile-cta-quote" onclick="requestConsultFromPdp('${esc(it.code)}')">📋 이 모델 견적 문의</button>
+        <button type="button" class="pdp-mobile-cta-quote" onclick="requestConsultFromPdp(window.__SELECTED_PDP_SUBMODEL || '${esc(it.code)}')">📋 이 모델 견적 문의</button>
       </div>
     `;
 
@@ -2898,16 +2981,23 @@
       const it = (typeof CATALOG_ITEMS !== 'undefined' ? CATALOG_ITEMS : []).find(x => String(x.code || '').toUpperCase() === String(code || '').toUpperCase());
       if (!it) { alert('제품 정보를 찾을 수 없습니다.'); return; }
       const hand = it.hand;
+      const variant = currentPdpVariant(it);
+      const displayCode = variant ? variant.code : it.code;
+      const displayCap = variant ? (variant.capVal || unpublishedVariantCap) : (it.cap || '상세 제원표 참조');
+      const displayRope = variant ? (variant.ropeVal || unpublishedVariantRope) : (it.rope || '상세 도면·제원 참조');
+      const capLabel = hand ? hand.label : (typeof displayOraCapacityLabel === 'function' ? displayOraCapacityLabel(it) : '용량 표기');
       const heroEl = document.getElementById('pdpHeroMainImg');
       const imgSrc = (!hand && heroEl && heroEl.src) ? heroEl.src : (it.img || '');
       const cleanName = String(it.oraName || it.series || it.code).replace(/^\[[^\]]+\]\s*/, '');
       const makerEl = document.querySelector('.pdp-ed-kpi-strip .pdp-ed-kpi-cell:nth-child(3) .pdp-ed-kpi-val');
       const makerTxt = hand ? hand.maker : (makerEl ? makerEl.textContent.trim() : (it.maker || '오라테크 취급 정품'));
-      const feats = !hand && Array.isArray(it.oraTextHints) && it.oraTextHints.length ? it.oraTextHints.slice(0, 8) : [];
+      const feats = !hand && !variant
+        ? (it.oraPdpReview ? (it.oraPdpReview.highlights || []) : (Array.isArray(it.oraTextHints) ? it.oraTextHints : [])).slice(0, 8)
+        : [];
       const dt = new Date().toLocaleDateString('ko-KR');
       const url = 'https://www.orawinch.co.kr/?model=' + encodeURIComponent(it.code);
       const handDrawingValues = d => (d.values || []).map((n, i) => String.fromCharCode(65 + i) + '&nbsp;' + esc(String(n))).join(' · ');
-      const html = `<!doctype html><html lang="ko"><head><meta charset="UTF-8"><title>${esc(it.code)} 제품 제원서 — 오라테크</title>
+      const html = `<!doctype html><html lang="ko"><head><meta charset="UTF-8"><title>${esc(displayCode)} 제품 제원서 — 오라테크</title>
         <style>
           @page { size: A4; margin: 14mm; }
           body { font-family: 'Pretendard','Malgun Gothic',sans-serif; color:#0F172A; margin:0; padding:0; line-height:1.5; }
@@ -2949,12 +3039,13 @@
         <div class="hero">
           <div class="photo">${hand ? `<a href="${esc(normImgUrl(it.img))}" target="_blank" rel="noopener noreferrer" aria-label="원본 사진 확대">${hand.crop ? handWinchPhoto({ ...it, img: normImgUrl(it.img) }, 150) : `<img src="${esc(normImgUrl(it.img))}" alt="${esc(it.code)}" />`}</a><div class="sub">${esc(hand.caption)}</div>` : `<img src="${imgSrc}" alt="${esc(it.code)}" />`}</div>
           <div>
-            <div class="code">${esc(it.code)}</div>
+            <div class="code">${esc(displayCode)}</div>
             <div class="name">${esc(cleanName)}</div>
+            ${variant ? `<div class="sub">상위 제품군 ${esc(it.code)} · 사진과 원자료는 공용일 수 있습니다.</div>` : ''}
             <table>
               <tr><th>품목 구분</th><td>${esc(it.oraSubCat || it.cat)}</td></tr>
-              <tr><th>${hand ? esc(hand.label) : '정격 하중'}</th><td><b>${esc(it.cap || '상세 제원표 참조')}</b></td></tr>
-              <tr><th>${hand ? handRopeLabel(it) : (/핸드파레트|파레트|파렛트|스태커|포크리프트/.test((it.oraSubCat||it.cat||'')+' '+(it.series||'')) ? '포크 · 양정' : (/테이블|리프트|고소작업|대차|드럼/.test((it.oraSubCat||it.cat||'')+' '+(it.series||'')) ? '규격 · 상승높이' : (/트로리|트롤리|클램프|마그넷|도비|롤러|크레인|밸런서|리모컨|주문제작|무대/.test((it.oraSubCat||it.cat||'')+' '+(it.series||'')) ? '적용 규격 · 사양' : '로프 / 체인')))}</th><td>${esc(it.rope || '상세 도면·제원 참조')}</td></tr>
+              <tr><th>${esc(capLabel)}</th><td><b>${esc(displayCap)}</b></td></tr>
+              <tr><th>${hand ? handRopeLabel(it) : (/핸드파레트|파레트|파렛트|스태커|포크리프트/.test((it.oraSubCat||it.cat||'')+' '+(it.series||'')) ? '포크 · 양정' : (/테이블|리프트|고소작업|대차|드럼/.test((it.oraSubCat||it.cat||'')+' '+(it.series||'')) ? '규격 · 상승높이' : (/트로리|트롤리|클램프|마그넷|도비|롤러|크레인|밸런서|리모컨|주문제작|무대/.test((it.oraSubCat||it.cat||'')+' '+(it.series||'')) ? '적용 규격 · 사양' : '로프 / 체인')))}</th><td>${esc(displayRope)}</td></tr>
               <tr><th>제조사</th><td>${esc(makerTxt)}</td></tr>
             </table>
           </div>
@@ -2968,7 +3059,7 @@
             <div style="margin-top:6px;font-size:11.5px;color:#475569;">자료: ${esc(hand.source)}</div>
             <div style="margin-top:4px;">${handReferences(hand, esc)}</div>
           </div>
-        ` : (it.spec ? `<div class="box"><h3>📋 주요 사양 요약</h3><div style="font-size:13.5px;color:#334155;">${esc(it.spec)}</div></div>` : '')}
+        ` : ((variant ? variant.spec : it.spec) ? `<div class="box"><h3>📋 주요 사양 요약</h3><div style="font-size:13.5px;color:#334155;">${esc(variant ? variant.spec : it.spec)}</div></div>` : '')}
         ${feats.length ? `<div class="box"><h3>✅ 주요 특징 및 적용 포인트</h3><ul>${feats.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
         <div class="box"><h3>📞 현장 맞춤 견적 · 기술 검토 안내</h3>
           <div style="font-size:13px;color:#334155;">${hand ? handConsult : '현장 하중·전원(단상 220V / 삼상 380V / DC)·양정 조건을 알려주시면 담당 엔지니어가 최적 사양과 납기를 무료로 검토해 드립니다.'}<br>온라인 상세보기: ${url}</div>

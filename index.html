@@ -3133,7 +3133,7 @@
           </div>
           <div class="stage-visual" id="stageVisualClick">
             <div class="stage-badges-row">
-              <span class="stage-cap-tag" id="stageCapTag">직선 1,000kg (배력 5톤)</span>
+              <span class="stage-cap-tag" id="stageCapTag">단선 최대 1,000 kg (기본 Ø57mm 드럼)</span>
               <span class="stage-safety-tag" id="stageSafetyTag"></span>
             </div>
             <img id="stageImg" src="" alt="오라테크 대표 장비" />
@@ -3160,10 +3160,10 @@
               <span class="t-code">PCW-3000LI</span><span class="t-lbl">82V 무매연 배터리</span>
             </button>
             <button type="button" class="stage-tab" data-stage-code="DU-250" onclick="selectHeroStage('DU-250', 2)">
-              <span class="t-code">DU-250</span><span class="t-lbl">220V 정품 미니</span>
+              <span class="t-code">DU-250</span><span class="t-lbl">모델·용도 확인</span>
             </button>
             <button type="button" class="stage-tab" data-stage-code="CWG-30375" onclick="selectHeroStage('CWG-30375', 3)">
-              <span class="t-code">CWG-30375</span><span class="t-lbl">산업·플랜트 1~5톤</span>
+              <span class="t-code">CWG-30375</span><span class="t-lbl">산업용 삼상 윈치</span>
             </button>
           </div>
         </div>
@@ -3239,7 +3239,7 @@
               <span class="pillar-num">01</span>
               <div>
                 <h3>품질만족 · 허수 없는 실측 정격 하중</h3>
-                <p>과장된 순간 최대치가 아닌 드럼 1단 정격 하중과 권취 층수별 감소율, 안전여유율(1.5x)을 투명하게 계산해 현장에 정확한 기종만 공급합니다.</p>
+                <p>견인과 인양은 기준이 다릅니다. 드럼 층수별 허용하중은 해당 모델의 제조사 성능표에서 확인해 주세요.</p>
               </div>
             </div>
             <div class="pillar-card">
@@ -3697,20 +3697,20 @@
 
         <div class="case-card">
           <div class="case-photo">
-            <img id="caseImg3" src="./ora_assets/DU-250.jpg" loading="lazy" decoding="async" alt="DU-250 단상 220V 전동 양중 윈치" />
+            <img id="caseImg3" src="./ora_assets/official/mini_duke_du300a.jpg" loading="lazy" decoding="async" alt="DU-300A 미니윈치" />
             <span class="case-tag">건설 · 양중</span>
           </div>
           <div class="case-body">
             <div>
-              <h3>건설·리모델링 고층 단상 220V 고속 자재 양중</h3>
-              <p>단상 220V 자재 양중용 윈치입니다. 제동 방식, 전원 사양(단상 220V / 삼상 380V · 한국 60Hz), 거치대 호환 여부는 모델별로 다릅니다.</p>
+              <h3>건설·리모델링 자재 양중 장비</h3>
+              <p>자재를 올릴 높이와 정격 하중, 전원과 설치 조건에 맞춰 모델을 확인하세요. 제동 방식과 거치대 호환 조건은 모델별로 다릅니다.</p>
               <div class="case-specs">
-                <b>구성 예시:</b> DU-250 / DU-300A(60m) 또는 CP-500 · 무선 리모컨과 거치대 옵션은 모델별 상담
+                <b>상세 제원 예시:</b> DU-300A · 수직 인양 가능 하중과 와이어 구성, 거치대 호환은 개별 모델 확인
               </div>
             </div>
             <div class="case-btns">
-              <button type="button" class="case-btn" onclick="openProductDetailByCode('DU-250')">장비 제원 상세</button>
-              <button type="button" class="case-btn primary" onclick="prefillDivisionInquiry('DU-250 단상 220V 고속 양중 풀세트 (무선리모컨+거치대) 상담 문의')">풀세트 상담·견적 문의</button>
+              <button type="button" class="case-btn" onclick="openProductDetailByCode('DU-300A')">장비 제원 상세</button>
+              <button type="button" class="case-btn primary" onclick="prefillDivisionInquiry('건설·리모델링 자재 양중 장비 · 하중·양정·전원 및 설치 조건 상담 문의')">풀세트 상담·견적 문의</button>
             </div>
           </div>
         </div>
@@ -4152,7 +4152,7 @@
     if (!IS_FILE_LOCAL) {
       ['hdrLogoImg', 'hqLogoImg', 'ftrLogoImg'].forEach(id => { const el = document.getElementById(id); if (el) el.src = ASSET_BASE + 'ci_ora_logo.png'; });
       const sImg = document.getElementById('ceoSignImg'); if (sImg) sImg.src = ASSET_BASE + 'ceo_sign_oratech.gif';
-      const cMap = { caseImg1: 'clean_kit_pcw5000.jpg', caseImg2: 'clean_kit_pcw3000li.jpg', caseImg3: 'DU-250.jpg', caseImg4: 'official/dc_comeup_dv9i.jpg' };
+      const cMap = { caseImg1: 'clean_kit_pcw5000.jpg', caseImg2: 'clean_kit_pcw3000li.jpg', caseImg3: 'official/mini_duke_du300a.jpg', caseImg4: 'official/dc_comeup_dv9i.jpg' };
       Object.keys(cMap).forEach(id => { const el = document.getElementById(id); if (el) el.src = ASSET_BASE + cMap[id]; });
     }
 
@@ -4865,6 +4865,83 @@
         : spec;
     }
 
+    // Confirmed audit corrections keyed only by the exact curated product.
+    // Do not infer capacity from conditions, min breaking strength, accessories, or another model.
+    const W1_CURATED_PDP_REVIEW = Object.freeze({
+      "PCH-1000": {"oraPdpReview":{"tagline":"견인과 정격 인양을 구분하는 PCS 캡스턴 호이스트","eyebrow":"수평 견인·수직 인양 겸용","capLabel":"정격 인양 / 최대 견인","ropeLabel":"사용 로프","rope":"Ø12~13 mm 저신율 이중편조 폴리에스터","specs":[["모델 코드","PCH-1000"],["구동 엔진","Honda GXH50 가솔린 4행정 · 1.6kW"],["기본 Ø57mm 드럼 최대 견인력","단선 775 kg / 복선 1,550 kg"],["기본 Ø57mm 드럼 정격 인양하중","단선 250 kg / 복선 500 kg"],["공표 속도","12 m/min (기본 드럼 기준)"],["옵션 Ø85mm 드럼 제원","최대 견인 단선 540 kg / 복선 1,080 kg · 정격 인양 단선 175 kg / 복선 350 kg · 공표 속도 18 m/min"],["로프 범위","Ø12~13 mm 저신율 이중편조 폴리에스터"],["제조사 인양용 로프","권장 Ø12mm · 아이 스플라이스와 심블 적용 · 설명서의 인양 조건 준수"],["로프 포착 장치","PCS (Progressive Capture System)"],["본체 무게","19 kg"]],"applications":["화물 수평 견인","제조사 조건에 맞춘 화물 수직 인양"],"highlights":["권취 드럼에 쌓이는 와이어 층수를 기준으로 용량을 정하는 장비가 아닙니다. 단선/복선과 드럼의 제조사 정격을 각각 확인하세요."],"safetyTips":["인양 시 제조사 설명서의 권상 구성과 로프·앵커·활차 적합 조건을 지키세요. 인명 인양용이 아닙니다."],"accessories":["제조사 규격에 맞는 인양 로프"],"links":[{"label":"제조사 모델 제원 PDF","url":"https://portablewinchindustrial.ca/cdn/shop/files/PCH1000_SPEC-EN-MET.pdf?v=9769421266291885758"},{"label":"제조사 설명서 · 사양 37쪽","url":"https://portablewinchindustrial.ca/cdn/shop/files/44-0241-R03-Final.pdf?v=16810769822833314336#page=37"}],"noAddons":true,"maker":"Portable Winch Co.","origin":"Portable Winch Co. 제조사 자료","youtube":[{"id":"QVz3yP8sFcI","title":"Portable Winch PCH1000 견인·인양 제품 시연"}]},"cap":"단선 인양 250 kg / 견인 775 kg (기본 Ø57mm 드럼)","rope":"Ø12~13 mm 저신율 이중편조 폴리에스터","liftSafe":true,"noEstimatedPullTable":true,"oraW1Audit":{"heroExtra":["official/eng_pch1000_2.jpg"]}},
+      "PCH-2000": {"oraPdpReview":{"tagline":"견인과 정격 인양을 구분하는 PCS 캡스턴 호이스트","eyebrow":"수평 견인·수직 인양 겸용","capLabel":"정격 인양 / 최대 견인","ropeLabel":"사용 로프","rope":"Ø12~13 mm 저신율 이중편조 폴리에스터","specs":[["모델 코드","PCH-2000"],["구동 엔진","Honda GX160 가솔린 4행정 · 3.6kW"],["기본 Ø108mm 드럼 최대 견인력","단선 1,150 kg / 복선 2,300 kg"],["기본 Ø108mm 드럼 정격 인양하중","단선 450 kg / 복선 900 kg"],["공표 속도","20 m/min (기본 드럼 기준)"],["로프 범위","Ø12~13 mm 저신율 이중편조 폴리에스터"],["제조사 인양용 로프","권장 Ø12mm · 아이 스플라이스와 심블 적용 · 설명서의 인양 조건 준수"],["로프 포착 장치","PCS (Progressive Capture System)"],["본체 무게","34.5 kg"]],"applications":["화물 수평 견인","제조사 조건에 맞춘 화물 수직 인양"],"highlights":["권취 드럼에 쌓이는 와이어 층수를 기준으로 용량을 정하는 장비가 아닙니다. 단선/복선과 드럼의 제조사 정격을 각각 확인하세요."],"safetyTips":["인양 시 제조사 설명서의 권상 구성과 로프·앵커·활차 적합 조건을 지키세요. 인명 인양용이 아닙니다."],"accessories":["제조사 규격에 맞는 인양 로프"],"links":[{"label":"제조사 모델 제원 PDF","url":"https://portablewinchindustrial.ca/cdn/shop/files/PCH2000_SPEC-EN-MET.pdf?v=11241722996370059558"},{"label":"제조사 설명서 · 사양 37쪽","url":"https://portablewinchindustrial.ca/cdn/shop/files/44-0241-R03-Final.pdf?v=16810769822833314336#page=37"}],"noAddons":true,"maker":"Portable Winch Co.","origin":"Portable Winch Co. 제조사 자료","youtube":[{"id":"8bDLNndkw4k","title":"Portable Winch PCH2000 제품 시연"}]},"cap":"단선 인양 450 kg / 견인 1,150 kg (기본 Ø108mm 드럼)","rope":"Ø12~13 mm 저신율 이중편조 폴리에스터","liftSafe":true,"noEstimatedPullTable":true,"oraW1Audit":{"heroExtra":["official/eng_pch2000_2.jpg"]}},
+      "PCA-1274": {"oraPdpReview":{"tagline":"휴대형 견인 시스템용 4인치 단일 스윙 활차","eyebrow":"견인 시스템 부속품","capLabel":"허용 작업하중","ropeLabel":"호환 로프","rope":"최대 Ø1/2″ 로프","specs":[["모델 코드","PCA-1274"],["제품 유형","단일 알루미늄 시브 · 스테인리스 측판"],["시브 지름","4 in"],["최대 로프 지름","1/2 in (12.7 mm)"],["제조사 최소 파단강도(MBS)","90 kN · 허용 작업하중이나 장비 견인력이 아닙니다."],["인양 적용","해당 조합의 인양용 승인과 허용 하중 확인 전 사용하지 마세요."]],"applications":["제조사 허용 조건의 로프 견인 시스템"],"highlights":["로프 방향을 바꾸거나 견인 배력 구성에 사용하는 부속품입니다. 활차 단품에 윈치 견인력이나 정격 인양하중을 부여하지 않습니다."],"safetyTips":["최소 파단강도를 작업하중, 견인력 또는 인양능력으로 환산하지 마세요. 로프·샤클·슬링·앵커를 포함한 전체 구성의 허용 하중이 필요합니다."],"accessories":[],"links":[{"label":"Portable Winch 스윙 활차 자료","url":"https://www.portablewinch.com/products/swing-side-snatch-blocks"}],"noAddons":true,"maker":"Portable Winch Co.","origin":"Portable Winch Co. 제조사 자료"},"cap":"허용 작업하중 별도 확인","rope":"최대 Ø1/2″ 로프","oraAccessory":true,"oraAccessoryKind":"pulley","liftSafe":false,"noEstimatedPullTable":true,"oraW1Audit":{"hideMakerTabs":true,"disableVariants":true,"tables":[]}},
+      "PCA-1290": {"oraPdpReview":{"tagline":"원목 끝이 뿌리·그루터기에 걸리는 일을 줄이는 스키딩 콘","eyebrow":"원목 견인 보조 부속품","capLabel":"하중 사양","ropeLabel":"통과 규격","rope":"통과 규격 원목 지름 최대 20″ (약 50.8cm)","specs":[["모델 코드","PCA-1290"],["품목","원목 견인용 스키딩 콘"],["개구에 들어가는 원목 지름","최대 20 in (약 50.8 cm)"],["강도 등급","윈치나 인양 장비가 아니며 배력 기능 없음"]],"applications":["원목 지상 견인"],"highlights":["원목 끝을 감싸 지면과 장애물을 지나도록 돕습니다. 윈치의 견인력을 증폭하는 장치가 아닙니다."],"safetyTips":["콘의 통과 규격을 하중 한계로 사용하지 마세요. 견인 장비와 결속 장구의 사용 조건을 확인하세요."],"accessories":[],"links":[{"label":"Portable Winch 스키딩 콘 자료","url":"https://www.portablewinch.com/products/skidding-cone-for-logs"}],"noAddons":true,"maker":"Portable Winch Co.","origin":"Portable Winch Co. 제조사 자료"},"cap":"해당 없음 (견인 보조 부품)","rope":"통과 규격 원목 지름 최대 20″ (약 50.8cm)","oraAccessory":true,"oraAccessoryKind":"part","liftSafe":false,"noEstimatedPullTable":true,"oraW1Audit":{"hideMakerTabs":true,"disableVariants":true,"tables":[]}},
+      "PCW-4000": {"noEstimatedPullTable":true,"rope":"제조사 제원서 Ø10~13 mm 저신율 이중편조 로프","spec":"Honda GX50 · 원심클러치·자동 역주행 방지 장치(ARM) · 단선 최대 1,000 kg · 13.4 m/min · 12 kg"},
+      "PCW-3000": {"noEstimatedPullTable":true,"rope":"제조사 제원서 Ø10~13 mm 저신율 이중편조 로프"},
+      "PCW-4500": {"noEstimatedPullTable":true},
+      "APW-6000": {"oraPdpReview":{"tagline":"STIHL AP 36V 배터리 구동 캡스턴 견인 윈치","eyebrow":"수평·경사 견인 전용","capLabel":"최대 견인력","rope":"Ø10~13mm · 최소 파단강도 30 kN 저신율 이중편조 폴리에스터","specs":[["모델 코드","APW-6000"],["구동 모터·전압","3.0kW 브러시리스 · STIHL AP 36V"],["최대 수평 견인력","단선 1,500 kg · 제조사 지정 복선 구성 3,000 kg"],["3단 속도 지원 배터리","AP 500 S / ALLPRO AP 300.0 P · 10 / 13 / 16 m/min"],["ECO만 지원하는 배터리","AP 300 S / ALLPRO AP 200.0 P · 평균 약 10 m/min"],["로프","Ø10~13mm 이중편조 저신율 로프 · 최소 파단강도 30 kN"],["소음","운전자 위치 음압레벨 74 dB(A) · 제조사 제원서"]],"applications":["산림·조경 작업의 원목·장비 지상 견인"],"highlights":["배터리 사양에 따라 속도 모드가 달라집니다. 지원 목록을 확인하세요."],"safetyTips":["수직 인양용으로 사용하지 마세요. 로프의 파단강도는 허용하중이 아닙니다."],"accessories":["제조사 목록에 있는 호환 배터리·충전기"],"links":[{"label":"제조사 배터리별 지원 모드 PDF","url":"https://cdn.shopify.com/s/files/1/0518/0869/8558/files/Batteries-APW6000-2026_EN.pdf?v=1794870681"},{"label":"제조사 기술자료 PDF","url":"https://cdn.shopify.com/s/files/1/0478/1267/3695/files/APW6000_Technical_Data_Sheet.pdf?v=1784306590"},{"label":"제조사 사용설명서 PDF","url":"https://cdn.shopify.com/s/files/1/0518/0869/8558/files/44-0333-R00-MANUAL-APW6000-WEB.pdf?v=1776438071"}],"noAddons":true,"maker":"Portable Winch Co.","origin":"Portable Winch Co. 제조사 자료","youtube":[{"id":"Og7ohQypHgw","title":"Portable Winch APW6000 제품 소개"}]},"cap":"최대 단선 견인 1,500 kg","rope":"Ø10~13mm · 최소 파단강도 30 kN 저신율 이중편조 폴리에스터","spec":"STIHL 36V AP · 최대 16m/min은 배터리별 제한 · 견인 전용","liftSafe":false,"noEstimatedPullTable":true},
+      "VF-150": {"oraPdpReview":{"tagline":"수동·자동 가이드 형식을 구분하는 DOCMA 드럼형 산림 견인 윈치","eyebrow":"수평·경사 견인 전용","capLabel":"최대 견인력","specs":[["모델 코드","VF-150"],["최대 견인력","단선 1,420 kg · 제조사 도르래 구성 2,840 kg"],["공표 드럼 속도","20 m/min"],["엔진","DOCMA 현행 제조사 자료 50.8 cc 2행정"],["수동 가이드 제조사 제원","23 kg · 550 × 360 × 360 mm"],["자동 가이드 제조사 제원","28 kg · 590 × 360 × 360 mm"],["기본 드럼 규격","Ø5 mm × 80 m · 공급 와이어 옵션 별도 확인"]],"applications":["원목 지상 견인"],"highlights":["자동 가이드형과 수동 가이드형은 치수와 자중이 다릅니다. 두 형식의 숫자를 합치지 않습니다."],"safetyTips":["견인 전용입니다. 공급품 가이드 형식과 명판을 확인하세요."],"accessories":[],"links":[{"label":"DOCMA 수동 가이드형","url":"https://www.docma.it/en/shop/winches/forestwinch-en/vf150-manual/"},{"label":"DOCMA 자동 가이드형","url":"https://www.docma.it/en/shop/winches/forestwinch-en/vf150-automatic/"}],"noAddons":true,"youtube":[{"id":"nK4ZDNODo70","title":"DOCMA 산림 윈치 제조사 영상 · 제품군 공통"}]},"oraW1Audit":{"hideMakerTabs":true,"disableVariants":true,"tables":[]},"noEstimatedPullTable":true},
+      "VF-155": {"oraPdpReview":{"tagline":"DOCMA VF-155 자동 가이드형 산림 견인 윈치","eyebrow":"수평·경사 견인 전용","capLabel":"최대 견인력","specs":[["모델 코드","VF-155"],["제조사 기준 견인력","단선 1,485 kg · 복선 2,970 kg"],["엔진","DOCMA 50.8 cc 2행정"],["드럼·로프","20 m/min · 섬유 로프 Ø5 mm × 80 m"],["자중·치수","25 kg · 595 × 360 × 360 mm"]],"applications":["원목 지상 견인"],"highlights":["제조사 VF-155 자동 가이드형의 사양입니다. AUTO-4 GX50 등 다른 기종과 제원이 다릅니다."],"safetyTips":["견인 전용입니다. 출고품 라벨에서 로프와 가이드 형식을 확인하세요."],"accessories":[],"links":[{"label":"DOCMA VF-155 제조사 제원","url":"https://www.docma.it/en/shop/winches/forestwinch-en/forest-winch-vf155-automatic-ultralight/"}],"noAddons":true},"oraW1Audit":{"hideMakerTabs":true,"disableVariants":true,"onlyImages":["eng_vf155.jpg"],"tables":[]},"noEstimatedPullTable":true},
+      "VF-80": {"oraPdpReview":{"tagline":"DOCMA VF-80 Bolt 캡스턴 견인 윈치","eyebrow":"수평·경사 견인 전용","capLabel":"최대 견인력","rope":"Ø10~12mm 섬유 로프 (제조사 VF-80 Bolt 기준)","specs":[["모델 코드","VF-80"],["제조사 기준 견인력","단선 815 kg · 복선 1,630 kg"],["엔진","DOCMA 50.8 cc 2행정"],["속도","26 m/min"],["자중·치수","10.5 kg · 346 × 336 × 253 mm"],["섬유 로프","Ø10~12 mm"]],"applications":["원목 지상 견인"],"highlights":["26은 제조사 공표 견인 속도이며 드럼 수납 용량이 아닙니다."],"safetyTips":["견인 전용입니다. 제조사 지침에 따라 호환 로프를 확인하세요."],"accessories":[],"links":[{"label":"DOCMA VF-80 제조사 제원","url":"https://www.docma.it/en/shop/winches/forestwinch-en/vf80-bolt/"}],"noAddons":true},"rope":"Ø10~12mm 섬유 로프 (제조사 VF-80 Bolt 기준)","oraW1Audit":{"hideMakerTabs":true,"disableVariants":true,"tables":[]},"noEstimatedPullTable":true},
+      "PU-200B": {"oraPdpReview":{"highlights":["기존 카탈로그 제원표는 60Hz 기준 14.4~21.6 m/min을 표기합니다. 공급 제품의 주파수와 권상 속도를 명판에서 확인하세요."],"noAddons":false},"spec":"공급품 명판으로 권상 속도 확인 · 카탈로그 제원표 60Hz 수치 별도"},
+      "PU-250B": {"oraPdpReview":{"highlights":["기존 카탈로그 제원표는 60Hz 기준 14.4~21.6 m/min을 표기합니다. 공급 제품의 주파수와 권상 속도를 명판에서 확인하세요."],"noAddons":false},"spec":"공급품 명판으로 권상 속도 확인 · 카탈로그 제원표 60Hz 수치 별도"},
+      "PU-300B": {"oraPdpReview":{"highlights":["기존 카탈로그 제원표는 60Hz 기준 14.4~21.6 m/min을 표기합니다. 공급 제품의 주파수와 권상 속도를 명판에서 확인하세요."],"noAddons":false},"spec":"공급품 명판으로 권상 속도 확인 · 카탈로그 제원표 60Hz 수치 별도"},
+      "PU-3003B": {"oraPdpReview":{"highlights":["기존 카탈로그 제원표는 60Hz 기준 14.4~21.6 m/min을 표기합니다. 공급 제품의 주파수와 권상 속도를 명판에서 확인하세요."],"noAddons":false},"spec":"공급품 명판으로 권상 속도 확인 · 카탈로그 제원표 60Hz 수치 별도"},
+      "GXR-200": {"oraPdpReview":{"tagline":"COMEUP GXR 마그네트 브레이크 전동윈치 · 모델별 와이어와 자중 확인","noAddons":false}},
+      "GXR-202": {"oraPdpReview":{"tagline":"COMEUP GXR 마그네트 브레이크 전동윈치 · 모델별 와이어와 자중 확인","noAddons":false,"rope":"공급 모델의 와이어 사양 확인","highlights":["기존 자료의 와이어 길이와 본체 중량이 서로 다릅니다. 정확한 출고품 규격을 확인하세요."]},"rope":"공급 모델의 와이어 사양 확인","spec":"Ø5mm 로프 길이·본체 중량의 기존 자료 표기가 달라 공급 조건 확인 필요"},
+      "GXR-252": {"oraPdpReview":{"tagline":"COMEUP GXR 마그네트 브레이크 전동윈치 · 모델별 와이어와 자중 확인","noAddons":false,"rope":"공급 모델의 와이어 사양 확인","highlights":["기존 자료의 와이어 길이와 본체 중량이 서로 다릅니다. 정확한 출고품 규격을 확인하세요."]},"rope":"공급 모델의 와이어 사양 확인","spec":"Ø5mm 로프 길이·본체 중량의 기존 자료 표기가 달라 공급 조건 확인 필요"},
+      "GXR-300": {"oraPdpReview":{"tagline":"COMEUP GXR 마그네트 브레이크 전동윈치 · 모델별 와이어와 자중 확인","noAddons":false,"highlights":["자료에 나온 자중이 서로 달라 출고품의 로프 포함 여부와 표시 조건을 확인하세요."]},"spec":"마그네트 브레이크 · 단상 220V · 공표 제원표 속도 25m/min · 공급품 자중 확인"},
+      "GXR-301": {"oraPdpReview":{"tagline":"COMEUP GXR 마그네트 브레이크 전동윈치 · 모델별 와이어와 자중 확인","noAddons":false}},
+      "CP-900T": {"oraPdpReview":{"tagline":"COMEUP CP-900T 삼상 전동윈치 · 해당 모델의 제원과 도면 확인","highlights":["CP-750T는 별도 기종입니다. CP-900T 공급품에 적용되는 정격·드럼·와이어 제원을 확인하세요."],"noAddons":false},"oraW1Audit":{"hideMakerTabs":true}},
+      "CWG-10077": {"oraPdpReview":{"tagline":"COMEUP CWG-10077 단상 전동윈치","rope":"Ø6 mm × 60 m (제조사·국내 공급사 자료)","highlights":["제조사와 국내 공급사 자료는 Ø6 mm × 60 m로 표시합니다. 다른 와이어 구성은 공급품 자료에서 확인하세요."],"links":[{"label":"COMEUP CWG-10077 자료","url":"https://comeupwinch.com/products-view.php?ID=12"},{"label":"국내 공급사 CWG 자료","url":"https://sylift.net/product/207"}],"noAddons":false},"rope":"Ø6 mm × 60 m (제조사·국내 공급사 자료)","spec":"단상형 · 실제 전압·와이어 사양은 공급 모델 확인","oraW1Audit":{"hideMakerTabs":true,"subModels":[{"code":"CWG-10077","cap":"300 kg (제조사 영문 50Hz 최외층)","rope":"Ø6 mm × 60 m","spec":"단상 · Ø6 mm × 60 m (제조사·국내 공급사)"},{"code":"CWG-10151","cap":"모델별 제조사 사양 확인","rope":"공급 모델의 와이어 사양 확인","spec":"단상 · 제조사와 국내 판매 자료 정격/와이어 상이"},{"code":"CWG-30075","cap":"300 kg (제조사 모델별 최외층)","rope":"Ø6 mm × 30 m","spec":"삼상 · 속도는 주파수와 권취층별 확인"},{"code":"CWG-30151","cap":"모델별 제조사 사양 확인","rope":"공급 모델의 와이어 사양 확인","spec":"삼상 · 제조사와 국내 판매 자료 정격/와이어 상이"}]}},
+      "CWG-10151": {"oraPdpReview":{"tagline":"COMEUP CWG-10151 단상 전동윈치 · 제조사와 국내 자료 구분","eyebrow":"정격과 드럼·전원 확인","rope":"공급 모델의 와이어 사양 확인","specs":[["모델 코드","CWG-10151"],["COMEUP 50Hz 영문·60Hz 대만 최외층","400 kg (제조사 각 자료 기준)"],["COMEUP 와이어 참고","Ø9 mm × 60 m (영문 50Hz 자료)"],["국내 공급사 표기","490 kg · Ø8 mm × 100 m (국내 공급사 자료 기준)"]],"highlights":["위 각 수치로 출고품의 정격을 단정하지 않습니다. 명판 및 드럼 층별 제원을 확인하세요."],"safetyTips":["공급 형식과 다른 자료를 작업하중에 적용하지 마세요."],"links":[{"label":"COMEUP 50Hz 영문 자료","url":"https://comeupwinch.com/products-view.php?ID=14"},{"label":"COMEUP 60Hz 대만 자료","url":"https://tw.comeupwinch.com/print.php?ID=14"},{"label":"국내 공급사 CWG 자료","url":"https://sylift.net/product/207"}],"noAddons":true},"cap":"모델별 제조사 사양 확인","rope":"공급 모델의 와이어 사양 확인","spec":"CWG-10151의 인양하중과 드럼 구성을 공급 명판에서 확인","oraPendingVerification":true,"noEstimatedPullTable":true,"oraW1Audit":{"hideMakerTabs":true,"tables":[],"subModels":[{"code":"CWG-10077","cap":"300 kg (제조사 영문 50Hz 최외층)","rope":"Ø6 mm × 60 m","spec":"단상 · Ø6 mm × 60 m (제조사·국내 공급사)"},{"code":"CWG-10151","cap":"모델별 제조사 사양 확인","rope":"공급 모델의 와이어 사양 확인","spec":"단상 · 제조사와 국내 판매 자료 정격/와이어 상이"},{"code":"CWG-30075","cap":"300 kg (제조사 모델별 최외층)","rope":"Ø6 mm × 30 m","spec":"삼상 · 속도는 주파수와 권취층별 확인"},{"code":"CWG-30151","cap":"모델별 제조사 사양 확인","rope":"공급 모델의 와이어 사양 확인","spec":"삼상 · 제조사와 국내 판매 자료 정격/와이어 상이"}]}},
+      "CWG-30075": {"oraPdpReview":{"tagline":"COMEUP CWG 삼상 전동윈치 · 해당 모델의 전원과 드럼 층수 확인","links":[{"label":"CWG-30075 제조사 제품 자료","url":"https://comeupwinch.com/products-view.php?ID=13"}],"noAddons":false},"spec":"COMEUP 삼상 전동윈치 · 권상 속도는 전원 주파수·드럼 층 및 출고품 확인","oraW1Audit":{"hideMakerTabs":true,"subModels":[{"code":"CWG-10077","cap":"300 kg (제조사 영문 50Hz 최외층)","rope":"Ø6 mm × 60 m","spec":"단상 · Ø6 mm × 60 m (제조사·국내 공급사)"},{"code":"CWG-10151","cap":"모델별 제조사 사양 확인","rope":"공급 모델의 와이어 사양 확인","spec":"단상 · 제조사와 국내 판매 자료 정격/와이어 상이"},{"code":"CWG-30075","cap":"300 kg (제조사 모델별 최외층)","rope":"Ø6 mm × 30 m","spec":"삼상 · 속도는 주파수와 권취층별 확인"},{"code":"CWG-30151","cap":"모델별 제조사 사양 확인","rope":"공급 모델의 와이어 사양 확인","spec":"삼상 · 제조사와 국내 판매 자료 정격/와이어 상이"}]}},
+      "CWG-30151": {"oraPdpReview":{"tagline":"COMEUP CWG 삼상 전동윈치 · 해당 모델의 전원과 드럼 층수 확인","links":[{"label":"COMEUP 50Hz 영문 자료","url":"https://comeupwinch.com/products-view.php?ID=15"},{"label":"COMEUP 60Hz 대만 자료","url":"https://tw.comeupwinch.com/print.php?ID=15"},{"label":"국내 공급사 CWG 자료","url":"https://sylift.net/product/207"}],"noAddons":true,"rope":"공급 모델의 와이어 사양 확인","specs":[["모델 코드","CWG-30151"],["COMEUP 50Hz 영문·60Hz 대만 최외층","500 kg (제조사 각 자료 기준)"],["COMEUP 와이어 참고","Ø9 mm × 60 m (영문 50Hz 자료)"],["국내 공급사 표기","490 kg · Ø8 mm × 100 m (국내 공급사 자료 기준)"]]},"spec":"CWG-30151 정격·와이어·주파수는 공급 명판 확인","oraW1Audit":{"hideMakerTabs":true,"subModels":[{"code":"CWG-10077","cap":"300 kg (제조사 영문 50Hz 최외층)","rope":"Ø6 mm × 60 m","spec":"단상 · Ø6 mm × 60 m (제조사·국내 공급사)"},{"code":"CWG-10151","cap":"모델별 제조사 사양 확인","rope":"공급 모델의 와이어 사양 확인","spec":"단상 · 제조사와 국내 판매 자료 정격/와이어 상이"},{"code":"CWG-30075","cap":"300 kg (제조사 모델별 최외층)","rope":"Ø6 mm × 30 m","spec":"삼상 · 속도는 주파수와 권취층별 확인"},{"code":"CWG-30151","cap":"모델별 제조사 사양 확인","rope":"공급 모델의 와이어 사양 확인","spec":"삼상 · 제조사와 국내 판매 자료 정격/와이어 상이"}],"tables":[]},"cap":"모델별 제조사 사양 확인","rope":"공급 모델의 와이어 사양 확인","oraPendingVerification":true,"noEstimatedPullTable":true},
+      "CWG-30375": {"oraPdpReview":{"tagline":"COMEUP 삼상 전동윈치 · 전원 주파수와 드럼 층별 정격 분리","eyebrow":"출고 형식·인양 조건 확인","rope":"Ø10 mm × 60 m","specs":[["모델 코드","CWG-30375"],["제조사 50Hz 자료 최외층 인양하중","900 kg"],["제조사 대만 60Hz 자료 최외층 인양하중","800 kg"],["제조사 표준 와이어 참고","Ø10 mm × 60 m"]],"applications":[],"highlights":["영문 50Hz와 대만 60Hz 자료는 별개 조건입니다. 공급품의 명판·주파수·드럼·권취 길이가 확인되기 전에는 작업하중으로 사용하지 마세요."],"safetyTips":["동일 사양을 제조사에서 확인한 뒤 권취 조건에 맞는 정격을 적용하세요."],"accessories":[],"links":[{"label":"COMEUP 영문 50Hz 자료","url":"https://comeupwinch.com/products-view.php?ID=16"},{"label":"COMEUP 대만 60Hz 자료","url":"https://tw.comeupwinch.com/print.php?ID=16"}],"noAddons":true},"cap":"모델별 제조사 사양 확인","rope":"Ø10 mm × 60 m","spec":"50Hz·60Hz 제조사 기준과 실제 드럼·명판 확인","oraPendingVerification":true,"noEstimatedPullTable":true,"oraW1Audit":{"hideMakerTabs":true,"skipImages":["dt_70d106bf75e7.jpg","dt_e1450a083fa0.jpg"],"tables":[],"subModels":[{"code":"CWG-30375","cap":"제조사 최외층: 50Hz 900 kg / 60Hz 800 kg","rope":"Ø10 mm × 60 m","spec":"50Hz 900 kg / 60Hz 800 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-30565","cap":"제조사 최외층: 50Hz 1,100 kg / 60Hz 1,000 kg","rope":"Ø12 mm × 100 m","spec":"50Hz 1,100 kg / 60Hz 1,000 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-30750","cap":"제조사 최외층: 50Hz 2,200 kg / 60Hz 1,800 kg","rope":"Ø16 mm × 100 m","spec":"50Hz 2,200 kg / 60Hz 1,800 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-31500","cap":"제조사 최외층: 50Hz 3,500 kg / 60Hz 3,000 kg","rope":"Ø18 mm × 150 m","spec":"50Hz 3,500 kg / 60Hz 3,000 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-34000","cap":"제조사 최외층: 50Hz 5,000 kg / 60Hz 4,000 kg","rope":"Ø22.4 mm × 200 m","spec":"50Hz 5,000 kg / 60Hz 4,000 kg (제조사 각 조건) · 공급 명판과 드럼 확인"}]}},
+      "CWG-30565": {"oraPdpReview":{"tagline":"COMEUP 삼상 전동윈치 · 전원 주파수와 드럼 층별 정격 분리","eyebrow":"출고 형식·인양 조건 확인","rope":"Ø12 mm × 100 m","specs":[["모델 코드","CWG-30565"],["제조사 50Hz 자료 최외층 인양하중","1,100 kg"],["제조사 대만 60Hz 자료 최외층 인양하중","1,000 kg"],["제조사 표준 와이어 참고","Ø12 mm × 100 m"]],"applications":[],"highlights":["영문 50Hz와 대만 60Hz 자료는 별개 조건입니다. 공급품의 명판·주파수·드럼·권취 길이가 확인되기 전에는 작업하중으로 사용하지 마세요."],"safetyTips":["동일 사양을 제조사에서 확인한 뒤 권취 조건에 맞는 정격을 적용하세요."],"accessories":[],"links":[{"label":"COMEUP 영문 50Hz 자료","url":"https://comeupwinch.com/products-view.php?ID=17"},{"label":"COMEUP 대만 60Hz 자료","url":"https://tw.comeupwinch.com/print.php?ID=17"}],"noAddons":true},"cap":"모델별 제조사 사양 확인","rope":"Ø12 mm × 100 m","spec":"50Hz·60Hz 제조사 기준과 실제 드럼·명판 확인","oraPendingVerification":true,"noEstimatedPullTable":true,"oraW1Audit":{"hideMakerTabs":true,"skipImages":["dt_70d106bf75e7.jpg","dt_e1450a083fa0.jpg"],"tables":[],"subModels":[{"code":"CWG-30375","cap":"제조사 최외층: 50Hz 900 kg / 60Hz 800 kg","rope":"Ø10 mm × 60 m","spec":"50Hz 900 kg / 60Hz 800 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-30565","cap":"제조사 최외층: 50Hz 1,100 kg / 60Hz 1,000 kg","rope":"Ø12 mm × 100 m","spec":"50Hz 1,100 kg / 60Hz 1,000 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-30750","cap":"제조사 최외층: 50Hz 2,200 kg / 60Hz 1,800 kg","rope":"Ø16 mm × 100 m","spec":"50Hz 2,200 kg / 60Hz 1,800 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-31500","cap":"제조사 최외층: 50Hz 3,500 kg / 60Hz 3,000 kg","rope":"Ø18 mm × 150 m","spec":"50Hz 3,500 kg / 60Hz 3,000 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-34000","cap":"제조사 최외층: 50Hz 5,000 kg / 60Hz 4,000 kg","rope":"Ø22.4 mm × 200 m","spec":"50Hz 5,000 kg / 60Hz 4,000 kg (제조사 각 조건) · 공급 명판과 드럼 확인"}]}},
+      "CWG-30750": {"oraPdpReview":{"tagline":"COMEUP 삼상 전동윈치 · 전원 주파수와 드럼 층별 정격 분리","eyebrow":"출고 형식·인양 조건 확인","rope":"Ø16 mm × 100 m","specs":[["모델 코드","CWG-30750"],["제조사 50Hz 자료 최외층 인양하중","2,200 kg"],["제조사 대만 60Hz 자료 최외층 인양하중","1,800 kg"],["제조사 표준 와이어 참고","Ø16 mm × 100 m"]],"applications":[],"highlights":["영문 50Hz와 대만 60Hz 자료는 별개 조건입니다. 공급품의 명판·주파수·드럼·권취 길이가 확인되기 전에는 작업하중으로 사용하지 마세요."],"safetyTips":["동일 사양을 제조사에서 확인한 뒤 권취 조건에 맞는 정격을 적용하세요."],"accessories":[],"links":[{"label":"COMEUP 영문 50Hz 자료","url":"https://comeupwinch.com/products-view.php?ID=18"},{"label":"COMEUP 대만 60Hz 자료","url":"https://tw.comeupwinch.com/print.php?ID=18"}],"noAddons":true},"cap":"모델별 제조사 사양 확인","rope":"Ø16 mm × 100 m","spec":"50Hz·60Hz 제조사 기준과 실제 드럼·명판 확인","oraPendingVerification":true,"noEstimatedPullTable":true,"oraW1Audit":{"hideMakerTabs":true,"skipImages":["dt_70d106bf75e7.jpg","dt_e1450a083fa0.jpg"],"tables":[],"subModels":[{"code":"CWG-30375","cap":"제조사 최외층: 50Hz 900 kg / 60Hz 800 kg","rope":"Ø10 mm × 60 m","spec":"50Hz 900 kg / 60Hz 800 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-30565","cap":"제조사 최외층: 50Hz 1,100 kg / 60Hz 1,000 kg","rope":"Ø12 mm × 100 m","spec":"50Hz 1,100 kg / 60Hz 1,000 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-30750","cap":"제조사 최외층: 50Hz 2,200 kg / 60Hz 1,800 kg","rope":"Ø16 mm × 100 m","spec":"50Hz 2,200 kg / 60Hz 1,800 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-31500","cap":"제조사 최외층: 50Hz 3,500 kg / 60Hz 3,000 kg","rope":"Ø18 mm × 150 m","spec":"50Hz 3,500 kg / 60Hz 3,000 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-34000","cap":"제조사 최외층: 50Hz 5,000 kg / 60Hz 4,000 kg","rope":"Ø22.4 mm × 200 m","spec":"50Hz 5,000 kg / 60Hz 4,000 kg (제조사 각 조건) · 공급 명판과 드럼 확인"}]}},
+      "CWG-31500": {"oraPdpReview":{"tagline":"COMEUP 삼상 전동윈치 · 전원 주파수와 드럼 층별 정격 분리","eyebrow":"출고 형식·인양 조건 확인","rope":"Ø18 mm × 150 m","specs":[["모델 코드","CWG-31500"],["제조사 50Hz 자료 최외층 인양하중","3,500 kg"],["제조사 대만 60Hz 자료 최외층 인양하중","3,000 kg"],["제조사 표준 와이어 참고","Ø18 mm × 150 m"]],"applications":[],"highlights":["영문 50Hz와 대만 60Hz 자료는 별개 조건입니다. 공급품의 명판·주파수·드럼·권취 길이가 확인되기 전에는 작업하중으로 사용하지 마세요."],"safetyTips":["동일 사양을 제조사에서 확인한 뒤 권취 조건에 맞는 정격을 적용하세요."],"accessories":[],"links":[{"label":"COMEUP 영문 50Hz 자료","url":"https://comeupwinch.com/products-view.php?ID=19"},{"label":"COMEUP 대만 60Hz 자료","url":"https://tw.comeupwinch.com/print.php?ID=19"}],"noAddons":true},"cap":"모델별 제조사 사양 확인","rope":"Ø18 mm × 150 m","spec":"50Hz·60Hz 제조사 기준과 실제 드럼·명판 확인","oraPendingVerification":true,"noEstimatedPullTable":true,"oraW1Audit":{"hideMakerTabs":true,"skipImages":["dt_70d106bf75e7.jpg","dt_e1450a083fa0.jpg"],"tables":[],"subModels":[{"code":"CWG-30375","cap":"제조사 최외층: 50Hz 900 kg / 60Hz 800 kg","rope":"Ø10 mm × 60 m","spec":"50Hz 900 kg / 60Hz 800 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-30565","cap":"제조사 최외층: 50Hz 1,100 kg / 60Hz 1,000 kg","rope":"Ø12 mm × 100 m","spec":"50Hz 1,100 kg / 60Hz 1,000 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-30750","cap":"제조사 최외층: 50Hz 2,200 kg / 60Hz 1,800 kg","rope":"Ø16 mm × 100 m","spec":"50Hz 2,200 kg / 60Hz 1,800 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-31500","cap":"제조사 최외층: 50Hz 3,500 kg / 60Hz 3,000 kg","rope":"Ø18 mm × 150 m","spec":"50Hz 3,500 kg / 60Hz 3,000 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-34000","cap":"제조사 최외층: 50Hz 5,000 kg / 60Hz 4,000 kg","rope":"Ø22.4 mm × 200 m","spec":"50Hz 5,000 kg / 60Hz 4,000 kg (제조사 각 조건) · 공급 명판과 드럼 확인"}]}},
+      "CWG-34000": {"oraPdpReview":{"tagline":"COMEUP 삼상 전동윈치 · 전원 주파수와 드럼 층별 정격 분리","eyebrow":"출고 형식·인양 조건 확인","rope":"Ø22.4 mm × 200 m","specs":[["모델 코드","CWG-34000"],["제조사 50Hz 자료 최외층 인양하중","5,000 kg"],["제조사 대만 60Hz 자료 최외층 인양하중","4,000 kg"],["제조사 표준 와이어 참고","Ø22.4 mm × 200 m"]],"applications":[],"highlights":["영문 50Hz와 대만 60Hz 자료는 별개 조건입니다. 공급품의 명판·주파수·드럼·권취 길이가 확인되기 전에는 작업하중으로 사용하지 마세요."],"safetyTips":["동일 사양을 제조사에서 확인한 뒤 권취 조건에 맞는 정격을 적용하세요."],"accessories":[],"links":[{"label":"COMEUP 영문 50Hz 자료","url":"https://comeupwinch.com/products-view.php?ID=20"},{"label":"COMEUP 대만 60Hz 자료","url":"https://tw.comeupwinch.com/print.php?ID=20"}],"noAddons":true},"cap":"모델별 제조사 사양 확인","rope":"Ø22.4 mm × 200 m","spec":"50Hz·60Hz 제조사 기준과 실제 드럼·명판 확인","oraPendingVerification":true,"noEstimatedPullTable":true,"oraW1Audit":{"hideMakerTabs":true,"skipImages":["dt_70d106bf75e7.jpg","dt_e1450a083fa0.jpg"],"tables":[],"subModels":[{"code":"CWG-30375","cap":"제조사 최외층: 50Hz 900 kg / 60Hz 800 kg","rope":"Ø10 mm × 60 m","spec":"50Hz 900 kg / 60Hz 800 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-30565","cap":"제조사 최외층: 50Hz 1,100 kg / 60Hz 1,000 kg","rope":"Ø12 mm × 100 m","spec":"50Hz 1,100 kg / 60Hz 1,000 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-30750","cap":"제조사 최외층: 50Hz 2,200 kg / 60Hz 1,800 kg","rope":"Ø16 mm × 100 m","spec":"50Hz 2,200 kg / 60Hz 1,800 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-31500","cap":"제조사 최외층: 50Hz 3,500 kg / 60Hz 3,000 kg","rope":"Ø18 mm × 150 m","spec":"50Hz 3,500 kg / 60Hz 3,000 kg (제조사 각 조건) · 공급 명판과 드럼 확인"},{"code":"CWG-34000","cap":"제조사 최외층: 50Hz 5,000 kg / 60Hz 4,000 kg","rope":"Ø22.4 mm × 200 m","spec":"50Hz 5,000 kg / 60Hz 4,000 kg (제조사 각 조건) · 공급 명판과 드럼 확인"}]}},
+      "CWG-5000": {"oraPdpReview":{"tagline":"출고형과 일치하는 CWG-5000 자료 확인 중","eyebrow":"모델·정격 확인 필요","rope":"공급 모델의 와이어 사양 확인","specs":[["모델 코드","CWG-5000"],["확인할 항목","명판 모델, 와이어, 드럼, 주파수별 허용하중"]],"applications":[],"highlights":["CWG-34000 등 다른 모델의 도면·정격은 이 코드와 동일한 공급품으로 확인되지 않았습니다."],"safetyTips":["제조사 문서와 실물 명판 대조 전 작업 장비로 선정하지 마세요."],"accessories":[],"noAddons":true},"cap":"모델별 제조사 사양 확인","rope":"공급 모델의 와이어 사양 확인","spec":"CWG-5000 공급 모델과 제조사 제원 확인","oraPendingVerification":true,"noEstimatedPullTable":true,"oraW1Audit":{"hideMakerTabs":true,"disableVariants":true,"skipImages":["dt_70d106bf75e7.jpg","dt_e1450a083fa0.jpg"],"tables":[]}},
+      "KT-300": {"oraPdpReview":{"rope":"공급 모델의 와이어 사양 확인","highlights":["요약과 기존 카탈로그의 기본 와이어 규격이 다릅니다. 출고품 와이어 길이와 직경을 확인하세요."],"noAddons":false},"rope":"공급 모델의 와이어 사양 확인","spec":"출고 기본 와이어 규격은 명판·공급 조건 확인"},
+      "KT-450M": {"oraPdpReview":{"rope":"공급 모델의 와이어 사양 확인","highlights":["요약과 기존 카탈로그의 기본 와이어 규격이 다릅니다. 출고품 와이어 길이와 직경을 확인하세요."],"noAddons":false},"rope":"공급 모델의 와이어 사양 확인","spec":"출고 기본 와이어 규격은 명판·공급 조건 확인"},
+      "KT-1000": {"oraPdpReview":{"rope":"공급 모델의 와이어 사양 확인","highlights":["요약과 기존 카탈로그의 기본 와이어 규격이 다릅니다. 출고품 와이어 길이와 직경을 확인하세요."],"noAddons":false},"rope":"공급 모델의 와이어 사양 확인","spec":"출고 기본 와이어 규격은 명판·공급 조건 확인"},
+      "KT-1000T": {"oraPdpReview":{"rope":"공급 모델의 와이어 사양 확인","highlights":["기존 제원표의 삼상 380V 표기와 별개로, 출고품 전압·와이어를 실제 명판으로 확인하세요."],"noAddons":false},"rope":"공급 모델의 와이어 사양 확인","spec":"삼상형 · 전압과 와이어는 공급 명판 확인"},
+      "KT-500T": {"oraPdpReview":{"highlights":["기존 제원표의 삼상 380V 표기와 별개로, 출고품 전압·와이어를 실제 명판으로 확인하세요."],"noAddons":false},"spec":"삼상형 · 전압과 와이어는 공급 명판 확인"},
+      "KW-250": {"oraPdpReview":{"highlights":["권상 속도와 자중은 하단 220V/60Hz 제원표 및 실제 공급품에서 확인하세요."],"noAddons":false},"spec":"220V/60Hz 카탈로그 표 기준 14m/min · 출고형 확인"},
+      "KW-250-2": {"oraPdpReview":{"highlights":["권상 속도와 자중은 하단 220V/60Hz 제원표 및 실제 공급품에서 확인하세요."],"noAddons":false},"spec":"220V/60Hz 카탈로그 표 기준 14m/min · 출고형 확인"},
+      "AT-80": {"oraPdpReview":{"rope":"공급 모델의 와이어 사양 확인","highlights":["기존 요약과 카탈로그는 와이어와 본체 사양이 서로 다릅니다. 모델 및 공급 조건을 확인하세요."],"links":[{"label":"종혁산업 아키타 제품 자료","url":"https://www.jhlift.or.kr/product/detail011.html?product_no=9&cate_no=29&display_group=1"}],"noAddons":false},"rope":"공급 모델의 와이어 사양 확인","spec":"본체 중량·와이어·속도를 공급 제품에서 확인"},
+      "AT-200": {"oraPdpReview":{"rope":"공급 모델의 와이어 사양 확인","highlights":["기존 요약과 카탈로그는 와이어와 본체 사양이 서로 다릅니다. 모델 및 공급 조건을 확인하세요."],"links":[{"label":"종혁산업 아키타 제품 자료","url":"https://www.jhlift.or.kr/product/detail011.html?product_no=9&cate_no=29&display_group=1"}],"noAddons":false},"rope":"공급 모델의 와이어 사양 확인","spec":"본체 중량·와이어·속도를 공급 제품에서 확인"},
+      "AT-280": {"oraPdpReview":{"rope":"공급 모델의 와이어 사양 확인","highlights":["기존 요약과 카탈로그는 와이어와 본체 사양이 서로 다릅니다. 모델 및 공급 조건을 확인하세요."],"links":[{"label":"종혁산업 아키타 제품 자료","url":"https://www.jhlift.or.kr/product/detail011.html?product_no=9&cate_no=29&display_group=1"}],"noAddons":false},"rope":"공급 모델의 와이어 사양 확인","spec":"본체 중량·와이어·속도를 공급 제품에서 확인"},
+      "DU-160": {"oraPdpReview":{"highlights":["다른 용량·길이 윈치의 도면은 이 모델의 설치 치수에 적용하지 마세요. 공급품 도면을 확인하세요."],"noAddons":false},"oraW1Audit":{"skipImages":["dt_03275b13d709.jpg"]}},
+      "DU-200": {"oraPdpReview":{"highlights":["다른 용량·길이 윈치의 도면은 이 모델의 설치 치수에 적용하지 마세요. 공급품 도면을 확인하세요."],"noAddons":false},"oraW1Audit":{"skipImages":["dt_03275b13d709.jpg"]}},
+      "DU-300": {"oraPdpReview":{"highlights":["다른 용량·길이 윈치의 도면은 이 모델의 설치 치수에 적용하지 마세요. 공급품 도면을 확인하세요."],"noAddons":false},"oraW1Audit":{"skipImages":["dt_03275b13d709.jpg"]}},
+      "DU-500": {"oraPdpReview":{"highlights":["다른 용량·길이 윈치의 도면은 이 모델의 설치 치수에 적용하지 마세요. 공급품 도면을 확인하세요."],"noAddons":false},"oraW1Audit":{"skipImages":["dt_03275b13d709.jpg"]}},
+      "KIO-80": {"oraPdpReview":{"tagline":"KIO 미니윈치 · 모델별 전용 치수와 설치 조건 확인","highlights":["KIO-490 자료는 이 모델의 도면이나 사양으로 사용하지 않습니다."],"noAddons":false},"oraW1Audit":{"disableVariants":true,"skipImages":["dt_ee15f7fc41c7.jpg","dt_fe7f7f10e731.jpg"],"tables":[],"clearOldLink":true}},
+      "KIO-160": {"oraPdpReview":{"tagline":"KIO 미니윈치 · 모델별 전용 치수와 설치 조건 확인","highlights":["KIO-490 자료는 이 모델의 도면이나 사양으로 사용하지 않습니다."],"noAddons":false},"oraW1Audit":{"disableVariants":true,"skipImages":["dt_ee15f7fc41c7.jpg","dt_fe7f7f10e731.jpg"],"tables":[],"clearOldLink":true}},
+      "KIO-200": {"oraPdpReview":{"tagline":"KIO 미니윈치 · 모델별 전용 치수와 설치 조건 확인","highlights":["KIO-490 자료는 이 모델의 도면이나 사양으로 사용하지 않습니다."],"noAddons":false},"oraW1Audit":{"disableVariants":true,"skipImages":["dt_ee15f7fc41c7.jpg","dt_fe7f7f10e731.jpg"],"tables":[],"clearOldLink":true}},
+      "KIO-230": {"oraPdpReview":{"tagline":"KIO 미니윈치 · 모델별 전용 치수와 설치 조건 확인","highlights":["KIO-490 자료는 이 모델의 도면이나 사양으로 사용하지 않습니다."],"noAddons":false},"oraW1Audit":{"disableVariants":true,"skipImages":["dt_ee15f7fc41c7.jpg","dt_fe7f7f10e731.jpg"],"tables":[],"clearOldLink":true}},
+      "KIO-300": {"oraPdpReview":{"tagline":"KIO 미니윈치 · 모델별 전용 치수와 설치 조건 확인","highlights":["KIO-490 자료는 이 모델의 도면이나 사양으로 사용하지 않습니다."],"noAddons":false},"oraW1Audit":{"disableVariants":true,"skipImages":["dt_ee15f7fc41c7.jpg","dt_fe7f7f10e731.jpg"],"tables":[],"clearOldLink":true}},
+      "KIO-500": {"oraPdpReview":{"tagline":"KIO 미니윈치 · 모델별 전용 치수와 설치 조건 확인","highlights":["KIO-490 자료는 이 모델의 도면이나 사양으로 사용하지 않습니다."],"noAddons":false},"oraW1Audit":{"disableVariants":true,"skipImages":["dt_ee15f7fc41c7.jpg","dt_fe7f7f10e731.jpg"],"tables":[],"clearOldLink":true}},
+      "SHOCK-STAR": {"oraPdpReview":{"tagline":"쇼크레스타 소프트스타트 제어기","eyebrow":"호이스트·크레인 제어용 부속품","capLabel":"하중 사양","ropeLabel":"결선 / 호환 사양","rope":"R·S·T 삼상 결선 · 제어기 전압 확인","specs":[["모델 코드","SHOCK-STAR"],["제품 용도","호이스트·크레인 모터의 기동 충격 저감"],["결선 / 호환 사양","R·S·T 삼상 결선 · 현장 전압·제어기 적용 범위 확인"]],"applications":["해당 전원·장비에 맞는 기동 제어"],"highlights":["독립적으로 견인하거나 인양하는 장비가 아닙니다. 결선 사양은 로프·체인 규격이 아닙니다."],"safetyTips":["제어기 및 대상 장비의 전압·모터 명판을 대조한 뒤 설치하세요."],"accessories":[],"noAddons":true},"cap":"해당 없음 (제어기)","rope":"R·S·T 삼상 결선 · 제어기 전압 확인","spec":"호이스트·크레인 기동용 소프트스타트 제어기","oraAccessory":true,"oraAccessoryKind":"part","liftSafe":false,"noEstimatedPullTable":true,"oraW1Audit":{"disableVariants":true}},
+      "PML-300": {"oraPdpReview":{"tagline":"철판·환봉용 영구자석 리프터 · 재질과 접촉 조건에 따라 인양하중 제한","highlights":["영구자석 방식이지만 하중 낙하 위험이 없어지는 것은 아닙니다. 평판과 환봉의 허용 조건을 따로 확인하세요."],"safetyTips":["명판·제조사 표에서 소재, 두께, 접촉 면적, 공극 및 평판·환봉의 허용 하중을 확인하세요."],"noAddons":false}},
+      "PML-600": {"oraPdpReview":{"tagline":"철판·환봉용 영구자석 리프터 · 재질과 접촉 조건에 따라 인양하중 제한","highlights":["영구자석 방식이지만 하중 낙하 위험이 없어지는 것은 아닙니다. 평판과 환봉의 허용 조건을 따로 확인하세요."],"safetyTips":["명판·제조사 표에서 소재, 두께, 접촉 면적, 공극 및 평판·환봉의 허용 하중을 확인하세요."],"noAddons":false}},
+      "PML-1000": {"oraPdpReview":{"tagline":"철판·환봉용 영구자석 리프터 · 재질과 접촉 조건에 따라 인양하중 제한","highlights":["영구자석 방식이지만 하중 낙하 위험이 없어지는 것은 아닙니다. 평판과 환봉의 허용 조건을 따로 확인하세요."],"safetyTips":["명판·제조사 표에서 소재, 두께, 접촉 면적, 공극 및 평판·환봉의 허용 하중을 확인하세요."],"noAddons":false}},
+      "PML-2000": {"oraPdpReview":{"tagline":"철판·환봉용 영구자석 리프터 · 재질과 접촉 조건에 따라 인양하중 제한","highlights":["영구자석 방식이지만 하중 낙하 위험이 없어지는 것은 아닙니다. 평판과 환봉의 허용 조건을 따로 확인하세요."],"safetyTips":["명판·제조사 표에서 소재, 두께, 접촉 면적, 공극 및 평판·환봉의 허용 하중을 확인하세요."],"noAddons":false}},
+      "DHC-1600": {"oraPdpReview":{"tagline":"COMEUP DHC-1600 · 전압과 와이어의 출고 사양 확인","eyebrow":"형식·인양 사양 확인 필요","rope":"공급 모델의 와이어 사양 확인","specs":[["모델 코드","DHC-1600"],["공급 확인 사항","전압·드럼·와이어 사양과 제조사 인양 정격"]],"applications":[],"highlights":["첨부 DHC 표의 DHC-1600은 12V 모델입니다. 표에는 다른 모델의 24V 열도 포함되어 있으므로 DHC-1600에 적용하지 않습니다."],"safetyTips":["실물 명판 및 일치하는 제조사 제원 확인 전에 설치·인양 장비로 선정하지 마세요."],"accessories":[],"links":[{"label":"오라테크 첨부 DHC 모델 자료","url":"https://www.orawinch.co.kr/ora_assets/details_hq/dt_cca9e39fc143.jpg"}],"noAddons":true},"cap":"모델별 제조사 사양 확인","rope":"공급 모델의 와이어 사양 확인","spec":"DHC-1600 전압·드럼·와이어와 인양 정격 확인","oraPendingVerification":true,"noEstimatedPullTable":true,"oraW1Audit":{"hideMakerTabs":true,"disableVariants":true},"liftSafe":false,"series":"COMEUP DHC-1600 차량용 호이스트"},
+      "DV-9000": {"oraPdpReview":{"tagline":"COMEUP DV-9 계열 차량 구난·견인용 윈치","eyebrow":"수평·경사 견인 전용","capLabel":"최대 단선 견인력","ropeLabel":"와이어 기준","highlights":["권취 층별 값은 DV-9/DV-9i 해당 제조사 및 첨부표로 확인하세요. 일괄 감쇠율을 적용하지 않습니다."],"safetyTips":["인양용으로 사용하지 마세요. 해당 형식의 명판과 드럼·로프·권취층을 대조하세요."],"links":[{"label":"COMEUP DV-9 제조사 층별 견인표","url":"https://comeupwinch.com/products-view.php?ID=58"},{"label":"오라테크 첨부 DV-9/DV-9i 층별 견인표","url":"https://www.orawinch.co.kr/ora_assets/details_hq/dt_c12607ba1cfc.jpg"}],"noAddons":false},"noEstimatedPullTable":true},
+      "DV-15000": {"oraPdpReview":{"tagline":"COMEUP DV-15 계열 · 공급품 형식과 제원 확인","eyebrow":"공급 형식 확인 · 인양 불가","rope":"공급 모델의 와이어 사양 확인","specs":[["모델 코드","DV-15000"],["COMEUP 현행 DV-15 참고 자료","최대 단선 견인 6,804 kg · 와이어 Ø11.1 mm × 27 m · 윈치 57 kg"],["해당 공급품 확인 사항","모델명·전원·드럼 및 와이어·자중"]],"applications":[],"highlights":["현행 DV-15 제조사 제원과 과거 카탈로그의 자중 표기가 다릅니다. 공급품 확인 전 형식별 정격·와이어를 대신 사용하지 마세요."],"safetyTips":["구난·견인용 계열입니다. 인양용으로 사용하지 마세요."],"accessories":[],"links":[{"label":"COMEUP 현행 DV-15 자료","url":"https://comeupwinch.com/products-view.php?ID=65"}],"noAddons":true},"cap":"모델별 제조사 사양 확인","rope":"공급 모델의 와이어 사양 확인","spec":"COMEUP DV-15 현행 자료와 출고 형식·명판 대조 필요","liftSafe":false,"oraPendingVerification":true,"noEstimatedPullTable":true,"oraW1Audit":{"disableVariants":true,"skipImages":["dt_573dc45cf555.jpg","dt_a10ea134cf3d.jpg","dt_53fc38359500.jpg","dt_c40b0de6f.jpg","dt_c40ea0b0de6f.jpg"]}},
+      "JH-2500": {"oraPdpReview":{"tagline":"수동 유압 핸드파레트 트럭","eyebrow":"수동 팔레트 이동","ropeLabel":"포크 규격","rope":"JH-2.5M 540 × 1,150 mm / JH-2.5L 685 × 1,220 mm · 세부 형식은 하단 표","specs":[["모델 코드","JH-2500"],["구동 방식","수동 유압 · 전동 주행 또는 배터리 승강 모델이 아닙니다."],["포크 규격","JH-2.5M 540 × 1,150 mm / JH-2.5L 685 × 1,220 mm · 세부 형식은 하단 표"]],"applications":["바닥에서 팔레트 운반"],"highlights":["배터리·전자브레이크 방식이 아닌 수동 유압 제품입니다."],"safetyTips":["실제 공급품 명판과 포크 치수·허용하중을 확인하세요."],"accessories":[],"noAddons":true},"rope":"JH-2.5M 540 × 1,150 mm / JH-2.5L 685 × 1,220 mm · 세부 형식은 하단 표"},
+      "SYC-516": {"oraPdpReview":{"tagline":"수동 유압 스태커","eyebrow":"수동 유압 승강","ropeLabel":"승강 높이 / 포크","rope":"카탈로그 최대 승강 1,600 mm · 공급 형식 확인","specs":[["모델 코드","SYC-516"],["구동 방식","수동 유압 · 전동 주행 또는 배터리 승강 모델이 아닙니다."],["승강 높이 / 포크","카탈로그 최대 승강 1,600 mm · 공급 형식 확인"]],"applications":["화물 수동 승강"],"highlights":["배터리·전자브레이크 방식이 아닌 수동 유압 제품입니다."],"safetyTips":["실제 공급품 명판과 포크 치수·허용하중을 확인하세요."],"accessories":[],"noAddons":true},"rope":"카탈로그 최대 승강 1,600 mm · 공급 형식 확인","oraW1Audit":{"disableVariants":true,"skipImages":["jonghyuk_forklift_sfhseries_d_07.jpg"],"tables":[]}},
+      "SYC-1016": {"oraPdpReview":{"tagline":"수동 유압 스태커","eyebrow":"수동 유압 승강","ropeLabel":"승강 높이 / 포크","rope":"카탈로그 최대 승강 1,600 mm · 공급 형식 확인","specs":[["모델 코드","SYC-1016"],["구동 방식","수동 유압 · 전동 주행 또는 배터리 승강 모델이 아닙니다."],["승강 높이 / 포크","카탈로그 최대 승강 1,600 mm · 공급 형식 확인"]],"applications":["화물 수동 승강"],"highlights":["배터리·전자브레이크 방식이 아닌 수동 유압 제품입니다."],"safetyTips":["실제 공급품 명판과 포크 치수·허용하중을 확인하세요."],"accessories":[],"noAddons":true},"rope":"카탈로그 최대 승강 1,600 mm · 공급 형식 확인","oraW1Audit":{"skipImages":["jonghyuk_forklift_sfhseries_d_07.jpg"]}},
+      "SYC-1025": {"oraPdpReview":{"tagline":"수동 유압 스태커","eyebrow":"수동 유압 승강","ropeLabel":"승강 높이 / 포크","rope":"카탈로그 최대 승강 2,500 mm · 공급 형식 확인","specs":[["모델 코드","SYC-1025"],["구동 방식","수동 유압 · 전동 주행 또는 배터리 승강 모델이 아닙니다."],["승강 높이 / 포크","카탈로그 최대 승강 2,500 mm · 공급 형식 확인"]],"applications":["화물 수동 승강"],"highlights":["배터리·전자브레이크 방식이 아닌 수동 유압 제품입니다."],"safetyTips":["실제 공급품 명판과 포크 치수·허용하중을 확인하세요."],"accessories":[],"noAddons":true},"rope":"카탈로그 최대 승강 2,500 mm · 공급 형식 확인","oraW1Audit":{"skipImages":["jonghyuk_forklift_sfhseries_d_07.jpg"]}},
+      "SYC-2016": {"oraPdpReview":{"tagline":"수동 유압 스태커","eyebrow":"수동 유압 승강","ropeLabel":"승강 높이 / 포크","rope":"카탈로그 최대 승강 1,600 mm · 공급 형식 확인","specs":[["모델 코드","SYC-2016"],["구동 방식","수동 유압 · 전동 주행 또는 배터리 승강 모델이 아닙니다."],["승강 높이 / 포크","카탈로그 최대 승강 1,600 mm · 공급 형식 확인"]],"applications":["화물 수동 승강"],"highlights":["배터리·전자브레이크 방식이 아닌 수동 유압 제품입니다."],"safetyTips":["실제 공급품 명판과 포크 치수·허용하중을 확인하세요."],"accessories":[],"noAddons":true},"rope":"카탈로그 최대 승강 1,600 mm · 공급 형식 확인","oraW1Audit":{"skipImages":["jonghyuk_forklift_sfhseries_d_07.jpg"]}},
+      "SEF-4150": {"oraPdpReview":{"highlights":["SEF-4120은 별개 형식입니다. SEF-4150 공급품의 최대 승강 높이, 포크 치수 및 전원을 확인하세요."],"noAddons":false},"oraW1Audit":{"disableVariants":true,"tables":[]}},
+      "JCPT-1008HD": {"oraPdpReview":{"tagline":"딩리 JCPT 1008 HD 전동 시저스 작업대","eyebrow":"작업자 승강용 고소작업대","capLabel":"플랫폼 안전하중","ropeLabel":"작업 / 플랫폼 높이","specs":[["모델 코드","JCPT-1008HD"],["플랫폼 전체 안전하중","230 kg"],["확장 플랫폼 안전하중","113 kg (첨부 HD 자료)"],["최대 작업 높이","10.0 m"],["최대 플랫폼 바닥 높이","8.0 m"]],"applications":["제품 설명서가 허용하는 고소 작업"],"highlights":["HD 첨부 원자료의 사양입니다. AC형 제원과 섞지 않습니다."],"safetyTips":["작업대 표시의 안전하중과 확장부의 별도 정격을 각각 준수하세요. 실물 명판을 확인하세요."],"accessories":[],"links":[{"label":"오라테크 첨부 HD 제원","url":"https://www.orawinch.co.kr/ora_assets/details_hq/dt_897e1ea4861e.jpg"}],"noAddons":true},"oraW1Audit":{"disableVariants":true,"onlyImages":["dt_897e1ea4861e.jpg","dt_45237827d7f1.jpg"],"tables":[[["모델","플랫폼 안전하중","작업 높이","플랫폼 높이"],["JCPT 1008 HD","230 kg","10.0 m","8.0 m"]]]}},
+      "RKEP-3500U": {"noEstimatedPullTable":true},
+      "RKEX-6000U": {"noEstimatedPullTable":true},
+      "FU-1060~FU-10000": {"noEstimatedPullTable":true},
+      "FU-1060S/FU-1100S": {"noEstimatedPullTable":true},
+      "LK-DA-0.5T": {"oraPdpReview":{"rope":"로드체인 규격은 모델별 자료 확인","highlights":["기본 양정 4 m와 설계 자료의 50 m 조건은 별개입니다."],"noAddons":false},"rope":"로드체인 규격은 모델별 자료 확인"},
+      "LK-DA-1T": {"oraPdpReview":{"rope":"로드체인 규격은 모델별 자료 확인","highlights":["기본 양정 4 m와 설계 자료의 50 m 조건은 별개입니다."],"noAddons":false},"rope":"로드체인 규격은 모델별 자료 확인"}
+    });
+
     const CATALOG_ITEMS = [];
     SPLIT_SERIES_GROUPS.forEach(g => {
       g.models.forEach(m => {
@@ -4887,7 +4964,9 @@
             series: `${g.series} ${m[2]}`, noEstimatedPullTable: true
           } : {}),
           ...(code === 'PCW-3000LI' ? { oraSubCat: '배터리윈치' } : {}),
-          ...(['DU-500K', 'DU-250'].includes(code) ? { oraPendingVerification: true } : {})
+          ...(['DU-500K', 'DU-250'].includes(code) ? { oraPendingVerification: true } : {}),
+          ...(Object.prototype.hasOwnProperty.call(W1_CURATED_PDP_REVIEW, code) ? W1_CURATED_PDP_REVIEW[code] : {}),
+          ...(code === 'DV-15000' ? { img: ORA_NO_IMG_SVG, cadImg: '' } : {})
         });
       });
     });
@@ -5091,7 +5170,7 @@
       const capEl = document.getElementById('stageCapTag'); if (capEl) capEl.textContent = it.cap;
       const safeEl = document.getElementById('stageSafetyTag');
       if (safeEl) {
-        safeEl.textContent = it.liftSafe ? '수직 인양 가능' : '수평 견인 전용';
+        safeEl.textContent = it.oraPendingVerification ? '모델·용도 확인 필요' : it.liftSafe ? '수직 인양 가능' : '수평 견인 전용';
         safeEl.style.color = it.liftSafe ? '#0E7A55' : '#475569';
         safeEl.style.background = it.liftSafe ? '#ECFDF5' : '#F1F5F9';
         safeEl.style.borderColor = it.liftSafe ? '#A7F3D0' : '#CBD5E1';
@@ -5237,7 +5316,7 @@
 
     function isSpecSelectorExcluded(item) {
       const code = String(item?.code || '').toUpperCase().replace(/[\s_-]+/g, '');
-      return !item || item.oraAccessory === true || item.oraPendingVerification === true || /^(?:GG200AC|GG200ACW)$/.test(code);
+      return !item || item.oraAccessory === true || Boolean(item.oraAccessoryKind) || item.oraPendingVerification === true || /^(?:GG200AC|GG200ACW)$/.test(code);
     }
 
     function getVerifiedPhysicsPullKg(item) {
@@ -5376,6 +5455,7 @@
     }
     function matchCap(item, capId) {
       if (capId === 'ALL') return true;
+      if (isSpecSelectorExcluded(item)) return false;
       if (isDsTrolley(item) && Array.isArray(item.oraSubModels) && item.oraSubModels.length) {
         return item.oraSubModels.some(m => matchCapKg(parseKg(m.cap || m.spec), capId));
       }
@@ -5973,7 +6053,7 @@
       if ((STATE.finderScope || STATE.minReqKg > 0) && (STATE.direction === 'LIFT' || sortMode === 'LIFT_ONLY')) return [];
 
       const basePool = CATALOG_ITEMS.filter(it => {
-        if ((STATE.direction === 'LIFT' || sortMode === 'LIFT_ONLY') && !it.liftSafe) return false;
+        if ((STATE.direction === 'LIFT' || sortMode === 'LIFT_ONLY') && (!it.liftSafe || isSpecSelectorExcluded(it))) return false;
         const tx = resolveItemTaxonomy(it);
         if (STATE.cat !== 'ALL' && tx.main !== STATE.cat) return false;
         if (STATE.subCat !== 'ALL' && tx.sub !== STATE.subCat) return false;
@@ -5987,7 +6067,7 @@
       // 검색어 입력 시 현재 선택된 카테고리 탭에 결과가 0건이면 자동으로 전체 카탈로그에서 재검색
       if (kwRaw && !res.length && (STATE.cat !== 'ALL' || STATE.subCat !== 'ALL')) {
         const allEligible = CATALOG_ITEMS.filter(it => {
-          if ((STATE.direction === 'LIFT' || sortMode === 'LIFT_ONLY') && !it.liftSafe) return false;
+          if ((STATE.direction === 'LIFT' || sortMode === 'LIFT_ONLY') && (!it.liftSafe || isSpecSelectorExcluded(it))) return false;
           if (!matchScopedCatalogCap(it)) return false;
           if (STATE.minReqKg > 0 && (getVerifiedPhysicsPullKg(it) ?? 0) < STATE.minReqKg) return false;
           return true;
@@ -6149,7 +6229,7 @@
                 : `<div class="prod-code">${safeCode}</div>
               <div class="prod-series" title="${escapeHtmlOra(cleanSeries)}" aria-label="${escapeHtmlOra(cleanSeries)}">${escapeHtmlOra(cardSeries)}</div>`}
               <div class="prod-cap-clean">
-                <span class="k">${it.hand ? escapeHtmlOra(it.hand.label) : it.oraAccessory ? '하중' : /^(PCW-5000(?:HS)?|PCW-3000LI)$/.test(it.code) ? '최대 견인력' : '정격하중'}</span>
+                <span class="k">${escapeHtmlOra(displayOraCapacityLabel(it))}</span>
                 <span class="v" title="${escapeHtmlOra(it.cap)}">${escapeHtmlOra(it.cap)}</span>
               </div>
             </div>
@@ -6162,6 +6242,26 @@
       }).join('')}</div>`;
     }
 
+    function displayOraCapacityLabel(it) {
+      if (it.hand) return it.hand.label;
+      if (it.oraPdpReview && it.oraPdpReview.capLabel) return it.oraPdpReview.capLabel;
+      if (/^PCW(?:-|$)/i.test(it.code)) return '최대 견인력';
+      if (it.oraAccessoryKind === 'pulley') return '형식 · 규격';
+      if (it.oraAccessory || it.oraAccessoryKind) return '제품 정보';
+      if (it.oraPendingVerification) return '제원 안내';
+      return '용량 표기';
+    }
+    function compareOraCapacity(it) {
+      return displayOraCapacityLabel(it) + ' · ' + (it.cap || '제조사 자료 확인');
+    }
+    function compareOraUse(it) {
+      if (it.hand) return it.hand.use;
+      if (it.oraAccessory || it.oraAccessoryKind) return '부속품 · 독립 인양장비 아님';
+      if (it.oraPendingVerification) return '모델 · 사용 조건 확인 필요';
+      if (it.oraPdpReview && it.oraPdpReview.eyebrow) return it.oraPdpReview.eyebrow;
+      if (getVerifiedPhysicsPullKg(it) !== null) return '견인용 · 작업 조건은 제조사 자료 확인';
+      return '용도 · 작업 방향은 해당 모델 자료에서 확인';
+    }
     function toggleCompareModel(code, ev) {
       if (ev) ev.stopPropagation();
       const idx = STATE.compare.indexOf(code);
@@ -6208,7 +6308,7 @@
         return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);background:#fff;">
           <div style="min-width:0;">
             <span class="mono" style="font-weight:900;color:var(--cobalt);font-size:15.5px;">${sc}</span>
-            <span style="font-size:14.5px;color:var(--ink-body);margin-left:6px;">${escapeHtmlOra(it.cat)} · ${escapeHtmlOra(it.hand ? it.hand.label + ' ' + it.cap : it.cap)}</span>
+            <span style="font-size:14.5px;color:var(--ink-body);margin-left:6px;">${escapeHtmlOra(it.cat)} · ${escapeHtmlOra(compareOraCapacity(it))}</span>
           </div>
           <button type="button" onclick="addModelFromCompareModal('${sc}')" ${added ? 'disabled' : ''} style="flex-shrink:0;padding:5px 11px;border-radius:6px;border:1px solid ${added ? 'var(--line)' : 'var(--cobalt)'};background:${added ? 'var(--concrete)' : 'var(--cobalt)'};color:${added ? 'var(--ink-muted)' : '#fff'};font-size:14px;font-weight:800;cursor:${added ? 'default' : 'pointer'};">${added ? '비교중' : '+ 추가'}</button>
         </div>`;
@@ -6286,9 +6386,9 @@
           </tr></thead>
           <tbody>
             <tr><th>${items.some(it => it.hand) ? '대표 사진' : '실물 사진'}</th>${items.map(it => `<td style="text-align:center;">${it.hand ? handWinchPhoto(it, 96) : `<img src="${escapeHtmlOra(it.img)}" style="height:96px;object-fit:contain;" />`}</td>`).join('')}${emptyCells('')}</tr>
-            <tr><th>${items.some(it => it.hand) ? '용량 기준' : '정격하중'}</th>${items.map(it => `<td class="mono" style="text-align:center;font-weight:900;font-size:16.5px;color:var(--cobalt);">${escapeHtmlOra(it.hand ? it.hand.label + ' · ' + it.cap : it.cap)}</td>`).join('')}${emptyCells('-')}</tr>
-            <tr><th>${items.some(it => it.hand) ? '하중 확인' : '권장 안전하중'}</th>${items.map(it => { if (it.hand) return `<td style="text-align:center;">${escapeHtmlOra(it.hand.use)}</td>`; const kg = parseKg(it.cap); return `<td class="mono" style="text-align:center;">${kg > 0 ? Math.round(kg/1.5).toLocaleString() + ' kg 이하 (1.5x)' : '상세 제원 참조'}</td>`; }).join('')}${emptyCells('-')}</tr>
-            <tr><th>${items.some(it => it.hand) ? '수직 작업' : '수직 인양 가능'}</th>${items.map(it => `<td style="text-align:center;font-weight:700;color:${it.liftSafe ? 'var(--ok)' : 'var(--signal)'};">${it.hand ? '용도·조건별 확인 필요' : it.oraAccessory ? '해당 없음 (부속품)' : it.oraPendingVerification ? '제원 확인 필요' : it.liftSafe ? '가능 (브레이크 내장)' : '수평 견인·운반 전용'}</td>`).join('')}${emptyCells('-')}</tr>
+            <tr><th>용량과 표시 기준</th>${items.map(it => `<td class="mono" style="text-align:center;font-weight:900;font-size:16.5px;color:var(--cobalt);">${escapeHtmlOra(compareOraCapacity(it))}</td>`).join('')}${emptyCells('-')}</tr>
+            <tr><th>작업하중 확인</th>${items.map(() => `<td style="text-align:center;">모델별 제조사 제원 확인</td>`).join('')}${emptyCells('-')}</tr>
+            <tr><th>용도 · 작업 방향</th>${items.map(it => `<td style="text-align:center;font-weight:700;">${escapeHtmlOra(compareOraUse(it))}</td>`).join('')}${emptyCells('-')}</tr>
             <tr><th>로프·체인 / 주요규격</th>${items.map(it => `<td class="mono" style="text-align:center;">${escapeHtmlOra(it.rope)}</td>`).join('')}${emptyCells('-')}</tr>
             <tr><th>상세 사양</th>${items.map(it => `<td style="font-size:15px;">${escapeHtmlOra(it.spec)}</td>`).join('')}${emptyCells('-')}</tr>
             <tr><th>공급가 안내</th>${items.map(() => `<td style="text-align:center;font-weight:800;color:#9A3412;">전화·상담 별도 문의</td>`).join('')}${emptyCells('-')}</tr>
@@ -6296,7 +6396,7 @@
           </tbody>
         </table></div>
         <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-          <span style="font-size:14px;color:var(--ink-muted);">※ 모바일에서는 표를 좌우로 밀어 비교할 수 있습니다.</span>
+          <span style="font-size:14px;color:var(--ink-muted);">※ 비교표에 권장하중을 계산해 표시하지 않습니다. 장비 선정 전 해당 모델과 작업 조건에 맞는 제조사 제원을 확인해 주세요.</span>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="view-btn" style="height:42px;padding:0 14px;font-size:15px;font-weight:800;border-color:#0E448A;color:#0E448A;" onclick="printCompareSheet()">🖨️ 비교표 A4 인쇄 / PDF 저장</button>
             <button type="button" class="btn-primary-corp" style="height:42px;font-size:15.5px;" onclick="closeModalById('compareModal');prefillDivisionInquiry(STATE.compare.join(', ') + ' 모델 비교 견적 요청')">📋 비교 모델 전체 일괄 견적 문의</button>
@@ -6304,22 +6404,6 @@
         </div>`;
       }
       openModalById('compareModal');
-    }
-
-    function buildLayerPullTable(item) {
-      if (item.hand) return '';
-      const baseKg = parseKg(item.cap);
-      if (/^PCW/i.test(String(item.code || ''))) {
-        return `<table class="eng-table" style="border:1px solid var(--line);margin-top:8px;">
-          <thead><tr><th>구동 방식</th><th>직선 견인력 (1:1)</th><th>활차 1개 (2:1 배력)</th><th>활차 2개 (3.5~4배력)</th><th>유효 로프 거리</th></tr></thead>
-          <tbody><tr><td class="mono"><b>캡스턴 마찰 드럼</b></td><td class="mono" style="color:var(--signal);font-weight:800;">${baseKg.toLocaleString()} kgf (감쇠 0%)</td><td class="mono"><b>${(baseKg*2).toLocaleString()} kgf</b></td><td class="mono"><b>${Math.round(baseKg*3.5).toLocaleString()} kgf</b></td><td><b>무제한 거리 일정 파워</b></td></tr></tbody>
-        </table>`;
-      }
-      const rows = [[1, 100], [2, 86], [3, 75], [4, 66]];
-      return `<table class="eng-table" style="border:1px solid var(--line);margin-top:8px;">
-        <thead><tr><th>권취 층수</th>${rows.map(r => `<th>${r[0]}층 (${r[1]}%)</th>`).join('')}</tr></thead>
-        <tbody><tr><td><b>유효 견인력</b></td>${rows.map(r => `<td class="mono" style="font-weight:800;color:${r[0]===1?'var(--signal)':'var(--ink)'};">${Math.round(baseKg * r[1] / 100).toLocaleString()} kgf<div style="height:5px;background:var(--concrete-2);border-radius:3px;margin-top:4px;overflow:hidden;"><div style="width:${r[1]}%;height:100%;background:${r[0]===1?'var(--signal)':'var(--cobalt)'};"></div></div></td>`).join('')}</tr></tbody>
-      </table>`;
     }
 
     let CURRENT_PDP_ITEM = null;
@@ -6359,7 +6443,7 @@
             <h2 class="mono" style="font-size:30px;font-weight:800;color:var(--ink);">${escapeHtmlOra(it.code)}</h2>
             <div style="font-size:16.5px;color:var(--ink-muted);margin-bottom:14px;">${escapeHtmlOra(it.series)}</div>
             <div style="background:var(--concrete);border-left:4px solid var(--cobalt);padding:14px;font-size:16.5px;line-height:1.8;margin-bottom:16px;">
-              <div><b>${it.hand ? escapeHtmlOra(it.hand.label) : /^(PCW-5000(?:HS)?|PCW-3000LI)$/.test(it.code) ? '최대 견인력' : '정격 하중'}:</b> <span class="mono" style="color:var(--cobalt);font-weight:900;">${escapeHtmlOra(it.cap)}</span></div>
+              <div><b>${escapeHtmlOra(displayOraCapacityLabel(it))}:</b> <span class="mono" style="color:var(--cobalt);font-weight:900;">${escapeHtmlOra(it.cap)}</span></div>
               <div><b>로프/체인:</b> <span class="mono">${escapeHtmlOra(it.rope)}</span></div>
               <div><b>핵심 제원:</b> ${escapeHtmlOra(it.spec)}</div>
               <div><b>공급가 안내:</b> 전화·상담 별도 문의 (1600-5157)</div>
@@ -7157,7 +7241,7 @@
     renderCompareDock();
     renderInstallGallery();
   </script>
-  <script>(function(){var s=document.createElement('script');var r=(location.protocol==='file:')?'.':(/github\.io$/i.test(location.hostname||'')?'/orawinch':'');s.src=r+'/orawinch-pdp-data.js?v=20261216-ds-trolley1';s.onerror=function(){window.__oraCatalogRouteSettled=true;window.__oraOpenProductFromUrl();};document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');var r=(location.protocol==='file:')?'.':(/github\.io$/i.test(location.hostname||'')?'/orawinch':'');s.src=r+'/orawinch-pdp-data.js?v=20261217-pdp-verified1';s.onerror=function(){window.__oraCatalogRouteSettled=true;window.__oraOpenProductFromUrl();};document.body.appendChild(s);})();</script>
 
   <script>
     window.clearOraKeywordLanding = function () {
@@ -7269,13 +7353,14 @@
           <tbody>
             <tr><th>${items.some(it => it.hand) ? '모델 / 대표 사진' : '모델 / 사진'}</th>${items.map(it => `<td>${it.hand ? handWinchPhoto(it, 90) : `<img class="thumb" src="${esc(it.img)}" />`}<div class="code">${esc(it.code)}</div><div style="font-size:12.5px;color:#475569;margin-top:2px;">${esc(it.series)}</div></td>`).join('')}</tr>
             <tr><th>품목 구분</th>${items.map(it => `<td>${esc(it.oraSubCat || it.cat)}</td>`).join('')}</tr>
-            <tr><th>${items.some(it => it.hand) ? '용량 기준' : '정격 하중'}</th>${items.map(it => `<td style="font-weight:800;color:#0E448A;">${esc(it.hand ? it.hand.label + ' · ' + it.cap : it.cap)}</td>`).join('')}</tr>
+            <tr><th>용량과 표시 기준</th>${items.map(it => `<td style="font-weight:800;color:#0E448A;">${esc(compareOraCapacity(it))}</td>`).join('')}</tr>
+            <tr><th>용도 · 작업 방향</th>${items.map(it => `<td>${esc(compareOraUse(it))}</td>`).join('')}</tr>
             <tr><th>로프·체인 / 주요규격</th>${items.map(it => `<td>${esc(it.rope)}</td>`).join('')}</tr>
             <tr><th>세부 사양</th>${items.map(it => `<td style="text-align:left;line-height:1.5;">${esc(it.spec)}</td>`).join('')}</tr>
             <tr><th>공급가 / 납기</th>${items.map(() => `<td style="font-weight:700;color:#9A3412;">전화·견적 별도 문의 (1600-5157)</td>`).join('')}</tr>
           </tbody>
         </table>
-        <div class="foot"><span>서울 중구 청계천로 110 오라테크 본사·매장 · ${items.some(it => it.hand) ? '납기는 모델별 문의' : '평일 오후 3시 이전 주문 당일 출고'}</span><span>https://www.orawinch.co.kr/</span></div>
+        <div class="foot"><span>서울 중구 청계천로 110 오라테크 본사·매장 · 납기는 모델별 문의</span><span>https://www.orawinch.co.kr/</span></div>
         <script>window.onload=function(){setTimeout(function(){window.print();},350);};<\/script>
 </body></html>`;
       const w = window.open('', '_blank', 'width=1100,height=780');
