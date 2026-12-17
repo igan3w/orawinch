@@ -1783,7 +1783,7 @@
   }
 
   async function fetchOraCatalogJson() {
-    const ver = '20261217-fujiyama2-public1';
+    const ver = '20261218-fujiyama3-public1';
     // Only the verified static export belongs in the public browser, including mirrors.
     const loc = typeof location === 'undefined' ? null : location;
     const localOrMirror = loc && (loc.protocol === 'file:' || /(^|\.)onrender\.com$/i.test(loc.hostname || ''));
