@@ -1794,9 +1794,11 @@
   async function bootstrapFullOraCatalog() {
     if (typeof CATALOG_ITEMS === 'undefined' || !Array.isArray(CATALOG_ITEMS)) return;
     try {
-      const [res, cfgRes] = await Promise.all([
+      const detailManifestUrl = `${getStaticRoot()}/ora_detail_pages/manifest.json?v=20261218-detailmode1`;
+      const [res, cfgRes, mfRes] = await Promise.all([
         fetchOraCatalogJson(),
-        fetch(`${getApiBase()}/api/public/homepage-config?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
+        fetch(`${getApiBase()}/api/public/homepage-config?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
+        fetch(detailManifestUrl, { cache: 'no-store' }).catch(() => null)
       ]);
       if (!res.ok) return;
       const rawFullList = await res.json();
@@ -1805,6 +1807,12 @@
       let adminCfg = null;
       if (cfgRes && cfgRes.ok) {
         try { adminCfg = await cfgRes.json(); } catch (_) {}
+      }
+      window.__ORA_DETAIL_PAGE_CONFIG = (adminCfg && adminCfg.detailPageConfig && typeof adminCfg.detailPageConfig === 'object')
+        ? adminCfg.detailPageConfig
+        : { globalMode: 'basic', categoryModes: {}, productModes: {} };
+      if (mfRes && mfRes.ok) {
+        try { window.__ORA_DETAIL_PAGE_MANIFEST = await mfRes.json(); } catch (_) {}
       }
       const hiddenSet = new Set(((adminCfg && adminCfg.hiddenCodes) || []).map(x => String(x || '').toUpperCase()));
       const deletedSet = new Set(((adminCfg && adminCfg.deletedCodes) || []).map(x => String(x || '').toUpperCase()));
@@ -2496,6 +2504,99 @@
     return faqHtml + refHtml;
   }
 
+  function resolveDetailAdminMainCat(it) {
+    if (!it) return '윈치';
+    const rawSub = String(it.oraSubCat || it.subCat || '').trim();
+    const rawCat = String(it.oraRawCat || it.cat || '').trim();
+    if (/무대/.test(rawSub) || /무대/.test(rawCat)) return '무대설치용장비';
+    if (rawSub) {
+      if (['체인블럭','레바블럭','와이어로프윈치','트로리','클램프','도비/롤러','도르래/활차','영구자석리프터','삼각대','케이블바이스','체인타이다운'].includes(rawSub)) return '수동제품';
+      if (['엔진윈치','엔진·배터리윈치','배터리윈치','전동윈치','미니윈치','특수윈치','건축/구조윈치','수동윈치','DC윈치','DC호이스트','유압윈치'].includes(rawSub)) return '윈치';
+      if (rawSub.includes('호이스트')) return '호이스트';
+      if (rawSub === '크레인') return '크레인';
+      if (['핸드파레트','전동핸드파레트','유압스태커','포크리프트','리치포크리프트','오더피커','테이블리프트','드럼리프트','고소작업대','공조리프트','차량용리프트','엔진리프트','팜잭/하이리프트'].includes(rawSub) || /운반|유압|리프트|파레트|스태커|오더피커/.test(rawSub)) return '운반·하역유압';
+      if (['주문형','기본형','전동케이블포설','엔진케이블포설'].includes(rawSub) || rawSub.startsWith('주문제작')) return '제작윈치';
+    }
+    if (/호이스트/.test(rawCat)) return '호이스트';
+    if (/크레인/.test(rawCat)) return '크레인';
+    if (/수동하역|수동제품/.test(rawCat)) return '수동제품';
+    if (/운반|유압|리프트/.test(rawCat)) return '운반·하역유압';
+    if (/제작윈치|주문제작/.test(rawCat)) return '제작윈치';
+    return '윈치';
+  }
+
+  function findDetailPageHtmlUrl(it) {
+    const mf = window.__ORA_DETAIL_PAGE_MANIFEST;
+    if (!mf || !mf.items || typeof mf.items !== 'object' || !it) return '';
+    const candidates = [
+      String(it.code || '').trim().toUpperCase(),
+      String(it.oraCode || '').trim().toUpperCase(),
+      String(it.code || '').trim().toUpperCase().replace(/[^A-Z0-9._\-]+/g, '_'),
+      String(it.code || '').trim().toUpperCase().replace(/[-_\s]/g, '')
+    ].filter(Boolean);
+    for (const c of candidates) {
+      if (mf.items[c] && mf.items[c].path) {
+        return `${getStaticRoot()}/ora_detail_pages/${mf.items[c].path}`;
+      }
+    }
+    const keys = Object.keys(mf.items);
+    const normCode = String(it.code || '').replace(/[-_\s]/g, '').toUpperCase();
+    if (normCode) {
+      const hit = keys.find(k => k.replace(/[-_\s]/g, '').toUpperCase() === normCode);
+      if (hit && mf.items[hit]?.path) {
+        return `${getStaticRoot()}/ora_detail_pages/${mf.items[hit].path}`;
+      }
+    }
+    return '';
+  }
+
+  function resolveProductDetailMode(it) {
+    const cfg = window.__ORA_DETAIL_PAGE_CONFIG || {};
+    const pModes = (cfg.productModes && typeof cfg.productModes === 'object') ? cfg.productModes : {};
+    const cModes = (cfg.categoryModes && typeof cfg.categoryModes === 'object') ? cfg.categoryModes : {};
+    const codeUp = String(it?.code || '').trim().toUpperCase();
+    const oraCodeUp = String(it?.oraCode || '').trim().toUpperCase();
+    if (codeUp && pModes[codeUp]) return pModes[codeUp];
+    if (oraCodeUp && pModes[oraCodeUp]) return pModes[oraCodeUp];
+    const mainCat = resolveDetailAdminMainCat(it);
+    if (mainCat && cModes[mainCat]) return cModes[mainCat];
+    if (it?.cat && cModes[it.cat]) return cModes[it.cat];
+    return cfg.globalMode === 'detail_html' ? 'detail_html' : 'basic';
+  }
+
+  window.attachOraRichDetailFrameResize = function (frame) {
+    if (!frame) return;
+    const syncHeight = () => {
+      try {
+        const doc = frame.contentDocument || frame.contentWindow?.document;
+        if (!doc || !doc.body) return;
+        const h = Math.max(
+          doc.documentElement ? doc.documentElement.scrollHeight : 0,
+          doc.body.scrollHeight || 0
+        );
+        if (h > 100) frame.style.height = (h + 24) + 'px';
+      } catch (_) {}
+    };
+    syncHeight();
+    try {
+      const doc = frame.contentDocument || frame.contentWindow?.document;
+      if (doc && doc.body) {
+        doc.querySelectorAll('img').forEach(img => {
+          if (!img.complete) {
+            img.addEventListener('load', syncHeight, { once: true });
+            img.addEventListener('error', syncHeight, { once: true });
+          }
+        });
+        if (typeof ResizeObserver === 'function') {
+          const ro = new ResizeObserver(syncHeight);
+          ro.observe(doc.body);
+        }
+      }
+    } catch (_) {}
+    setTimeout(syncHeight, 300);
+    setTimeout(syncHeight, 1200);
+  };
+
   window.renderEnhancedProductDetailModal = function (code, options = {}) {
     const it = window.findOraCatalogItemByCode(code);
     if (!it) return;
@@ -2678,6 +2779,8 @@
 
     const bodyEl = document.getElementById('pdpModalBody');
     if (!bodyEl) return;
+    const richDetailUrl = findDetailPageHtmlUrl(it);
+    const useRichDetailHtml = Boolean(richDetailUrl && resolveProductDetailMode(it) === 'detail_html');
 
     bodyEl.innerHTML = `
       <div class="pdp-ed-wrap">
@@ -2813,6 +2916,11 @@
           </div>
         </div>
 
+        ${useRichDetailHtml ? `
+          <div class="pdp-rich-section pdp-rich-html-wrap" style="padding:0;overflow:hidden;border:1px solid #E2E8F0;border-radius:10px;background:#fff;">
+            <iframe id="pdpRichDetailFrame" src="${esc(richDetailUrl)}" title="${esc(it.code)} 상세페이지" scrolling="no" onload="window.attachOraRichDetailFrameResize && window.attachOraRichDetailFrameResize(this)" style="width:100%;min-height:640px;border:0;display:block;background:#fff;"></iframe>
+          </div>
+        ` : `
         <!-- SECTION 01-B: 핵심 특징 & 현장 설치·안전 참고 -->
         <div class="pdp-rich-section">
           <div class="pdp-sec-head">
@@ -2933,6 +3041,8 @@
         })()}
 
         ${makerLink ? `<div class="pdp-rich-section"><a href="${esc(makerLink)}" target="_blank" rel="noopener" class="pdp-ref-pill">제품 원자료 ↗</a></div>` : ''}
+
+        `}
 
         <!-- 공통 규격 푸터: 출고 · 정비 · 서류 안내 -->
         <div class="pdp-ed-footer">
