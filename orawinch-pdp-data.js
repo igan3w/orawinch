@@ -2624,6 +2624,36 @@
     setTimeout(syncHeight, 1200);
   };
 
+  if (typeof window !== 'undefined' && !window.__oraRichHeightMsgBound) {
+    window.__oraRichHeightMsgBound = true;
+    window.addEventListener('message', function (ev) {
+      try {
+        const d = ev && ev.data;
+        if (!d || typeof d !== 'object') return;
+        const frame = document.getElementById('pdpRichDetailFrame');
+        if (!frame) return;
+        if (d.type === 'ora-rich-height') {
+          const h = Number(d.height || 0);
+          if (h > 120 && h < 50000) {
+            frame.style.height = (Math.ceil(h) + 28) + 'px';
+            frame.setAttribute('scrolling', 'no');
+            frame.style.overflow = 'hidden';
+            frame.dataset.heightSynced = '1';
+          }
+        } else if (d.type === 'ora-rich-scrollto') {
+          const modalBody = document.getElementById('pdpModalBody');
+          const top = Number(d.top || 0);
+          if (modalBody && Number.isFinite(top)) {
+            const bodyRect = modalBody.getBoundingClientRect();
+            const frameRect = frame.getBoundingClientRect();
+            const targetY = Math.max(0, modalBody.scrollTop + (frameRect.top - bodyRect.top) + top - 12);
+            modalBody.scrollTo({ top: targetY, behavior: 'smooth' });
+          }
+        }
+      } catch (_) {}
+    });
+  }
+
   window.renderEnhancedProductDetailModal = function (code, options = {}) {
     const it = window.findOraCatalogItemByCode(code);
     if (!it) return;
@@ -2944,25 +2974,23 @@
         </div>
 
         ${useRichDetailHtml ? (() => {
-          const isExternalRich = /^https?:\/\//i.test(richDetailUrl) && (typeof location === 'undefined' || !richDetailUrl.startsWith(location.origin));
+          const STAGING_ORIGIN = 'https://oratech-readonly-staging-26.levelheron8.chatgpt.site';
+          const PROXY_BASE = 'https://oratech-manager.onrender.com/api/public/staging-proxy';
+          let frameUrl = richDetailUrl;
+          let isProxiedStaging = false;
+          if (typeof richDetailUrl === 'string' && richDetailUrl.startsWith(STAGING_ORIGIN)) {
+            const tail = richDetailUrl.slice(STAGING_ORIGIN.length);
+            frameUrl = PROXY_BASE + (tail.startsWith('/') ? tail : '/' + tail);
+            isProxiedStaging = true;
+          }
+          const isExternalRich = !isProxiedStaging && /^https?:\/\//i.test(frameUrl) && (typeof location === 'undefined' || !frameUrl.startsWith(location.origin));
           return isExternalRich ? `
           <div class="pdp-rich-section pdp-rich-html-wrap" style="padding:0;overflow:hidden;border:1px solid #E2E8F0;border-radius:10px;background:#fff;">
-            <div class="pdp-rich-ext-bar">
-              <span style="font-weight:800;color:#0F172A;">${esc(it.code)} 상세페이지</span>
-              <div class="pdp-rich-ext-actions">
-                <button type="button" class="pdp-rich-ext-btn" onclick="var b=document.getElementById('pdpModalBody');if(b)b.scrollTo({top:0,behavior:'smooth'});">맨 위로 ↑</button>
-                <a href="${esc(richDetailUrl)}" target="_blank" rel="noopener noreferrer" class="pdp-rich-ext-btn pdp-rich-ext-btn--primary">전체화면 ↗</a>
-              </div>
-            </div>
-            <iframe id="pdpRichDetailFrame" class="pdp-rich-iframe-ext" src="${esc(richDetailUrl)}" title="${esc(it.code)} 상세페이지" scrolling="auto"></iframe>
-            <div class="pdp-rich-ext-foot">
-              <button type="button" class="pdp-rich-ext-btn" onclick="var b=document.getElementById('pdpModalBody');if(b)b.scrollTo({top:0,behavior:'smooth'});">↑ 상단 사양·모델 선택</button>
-              <a href="${esc(richDetailUrl)}" target="_blank" rel="noopener noreferrer" class="pdp-rich-ext-btn pdp-rich-ext-btn--primary">전체화면으로 크게 보기 ↗</a>
-            </div>
+            <iframe id="pdpRichDetailFrame" class="pdp-rich-iframe-local" src="${esc(frameUrl)}" title="${esc(it.code)} 상세페이지" scrolling="auto" style="height:82vh;min-height:600px;"></iframe>
           </div>
         ` : `
           <div class="pdp-rich-section pdp-rich-html-wrap" style="padding:0;overflow:hidden;border:1px solid #E2E8F0;border-radius:10px;background:#fff;">
-            <iframe id="pdpRichDetailFrame" class="pdp-rich-iframe-local" src="${esc(richDetailUrl)}" title="${esc(it.code)} 상세페이지" scrolling="no" onload="window.attachOraRichDetailFrameResize && window.attachOraRichDetailFrameResize(this)"></iframe>
+            <iframe id="pdpRichDetailFrame" class="pdp-rich-iframe-local" src="${esc(frameUrl)}" title="${esc(it.code)} 상세페이지" scrolling="no" onload="window.attachOraRichDetailFrameResize && window.attachOraRichDetailFrameResize(this); setTimeout(function(f){ if(f && f.isConnected && f.dataset.heightSynced!=='1'){ try{ var d=f.contentDocument; if(d&&d.body&&d.body.scrollHeight>120) return; }catch(_){} f.setAttribute('scrolling','auto'); f.style.overflow='auto'; f.style.height='80dvh'; } }, 5000, this);"></iframe>
           </div>
         `;
         })() : `
