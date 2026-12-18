@@ -1,6 +1,6 @@
 {
   "count": 649,
-  "version": "2026-12-18T11:36:29+09:00",
+  "version": "20261218-detailmode4",
   "source": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site",
   "items": {
     "PCW5000": {
@@ -154,10 +154,9 @@
       "updatedAt": "2026-12-18T11:18:09+09:00"
     },
     "DU_SERIES": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DU-%EC%8B%9C%EB%A6%AC%EC%A6%88",
-      "kind": "hoist",
-      "stagingId": "DU-시리즈",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "path": "custom/DU_SERIES.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T12:30:35+09:00"
     },
     "JHP-350D": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jhp-350d",
@@ -436,10 +435,10 @@
       "updatedAt": "2026-12-18T11:18:09+09:00"
     },
     "LK-DA-15T": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DA-1.5S",
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DA-15W",
       "kind": "hoist",
-      "stagingId": "DA-1.5S",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "stagingId": "DA-15W",
+      "updatedAt": "2026-12-18T12:30:35+09:00"
     },
     "LK-DA-20T": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DA-20W",
@@ -1378,10 +1377,9 @@
       "updatedAt": "2026-12-18T11:18:09+09:00"
     },
     "CB-SERIES": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cb",
-      "kind": "guide",
-      "stagingId": "CB",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "path": "custom/CB-SERIES.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T12:30:35+09:00"
     },
     "VG-1": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-vg-1",
@@ -1510,10 +1508,9 @@
       "updatedAt": "2026-12-18T11:18:09+09:00"
     },
     "DL-SERIES": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DS-DL",
-      "kind": "hoist",
-      "stagingId": "DS-DL",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "path": "custom/DL-SERIES.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T12:30:35+09:00"
     },
     "MT-1": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-mt-1",
@@ -1816,10 +1813,9 @@
       "updatedAt": "2026-12-18T11:18:09+09:00"
     },
     "RKEX-6000U-H": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkex-6000u",
-      "kind": "guide",
-      "stagingId": "RKEX-6000U",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "path": "custom/RKEX-6000U-H.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T12:30:35+09:00"
     },
     "CWG-3P": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cwg-30375",
@@ -1996,10 +1992,9 @@
       "updatedAt": "2026-12-18T11:18:09+09:00"
     },
     "KIO": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-kio-80",
-      "kind": "guide",
-      "stagingId": "KIO-80",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "path": "custom/KIO.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T12:30:35+09:00"
     },
     "RYOUTA": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ryouta",
@@ -2026,10 +2021,10 @@
       "updatedAt": "2026-12-18T11:18:09+09:00"
     },
     "DUKE_DU300A": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-du-160",
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-du-300a",
       "kind": "guide",
-      "stagingId": "DU-160",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "stagingId": "DU-300A",
+      "updatedAt": "2026-12-18T12:30:35+09:00"
     },
     "X-WINCH": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-x-winch",
@@ -2170,10 +2165,9 @@
       "updatedAt": "2026-12-18T11:18:09+09:00"
     },
     "BHW": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/BHW-1800",
-      "kind": "manual",
-      "stagingId": "BHW-1800",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "path": "custom/BHW.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T12:30:35+09:00"
     },
     "DV-6000S": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-dv-6000s",
@@ -2254,22 +2248,19 @@
       "updatedAt": "2026-12-18T11:18:09+09:00"
     },
     "RKEP-3500U-H": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkep-3500u",
-      "kind": "guide",
-      "stagingId": "RKEP-3500U",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "path": "custom/RKEP-3500U-H.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T12:30:35+09:00"
     },
     "RKEX-5000U-H": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkex-5000u",
-      "kind": "guide",
-      "stagingId": "RKEX-5000U",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "path": "custom/RKEX-5000U-H.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T12:30:35+09:00"
     },
     "RKEX-10000SG-H": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkex-10000sg",
-      "kind": "guide",
-      "stagingId": "RKEX-10000SG",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "path": "custom/RKEX-10000SG-H.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T12:30:35+09:00"
     },
     "HV-8-10": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hv-8-10",
@@ -2626,16 +2617,14 @@
       "updatedAt": "2026-12-18T11:18:09+09:00"
     },
     "ELEPHANT-H": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/BH-SERIES",
-      "kind": "hoist",
-      "stagingId": "BH-SERIES",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "path": "custom/ELEPHANT-H.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T12:30:35+09:00"
     },
     "DL": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DS-DL",
-      "kind": "hoist",
-      "stagingId": "DS-DL",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "path": "custom/DL.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T12:30:35+09:00"
     },
     "S_SERIES": {
       "path": "parts_view.html?id=TIL-S15",
