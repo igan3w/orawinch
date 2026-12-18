@@ -1,12 +1,3685 @@
 {
-  "count": 1,
+  "count": 613,
+  "version": "2026-12-18T11:18:09+09:00",
+  "source": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site",
   "items": {
+    "PCW5000": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pcw-5000",
+      "kind": "guide",
+      "stagingId": "PCW-5000",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CP-STD": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cp-200",
+      "kind": "guide",
+      "stagingId": "CP-200",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DU-1000K": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DU-1000K",
+      "kind": "hoist",
+      "stagingId": "DU-1000K",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CP-HOOK": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cp-hook",
+      "kind": "guide",
+      "stagingId": "CP-HOOK",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RKEX-6000U": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkex-6000u",
+      "kind": "guide",
+      "stagingId": "RKEX-6000U",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PCW3000": {
+      "assets": 5,
+      "path": "PCW-3000/index.html",
+      "rawFolder": "PCW-3000",
+      "updatedAt": "2026-12-18T10:46:27+09:00"
+    },
     "PCW-3000": {
       "assets": 5,
       "path": "PCW-3000/index.html",
       "rawFolder": "PCW-3000",
       "updatedAt": "2026-12-18T10:46:27+09:00"
+    },
+    "PCW3000-LI": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pcw-3000li",
+      "kind": "guide",
+      "stagingId": "PCW-3000LI",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "KT_PLUG": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-kt-200",
+      "kind": "guide",
+      "stagingId": "KT-200",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "FU-1060~FU-10000": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-fu-1060-fu-10000",
+      "kind": "guide",
+      "stagingId": "FU-1060_FU-10000",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "FU-1060S/FU-1100S": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-fu-1060s-fu-1100s",
+      "kind": "guide",
+      "stagingId": "FU-1060S_FU-1100S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "FU-1050B/FU-3050B": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-fu-1050b-fu-3050b",
+      "kind": "guide",
+      "stagingId": "FU-1050B_FU-3050B",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PCW4000": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pcw-4000",
+      "kind": "guide",
+      "stagingId": "PCW-4000",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PCW4500": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pcw-4500",
+      "kind": "guide",
+      "stagingId": "PCW-4500",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "APW6000": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-apw-6000",
+      "kind": "guide",
+      "stagingId": "APW-6000",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "VF150": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-vf-150",
+      "kind": "guide",
+      "stagingId": "VF-150",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "VF155_AUT": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-vf-155",
+      "kind": "guide",
+      "stagingId": "VF-155",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "VF80_BOLT": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-vf-80",
+      "kind": "guide",
+      "stagingId": "VF-80",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RKEP-3500U": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkep-3500u",
+      "kind": "guide",
+      "stagingId": "RKEP-3500U",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DA-0.5T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DA-0.5S",
+      "kind": "hoist",
+      "stagingId": "DA-0.5S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DA-1T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DA-1S",
+      "kind": "hoist",
+      "stagingId": "DA-1S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DS-DL": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DS-DL",
+      "kind": "hoist",
+      "stagingId": "DS-DL",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DS-DST": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DS-DST",
+      "kind": "hoist",
+      "stagingId": "DS-DST",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DS-DSA": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DS-DSA",
+      "kind": "hoist",
+      "stagingId": "DS-DSA",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DU-KS": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DU-KS",
+      "kind": "hoist",
+      "stagingId": "DU-KS",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DU_SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DU-%EC%8B%9C%EB%A6%AC%EC%A6%88",
+      "kind": "hoist",
+      "stagingId": "DU-시리즈",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JHP-350D": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jhp-350d",
+      "kind": "guide",
+      "stagingId": "JHP-350D",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SYG-1016BS": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-syg-1016bs",
+      "kind": "guide",
+      "stagingId": "SYG-1016BS",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HC-3500": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-3500",
+      "kind": "guide",
+      "stagingId": "HC-3500",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JHP-150": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jhp-150",
+      "kind": "guide",
+      "stagingId": "JHP-150",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-01": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-01",
+      "kind": "guide",
+      "stagingId": "OM-01",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-02": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-02",
+      "kind": "guide",
+      "stagingId": "OM-02",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-03": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-03",
+      "kind": "guide",
+      "stagingId": "OM-03",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-04": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-04",
+      "kind": "guide",
+      "stagingId": "OM-04",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-05": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-05",
+      "kind": "guide",
+      "stagingId": "OM-05",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-06": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-06",
+      "kind": "guide",
+      "stagingId": "OM-06",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-07": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-07",
+      "kind": "guide",
+      "stagingId": "OM-07",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-08": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-08",
+      "kind": "guide",
+      "stagingId": "OM-08",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-09": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-09",
+      "kind": "guide",
+      "stagingId": "OM-09",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-10": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-10",
+      "kind": "guide",
+      "stagingId": "OM-10",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-11": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-11",
+      "kind": "guide",
+      "stagingId": "OM-11",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-12": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-12",
+      "kind": "guide",
+      "stagingId": "OM-12",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-13": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-13",
+      "kind": "guide",
+      "stagingId": "OM-13",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-14": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-14",
+      "kind": "guide",
+      "stagingId": "OM-14",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-15": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-15",
+      "kind": "guide",
+      "stagingId": "OM-15",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-16": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-16",
+      "kind": "guide",
+      "stagingId": "OM-16",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-17": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-17",
+      "kind": "guide",
+      "stagingId": "OM-17",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-18": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-18",
+      "kind": "guide",
+      "stagingId": "OM-18",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-19": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-19",
+      "kind": "guide",
+      "stagingId": "OM-19",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-20": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-20",
+      "kind": "guide",
+      "stagingId": "OM-20",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-21": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-21",
+      "kind": "guide",
+      "stagingId": "OM-21",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-22": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-22",
+      "kind": "guide",
+      "stagingId": "OM-22",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-23": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-23",
+      "kind": "guide",
+      "stagingId": "OM-23",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-24": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-24",
+      "kind": "guide",
+      "stagingId": "OM-24",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-25": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-25",
+      "kind": "guide",
+      "stagingId": "OM-25",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-26": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-26",
+      "kind": "guide",
+      "stagingId": "OM-26",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-27": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-27",
+      "kind": "guide",
+      "stagingId": "OM-27",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-28": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-28",
+      "kind": "guide",
+      "stagingId": "OM-28",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-29": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-29",
+      "kind": "guide",
+      "stagingId": "OM-29",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-30": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-30",
+      "kind": "guide",
+      "stagingId": "OM-30",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DA-1.5T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DA-1.5S",
+      "kind": "hoist",
+      "stagingId": "DA-1.5S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DA-1.9T-S": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DA-1.9S",
+      "kind": "hoist",
+      "stagingId": "DA-1.9S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DA-1.9T-W": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DA-1.9W",
+      "kind": "hoist",
+      "stagingId": "DA-1.9W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DA-2T-S": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DA-2S",
+      "kind": "hoist",
+      "stagingId": "DA-2S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DA-2T-W": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DA-2W",
+      "kind": "hoist",
+      "stagingId": "DA-2W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DA-2.5T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DA-2.5S",
+      "kind": "hoist",
+      "stagingId": "DA-2.5S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DA-2.8T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DA-2.8W",
+      "kind": "hoist",
+      "stagingId": "DA-2.8W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DA-3T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DA-3W",
+      "kind": "hoist",
+      "stagingId": "DA-3W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DA-5T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DA-5W",
+      "kind": "hoist",
+      "stagingId": "DA-5W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DA-7.5T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DA-7.5W",
+      "kind": "hoist",
+      "stagingId": "DA-7.5W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DA-10T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DA-10W",
+      "kind": "hoist",
+      "stagingId": "DA-10W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DA-10T-S": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DA-10S",
+      "kind": "hoist",
+      "stagingId": "DA-10S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DA-15T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DA-1.5S",
+      "kind": "hoist",
+      "stagingId": "DA-1.5S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DA-20T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DA-20W",
+      "kind": "hoist",
+      "stagingId": "DA-20W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DB-0.5T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DB-0.5S",
+      "kind": "hoist",
+      "stagingId": "DB-0.5S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DB-1T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DB-1S",
+      "kind": "hoist",
+      "stagingId": "DB-1S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DB-1.5T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DB-1.5S",
+      "kind": "hoist",
+      "stagingId": "DB-1.5S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DB-1.9T-S": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DB-1.9S",
+      "kind": "hoist",
+      "stagingId": "DB-1.9S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DB-1.9T-W": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DB-1.9W",
+      "kind": "hoist",
+      "stagingId": "DB-1.9W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DB-2T-S": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DB-2S",
+      "kind": "hoist",
+      "stagingId": "DB-2S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DB-2T-W": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DB-2W",
+      "kind": "hoist",
+      "stagingId": "DB-2W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DB-2.5T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DB-2.5S",
+      "kind": "hoist",
+      "stagingId": "DB-2.5S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DB-2.8T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DB-2.8W",
+      "kind": "hoist",
+      "stagingId": "DB-2.8W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DB-3T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DB-3W",
+      "kind": "hoist",
+      "stagingId": "DB-3W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DB-5T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DB-5W",
+      "kind": "hoist",
+      "stagingId": "DB-5W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DB-7.5T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DB-7.5W",
+      "kind": "hoist",
+      "stagingId": "DB-7.5W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DB-10T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DB-10W",
+      "kind": "hoist",
+      "stagingId": "DB-10W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-DB-10T-S": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DB-10S",
+      "kind": "hoist",
+      "stagingId": "DB-10S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-LT-0.5T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/LT-0.5S",
+      "kind": "hoist",
+      "stagingId": "LT-0.5S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-LT-1T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/LT-1S",
+      "kind": "hoist",
+      "stagingId": "LT-1S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-LT-1.9T-W": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/LT-1.9W",
+      "kind": "hoist",
+      "stagingId": "LT-1.9W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LK-LT-2T-W": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/LT-2W",
+      "kind": "hoist",
+      "stagingId": "LT-2W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DS-DW": {
+      "path": "parts_view.html?id=DS-DW",
+      "kind": "parts",
+      "stagingId": "DS-DW",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DS-DLM": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DS-DLM",
+      "kind": "hoist",
+      "stagingId": "DS-DLM",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DS-DSTM": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DS-DSTM",
+      "kind": "hoist",
+      "stagingId": "DS-DSTM",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DS-DSS": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DS-DSS",
+      "kind": "hoist",
+      "stagingId": "DS-DSS",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DS-DSSM": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DS-DSSM",
+      "kind": "hoist",
+      "stagingId": "DS-DSSM",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DS-DSM": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DS-DSM",
+      "kind": "hoist",
+      "stagingId": "DS-DSM",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DS-DSTF": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DS-DSTF",
+      "kind": "hoist",
+      "stagingId": "DS-DSTF",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DS-DSHUM": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DS-DSHUM",
+      "kind": "hoist",
+      "stagingId": "DS-DSHUM",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DS-DSHM": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DS-DSHM",
+      "kind": "hoist",
+      "stagingId": "DS-DSHM",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DS-DSDHA": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DS-DSDHA",
+      "kind": "hoist",
+      "stagingId": "DS-DSDHA",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-2.0": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-2-0",
+      "kind": "guide",
+      "stagingId": "JH-2-0",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ACSW-20L": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-acsw-20l",
+      "kind": "guide",
+      "stagingId": "ACSW-20L",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "FC-1008": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-fc-1008",
+      "kind": "guide",
+      "stagingId": "FC-1008",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SLS-10": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sls-10",
+      "kind": "guide",
+      "stagingId": "SLS-10",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PRO-15N": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pro-15n",
+      "kind": "guide",
+      "stagingId": "PRO-15N",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PRO-20N": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pro-20n",
+      "kind": "guide",
+      "stagingId": "PRO-20N",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "EDGE-15N": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-edge-15n",
+      "kind": "guide",
+      "stagingId": "EDGE-15N",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "EDGE-20N": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-edge-20n",
+      "kind": "guide",
+      "stagingId": "EDGE-20N",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-EDGE-15N": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-edge-15n",
+      "kind": "guide",
+      "stagingId": "JH-EDGE-15N",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ATOM-15QB": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-atom-15qb",
+      "kind": "guide",
+      "stagingId": "ATOM-15QB",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ATOM-20Q2B": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-atom-20q2b",
+      "kind": "guide",
+      "stagingId": "ATOM-20Q2B",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "AVANT-150": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-avant-150",
+      "kind": "guide",
+      "stagingId": "AVANT-150",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "AVANT-200": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-avant-200",
+      "kind": "guide",
+      "stagingId": "AVANT-200",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "AVANT-300": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-avant-300",
+      "kind": "guide",
+      "stagingId": "AVANT-300",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SPT-15L": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-spt-15l",
+      "kind": "guide",
+      "stagingId": "SPT-15L",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "EPT-15W": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ept-15w",
+      "kind": "guide",
+      "stagingId": "EPT-15W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "EPT-15Q": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ept-15q",
+      "kind": "guide",
+      "stagingId": "EPT-15Q",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "EPT-20Q": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ept-20q",
+      "kind": "guide",
+      "stagingId": "EPT-20Q",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "EPT-20RC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ept-20rc",
+      "kind": "guide",
+      "stagingId": "EPT-20RC",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PTE-15C": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pte-15c",
+      "kind": "guide",
+      "stagingId": "PTE-15C",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ESL-10": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-esl-10",
+      "kind": "guide",
+      "stagingId": "ESL-10",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SLS-10E": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sls-10e",
+      "kind": "guide",
+      "stagingId": "SLS-10E",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "T-E10": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-t-e10",
+      "kind": "guide",
+      "stagingId": "T-E10",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "T-E10LI": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-t-e10li",
+      "kind": "guide",
+      "stagingId": "T-E10LI",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "TWS-200I": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-tws-200i",
+      "kind": "guide",
+      "stagingId": "TWS-200I",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PT-20I": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pt-20i",
+      "kind": "guide",
+      "stagingId": "PT-20I",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PT-20D": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pt-20d",
+      "kind": "guide",
+      "stagingId": "PT-20D",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PT-20L": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pt-20l",
+      "kind": "guide",
+      "stagingId": "PT-20L",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-PT-20L": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-pt-20l",
+      "kind": "guide",
+      "stagingId": "JH-PT-20L",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PT-20N": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pt-20n",
+      "kind": "guide",
+      "stagingId": "PT-20N",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PT-20H": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pt-20h",
+      "kind": "guide",
+      "stagingId": "PT-20H",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-PT-20H": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-pt-20h",
+      "kind": "guide",
+      "stagingId": "JH-PT-20H",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-PT-20H-1390": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-pt-20h-1390",
+      "kind": "guide",
+      "stagingId": "JH-PT-20H-1390",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PT-27R": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pt-27r",
+      "kind": "guide",
+      "stagingId": "PT-27R",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "T-30N-50N": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-t-30n-50n",
+      "kind": "guide",
+      "stagingId": "T-30N-50N",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "T-60N": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-t-60n",
+      "kind": "guide",
+      "stagingId": "T-60N",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "T-30Q-60Q": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-t-30q-60q",
+      "kind": "guide",
+      "stagingId": "T-30Q-60Q",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "APT15": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-apt15",
+      "kind": "guide",
+      "stagingId": "APT15",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PRS-200": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-prs-200",
+      "kind": "guide",
+      "stagingId": "PRS-200",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PPE-200": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ppe-200",
+      "kind": "guide",
+      "stagingId": "PPE-200",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PPK-200": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ppk-200",
+      "kind": "guide",
+      "stagingId": "PPK-200",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-PPK-200": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-ppk-200",
+      "kind": "guide",
+      "stagingId": "JH-PPK-200",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-PPK-200-1439": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-ppk-200-1439",
+      "kind": "guide",
+      "stagingId": "JH-PPK-200-1439",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JHP-500D": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jhp-500d",
+      "kind": "guide",
+      "stagingId": "JHP-500D",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JPT-500": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jpt-500",
+      "kind": "guide",
+      "stagingId": "JPT-500",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "TF-30S": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-tf-30s",
+      "kind": "guide",
+      "stagingId": "TF-30S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "TFD-15S": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-tfd-15s",
+      "kind": "guide",
+      "stagingId": "TFD-15S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JHE-50": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jhe-50",
+      "kind": "guide",
+      "stagingId": "JHE-50",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JHE-35D": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jhe-35d",
+      "kind": "guide",
+      "stagingId": "JHE-35D",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HTF-G10-G20": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-htf-g10-g20",
+      "kind": "guide",
+      "stagingId": "HTF-G10-G20",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HTF-U10": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-htf-u10",
+      "kind": "guide",
+      "stagingId": "HTF-U10",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HIW-1000S": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hiw-1000s",
+      "kind": "guide",
+      "stagingId": "HIW-1000S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HIW-1000": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hiw-1000",
+      "kind": "guide",
+      "stagingId": "HIW-1000",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ELF10A": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-elf10a",
+      "kind": "guide",
+      "stagingId": "ELF10A",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-ELF10A": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-elf10a",
+      "kind": "guide",
+      "stagingId": "JH-ELF10A",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HD-1000": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hd-1000",
+      "kind": "guide",
+      "stagingId": "HD-1000",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HT-1000": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ht-1000",
+      "kind": "guide",
+      "stagingId": "HT-1000",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "FP-0412": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-fp-0412",
+      "kind": "guide",
+      "stagingId": "FP-0412",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "STD-80": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-std-80",
+      "kind": "guide",
+      "stagingId": "STD-80",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-FC-1008": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-fc-1008",
+      "kind": "guide",
+      "stagingId": "FC-1008",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SYG-1030W": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-syg-1030w",
+      "kind": "guide",
+      "stagingId": "SYG-1030W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HSE-150A": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hse-150a",
+      "kind": "guide",
+      "stagingId": "HSE-150A",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HSE-150B": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hse-150b",
+      "kind": "guide",
+      "stagingId": "HSE-150B",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "EPS-0412": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-eps-0412",
+      "kind": "guide",
+      "stagingId": "EPS-0412",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PS05F": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ps05f",
+      "kind": "guide",
+      "stagingId": "PS05F",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SPM-1016": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-spm-1016",
+      "kind": "guide",
+      "stagingId": "SPM-1016",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SPN-1016": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-spn-1016",
+      "kind": "guide",
+      "stagingId": "SPN-1016",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SPN-1016A": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-spn-1016a",
+      "kind": "guide",
+      "stagingId": "SPN-1016A",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SPN-1516": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-spn-1516",
+      "kind": "guide",
+      "stagingId": "SPN-1516",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JDYC-1516": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jdyc-1516",
+      "kind": "guide",
+      "stagingId": "JDYC-1516",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PWS-1225S": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pws-1225s",
+      "kind": "guide",
+      "stagingId": "PWS-1225S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ECL-1016": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ecl-1016",
+      "kind": "guide",
+      "stagingId": "ECL-1016",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ECL-1016M": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ecl-1016m",
+      "kind": "guide",
+      "stagingId": "ECL-1016M",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CME-1020M": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cme-1020m",
+      "kind": "guide",
+      "stagingId": "CME-1020M",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PS-1529FFL": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ps-1529ffl",
+      "kind": "guide",
+      "stagingId": "PS-1529FFL",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "EDGE12N": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-edge12n",
+      "kind": "guide",
+      "stagingId": "EDGE12N",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "EDGE12NSL": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-edge12nsl",
+      "kind": "guide",
+      "stagingId": "EDGE12NSL",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PSE10L": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pse10l",
+      "kind": "guide",
+      "stagingId": "PSE10L",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PSE15L": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pse15l",
+      "kind": "guide",
+      "stagingId": "PSE15L",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "EDGE12B": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-edge12b",
+      "kind": "guide",
+      "stagingId": "EDGE12B",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "EDGE12BSL": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-edge12bsl",
+      "kind": "guide",
+      "stagingId": "EDGE12BSL",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SWB-130": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-swb-130",
+      "kind": "guide",
+      "stagingId": "SWB-130",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SWB-130S": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-swb-130s",
+      "kind": "guide",
+      "stagingId": "SWB-130S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PSE15C": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pse15c",
+      "kind": "guide",
+      "stagingId": "PSE15C",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PSE20C": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pse20c",
+      "kind": "guide",
+      "stagingId": "PSE20C",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PS12L": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ps12l",
+      "kind": "guide",
+      "stagingId": "PS12L",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PS16L": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ps16l",
+      "kind": "guide",
+      "stagingId": "PS16L",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PS20L": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ps20l",
+      "kind": "guide",
+      "stagingId": "PS20L",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PS12N": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ps12n",
+      "kind": "guide",
+      "stagingId": "PS12N",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PS16N": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ps16n",
+      "kind": "guide",
+      "stagingId": "PS16N",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PS20N": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ps20n",
+      "kind": "guide",
+      "stagingId": "PS20N",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PS12T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ps12t",
+      "kind": "guide",
+      "stagingId": "PS12T",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PS16T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ps16t",
+      "kind": "guide",
+      "stagingId": "PS16T",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PS18T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ps18t",
+      "kind": "guide",
+      "stagingId": "PS18T",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-EDGE12B": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-edge12b",
+      "kind": "guide",
+      "stagingId": "JH-EDGE12B",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-EDGE12N": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-edge12n",
+      "kind": "guide",
+      "stagingId": "JH-EDGE12N",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PS13RM": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ps13rm",
+      "kind": "guide",
+      "stagingId": "PS13RM",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-PS13RM": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-ps13rm",
+      "kind": "guide",
+      "stagingId": "JH-PS13RM",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PS15RM": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ps15rm",
+      "kind": "guide",
+      "stagingId": "PS15RM",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PSE-06BCB": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pse-06bcb",
+      "kind": "guide",
+      "stagingId": "PSE-06BCB",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PSE06NCB": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pse06ncb",
+      "kind": "guide",
+      "stagingId": "PSE06NCB",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PS12CB": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ps12cb",
+      "kind": "guide",
+      "stagingId": "PS12CB",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-PS12CB": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-ps12cb",
+      "kind": "guide",
+      "stagingId": "JH-PS12CB",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PS15CB": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ps15cb",
+      "kind": "guide",
+      "stagingId": "PS15CB",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PS16CB": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ps16cb",
+      "kind": "guide",
+      "stagingId": "PS16CB",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PS18CB": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ps18cb",
+      "kind": "guide",
+      "stagingId": "PS18CB",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CBT-15": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cbt-15",
+      "kind": "guide",
+      "stagingId": "CBT-15",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RT-15ST2": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rt-15st2",
+      "kind": "guide",
+      "stagingId": "RT-15ST2",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RT-15SP": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rt-15sp",
+      "kind": "guide",
+      "stagingId": "RT-15SP",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RT16PRO": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rt16pro",
+      "kind": "guide",
+      "stagingId": "RT16PRO",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RT20PRO": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rt20pro",
+      "kind": "guide",
+      "stagingId": "RT20PRO",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RT-15Q": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rt-15q",
+      "kind": "guide",
+      "stagingId": "RT-15Q",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RT-16LI": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rt-16li",
+      "kind": "guide",
+      "stagingId": "RT-16LI",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RT-16C": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rt-16c",
+      "kind": "guide",
+      "stagingId": "RT-16C",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RT-20G": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rt-20g",
+      "kind": "guide",
+      "stagingId": "RT-20G",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OPX-15": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-opx-15",
+      "kind": "guide",
+      "stagingId": "OPX-15",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OPH-01E": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-oph-01e",
+      "kind": "guide",
+      "stagingId": "OPH-01E",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OPH12K": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-oph12k",
+      "kind": "guide",
+      "stagingId": "OPH12K",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OPL-25N": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-opl-25n",
+      "kind": "guide",
+      "stagingId": "OPL-25N",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OVS-010": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ovs-010",
+      "kind": "guide",
+      "stagingId": "OVS-010",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HD-80A": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hd-80a",
+      "kind": "guide",
+      "stagingId": "HD-80A",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PDJ-10": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pdj-10",
+      "kind": "guide",
+      "stagingId": "PDJ-10",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-TC-300": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-tc-300",
+      "kind": "guide",
+      "stagingId": "JH-TC-300",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "TY-100": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ty-100",
+      "kind": "guide",
+      "stagingId": "TY-100",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PA-300A": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pa-300a",
+      "kind": "guide",
+      "stagingId": "PA-300A",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PA-500A": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pa-500a",
+      "kind": "guide",
+      "stagingId": "PA-500A",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "FJ-48-60": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-fj-48-60",
+      "kind": "guide",
+      "stagingId": "FJ-48-60",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CB-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cb",
+      "kind": "guide",
+      "stagingId": "CB",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "VG-1": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-vg-1",
+      "kind": "guide",
+      "stagingId": "VG-1",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "TS-20": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ts-20",
+      "kind": "guide",
+      "stagingId": "TS-20",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "KT-10": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-kt-10",
+      "kind": "guide",
+      "stagingId": "KT-10",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SB-MANUAL": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sb-manual",
+      "kind": "guide",
+      "stagingId": "SB-MANUAL",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "GM23-SY": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-gm23-sy",
+      "kind": "guide",
+      "stagingId": "GM23-SY",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY-SDX": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sdx",
+      "kind": "guide",
+      "stagingId": "SDX",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY-SH": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/SY-SH",
+      "kind": "hoist",
+      "stagingId": "SY-SH",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "AH-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/AH-SERIES",
+      "kind": "hoist",
+      "stagingId": "AH-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PAT-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/PAT-SERIES",
+      "kind": "hoist",
+      "stagingId": "PAT-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "GG-200AC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/GG-200AC",
+      "kind": "hoist",
+      "stagingId": "GG-200AC",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "KG-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/KG-SERIES",
+      "kind": "hoist",
+      "stagingId": "KG-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY-CK": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/SY-CK",
+      "kind": "hoist",
+      "stagingId": "SY-CK",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "BH-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/BH-SERIES",
+      "kind": "hoist",
+      "stagingId": "BH-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CS-2P": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/CS-2P",
+      "kind": "hoist",
+      "stagingId": "CS-2P",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SMO-SCO-SCT": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/SMO-SCO-SCT",
+      "kind": "hoist",
+      "stagingId": "SMO-SCO-SCT",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LTH-1S-2W": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/LTH-1S",
+      "kind": "hoist",
+      "stagingId": "LTH-1S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "GG-600AC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/GG-600AC",
+      "kind": "hoist",
+      "stagingId": "GG-600AC",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CUPID-RC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/CUPID-RC",
+      "kind": "hoist",
+      "stagingId": "CUPID-RC",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SCO-D250-D500": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/SCO-D250-D500",
+      "kind": "hoist",
+      "stagingId": "SCO-D250-D500",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CSMT-4P": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/CSMT-4P",
+      "kind": "hoist",
+      "stagingId": "CSMT-4P",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "WNH-WNT": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/WNH-WNT",
+      "kind": "hoist",
+      "stagingId": "WNH-WNT",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DL-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DS-DL",
+      "kind": "hoist",
+      "stagingId": "DS-DL",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "MT-1": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-mt-1",
+      "kind": "guide",
+      "stagingId": "MT-1",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "BC-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-bc-series",
+      "kind": "guide",
+      "stagingId": "BC-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY-ST": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sy-st",
+      "kind": "guide",
+      "stagingId": "SY-ST",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY-AC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sy-ac",
+      "kind": "guide",
+      "stagingId": "SY-AC",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY-EX": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sy-ex",
+      "kind": "guide",
+      "stagingId": "SY-EX",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY-JPT": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sy-jpt",
+      "kind": "guide",
+      "stagingId": "SY-JPT",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY-KPT": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sy-kpt",
+      "kind": "guide",
+      "stagingId": "SY-KPT",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY-GC-300": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-gc-300",
+      "kind": "guide",
+      "stagingId": "GC-300",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JW3000": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jw3000",
+      "kind": "guide",
+      "stagingId": "JW3000",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CRT-2510-CRL-2511": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-crt-2510-crl-2511",
+      "kind": "guide",
+      "stagingId": "CRT-2510-CRL-2511",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "H-2500": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-h-2500",
+      "kind": "guide",
+      "stagingId": "H-2500",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ELV-WINCH": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-elv-winch",
+      "kind": "guide",
+      "stagingId": "ELV-WINCH",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "GC-300": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-gc-300",
+      "kind": "guide",
+      "stagingId": "GC-300",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY-TY": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sy-ty",
+      "kind": "guide",
+      "stagingId": "SY-TY",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "MINI-RC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-mini-rc",
+      "kind": "guide",
+      "stagingId": "MINI-RC",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CRH-0710": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-crh-0710",
+      "kind": "guide",
+      "stagingId": "CRH-0710",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OWW-1000-01": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-oww-1000-01",
+      "kind": "guide",
+      "stagingId": "OWW-1000-01",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OWW-1000-02": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-oww-1000-02",
+      "kind": "guide",
+      "stagingId": "OWW-1000-02",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OWW-2000-01": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-oww-2000-01",
+      "kind": "guide",
+      "stagingId": "OWW-2000-01",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OWW-3000-01": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-oww-3000-01",
+      "kind": "guide",
+      "stagingId": "OWW-3000-01",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OWW-3000-02": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-oww-3000-02",
+      "kind": "guide",
+      "stagingId": "OWW-3000-02",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OWW-5000-01": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-oww-5000-01",
+      "kind": "guide",
+      "stagingId": "OWW-5000-01",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OWW-5000-02": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-oww-5000-02",
+      "kind": "guide",
+      "stagingId": "OWW-5000-02",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-E01": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-e01",
+      "kind": "guide",
+      "stagingId": "OM-E01",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-E02": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-e02",
+      "kind": "guide",
+      "stagingId": "OM-E02",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-E03": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-e03",
+      "kind": "guide",
+      "stagingId": "OM-E03",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-E04": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-e04",
+      "kind": "guide",
+      "stagingId": "OM-E04",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-E05": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-e05",
+      "kind": "guide",
+      "stagingId": "OM-E05",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-E06": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-e06",
+      "kind": "guide",
+      "stagingId": "OM-E06",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-E07": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-e07",
+      "kind": "guide",
+      "stagingId": "OM-E07",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-E08": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-e08",
+      "kind": "guide",
+      "stagingId": "OM-E08",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-G01": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-g01",
+      "kind": "guide",
+      "stagingId": "OM-G01",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-G02": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-g02",
+      "kind": "guide",
+      "stagingId": "OM-G02",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-G03": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-g03",
+      "kind": "guide",
+      "stagingId": "OM-G03",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-G04": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-g04",
+      "kind": "guide",
+      "stagingId": "OM-G04",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-G05": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-g05",
+      "kind": "guide",
+      "stagingId": "OM-G05",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-G06": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-g06",
+      "kind": "guide",
+      "stagingId": "OM-G06",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-G07": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-g07",
+      "kind": "guide",
+      "stagingId": "OM-G07",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-G08": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-g08",
+      "kind": "guide",
+      "stagingId": "OM-G08",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-G09": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-g09",
+      "kind": "guide",
+      "stagingId": "OM-G09",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OM-G10": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-om-g10",
+      "kind": "guide",
+      "stagingId": "OM-G10",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "STAGE-CONSOL": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-stage-consol",
+      "kind": "guide",
+      "stagingId": "STAGE-CONSOL",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "STAGE-ACC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-stage-acc",
+      "kind": "guide",
+      "stagingId": "STAGE-ACC",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CWG-1P3P": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cwg-10077",
+      "kind": "guide",
+      "stagingId": "CWG-10077",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PW2": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pw2",
+      "kind": "guide",
+      "stagingId": "PW2",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-WINCH": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/JH-WINCH",
+      "kind": "manual",
+      "stagingId": "JH-WINCH",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "KUMAMOTO": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-kw-250",
+      "kind": "guide",
+      "stagingId": "KW-250",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RKHN-16000YD": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkhn-16000yd",
+      "kind": "guide",
+      "stagingId": "RKHN-16000YD",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DU-2000K": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DU-2000K",
+      "kind": "hoist",
+      "stagingId": "DU-2000K",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HANDCAR": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-handcar",
+      "kind": "guide",
+      "stagingId": "HANDCAR",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RKEX-6000U-H": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkex-6000u",
+      "kind": "guide",
+      "stagingId": "RKEX-6000U",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CWG-3P": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cwg-30375",
+      "kind": "guide",
+      "stagingId": "CWG-30375",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RKHD-11000YD": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkhd-11000yd",
+      "kind": "guide",
+      "stagingId": "RKHD-11000YD",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "TOYO": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-toyo",
+      "kind": "guide",
+      "stagingId": "TOYO",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "GANTRY": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-gantry",
+      "kind": "guide",
+      "stagingId": "GANTRY",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "FUJIYAMA": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-fy-230",
+      "kind": "guide",
+      "stagingId": "FY-230",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "REMOTE": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-remote",
+      "kind": "guide",
+      "stagingId": "REMOTE",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "KT_HC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-kt-450m",
+      "kind": "guide",
+      "stagingId": "KT-450M",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "GG": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-gg",
+      "kind": "guide",
+      "stagingId": "GG",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PU": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pu-200b",
+      "kind": "guide",
+      "stagingId": "PU-200B",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CP-HD": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cp-500",
+      "kind": "guide",
+      "stagingId": "CP-500",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "K-300": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-k-300",
+      "kind": "guide",
+      "stagingId": "K-300",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "GX": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-gx-100",
+      "kind": "guide",
+      "stagingId": "GX-100",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "GXR": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-gxr-200",
+      "kind": "guide",
+      "stagingId": "GXR-200",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PW1": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pw1",
+      "kind": "guide",
+      "stagingId": "PW1",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CED": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ced",
+      "kind": "guide",
+      "stagingId": "CED",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CEP": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cep",
+      "kind": "guide",
+      "stagingId": "CEP",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SB": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sb",
+      "kind": "guide",
+      "stagingId": "SB",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SL": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sl",
+      "kind": "guide",
+      "stagingId": "SL",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "TX-1000T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-tx-1000t",
+      "kind": "guide",
+      "stagingId": "TX-1000T",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LM-500": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-lm-500",
+      "kind": "guide",
+      "stagingId": "LM-500",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "AKITA": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-at-80",
+      "kind": "guide",
+      "stagingId": "AT-80",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "TOYOAS_TY": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-toyoas-ty",
+      "kind": "guide",
+      "stagingId": "TOYOAS_TY",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "TOYOAS_TG": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-toyoas-tg",
+      "kind": "guide",
+      "stagingId": "TOYOAS_TG",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "GIGA": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-giga",
+      "kind": "guide",
+      "stagingId": "GIGA",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "NS-W": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ns-w",
+      "kind": "guide",
+      "stagingId": "NS-W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "NS-M": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ns-250m",
+      "kind": "guide",
+      "stagingId": "NS-250M",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "NS-A": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ns-a",
+      "kind": "guide",
+      "stagingId": "NS-A",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SKY": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sky",
+      "kind": "guide",
+      "stagingId": "SKY",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SK": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sk",
+      "kind": "guide",
+      "stagingId": "SK",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "KIO": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-kio-80",
+      "kind": "guide",
+      "stagingId": "KIO-80",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RYOUTA": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ryouta",
+      "kind": "guide",
+      "stagingId": "RYOUTA",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SUPER": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-super",
+      "kind": "guide",
+      "stagingId": "SUPER",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "YAMAGATA": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-yt-180",
+      "kind": "guide",
+      "stagingId": "YT-180",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "YAMAMOTO": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-yamamoto",
+      "kind": "guide",
+      "stagingId": "YAMAMOTO",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DUKE_DU300A": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-du-160",
+      "kind": "guide",
+      "stagingId": "DU-160",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "X-WINCH": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-x-winch",
+      "kind": "guide",
+      "stagingId": "X-WINCH",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CABLEPULLER": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cablepuller",
+      "kind": "guide",
+      "stagingId": "CABLEPULLER",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "TOMY": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-tomy",
+      "kind": "guide",
+      "stagingId": "TOMY",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ULTRAMINI": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ultramini",
+      "kind": "guide",
+      "stagingId": "ULTRAMINI",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HDGD-500C": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hdgd-500c",
+      "kind": "guide",
+      "stagingId": "HDGD-500C",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SGW": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sgw",
+      "kind": "guide",
+      "stagingId": "SGW",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SGW-T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sgw-t",
+      "kind": "guide",
+      "stagingId": "SGW-T",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CWL": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cwl",
+      "kind": "guide",
+      "stagingId": "CWL",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SL-180": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sl-180",
+      "kind": "guide",
+      "stagingId": "SL-180",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "VF150_AUT": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-vf-150-aut",
+      "kind": "guide",
+      "stagingId": "VF-150-AUT",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DUTTON_DL-600": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DUTTON_DL-600",
+      "kind": "manual",
+      "stagingId": "DUTTON_DL-600",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DUTTON_DLB-1200": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DLB-1200",
+      "kind": "manual",
+      "stagingId": "DLB-1200",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DUTTON_DL-3500B": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DUTTON_DL-3500B",
+      "kind": "manual",
+      "stagingId": "DUTTON_DL-3500B",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY_BHW": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/BHW-1800",
+      "kind": "manual",
+      "stagingId": "BHW-1800",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY_SF": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/SY_SF",
+      "kind": "manual",
+      "stagingId": "SY_SF",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY_X": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/SY_X",
+      "kind": "manual",
+      "stagingId": "SY_X",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY_PNW": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/SY_PNW",
+      "kind": "manual",
+      "stagingId": "SY_PNW",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY_RHW": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/SY_RHW",
+      "kind": "manual",
+      "stagingId": "SY_RHW",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY_RBW_SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/SY_RBW_SERIES",
+      "kind": "manual",
+      "stagingId": "SY_RBW_SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY_RBW1200": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/SY_RBW1200",
+      "kind": "manual",
+      "stagingId": "SY_RBW1200",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "GR2D1": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/GR2D1",
+      "kind": "manual",
+      "stagingId": "GR2D1",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "WBSR": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/WBSR",
+      "kind": "manual",
+      "stagingId": "WBSR",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "WB": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/WB",
+      "kind": "manual",
+      "stagingId": "WB",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "BHW": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/BHW-1800",
+      "kind": "manual",
+      "stagingId": "BHW-1800",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DV-6000S": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-dv-6000s",
+      "kind": "guide",
+      "stagingId": "DV-6000S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DV-9I": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-dv-9000",
+      "kind": "guide",
+      "stagingId": "DV-9000",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "WALRUS-16.5": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-walrus-16-5",
+      "kind": "guide",
+      "stagingId": "WALRUS-16_5",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RKEX-5000U": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkex-5000u",
+      "kind": "guide",
+      "stagingId": "RKEX-5000U",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RKEX-10000SG": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkex-10000sg",
+      "kind": "guide",
+      "stagingId": "RKEX-10000SG",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RKEXC-10000F": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkexc-10000f",
+      "kind": "guide",
+      "stagingId": "RKEXC-10000F",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RKEX-12500F": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkex-12500f",
+      "kind": "guide",
+      "stagingId": "RKEX-12500F",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RKED-12500F": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rked-12500f",
+      "kind": "guide",
+      "stagingId": "RKED-12500F",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RKEN-18500U": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rken-18500u",
+      "kind": "guide",
+      "stagingId": "RKEN-18500U",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "NVT-2500": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-nvt-2500",
+      "kind": "guide",
+      "stagingId": "NVT-2500",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "NVT-10000": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-nvt-10000",
+      "kind": "guide",
+      "stagingId": "NVT-10000",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "NVT-15000": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-nvt-15000",
+      "kind": "guide",
+      "stagingId": "NVT-15000",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DHC": {
+      "path": "parts_view.html?id=DHC-1600",
+      "kind": "parts",
+      "stagingId": "DHC-1600",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RKEP-3500U-H": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkep-3500u",
+      "kind": "guide",
+      "stagingId": "RKEP-3500U",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RKEX-5000U-H": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkex-5000u",
+      "kind": "guide",
+      "stagingId": "RKEX-5000U",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RKEX-10000SG-H": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkex-10000sg",
+      "kind": "guide",
+      "stagingId": "RKEX-10000SG",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HV-8-10": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hv-8-10",
+      "kind": "guide",
+      "stagingId": "HV-8-10",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HV-12-15": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hv-12-15",
+      "kind": "guide",
+      "stagingId": "HV-12-15",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HV-20000-30000": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hv-20000-30000",
+      "kind": "guide",
+      "stagingId": "HV-20000-30000",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "YAK-5": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-yak-5",
+      "kind": "guide",
+      "stagingId": "YAK-5",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "YAK-7": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-yak-7",
+      "kind": "guide",
+      "stagingId": "YAK-7",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "BISON": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-bison",
+      "kind": "guide",
+      "stagingId": "BISON",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "NVH": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-nvh",
+      "kind": "guide",
+      "stagingId": "NVH",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RKHD-13500YD": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkhd-13500yd",
+      "kind": "guide",
+      "stagingId": "RKHD-13500YD",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RKHX-13500YD": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkhx-13500yd",
+      "kind": "guide",
+      "stagingId": "RKHX-13500YD",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RKHP-22000YD": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkhp-22000yd",
+      "kind": "guide",
+      "stagingId": "RKHP-22000YD",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RKHX-22000YD": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rkhx-22000yd",
+      "kind": "guide",
+      "stagingId": "RKHX-22000YD",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "MINICRANE": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-minicrane",
+      "kind": "guide",
+      "stagingId": "MINICRANE",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY_SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sy-stand",
+      "kind": "guide",
+      "stagingId": "SY_STAND",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "TC-600K": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-tc-600k-sy",
+      "kind": "guide",
+      "stagingId": "TC-600K-SY",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "TC-600": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-tc-600",
+      "kind": "guide",
+      "stagingId": "TC-600",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "TC-300": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-tc-300",
+      "kind": "guide",
+      "stagingId": "TC-300",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HP-1000": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hp-1000",
+      "kind": "guide",
+      "stagingId": "HP-1000",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SN-1000H": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sn-1000h",
+      "kind": "guide",
+      "stagingId": "SN-1000H",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "1000_2000": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-1000-2000",
+      "kind": "guide",
+      "stagingId": "1000_2000",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "3000_4000": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-3000-4000",
+      "kind": "guide",
+      "stagingId": "3000_4000",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "GM23": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-gm23",
+      "kind": "guide",
+      "stagingId": "GM23",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HOIST1": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/HOIST1",
+      "kind": "hoist",
+      "stagingId": "HOIST1",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HOIST2": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/HOIST2",
+      "kind": "hoist",
+      "stagingId": "HOIST2",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HOIST3": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/HOIST3",
+      "kind": "hoist",
+      "stagingId": "HOIST3",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HOIST4": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/HOIST4",
+      "kind": "hoist",
+      "stagingId": "HOIST4",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HOIST5": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/HOIST5",
+      "kind": "hoist",
+      "stagingId": "HOIST5",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HOIST6": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/HOIST6",
+      "kind": "hoist",
+      "stagingId": "HOIST6",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "MONORAIL-R1": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/MONORAIL-R1",
+      "kind": "hoist",
+      "stagingId": "MONORAIL-R1",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DOUBLERAIL-R1": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DOUBLERAIL-R1",
+      "kind": "hoist",
+      "stagingId": "DOUBLERAIL-R1",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CREEP-R1": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/CREEP-R1",
+      "kind": "hoist",
+      "stagingId": "CREEP-R1",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LOWHEAD-R1": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/LOWHEAD-R1",
+      "kind": "hoist",
+      "stagingId": "LOWHEAD-R1",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "MAIN-R1": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/MAIN-R1",
+      "kind": "hoist",
+      "stagingId": "MAIN-R1",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "EPSN-R1": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/EPSN-R1",
+      "kind": "hoist",
+      "stagingId": "EPSN-R1",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "C_2": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/C_2",
+      "kind": "hoist",
+      "stagingId": "C_2",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "C_4": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/C_4",
+      "kind": "hoist",
+      "stagingId": "C_4",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CS-LT": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/CS-LT",
+      "kind": "hoist",
+      "stagingId": "CS-LT",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "WHN": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/WHN",
+      "kind": "hoist",
+      "stagingId": "WHN",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SUSPENSION-H": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/SUSPENSION-H",
+      "kind": "hoist",
+      "stagingId": "SUSPENSION-H",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "M_TROLLEY": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/M_TROLLEY",
+      "kind": "hoist",
+      "stagingId": "M_TROLLEY",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "S_INVERTER": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/S_INVERTER",
+      "kind": "hoist",
+      "stagingId": "S_INVERTER",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "S_SINGLE": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/S_SINGLE",
+      "kind": "hoist",
+      "stagingId": "S_SINGLE",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "S_LOWHEAD": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/S_LOWHEAD",
+      "kind": "hoist",
+      "stagingId": "S_LOWHEAD",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "S_EVENT": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/S_EVENT",
+      "kind": "hoist",
+      "stagingId": "S_EVENT",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CHMT": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/CHMT",
+      "kind": "hoist",
+      "stagingId": "CHMT",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DU-시리즈": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DU-%EC%8B%9C%EB%A6%AC%EC%A6%88",
+      "kind": "hoist",
+      "stagingId": "DU-시리즈",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DU-700": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DU-700",
+      "kind": "hoist",
+      "stagingId": "DU-700",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DU-800": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DU-800",
+      "kind": "hoist",
+      "stagingId": "DU-800",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "KLFD": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/KLFD",
+      "kind": "hoist",
+      "stagingId": "KLFD",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "KITO_ED3": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/KITO_ED3",
+      "kind": "hoist",
+      "stagingId": "KITO_ED3",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "AS018": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/AS018",
+      "kind": "hoist",
+      "stagingId": "AS018",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DU-902K": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DU-902K",
+      "kind": "hoist",
+      "stagingId": "DU-902K",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CK500": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/CK500",
+      "kind": "hoist",
+      "stagingId": "CK500",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PAM-250": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/PAM-250",
+      "kind": "hoist",
+      "stagingId": "PAM-250",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PARTS01": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/PARTS01",
+      "kind": "hoist",
+      "stagingId": "PARTS01",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PARTS02": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/PARTS02",
+      "kind": "hoist",
+      "stagingId": "PARTS02",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PARTS03": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/PARTS03",
+      "kind": "hoist",
+      "stagingId": "PARTS03",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PARTS04": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/PARTS04",
+      "kind": "hoist",
+      "stagingId": "PARTS04",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PARTS05": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/PARTS05",
+      "kind": "hoist",
+      "stagingId": "PARTS05",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PARTS06": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/PARTS06",
+      "kind": "hoist",
+      "stagingId": "PARTS06",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ELEPHANT-H": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/BH-SERIES",
+      "kind": "hoist",
+      "stagingId": "BH-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DL": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/#/DS-DL",
+      "kind": "hoist",
+      "stagingId": "DS-DL",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "S_SERIES": {
+      "path": "parts_view.html?id=TIL-S15",
+      "kind": "parts",
+      "stagingId": "TIL-S15",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SM_SERIES": {
+      "path": "parts_view.html?id=SM_SERIES",
+      "kind": "parts",
+      "stagingId": "SM_SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-PT": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-pt",
+      "kind": "guide",
+      "stagingId": "JH-PT",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-GT": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-gt",
+      "kind": "guide",
+      "stagingId": "JH-GT",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PIPE": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pipe",
+      "kind": "guide",
+      "stagingId": "PIPE",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-HO": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-ho",
+      "kind": "guide",
+      "stagingId": "HC-HO",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-ISO": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-iso",
+      "kind": "guide",
+      "stagingId": "HC-ISO",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-H": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-h",
+      "kind": "guide",
+      "stagingId": "HC-H",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-I": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-i",
+      "kind": "guide",
+      "stagingId": "HC-I",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-HU": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-hu",
+      "kind": "guide",
+      "stagingId": "HC-HU",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-HS": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-hs",
+      "kind": "guide",
+      "stagingId": "HC-HS",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-IS": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-is",
+      "kind": "guide",
+      "stagingId": "HC-IS",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-HSU": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-hsu",
+      "kind": "guide",
+      "stagingId": "HC-HSU",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-HS6": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-hs6",
+      "kind": "guide",
+      "stagingId": "HC-HS6",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-IS6": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-is6",
+      "kind": "guide",
+      "stagingId": "HC-IS6",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-HSU6": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-hsu6",
+      "kind": "guide",
+      "stagingId": "HC-HSU6",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-H2": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-h2-hc-uh2",
+      "kind": "guide",
+      "stagingId": "HC-H2-HC-UH2",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-H4": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-h4-hc-uh4",
+      "kind": "guide",
+      "stagingId": "HC-H4-HC-UH4",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-RL_RHR": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-rl-hc-rhr",
+      "kind": "guide",
+      "stagingId": "HC-RL-HC-RHR",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-TRL": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-trl",
+      "kind": "guide",
+      "stagingId": "HC-TRL",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-R4": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-r4",
+      "kind": "guide",
+      "stagingId": "HC-R4",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-RHR": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-rhr",
+      "kind": "guide",
+      "stagingId": "HC-RHR",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-TRI": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-tri",
+      "kind": "guide",
+      "stagingId": "HC-TRI",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-STRI_SRHR": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-stri-hc-srhr",
+      "kind": "guide",
+      "stagingId": "HC-STRI-HC-SRHR",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-NR4": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-nr4",
+      "kind": "guide",
+      "stagingId": "HC-NR4",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-NRHR": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-nrhr",
+      "kind": "guide",
+      "stagingId": "HC-NRHR",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "R_HC-NTRI": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-ntri",
+      "kind": "guide",
+      "stagingId": "HC-NTRI",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HLC-H": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hlc-h",
+      "kind": "guide",
+      "stagingId": "HLC-H",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "E": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-e",
+      "kind": "guide",
+      "stagingId": "E",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "BC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-bc-series",
+      "kind": "guide",
+      "stagingId": "BC-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SVC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-svc1he-12whe",
+      "kind": "guide",
+      "stagingId": "SVC1HE-12WHE",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HLC-SIDE": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hlc1he-12whe",
+      "kind": "guide",
+      "stagingId": "HLC1HE-12WHE",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HKC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hkc",
+      "kind": "guide",
+      "stagingId": "HKC",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HLC-ST": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hlc-st",
+      "kind": "guide",
+      "stagingId": "HLC-ST",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc",
+      "kind": "guide",
+      "stagingId": "HC",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "TRIPOD": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-vg-1",
+      "kind": "guide",
+      "stagingId": "VG-1",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CT": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ct",
+      "kind": "guide",
+      "stagingId": "CT",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CTA": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cta",
+      "kind": "guide",
+      "stagingId": "CTA",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CF-HS-HF": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cf-hs-hf",
+      "kind": "guide",
+      "stagingId": "CF-HS-HF",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CB": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cb",
+      "kind": "guide",
+      "stagingId": "CB",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "MHC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-mhc",
+      "kind": "guide",
+      "stagingId": "MHC",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "MC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-mc",
+      "kind": "guide",
+      "stagingId": "MC",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HC-SPACE": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-space",
+      "kind": "guide",
+      "stagingId": "HC-SPACE",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "VICE_CABLE": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-vice-cable",
+      "kind": "guide",
+      "stagingId": "VICE_CABLE",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CHAIN_TIEDOWN": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-chain-tiedown",
+      "kind": "guide",
+      "stagingId": "CHAIN_TIEDOWN",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PULLEY-STD": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pulley-std",
+      "kind": "guide",
+      "stagingId": "PULLEY-STD",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PULLEY-WIRE": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pulley-wire",
+      "kind": "guide",
+      "stagingId": "PULLEY-WIRE",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PULLEY-HBEAM": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pulley-hbeam",
+      "kind": "guide",
+      "stagingId": "PULLEY-HBEAM",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "BEAM-ROLLER-100": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-beam-roller-100",
+      "kind": "guide",
+      "stagingId": "BEAM-ROLLER-100",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PULLEY-CH": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pulley-ch",
+      "kind": "guide",
+      "stagingId": "PULLEY-CH",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HC-UUR": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-uur",
+      "kind": "guide",
+      "stagingId": "HC-UUR",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HC-U1": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-u1",
+      "kind": "guide",
+      "stagingId": "HC-U1",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HC-USUS": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-usus",
+      "kind": "guide",
+      "stagingId": "HC-USUS",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HC-LF": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hc-lf",
+      "kind": "guide",
+      "stagingId": "HC-LF",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "MAGNETIC_LIFT": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-magnetic-lift",
+      "kind": "guide",
+      "stagingId": "MAGNETIC_LIFT",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sy-series",
+      "kind": "guide",
+      "stagingId": "SY-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DF-SERIES-SY": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-df-series-sy",
+      "kind": "guide",
+      "stagingId": "DF-SERIES-SY",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SK-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sk-series",
+      "kind": "guide",
+      "stagingId": "SK-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY-LP": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sy-lp",
+      "kind": "guide",
+      "stagingId": "SY-LP",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SY-2.5LL": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sy-2-5ll",
+      "kind": "guide",
+      "stagingId": "SY-2-5LL",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DF-2.5SL": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-df-2-5sl",
+      "kind": "guide",
+      "stagingId": "DF-2-5SL",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HLT-15": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hlt-15",
+      "kind": "guide",
+      "stagingId": "HLT-15",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DF-2.5FC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-df-2-5fc",
+      "kind": "guide",
+      "stagingId": "DF-2-5FC",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "AC20R-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ac20r-series",
+      "kind": "guide",
+      "stagingId": "AC20R-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CBD-15JM": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cbd-15jm",
+      "kind": "guide",
+      "stagingId": "CBD-15JM",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "EPTK-15": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-eptk-15",
+      "kind": "guide",
+      "stagingId": "EPTK-15",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "EPTK-25": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-eptk-25",
+      "kind": "guide",
+      "stagingId": "EPTK-25",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "EPTK-25RA": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-eptk-25ra",
+      "kind": "guide",
+      "stagingId": "EPTK-25RA",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "EPTK-30L-35L": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-eptk-30l-35l",
+      "kind": "guide",
+      "stagingId": "EPTK-30L-35L",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CBD-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cbd-series",
+      "kind": "guide",
+      "stagingId": "CBD-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "EPT20-15ET2H": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ept20-15et2h",
+      "kind": "guide",
+      "stagingId": "EPT20-15ET2H",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HP-12R": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hp-12r",
+      "kind": "guide",
+      "stagingId": "HP-12R",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "VV-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-vv-series",
+      "kind": "guide",
+      "stagingId": "VV-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "QDD-10L": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-qdd-10l",
+      "kind": "guide",
+      "stagingId": "QDD-10L",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-series",
+      "kind": "guide",
+      "stagingId": "JH-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-LP": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-lp",
+      "kind": "guide",
+      "stagingId": "JH-LP",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DF-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-df-series",
+      "kind": "guide",
+      "stagingId": "DF-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-2.0TWO": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-2-0two",
+      "kind": "guide",
+      "stagingId": "JH-2-0TWO",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LTCP-20L": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ltcp-20l",
+      "kind": "guide",
+      "stagingId": "LTCP-20L",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "BM40-BM50": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-bm40-bm50",
+      "kind": "guide",
+      "stagingId": "BM40-BM50",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-2.0ACZ": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-2-0acz",
+      "kind": "guide",
+      "stagingId": "JH-2-0ACZ",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-2.0SR": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-2-0sr",
+      "kind": "guide",
+      "stagingId": "JH-2-0SR",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-HL": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-hl",
+      "kind": "guide",
+      "stagingId": "JH-HL",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-LV100": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-lv100",
+      "kind": "guide",
+      "stagingId": "JH-LV100",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ESE-20": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ese-20",
+      "kind": "guide",
+      "stagingId": "ESE-20",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SRP-20": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-srp-20",
+      "kind": "guide",
+      "stagingId": "SRP-20",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JH-20R": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-20r",
+      "kind": "guide",
+      "stagingId": "JH-20R",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "RTT-12": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-rtt-12",
+      "kind": "guide",
+      "stagingId": "RTT-12",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SYF-4120-4150": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-syf-4120-4150",
+      "kind": "guide",
+      "stagingId": "SYF-4120-4150",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SYC-1": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-syc-1",
+      "kind": "guide",
+      "stagingId": "SYC-1",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SYC-2": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-syc-2",
+      "kind": "guide",
+      "stagingId": "SYC-2",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SYC-W": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-syc-w",
+      "kind": "guide",
+      "stagingId": "SYC-W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SEF-4120-4150": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sef-4120-4150",
+      "kind": "guide",
+      "stagingId": "SEF-4120-4150",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SEF-1": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sef-1",
+      "kind": "guide",
+      "stagingId": "SEF-1",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SEF-2": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sef-2",
+      "kind": "guide",
+      "stagingId": "SEF-2",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ECLK-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-eclk-series",
+      "kind": "guide",
+      "stagingId": "ECLK-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ECLK-W": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-eclk-w",
+      "kind": "guide",
+      "stagingId": "ECLK-W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ECLK-HD": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-eclk-hd",
+      "kind": "guide",
+      "stagingId": "ECLK-HD",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ES12-12CS": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-es12-12cs",
+      "kind": "guide",
+      "stagingId": "ES12-12CS",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SPN-W": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-spn-w",
+      "kind": "guide",
+      "stagingId": "SPN-W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CQE-12R": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cqe-12r",
+      "kind": "guide",
+      "stagingId": "CQE-12R",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "EDYC-ZDYC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-edyc-zdyc",
+      "kind": "guide",
+      "stagingId": "EDYC-ZDYC",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PS-CDDK-W": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ps-cddk-w",
+      "kind": "guide",
+      "stagingId": "PS-CDDK-W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ECL-CDD-W": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ecl-cdd-w",
+      "kind": "guide",
+      "stagingId": "ECL-CDD-W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SW-181": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sw-181",
+      "kind": "guide",
+      "stagingId": "SW-181",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "STD-80-SY": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-std-80-sy",
+      "kind": "guide",
+      "stagingId": "STD-80-SY",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "1XFE6": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-1xfe6",
+      "kind": "guide",
+      "stagingId": "1XFE6",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SYG-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-syg-series",
+      "kind": "guide",
+      "stagingId": "SYG-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SYG-1525": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-syg-1525",
+      "kind": "guide",
+      "stagingId": "SYG-1525",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SYC-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-syc-series",
+      "kind": "guide",
+      "stagingId": "SYC-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SYC-1025": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-syc-1025",
+      "kind": "guide",
+      "stagingId": "SYC-1025",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SYG-1025W": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-syg-1025w",
+      "kind": "guide",
+      "stagingId": "SYG-1025W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SYC-1016W": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-syc-1016w",
+      "kind": "guide",
+      "stagingId": "SYC-1016W",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PS-0412-0415": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ps-0412-0415",
+      "kind": "guide",
+      "stagingId": "PS-0412-0415",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SW-181-JH": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sw-181-jh",
+      "kind": "guide",
+      "stagingId": "SW-181-JH",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HS-120": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hs-120",
+      "kind": "guide",
+      "stagingId": "HS-120",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HS-476F-472P": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hs-476f-472p",
+      "kind": "guide",
+      "stagingId": "HS-476F-472P",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "BS-SYP-1": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-bs-syp-1",
+      "kind": "guide",
+      "stagingId": "BS-SYP-1",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "BS-SYD-2": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-bs-syd-2",
+      "kind": "guide",
+      "stagingId": "BS-SYD-2",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "TG-50": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-tg-50",
+      "kind": "guide",
+      "stagingId": "TG-50",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ETF-1": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-etf-1",
+      "kind": "guide",
+      "stagingId": "ETF-1",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ETF-D": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-etf-d",
+      "kind": "guide",
+      "stagingId": "ETF-D",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SYP-500SS": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-syp-500ss",
+      "kind": "guide",
+      "stagingId": "SYP-500SS",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SYLT-10-20": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sylt-10-20",
+      "kind": "guide",
+      "stagingId": "SYLT-10-20",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SYT-1-4": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-syt-1-4",
+      "kind": "guide",
+      "stagingId": "SYT-1-4",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HIW-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hiw-series",
+      "kind": "guide",
+      "stagingId": "HIW-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SED-3016": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sed-3016",
+      "kind": "guide",
+      "stagingId": "SED-3016",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SYG-Y": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-syg-y",
+      "kind": "guide",
+      "stagingId": "SYG-Y",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "NT-250": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-nt-250",
+      "kind": "guide",
+      "stagingId": "NT-250",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DYT-D": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-dyt-d",
+      "kind": "guide",
+      "stagingId": "DYT-D",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DYT2-2.7": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-dyt2-2-7",
+      "kind": "guide",
+      "stagingId": "DYT2-2-7",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "GTWY-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-gtwy-series",
+      "kind": "guide",
+      "stagingId": "GTWY-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "AWP-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-awp-series",
+      "kind": "guide",
+      "stagingId": "AWP-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JCPT3025-3039": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jcpt3025-3039",
+      "kind": "guide",
+      "stagingId": "JCPT3025-3039",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "PL-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pl-series",
+      "kind": "guide",
+      "stagingId": "PL-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "AMWP-11.5-8100": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-amwp-11-5-8100",
+      "kind": "guide",
+      "stagingId": "AMWP-11-5-8100",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JCPT-0607-DCS": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jcpt-0607-dcs",
+      "kind": "guide",
+      "stagingId": "JCPT-0607-DCS",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JCPT-0807-AC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jcpt-0807-ac",
+      "kind": "guide",
+      "stagingId": "JCPT-0807-AC",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JCPT-1008-AC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jcpt-1008-ac",
+      "kind": "guide",
+      "stagingId": "JCPT-1008-AC",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JCPT-1012-AC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jcpt-1012-ac",
+      "kind": "guide",
+      "stagingId": "JCPT-1012-AC",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JCPT-1212-AC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jcpt-1212-ac",
+      "kind": "guide",
+      "stagingId": "JCPT-1212-AC",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JCPT-1412-AC": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jcpt-1412-ac",
+      "kind": "guide",
+      "stagingId": "JCPT-1412-AC",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CM-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cm-series",
+      "kind": "guide",
+      "stagingId": "CM-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "CA-400": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ca-400",
+      "kind": "guide",
+      "stagingId": "CA-400",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "GT-1": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-gt-1",
+      "kind": "guide",
+      "stagingId": "GT-1",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ML-1": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ml-1",
+      "kind": "guide",
+      "stagingId": "ML-1",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "LGA-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-lga-series",
+      "kind": "guide",
+      "stagingId": "LGA-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "ES-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-es-series",
+      "kind": "guide",
+      "stagingId": "ES-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HP-1000-SY": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hp-1000",
+      "kind": "guide",
+      "stagingId": "HP-1000",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "TC-300-SY": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-tc-300-sy",
+      "kind": "guide",
+      "stagingId": "TC-300-SY",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "TC-600K-SY": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-tc-600k-sy",
+      "kind": "guide",
+      "stagingId": "TC-600K-SY",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "TC-1000": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-tc-1000",
+      "kind": "guide",
+      "stagingId": "TC-1000",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SN-1000H-SY": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sn-1000h",
+      "kind": "guide",
+      "stagingId": "SN-1000H",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SB-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sb-manual",
+      "kind": "guide",
+      "stagingId": "SB-MANUAL",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SB-W-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sb-manual",
+      "kind": "guide",
+      "stagingId": "SB-MANUAL",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SR-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sr-series",
+      "kind": "guide",
+      "stagingId": "SR-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SRF-SERIES": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-srf-series",
+      "kind": "guide",
+      "stagingId": "SRF-SERIES",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SUSPENSION-CR": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-suspension-cr",
+      "kind": "guide",
+      "stagingId": "SUSPENSION-CR",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OH_SINGLE": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-oh-single",
+      "kind": "guide",
+      "stagingId": "OH_SINGLE",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "OH_DOUBLE": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-oh-double",
+      "kind": "guide",
+      "stagingId": "OH_DOUBLE",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "JIB": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jib",
+      "kind": "guide",
+      "stagingId": "JIB",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HLC1HE~12WHE": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hlc1he-12whe",
+      "kind": "guide",
+      "stagingId": "HLC1HE-12WHE",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HLC1HERF~3HERF": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hlc1herf-3herf",
+      "kind": "guide",
+      "stagingId": "HLC1HERF-3HERF",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SVC1HE~12WHE": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-svc1he-12whe",
+      "kind": "guide",
+      "stagingId": "SVC1HE-12WHE",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SVC1HERF~3HERF": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-svc1herf-3herf",
+      "kind": "guide",
+      "stagingId": "SVC1HERF-3HERF",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HLC0.5S~3S": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hlc0-5s-3s",
+      "kind": "guide",
+      "stagingId": "HLC0-5S-3S",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "HLC-H/WH/HN/WHN": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hlc-h-wh-hn-whn",
+      "kind": "guide",
+      "stagingId": "HLC-H-WH-HN-WHN",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SVC-H/WH/HN/WHN": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-svc-h-wh-hn-whn",
+      "kind": "guide",
+      "stagingId": "SVC-H-WH-HN-WHN",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "SVC0.3E~2E/EN": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-svc0-3e-2e-en",
+      "kind": "guide",
+      "stagingId": "SVC0-3E-2E-EN",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DS-DP-DG": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ds-dp-dg",
+      "kind": "guide",
+      "stagingId": "DS-DP-DG",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "DS-EXDP-EXDG": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ds-exdp-exdg",
+      "kind": "guide",
+      "stagingId": "DS-EXDP-EXDG",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "FJ-CB-05T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-fj-cb-05t",
+      "kind": "guide",
+      "stagingId": "FJ-CB-05T",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "FJ-CB-10T": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-fj-cb-10t",
+      "kind": "guide",
+      "stagingId": "FJ-CB-10T",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "VM050": {
+      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-vm050",
+      "kind": "guide",
+      "stagingId": "VM050",
+      "updatedAt": "2026-12-18T11:18:09+09:00"
     }
-  },
-  "version": "2026-12-18T10:46:27+09:00"
+  }
 }

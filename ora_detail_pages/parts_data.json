@@ -1,0 +1,63 @@
+{
+  "DS-DW": {
+    "id": "DS-DW",
+    "model": "DS-DW",
+    "title": "대산 수동 와이어로프 윈치",
+    "parts": [
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/71330ee0ba8c53de3d925463.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/84723abf2cc1ce12c4c2d3d3.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/23d86efb219ad478a61b4ee7.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/8c47b7b34468718ef6605b3f.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/c3cb2a55cf459d7388bb99d0.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/cd013f381b0696c5f3415905.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/1df3f6074e966f8f2727ce88.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/7b4131644aa5e9e6d6cae028.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/e82836ce09862662d01b4777.webp"
+    ]
+  },
+  "DHC-1600": {
+    "id": "DHC-1600",
+    "model": "DHC-1600",
+    "title": "차량용 DC 호이스트 윈치",
+    "parts": [
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/a73efd215fc3a11bab888eff.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/96063462aadd265635d0b7f2.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/752519f3d36388b11b7b3804.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/2a3639e9f71acc05bbf383c6.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/392505b46a88b7032e9ad396.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/1d8f0ac08b0e00b82866f000.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/b9da111e7c56a21da41c71ed.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/6081db4bc96907c038b45269.webp"
+    ]
+  },
+  "TIL-S15": {
+    "id": "TIL-S15",
+    "model": "TIL-S15",
+    "title": "SUPER TIL 수동 와이어로프 윈치",
+    "parts": [
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/54d897df72268fbc76f7a6b2.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/b09a7df7139ec8ec2bc64100.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/50c582ae9e68b9056cc4bf19.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/8c47b7b34468718ef6605b3f.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/f8fd0610dd771db278091433.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/76de8797fbfcec75fdc687b0.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/6bae9cbf08b725cc84d1da3b.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/9f2d92e776f38e943c60a652.webp"
+    ]
+  },
+  "SM_SERIES": {
+    "id": "SM_SERIES",
+    "model": "SM_SERIES",
+    "title": "SUPER TIL SM 수동 와이어로프 윈치",
+    "parts": [
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/9eaf881f523bfb76617c102f.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/7be9ca31457247d6c85a7a92.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/790430705e9ed613c557ac2c.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/8c47b7b34468718ef6605b3f.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/5dbeb37a60e0a3d2320d4d4e.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/6d7af30f943a910c9e561cae.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/d2404dff13675553bc553cdf.webp",
+      "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/art/53fd5d76e5929a7995989f49.webp"
+    ]
+  }
+}
