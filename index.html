@@ -4332,6 +4332,31 @@
     function safeHttpsImg(u) { return u || ORA_NO_IMG_SVG; }
     window.handleOraImgError = function(el) {
       if (!el || el.dataset.oraErrHandled === '1') return;
+      const curSrc = String(el.getAttribute('src') || el.src || '').trim();
+      if (!curSrc || curSrc.startsWith('data:image/svg+xml')) {
+        el.dataset.oraErrHandled = '1';
+        el.src = ORA_NO_IMG_SVG;
+        return;
+      }
+      const orig = el.dataset.oraOrigSrc || curSrc;
+      el.dataset.oraOrigSrc = orig;
+      const tries = Number(el.dataset.oraRetry || 0);
+      if (tries < 2) {
+        el.dataset.oraRetry = String(tries + 1);
+        const sep = orig.includes('?') ? '&' : '?';
+        const delay = tries === 0 ? 500 : 1500;
+        setTimeout(() => {
+          if (!el || !el.isConnected || el.dataset.oraErrHandled === '1') return;
+          el.src = `${orig}${sep}_r=${tries + 1}`;
+        }, delay);
+        return;
+      }
+      if (tries === 2 && /(?:^|\/)ora_assets\//.test(orig) && !/oratech-manager\.onrender\.com/i.test(orig)) {
+        el.dataset.oraRetry = '3';
+        const rel = orig.replace(/^.*?(ora_assets\/[^?#]+).*$/, '$1');
+        el.src = 'https://oratech-manager.onrender.com/' + rel;
+        return;
+      }
       el.dataset.oraErrHandled = '1';
       el.src = ORA_NO_IMG_SVG;
     };
@@ -6185,7 +6210,7 @@
           const cntBadge = g.items.length > 1 ? `<span class="gal-cnt-badge">${g.items.length}종</span>` : '';
           return `<div class="gal-card" onclick="openProductDetailByCode('${repCode}')">
             <div class="gal-img-box">
-              ${g.rep.hand && g.rep.hand.crop ? handWinchPhoto(g.rep, 118) : `<img src="${escapeHtmlOra(g.rep.img)}" alt="${escapeHtmlOra(g.title)}" loading="lazy" onerror="window.handleOraImgError(this)" />`}
+              ${g.rep.hand && g.rep.hand.crop ? handWinchPhoto(g.rep, 118) : `<img src="${escapeHtmlOra(g.rep.img)}" alt="${escapeHtmlOra(g.title)}" loading="lazy" decoding="async" onerror="window.handleOraImgError(this)" />`}
               ${cntBadge}
             </div>
             <div class="gal-info">
@@ -6211,7 +6236,7 @@
               <button type="button" class="btn-cmp-mini ${inCmp ? 'active' : ''}" onclick="toggleCompareModel('${safeCode}',event)">${inCmp ? '✓ 비교중' : '+ 비교'}</button>
             </div>
             <div class="prod-img-wrap" onclick="openProductDetailByCode('${safeCode}')">
-              ${it.hand && it.hand.crop ? handWinchPhoto(it, 144) : `<img src="${escapeHtmlOra(it.img)}" alt="${safeCode}" loading="lazy" ${/jhlift\.or\.kr/i.test(String(it.img||'')) ? 'crossorigin="anonymous" onload="window.cleanJhLogoOnImg(this)"' : ''} onerror="window.handleOraImgError(this)" />`}
+              ${it.hand && it.hand.crop ? handWinchPhoto(it, 144) : `<img src="${escapeHtmlOra(it.img)}" alt="${safeCode}" loading="lazy" decoding="async" ${/jhlift\.or\.kr/i.test(String(it.img||'')) ? 'crossorigin="anonymous" onload="window.cleanJhLogoOnImg(this)"' : ''} onerror="window.handleOraImgError(this)" />`}
             </div>
             <div class="prod-body" onclick="openProductDetailByCode('${safeCode}')">
               ${(tx.sub === '호이스트부품' && /^(GG-200AC|GG-600AC|PARTS0[1-6])$/i.test(String(it.code || '').trim())) && cleanSeries
