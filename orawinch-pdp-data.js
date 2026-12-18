@@ -1794,7 +1794,7 @@
   async function bootstrapFullOraCatalog() {
     if (typeof CATALOG_ITEMS === 'undefined' || !Array.isArray(CATALOG_ITEMS)) return;
     try {
-      const detailManifestUrl = `${getStaticRoot()}/ora_detail_pages/manifest.json?v=20261218-detailmode1`;
+      const detailManifestUrl = `${getStaticRoot()}/ora_detail_pages/manifest.json?v=20261218-detailmode2`;
       const [res, cfgRes, mfRes] = await Promise.all([
         fetchOraCatalogJson(),
         fetch(`${getApiBase()}/api/public/homepage-config?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
@@ -2525,26 +2525,38 @@
     return '윈치';
   }
 
+  function resolveManifestEntryUrl(entry, mfVersion) {
+    if (!entry || typeof entry !== 'object') return '';
+    if (entry.url && /^https?:\/\//i.test(entry.url)) return entry.url;
+    if (entry.path) {
+      const v = encodeURIComponent(entry.updatedAt || mfVersion || '');
+      const sep = entry.path.includes('?') ? '&' : '?';
+      return `${getStaticRoot()}/ora_detail_pages/${entry.path}${v ? sep + 'v=' + v : ''}`;
+    }
+    return '';
+  }
+
   function findDetailPageHtmlUrl(it) {
     const mf = window.__ORA_DETAIL_PAGE_MANIFEST;
     if (!mf || !mf.items || typeof mf.items !== 'object' || !it) return '';
     const candidates = [
       String(it.code || '').trim().toUpperCase(),
       String(it.oraCode || '').trim().toUpperCase(),
+      String(it.id || '').trim().toUpperCase(),
       String(it.code || '').trim().toUpperCase().replace(/[^A-Z0-9._\-]+/g, '_'),
       String(it.code || '').trim().toUpperCase().replace(/[-_\s]/g, '')
     ].filter(Boolean);
     for (const c of candidates) {
-      if (mf.items[c] && mf.items[c].path) {
-        const v = encodeURIComponent(mf.items[c].updatedAt || mf.version || ''); return `${getStaticRoot()}/ora_detail_pages/${mf.items[c].path}${v ? '?v=' + v : ''}`;
-      }
+      const u = resolveManifestEntryUrl(mf.items[c], mf.version);
+      if (u) return u;
     }
     const keys = Object.keys(mf.items);
     const normCode = String(it.code || '').replace(/[-_\s]/g, '').toUpperCase();
     if (normCode) {
       const hit = keys.find(k => k.replace(/[-_\s]/g, '').toUpperCase() === normCode);
-      if (hit && mf.items[hit]?.path) {
-        const v = encodeURIComponent(mf.items[hit].updatedAt || mf.version || ''); return `${getStaticRoot()}/ora_detail_pages/${mf.items[hit].path}${v ? '?v=' + v : ''}`;
+      if (hit) {
+        const u = resolveManifestEntryUrl(mf.items[hit], mf.version);
+        if (u) return u;
       }
     }
     return '';
@@ -2916,11 +2928,22 @@
           </div>
         </div>
 
-        ${useRichDetailHtml ? `
+        ${useRichDetailHtml ? (() => {
+          const isExternalRich = /^https?:\/\//i.test(richDetailUrl) && (typeof location === 'undefined' || !richDetailUrl.startsWith(location.origin));
+          return isExternalRich ? `
+          <div class="pdp-rich-section pdp-rich-html-wrap" style="padding:0;overflow:hidden;border:1px solid #E2E8F0;border-radius:10px;background:#fff;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0;font-size:13.5px;color:#334155;">
+              <span style="font-weight:700;">${esc(it.code)} 제품 상세페이지</span>
+              <a href="${esc(richDetailUrl)}" target="_blank" rel="noopener noreferrer" style="color:#0E448A;font-weight:800;text-decoration:none;white-space:nowrap;">새 창에서 크게 보기 ↗</a>
+            </div>
+            <iframe id="pdpRichDetailFrame" src="${esc(richDetailUrl)}" title="${esc(it.code)} 상세페이지" scrolling="auto" style="width:100%;height:82vh;min-height:760px;max-height:1100px;border:0;display:block;background:#fff;"></iframe>
+          </div>
+        ` : `
           <div class="pdp-rich-section pdp-rich-html-wrap" style="padding:0;overflow:hidden;border:1px solid #E2E8F0;border-radius:10px;background:#fff;">
             <iframe id="pdpRichDetailFrame" src="${esc(richDetailUrl)}" title="${esc(it.code)} 상세페이지" scrolling="no" onload="window.attachOraRichDetailFrameResize && window.attachOraRichDetailFrameResize(this)" style="width:100%;min-height:640px;border:0;display:block;background:#fff;"></iframe>
           </div>
-        ` : `
+        `;
+        })() : `
         <!-- SECTION 01-B: 핵심 특징 & 현장 설치·안전 참고 -->
         <div class="pdp-rich-section">
           <div class="pdp-sec-head">
