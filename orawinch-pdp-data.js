@@ -525,7 +525,7 @@
     'VF-150': {
       maker: 'DOCMA S.r.l. (이탈리아 산림장비 명가)',
       origin: '이탈리아 (100% Made in Italy)',
-      tagline: '이탈리아 도크마 자동 권취 드럼 · 직선 1,420kg · 소나무재선충·대형 원목집재 최강자',
+      tagline: '이탈리아 도크마 내장 드럼(수동 정렬형 · VF150 MANUAL) · 직선 1,420kg · 소나무재선충·대형 원목집재 최강자',
       specs: [
         ['구동 엔진', '이탈리아 DOCMA 50.8cc 2행정 고출력 산림 전용 엔진'],
         ['최대 직선 견인력', '1,420 kgf (도르래 2:1 배력 시 2,840 kgf)'],
@@ -551,14 +551,15 @@
     },
     'VF-155': {
       maker: 'DOCMA S.r.l. (이탈리아 산림장비 명가)',
-      origin: '이탈리아 (100% Made in Italy · 2행정 가솔린 엔진)',
-      tagline: '도크마 특허 자동 정렬 가이드(AUTO) + 고강도 다이니마 섬유로프 대응 초경량 플래그십',
+      origin: '이탈리아 (100% Made in Italy · 4행정 Honda GX50 가솔린 엔진)',
+      tagline: '도크마 특허 자동 정렬 가이드(AUTO) + 4행정 Honda GX50 47.9cc · 직선 1,260kg 초경량 섬유로프 플래그십',
       specs: [
-        ['구동 엔진', '이탈리아 DOCMA 50.8cc 2행정 고출력 산림 전용 엔진 (자동권취 초경량)'],
-        ['최대 직선 견인력', '1,485 kgf (도르래 2:1 배력 시 2,970 kgf)'],
-        ['드럼 수납 용량', '고강도 Dy-Forest 합성 섬유로프 Ø5mm × 80m (와이어 대비 초경량)'],
-        ['핵심 기술', '특허 자동 로프 정렬 가이드(AUTO) + 자동 제동 브레이크'],
-        ['제품 자중 / 외형 치수', '약 25.0 kg / 595 × 360 × 360 mm']
+        ['구동 엔진', '4행정 Honda GX50 47.9cc 가솔린 엔진 (FOREST WINCH AUTO-4 GX50 ULTRALIGHT)'],
+        ['최대 직선 견인력', '1,260 kg (도르래 2:1 복선 배력 시 2,520 kg)'],
+        ['권취 속도', '19 m/min (드럼 권취 속도)'],
+        ['드럼 수납 용량', '고강도 합성 섬유로프(Textile rope) Ø5mm × 80m (와이어 대비 초경량)'],
+        ['핵심 기술', '특허 자동 로프 정렬 가이드(Automatic) + 자동 제동 브레이크(Automatic)'],
+        ['제품 자중 / 외형 치수', '25.35 kg / 595 × 385 × 360 mm']
       ],
       highlights: [
         '자동 로프 정렬 가이드가 드럼에 로프를 균일하게 감아주어 꼬임·끼임 없이 장시간 고속 작업이 가능합니다.',
@@ -1394,8 +1395,10 @@
       };
     }
 
-    const isScissor = /^JCPT-/i.test(code) || slug.includes('sy_work');
-    const isElecStacker = /^(SEF|EDYC)-/i.test(code) || (/전동/.test(item.series) && !/윈치|호이스트|크레인/.test(item.series));
+    const isNonSelfPropelledWork = /^(PL-SERIES|DYT-D|DYT2-|GTWY-SERIES|AWP-SERIES)/i.test(code);
+    const isScissor = /^JCPT/i.test(code) || (slug.includes('sy_work') && !isNonSelfPropelledWork);
+    const isAerialLift = !isScissor && slug.includes('sy_work');
+    const isElecStacker = !isAerialLift && (/^(SEF|EDYC)-/i.test(code) || (/전동/.test(item.series) && !/윈치|호이스트|크레인/.test(item.series)));
     const isPallet = /^JH-/i.test(code) || slug.includes('pallet');
     const isTable = slug.includes('table');
     const isDrum = slug.includes('drum');
@@ -1408,35 +1411,37 @@
       origin: liftOrigin,
       tagline: isScissor
         ? '실내외 천장 배관·전기·소방 공사 필수 — 24V 전동 자주식 시저스·수직 고소작업대'
-        : isTable
-          ? '금형 교체·조립 라인·작업대 높이 맞춤용 유압/전동 시저스 테이블 리프트'
-          : isDrum
-            ? '200L 철·플라스틱 드럼통 1인 안전 운반·상승·회전 투입 전용 드럼리프트/포터'
-            : isElecStacker
-              ? '버튼 하나로 힘들이지 않고 상하차! 물류창고·1톤 트럭 적재용 전동 스태커'
-              : isPallet
-                ? '고하중 · 우레탄 저소음 바퀴 — 물류창고·공장 표준 핸드파레트 트럭'
-                : '전기 없이 페달·핸들로 간편 상승 — 유지비 부담 적은 산업용 수동 유압 스태커·운반장비',
+        : isAerialLift
+          ? '실내 천장 배관·전기·조명 유지보수용 경량·수직 마스트 고소작업대'
+          : isTable
+            ? '금형 교체·조립 라인·작업대 높이 맞춤용 유압/전동 시저스 테이블 리프트'
+            : isDrum
+              ? '200L 철·플라스틱 드럼통 1인 안전 운반·상승·회전 투입 전용 드럼리프트/포터'
+              : isElecStacker
+                ? '버튼 하나로 힘들이지 않고 상하차! 물류창고·1톤 트럭 적재용 전동 스태커'
+                : isPallet
+                  ? '고하중 · 우레탄 저소음 바퀴 — 물류창고·공장 표준 핸드파레트 트럭'
+                  : '전기 없이 페달·핸들로 간편 상승 — 유지비 부담 적은 산업용 수동 유압 스태커·운반장비',
       specs: [
         ['모델 코드', code],
         ['시리즈 / 품명', item.series],
         ['정격 하중', item.cap],
         ['양정 / 작업높이 / 포크', item.rope],
         ['세부 사양', item.spec],
-        ['구동 / 안전 장치', isScissor ? '24V 딥사이클 배터리 · 경사경보·포트홀 가드·비상하강 밸브' : isElecStacker ? 'DC 배터리 유압 상승 · 전자브레이크 · 비상정지 스위치' : '고강도 일체형 유압 실린더 · 과부하 바이패스 밸브 · 풋 브레이크']
+        ['구동 / 안전 장치', isScissor ? '24V 딥사이클 배터리 · 경사경보·포트홀 가드·비상하강 밸브' : isAerialLift ? '모델별 수동·AC/DC 승강 구동 · 아웃트리거·안전난간·비상하강 장치 (제원표 기준)' : isElecStacker ? 'DC 배터리 유압 상승 · 전자브레이크 · 비상정지 스위치' : '고강도 일체형 유압 실린더 · 과부하 바이패스 밸브 · 풋 브레이크']
       ],
-      highlights: isScissor ? [
+      highlights: (isScissor || isAerialLift) ? [
         '슬림한 차체로 일반 출입문과 화물 엘리베이터 통과가 가능해 실내 천장 설비·전기·덕트·소방 공사에 매우 효율적입니다.',
         '하단 원본 제원표·치수 도면을 클릭하면 최대 작업높이, 데크 치수, 최소 회전반경을 크게 확인하실 수 있습니다.'
       ] : [
         '좁은 창고 통로에서도 지게차 없이 파레트·금형·드럼 적재 및 화물차 상하차를 안전하고 경제적으로 해결합니다.',
         '바닥 손상을 최소화하는 고강도 우레탄 바퀴와 안전 풋 브레이크를 기본 장착했습니다.'
       ],
-      applications: isScissor ? ['공장·물류센터 천장 전기·소방·덕트 공사', '실내 유지보수·조명 설치'] : ['물류창고·공장 파레트 이송', '1톤~2.5톤 화물차 상하차', '금형·드럼·자재 적재'],
+      applications: (isScissor || isAerialLift) ? ['공장·물류센터 천장 전기·소방·덕트 공사', '실내 유지보수·조명 설치'] : ['물류창고·공장 파레트 이송', '1톤~2.5톤 화물차 상하차', '금형·드럼·자재 적재'],
       safetyTips: [
-        isScissor ? '작업 전 지면 수평(허용 경사각 이내)을 확인하고 안전난간 및 안전벨트를 반드시 착용하세요.' : '경사면에서는 반드시 하중을 내린 상태로 이동하고, 적재 중심이 포크/테이블 중앙에 오도록 배치하세요.'
+        (isScissor || isAerialLift) ? '작업 전 지면 수평(허용 경사각 이내)을 확인하고 안전난간 및 안전벨트를 반드시 착용하세요.' : '경사면에서는 반드시 하중을 내린 상태로 이동하고, 적재 중심이 포크/테이블 중앙에 오도록 배치하세요.'
       ],
-      accessories: isScissor ? ['전용 자동 충전기', '논마킹 타이어'] : ['포크 폭 조절형 옵션', '전용 배터리 충전기'],
+      accessories: isScissor ? ['전용 자동 충전기', '논마킹 타이어'] : isAerialLift ? ['아웃트리거·수평계', '모델별 전용 충전기·옵션'] : ['포크 폭 조절형 옵션', '전용 배터리 충전기'],
       youtube: [],
       youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(item.series + ' ' + code)}`,
       gallery: [item.img],
@@ -1783,7 +1788,7 @@
   }
 
   async function fetchOraCatalogJson() {
-    const ver = '20261218-fujiyama3-public1';
+    const ver = '20261218-specfix1';
     // Only the verified static export belongs in the public browser, including mirrors.
     const loc = typeof location === 'undefined' ? null : location;
     const localOrMirror = loc && (loc.protocol === 'file:' || /(^|\.)onrender\.com$/i.test(loc.hostname || ''));
@@ -1794,7 +1799,7 @@
   async function bootstrapFullOraCatalog() {
     if (typeof CATALOG_ITEMS === 'undefined' || !Array.isArray(CATALOG_ITEMS)) return;
     try {
-      const detailManifestUrl = `${getStaticRoot()}/ora_detail_pages/manifest.json?v=20261218-detailmode3`;
+      const detailManifestUrl = `${getStaticRoot()}/ora_detail_pages/manifest.json?v=20261218-detailmode4`;
       const [res, cfgRes, mfRes] = await Promise.all([
         fetchOraCatalogJson(),
         fetch(`${getApiBase()}/api/public/homepage-config?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
