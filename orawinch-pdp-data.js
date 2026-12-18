@@ -2610,6 +2610,16 @@
         }
       }
     } catch (_) {}
+    const onWinResize = () => {
+      if (!frame.isConnected) {
+        window.removeEventListener('resize', onWinResize);
+        window.removeEventListener('orientationchange', onWinResize);
+        return;
+      }
+      syncHeight();
+    };
+    window.addEventListener('resize', onWinResize, { passive: true });
+    window.addEventListener('orientationchange', onWinResize, { passive: true });
     setTimeout(syncHeight, 300);
     setTimeout(syncHeight, 1200);
   };
@@ -2937,15 +2947,22 @@
           const isExternalRich = /^https?:\/\//i.test(richDetailUrl) && (typeof location === 'undefined' || !richDetailUrl.startsWith(location.origin));
           return isExternalRich ? `
           <div class="pdp-rich-section pdp-rich-html-wrap" style="padding:0;overflow:hidden;border:1px solid #E2E8F0;border-radius:10px;background:#fff;">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0;font-size:13.5px;color:#334155;">
-              <span style="font-weight:700;">${esc(it.code)} 제품 상세페이지</span>
-              <a href="${esc(richDetailUrl)}" target="_blank" rel="noopener noreferrer" style="color:#0E448A;font-weight:800;text-decoration:none;white-space:nowrap;">새 창에서 크게 보기 ↗</a>
+            <div class="pdp-rich-ext-bar">
+              <span style="font-weight:800;color:#0F172A;">${esc(it.code)} 상세페이지</span>
+              <div class="pdp-rich-ext-actions">
+                <button type="button" class="pdp-rich-ext-btn" onclick="var b=document.getElementById('pdpModalBody');if(b)b.scrollTo({top:0,behavior:'smooth'});">맨 위로 ↑</button>
+                <a href="${esc(richDetailUrl)}" target="_blank" rel="noopener noreferrer" class="pdp-rich-ext-btn pdp-rich-ext-btn--primary">전체화면 ↗</a>
+              </div>
             </div>
-            <iframe id="pdpRichDetailFrame" src="${esc(richDetailUrl)}" title="${esc(it.code)} 상세페이지" scrolling="auto" style="width:100%;height:82vh;min-height:760px;max-height:1100px;border:0;display:block;background:#fff;"></iframe>
+            <iframe id="pdpRichDetailFrame" class="pdp-rich-iframe-ext" src="${esc(richDetailUrl)}" title="${esc(it.code)} 상세페이지" scrolling="auto"></iframe>
+            <div class="pdp-rich-ext-foot">
+              <button type="button" class="pdp-rich-ext-btn" onclick="var b=document.getElementById('pdpModalBody');if(b)b.scrollTo({top:0,behavior:'smooth'});">↑ 상단 사양·모델 선택</button>
+              <a href="${esc(richDetailUrl)}" target="_blank" rel="noopener noreferrer" class="pdp-rich-ext-btn pdp-rich-ext-btn--primary">전체화면으로 크게 보기 ↗</a>
+            </div>
           </div>
         ` : `
           <div class="pdp-rich-section pdp-rich-html-wrap" style="padding:0;overflow:hidden;border:1px solid #E2E8F0;border-radius:10px;background:#fff;">
-            <iframe id="pdpRichDetailFrame" src="${esc(richDetailUrl)}" title="${esc(it.code)} 상세페이지" scrolling="no" onload="window.attachOraRichDetailFrameResize && window.attachOraRichDetailFrameResize(this)" style="width:100%;min-height:640px;border:0;display:block;background:#fff;"></iframe>
+            <iframe id="pdpRichDetailFrame" class="pdp-rich-iframe-local" src="${esc(richDetailUrl)}" title="${esc(it.code)} 상세페이지" scrolling="no" onload="window.attachOraRichDetailFrameResize && window.attachOraRichDetailFrameResize(this)"></iframe>
           </div>
         `;
         })() : `

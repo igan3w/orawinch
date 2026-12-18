@@ -2235,14 +2235,154 @@
     .prod-series { font-size: 15px !important; line-height: 1.45 !important; }
     .prod-cap-clean .k { font-size: 14px !important; }
     .prod-cap-clean .v { font-size: 15.5px !important; }
+    /* 상세페이지 iframe 반응형 레이아웃 (데스크톱/모바일 이중스크롤 방지) */
+    .pdp-rich-iframe-ext {
+      width: 100%;
+      height: 78vh;
+      min-height: 680px;
+      max-height: 1080px;
+      border: 0;
+      display: block;
+      background: #FFFFFF;
+    }
+    .pdp-rich-iframe-local {
+      width: 100%;
+      min-height: 480px;
+      border: 0;
+      display: block;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+    .pdp-rich-ext-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #F8FAFC;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 13.5px;
+      color: #334155;
+      flex-wrap: wrap;
+    }
+    .pdp-rich-ext-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .pdp-rich-ext-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #0F3A75;
+    }
+    .pdp-rich-ext-btn--primary {
+      background: #0E448A;
+      border-color: #0E448A;
+      color: #FFFFFF;
+    }
+    .pdp-rich-ext-foot {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #F1F5F9;
+      border-top: 1px solid #E2E8F0;
+    }
     @media (max-width: 768px) {
-      #pdpModal .modal-box { width: 98vw !important; max-height: 95vh !important; }
-      #pdpModal .modal-body { padding: 14px 14px !important; font-size: 16px !important; }
-      .pdp-ed-title { font-size: 24px !important; }
-      .pdp-sec-head { font-size: 19px !important; }
-      .pdp-ed-table, .pdp-ed-table th, .pdp-ed-table td { font-size: 15px !important; padding: 10px 10px !important; }
-      .pdp-rich-section p, .pdp-rich-section li { font-size: 16px !important; }
-      .pdp-ref-pill { font-size: 14.5px !important; padding: 10px 13px !important; }
+      #pdpModal.modal-backdrop {
+        padding: 0 !important;
+        align-items: stretch !important;
+      }
+      #pdpModal .modal-box {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+      }
+      #pdpModal .modal-hdr {
+        padding: 10px 14px !important;
+        min-height: 50px !important;
+        flex-shrink: 0 !important;
+      }
+      #pdpModal .modal-hdr .title {
+        font-size: 15.5px !important;
+        line-height: 1.3 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        max-width: calc(100vw - 98px) !important;
+      }
+      #pdpModal .modal-close {
+        font-size: 14.5px !important;
+        padding: 7px 14px !important;
+        flex-shrink: 0 !important;
+      }
+      #pdpModal .modal-body {
+        padding: 0 !important;
+        font-size: 15.5px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior: contain !important;
+        touch-action: pan-y !important;
+      }
+      .pdp-ed-wrap {
+        padding: 14px 12px 18px !important;
+      }
+      .pdp-mobile-cta-bar {
+        display: flex !important;
+        position: sticky !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 40 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        background: #FFFFFF !important;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+        border-top: 1.5px solid #CBD5E1 !important;
+        box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12) !important;
+      }
+      .pdp-rich-html-wrap {
+        margin-left: -12px !important;
+        margin-right: -12px !important;
+        border-radius: 0 !important;
+        border-left: 0 !important;
+        border-right: 0 !important;
+      }
+      .pdp-rich-iframe-ext {
+        height: min(62dvh, calc(100dvh - 190px)) !important;
+        min-height: 380px !important;
+        max-height: 580px !important;
+      }
+      .pdp-rich-ext-bar {
+        padding: 9px 12px !important;
+        font-size: 12.5px !important;
+      }
+      .pdp-rich-ext-foot {
+        display: flex !important;
+      }
+      .pdp-ed-title { font-size: 23px !important; }
+      .pdp-sec-head { font-size: 18.5px !important; }
+      .pdp-ed-table, .pdp-ed-table th, .pdp-ed-table td { font-size: 14.5px !important; padding: 9px 10px !important; }
+      .pdp-rich-section p, .pdp-rich-section li { font-size: 15.5px !important; }
+      .pdp-ref-pill { font-size: 14px !important; padding: 9px 12px !important; }
     }
 
     /* 실시간 검색 자동완성 드롭다운 */
@@ -7286,7 +7426,7 @@
     renderCompareDock();
     renderInstallGallery();
   </script>
-  <script>(function(){var s=document.createElement('script');var r=(location.protocol==='file:')?'.':(/github\.io$/i.test(location.hostname||'')?'/orawinch':'');s.src=r+'/orawinch-pdp-data.js?v=20261218-detailmode1';s.onerror=function(){window.__oraCatalogRouteSettled=true;window.__oraOpenProductFromUrl();};document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');var r=(location.protocol==='file:')?'.':(/github\.io$/i.test(location.hostname||'')?'/orawinch':'');s.src=r+'/orawinch-pdp-data.js?v=20261218-mobile1';s.onerror=function(){window.__oraCatalogRouteSettled=true;window.__oraOpenProductFromUrl();};document.body.appendChild(s);})();</script>
 
   <script>
     window.clearOraKeywordLanding = function () {
