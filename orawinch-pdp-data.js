@@ -2587,11 +2587,22 @@
       try {
         const doc = frame.contentDocument || frame.contentWindow?.document;
         if (!doc || !doc.body) return;
-        const h = Math.max(
-          doc.documentElement ? doc.documentElement.scrollHeight : 0,
-          doc.body.scrollHeight || 0
-        );
-        if (h > 100) frame.style.height = (h + 24) + 'px';
+        let maxB = 0;
+        const win = frame.contentWindow;
+        const kids = doc.body ? doc.body.children : [];
+        for (let i = 0; i < kids.length; i++) {
+          const el = kids[i];
+          if (!el || el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.tagName === 'DIALOG' || el.hidden) continue;
+          const cs = win && win.getComputedStyle ? win.getComputedStyle(el) : null;
+          if (cs && (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed')) continue;
+          const r = el.getBoundingClientRect();
+          if (r.height > 0) {
+            const b = Math.ceil(r.bottom + ((win && win.scrollY) || 0));
+            if (b > maxB) maxB = b;
+          }
+        }
+        const h = maxB || (doc.body ? doc.body.scrollHeight : 0);
+        if (h > 100) frame.style.height = Math.ceil(h) + 'px';
       } catch (_) {}
     };
     syncHeight();
@@ -2635,7 +2646,7 @@
         if (d.type === 'ora-rich-height') {
           const h = Number(d.height || 0);
           if (h > 120 && h < 50000) {
-            frame.style.height = (Math.ceil(h) + 28) + 'px';
+            frame.style.height = Math.ceil(h) + 'px';
             frame.setAttribute('scrolling', 'no');
             frame.style.overflow = 'hidden';
             frame.dataset.heightSynced = '1';
