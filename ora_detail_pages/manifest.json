@@ -2,11 +2,11 @@
   "count": 1,
   "items": {
     "PCW-3000": {
-      "assets": 8,
+      "assets": 5,
       "path": "PCW-3000/index.html",
       "rawFolder": "PCW-3000",
-      "updatedAt": "2026-12-18"
+      "updatedAt": "2026-12-18T10:46:27+09:00"
     }
   },
-  "version": "2026-12-18T10:21:37+09:00"
+  "version": "2026-12-18T10:46:27+09:00"
 }

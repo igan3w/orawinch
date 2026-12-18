@@ -2536,7 +2536,7 @@
     ].filter(Boolean);
     for (const c of candidates) {
       if (mf.items[c] && mf.items[c].path) {
-        return `${getStaticRoot()}/ora_detail_pages/${mf.items[c].path}`;
+        const v = encodeURIComponent(mf.items[c].updatedAt || mf.version || ''); return `${getStaticRoot()}/ora_detail_pages/${mf.items[c].path}${v ? '?v=' + v : ''}`;
       }
     }
     const keys = Object.keys(mf.items);
@@ -2544,7 +2544,7 @@
     if (normCode) {
       const hit = keys.find(k => k.replace(/[-_\s]/g, '').toUpperCase() === normCode);
       if (hit && mf.items[hit]?.path) {
-        return `${getStaticRoot()}/ora_detail_pages/${mf.items[hit].path}`;
+        const v = encodeURIComponent(mf.items[hit].updatedAt || mf.version || ''); return `${getStaticRoot()}/ora_detail_pages/${mf.items[hit].path}${v ? '?v=' + v : ''}`;
       }
     }
     return '';
