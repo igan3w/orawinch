@@ -1794,7 +1794,7 @@
   async function bootstrapFullOraCatalog() {
     if (typeof CATALOG_ITEMS === 'undefined' || !Array.isArray(CATALOG_ITEMS)) return;
     try {
-      const detailManifestUrl = `${getStaticRoot()}/ora_detail_pages/manifest.json?v=20261218-detailmode2`;
+      const detailManifestUrl = `${getStaticRoot()}/ora_detail_pages/manifest.json?v=20261218-detailmode3`;
       const [res, cfgRes, mfRes] = await Promise.all([
         fetchOraCatalogJson(),
         fetch(`${getApiBase()}/api/public/homepage-config?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),

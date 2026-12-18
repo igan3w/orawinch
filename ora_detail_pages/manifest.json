@@ -1,6 +1,6 @@
 {
-  "count": 613,
-  "version": "2026-12-18T11:18:09+09:00",
+  "count": 649,
+  "version": "2026-12-18T11:36:29+09:00",
   "source": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site",
   "items": {
     "PCW5000": {
@@ -3680,6 +3680,186 @@
       "kind": "guide",
       "stagingId": "VM050",
       "updatedAt": "2026-12-18T11:18:09+09:00"
+    },
+    "BX-SERIES": {
+      "path": "custom/BX-SERIES.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "BX": {
+      "path": "custom/BX.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "C-21": {
+      "path": "custom/C-21.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "DR": {
+      "path": "custom/DR.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "DRH": {
+      "path": "custom/DRH.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "DS-D1": {
+      "path": "custom/DS-D1.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "DS-DSN": {
+      "path": "custom/DS-DSN.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "DS-EXDSN": {
+      "path": "custom/DS-EXDSN.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "DS-NDF": {
+      "path": "custom/DS-NDF.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "DS-NDM": {
+      "path": "custom/DS-NDM.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "DV-12": {
+      "path": "custom/DV-12.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "DX15": {
+      "path": "custom/DX15.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "DZ-025-05": {
+      "path": "custom/DZ-025-05.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "DZ": {
+      "path": "custom/DZ.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "ELEPHANT-M3": {
+      "path": "custom/ELEPHANT-M3.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "EWH-100U": {
+      "path": "custom/EWH-100U.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "GTD": {
+      "path": "custom/GTD.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "KITO-LB": {
+      "path": "custom/KITO-LB.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "KITO-M3": {
+      "path": "custom/KITO-M3.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "LX-SERIES": {
+      "path": "custom/LX-SERIES.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "MAX-CB": {
+      "path": "custom/MAX-CB.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "MAX-LB": {
+      "path": "custom/MAX-LB.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "SHB": {
+      "path": "custom/SHB.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "SHK": {
+      "path": "custom/SHK.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "STAGE-MOTOR": {
+      "path": "custom/STAGE-MOTOR.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "SY-AC-C": {
+      "path": "custom/SY-AC-C.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "SY-AC-L": {
+      "path": "custom/SY-AC-L.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "SY-EX-C": {
+      "path": "custom/SY-EX-C.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "SY-EX-L": {
+      "path": "custom/SY-EX-L.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "SY-SHB": {
+      "path": "custom/SY-SHB.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "SY-SHK": {
+      "path": "custom/SY-SHK.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "SY-ST-C": {
+      "path": "custom/SY-ST-C.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "SY-YA": {
+      "path": "custom/SY-YA.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "V-TAL-CB": {
+      "path": "custom/V-TAL-CB.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "V-TAL-LB": {
+      "path": "custom/V-TAL-LB.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "Y2-SERIES": {
+      "path": "custom/Y2-SERIES.html",
+      "kind": "custom_guide",
+      "updatedAt": "2026-12-18T11:36:29+09:00"
     }
   }
 }
