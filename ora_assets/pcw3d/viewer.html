@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PCW 3D CAD 뷰어 | 오라테크</title>
+  <link rel="stylesheet" href="./css/viewer.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js"
+      }
+    }
+  </script>
+  <script src="../../ora-content-guard.js" defer></script>
+</head>
+<body>
+  <div class="pcw-viewer-app">
+    <main class="pcw-stage" id="pcwStage" aria-label="PCW 3D CAD 인터랙티브 뷰어">
+      <!-- Top HUD -->
+      <header class="pcw-hud-top">
+        <div class="pcw-title-card">
+          <div class="pcw-title-row">
+            <span class="pcw-brand-pill">ORATECH 3D CAD</span>
+            <h1 class="pcw-model-code" id="pcwModelCode">PCW-5000</h1>
+          </div>
+          <p class="pcw-model-sub" id="pcwModelSub">로딩 중...</p>
+        </div>
+
+        <div class="pcw-top-actions">
+          <a
+            id="pcwFullscreenBtn"
+            class="pcw-fullscreen-btn"
+            href="./viewer.html?model=PCW-5000"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="전체화면 뷰어 열기"
+          >전체화면 ↗</a>
+        </div>
+      </header>
+
+      <!-- Callout Detail Card -->
+      <aside class="pcw-callout-card" id="pcwCalloutCard" aria-live="polite">
+        <div class="pcw-callout-card-head">
+          <strong class="pcw-callout-card-title" id="pcwCalloutCardTitle"></strong>
+          <button type="button" class="pcw-callout-card-close" id="pcwCalloutCardClose" aria-label="닫기">×</button>
+        </div>
+        <p class="pcw-callout-card-desc" id="pcwCalloutCardDesc"></p>
+      </aside>
+
+      <!-- Compact Control Toolbar -->
+      <nav class="pcw-toolbar" aria-label="3D 뷰어 컨트롤">
+        <div class="pcw-tool-group" role="group" aria-label="뷰 프리셋">
+          <button type="button" class="pcw-btn is-active" data-view="iso">등각(ISO)</button>
+          <button type="button" class="pcw-btn" data-view="front">정면</button>
+          <button type="button" class="pcw-btn" data-view="side">측면</button>
+          <button type="button" class="pcw-btn" data-view="top">평면</button>
+          <button type="button" class="pcw-btn" data-view="drum">드럼 확대</button>
+        </div>
+
+        <div class="pcw-tool-group" role="group" aria-label="표시 옵션">
+          <button type="button" class="pcw-btn is-active" data-toggle="dim">치수선</button>
+          <button type="button" class="pcw-btn" data-toggle="callout">부품 라벨</button>
+          <button type="button" class="pcw-btn is-active" data-toggle="rope">로프</button>
+          <button type="button" class="pcw-btn" data-toggle="wireframe">와이어</button>
+          <button type="button" class="pcw-btn" data-toggle="xray">투시</button>
+          <button type="button" class="pcw-btn" data-toggle="autorotate">자동 회전</button>
+        </div>
+
+        <div class="pcw-tool-group pcw-drum-switch" id="pcwDrumSwitch" role="group" aria-label="캡스턴 드럼 직경 전환">
+          <span class="pcw-drum-label">드럼 Ø</span>
+          <button type="button" class="pcw-btn pcw-btn-drum is-active" id="pcwDrumBtnA" data-drum="57">Ø57 mm</button>
+          <button type="button" class="pcw-btn pcw-btn-drum" id="pcwDrumBtnB" data-drum="85">Ø85 mm</button>
+        </div>
+      </nav>
+
+      <!-- WebGL / Error Fallback -->
+      <div class="pcw-overlay-msg" id="pcwFallback" role="alert">
+        <div class="pcw-msg-box">
+          <h2 class="pcw-msg-title" id="pcwFallbackTitle">3D 뷰어를 표시할 수 없습니다</h2>
+          <p class="pcw-msg-text" id="pcwFallbackText">브라우저 설정 또는 WebGL 지원 상태를 확인해 주세요.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Core Specifications Bar -->
+    <footer class="pcw-spec-bar" aria-label="선택 모델 핵심 제원">
+      <div class="pcw-spec-item">
+        <span class="pcw-spec-k">외형 치수 (L×W×H)</span>
+        <span class="pcw-spec-v" id="specDims">-</span>
+      </div>
+      <div class="pcw-spec-item">
+        <span class="pcw-spec-k">건조 중량</span>
+        <span class="pcw-spec-v" id="specWeight">-</span>
+      </div>
+      <div class="pcw-spec-item">
+        <span class="pcw-spec-k">견인력 (단선 / 복선)</span>
+        <span class="pcw-spec-v" id="specPull">-</span>
+      </div>
+      <div class="pcw-spec-item">
+        <span class="pcw-spec-k">적용 드럼</span>
+        <span class="pcw-spec-v" id="specDrum">-</span>
+      </div>
+      <div class="pcw-spec-item">
+        <span class="pcw-spec-k">동력원</span>
+        <span class="pcw-spec-v is-text" id="specPower">-</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

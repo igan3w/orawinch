@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCW 6종 3D CAD 모델링 통합 미리보기 | 오라테크</title>
+  <script src="../../ora-content-guard.js" defer></script>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111a2e;
+      --surface-2: #1e293b;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.18);
+      --accent-border: rgba(96, 165, 250, 0.52);
+      --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #93c5fd;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .header-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* Model Switcher Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      border-radius: 10px;
+      padding: 10px 8px;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-sans);
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--surface-2);
+    }
+
+    .tab-btn.is-active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.36), rgba(30, 64, 175, 0.28));
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .tab-code {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      margin-bottom: 2px;
+    }
+
+    .tab-desc {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tab-btn.is-active .tab-desc {
+      color: #dbeafe;
+    }
+
+    /* Main 3D Viewer Frame */
+    .viewer-shell {
+      position: relative;
+      width: 100%;
+      height: clamp(460px, 68vh, 680px);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.55);
+      margin-bottom: 24px;
+    }
+
+    .viewer-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* Comparison Table Section */
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      margin-bottom: 28px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      font-size: 12.5px;
+    }
+
+    thead th {
+      background: #17233b;
+      color: #cbd5e1;
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(51, 65, 85, 0.42); }
+    tbody tr.is-active { background: rgba(37, 99, 235, 0.22); }
+
+    tbody td {
+      padding: 10px 12px;
+      color: var(--text-sub);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    tbody td.mono {
+      font-family: var(--font-mono);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    tbody td.model-cell {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      color: #93c5fd;
+    }
+
+    /* Official Company Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .footer strong {
+      color: var(--text-sub);
+    }
+
+    @media (max-width: 960px) {
+      .tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .header-meta {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { padding: 14px 10px 28px; }
+      .tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .viewer-shell {
+        height: 520px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <span class="brand-tag">ORATECH · PORTABLE WINCH 3D SHOWCASE</span>
+        <h1>PCW 6종 3D CAD 모델링 통합 미리보기</h1>
+        <p class="subtitle">1:1 실측 mm 치수 기반 절차적 3D 모델링 · 회전/확대/치수선(L×W×H, Ø)/부품 라벨/투시 모드 지원</p>
+      </div>
+      <div class="header-meta">
+        마우스 드래그: 회전 · 휠: 줌<br />
+        모바일: 1손가락 회전 · 2손가락 핀치 줌
+      </div>
+    </header>
+
+    <!-- 6-Model One-Click Switcher Tabs -->
+    <div class="tabs" id="modelTabs" role="tablist" aria-label="PCW 모델 선택">
+      <button type="button" class="tab-btn" role="tab" data-model="PCW-3000">
+        <span class="tab-code">PCW-3000</span>
+        <span class="tab-desc">GX-35 · 9.5kg · Ø76</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" data-model="PCW-3000LI">
+        <span class="tab-code">PCW-3000LI</span>
+        <span class="tab-desc">82V 배터리 · Ø76</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" data-model="PCW-4000">
+        <span class="tab-code">PCW-4000</span>
+        <span class="tab-desc">GX-50 · PCS 자동브레이크</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" data-model="PCW-4500">
+        <span class="tab-code">PCW-4500</span>
+        <span class="tab-desc">2행정 50cc · 1,200kg</span>
+      </button>
+      <button type="button" class="tab-btn is-active" role="tab" data-model="PCW-5000">
+        <span class="tab-code">PCW-5000</span>
+        <span class="tab-desc">GXH50 · Ø57/Ø85 표준</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" data-model="PCW-5000HS">
+        <span class="tab-code">PCW-5000HS</span>
+        <span class="tab-desc">GXH50 · Ø85/Ø57 고속</span>
+      </button>
+    </div>
+
+    <!-- Main Embedded Viewer -->
+    <section class="viewer-shell" aria-label="메인 3D 뷰어">
+      <iframe
+        id="viewerFrame"
+        class="viewer-frame"
+        src="./viewer.html?model=PCW-5000&embed=1&dim=1"
+        title="오라테크 PCW 3D CAD 뷰어"
+        loading="eager"
+        allowfullscreen
+      ></iframe>
+    </section>
+
+    <!-- 6-Model Measured Specs Comparison Table -->
+    <h2 class="section-title">PCW 6종 실측 치수·제원 비교 (행 클릭 시 상단 3D 모델 전환)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>모델명</th>
+            <th>외형 치수 L×W×H (mm)</th>
+            <th>건조 중량</th>
+            <th>기본 드럼 (옵션)</th>
+            <th>단선 / 복선 견인력</th>
+            <th>최대 견인 속도</th>
+            <th>기어비</th>
+            <th>동력원</th>
+          </tr>
+        </thead>
+        <tbody id="specTableBody">
+          <tr><td colspan="8" style="text-align:center;color:#94a3b8;">제원 데이터를 불러오는 중입니다...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Official Company Info Footer -->
+    <footer class="footer">
+      <div>
+        <strong>오라테크</strong> | 대표 <strong>김향래</strong> | 사업자등록번호 <strong>104-05-66181</strong><br />
+        서울특별시 중구 청계천로 110, 1층 | 대표전화 <strong>1600-5157</strong>
+      </div>
+      <div>
+        Portable Winch PCW 3D CAD Preview · 정적 웹 뷰어 (외부 서버 미사용)
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const frame = document.getElementById('viewerFrame');
+      const tabs = Array.from(document.querySelectorAll('#modelTabs .tab-btn'));
+      const tbody = document.getElementById('specTableBody');
+      let currentModel = 'PCW-5000';
+
+      const POWER_TEXT = {
+        'honda-gx35': 'Honda GX-35 (4행정 35.8cc)',
+        'honda-gx50': 'Honda GX-50 (4행정 47.9cc)',
+        'honda-gxh50': 'Honda GXH50 (4행정 49.4cc)',
+        'maruyama-cer500w': 'Maruyama CER500W (2행정 50cc)',
+        'bldc-82v': '80/82V BLDC 모터 (1.0kW)',
+      };
+
+      function selectModel(modelId) {
+        if (!modelId) return;
+        currentModel = modelId;
+
+        tabs.forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.model === modelId);
+        });
+        tbody.querySelectorAll('tr[data-model]').forEach((tr) => {
+          tr.classList.toggle('is-active', tr.dataset.model === modelId);
+        });
+
+        try {
+          if (frame.contentWindow && frame.contentWindow.__PCW3D_API__) {
+            frame.contentWindow.__PCW3D_API__.loadModel(modelId);
+            return;
+          }
+        } catch (_) {
+          // Fallback to postMessage / src reload
+        }
+        frame.src = './viewer.html?model=' + encodeURIComponent(modelId) + '&embed=1&dim=1';
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => selectModel(btn.dataset.model));
+      });
+
+      fetch('./specs-data.json', { cache: 'no-cache' })
+        .then((res) => res.json())
+        .then((data) => {
+          const models = Array.isArray(data.models) ? data.models : [];
+          tbody.innerHTML = '';
+          models.forEach((m) => {
+            const tr = document.createElement('tr');
+            tr.dataset.model = m.id;
+            if (m.id === currentModel) tr.classList.add('is-active');
+
+            const drumTxt = m.drum?.optionDiaMm
+              ? `Ø${m.drum.defaultDiaMm} mm (옵션 Ø${m.drum.optionDiaMm})`
+              : `Ø${m.drum?.defaultDiaMm ?? '-'} mm`;
+
+            const cells = [
+              { text: m.id, cls: 'model-cell' },
+              { text: `${m.dims.L} × ${m.dims.W} × ${m.dims.H}`, cls: 'mono' },
+              { text: `${Number(m.weightKg).toFixed(1)} kg`, cls: 'mono' },
+              { text: drumTxt, cls: 'mono' },
+              { text: `${Number(m.pullSingleKg).toLocaleString('ko-KR')} / ${Number(m.pullDoubleKg).toLocaleString('ko-KR')} kg`, cls: 'mono' },
+              { text: m.speedText || '-', cls: '' },
+              { text: m.gearRatio || '-', cls: '' },
+              { text: POWER_TEXT[m.powerType] || m.powerType || '-', cls: '' },
+            ];
+
+            cells.forEach((c) => {
+              const td = document.createElement('td');
+              td.textContent = c.text;
+              if (c.cls) td.className = c.cls;
+              tr.appendChild(td);
+            });
+
+            tr.addEventListener('click', () => selectModel(m.id));
+            tbody.appendChild(tr);
+          });
+        })
+        .catch(() => {
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#fda4af;">제원 데이터를 불러오지 못했습니다.</td></tr>';
+        });
+    })();
+  </script>
+</body>
+</html>

@@ -2567,6 +2567,106 @@
     return '';
   }
 
+  /* ==================== PCW 6종 3D CAD 외형 · 실측 치수 뷰어 연동 ==================== */
+  const PCW_3D_MODEL_MAP = {
+    'PCW3000': 'PCW-3000',
+    'PCW3000LI': 'PCW-3000LI',
+    'PCW4000': 'PCW-4000',
+    'PCW4500': 'PCW-4500',
+    'PCW5000': 'PCW-5000',
+    'PCW5000HS': 'PCW-5000HS'
+  };
+
+  function resolvePcw3DModelId(item) {
+    if (!item) return '';
+    const candidates = typeof item === 'string'
+      ? [item]
+      : [item.code, item.oraCode, item.id];
+    for (const raw of candidates) {
+      if (!raw) continue;
+      const norm = String(raw).trim().toUpperCase().replace(/[\s_-]+/g, '');
+      if (PCW_3D_MODEL_MAP[norm]) return PCW_3D_MODEL_MAP[norm];
+    }
+    return '';
+  }
+
+  function ensurePcw3DStyles() {
+    if (typeof document === 'undefined' || document.getElementById('ora-pcw3d-pdp-style')) return;
+    const st = document.createElement('style');
+    st.id = 'ora-pcw3d-pdp-style';
+    st.textContent = [
+      '.ora-3d-section{margin:18px 0;padding:16px 18px;border:1px solid #CBD5E1;border-radius:14px;background:linear-gradient(180deg,#F8FAFC 0%,#FFFFFF 100%);box-shadow:0 4px 16px rgba(15,23,42,.05);}',
+      '.ora-3d-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;}',
+      '.ora-3d-title-group{display:flex;align-items:center;flex-wrap:wrap;gap:8px;}',
+      '.ora-3d-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#0E448A;color:#FFFFFF;font-size:12.5px;font-weight:800;letter-spacing:-0.01em;}',
+      '.ora-3d-title{font-size:16px;font-weight:800;color:#0F172A;}',
+      '.ora-3d-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px;}',
+      '.ora-3d-btn,.ora-3d-link{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:34px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap;box-sizing:border-box;transition:background .15s,border-color .15s;}',
+      '.ora-3d-btn{background:#093268;color:#FFFFFF;border:1px solid #093268;}',
+      '.ora-3d-btn:hover{background:#0E448A;}',
+      '.ora-3d-link{background:#FFFFFF;color:#0E448A;border:1px solid #CBD5E1;}',
+      '.ora-3d-link:hover{background:#EFF6FF;border-color:#93C5FD;}',
+      '.ora-3d-body{border:1px solid #E2E8F0;border-radius:12px;overflow:hidden;background:#0F172A;}',
+      '.ora-3d-body[hidden]{display:none !important;}',
+      '.ora-3d-frame{width:100%;height:460px;border:0;border-radius:12px;touch-action:none !important;display:block;background:#0F172A;}',
+      '.ora-3d-note{margin-top:8px;font-size:12.5px;color:#475569;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;}',
+      '@media (max-width:720px){.ora-3d-section{padding:12px;}.ora-3d-frame{height:420px;}.ora-3d-actions{width:100%;}.ora-3d-btn,.ora-3d-link{flex:1 1 auto;padding:0 9px;font-size:12.5px;}}'
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  window.toggleOraPcw3DViewer = function (btn, bodyId) {
+    const body = document.getElementById(bodyId);
+    if (!body) return;
+    const isHidden = body.hasAttribute('hidden');
+    if (isHidden) {
+      body.removeAttribute('hidden');
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'true');
+        btn.textContent = '3D 뷰어 닫기';
+      }
+    } else {
+      body.setAttribute('hidden', '');
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = '3D 뷰어 열기';
+      }
+    }
+  };
+
+  function buildPcw3DSectionHtml(item) {
+    const modelId = resolvePcw3DModelId(item);
+    if (!modelId) return '';
+    ensurePcw3DStyles();
+    const base = `${getStaticRoot()}/ora_assets/pcw3d`;
+    const encId = encodeURIComponent(modelId);
+    const bodyId = `oraPcw3dBody_${modelId.replace(/[^A-Z0-9]/gi, '')}`;
+    const viewerUrl = `${base}/viewer.html?model=${encId}`;
+    const embedUrl = `${base}/viewer.html?model=${encId}&embed=1`;
+    const previewUrl = `${base}/preview.html`;
+    return `
+        <section class="pdp-rich-section ora-3d-section" data-ora-3d-model="${esc(modelId)}" aria-label="${esc(modelId)} 3D 모델 및 실측 치수">
+          <div class="ora-3d-head">
+            <div class="ora-3d-title-group">
+              <span class="ora-3d-badge">3D CAD 외형 · 실측 치수 (L×W×H · 드럼 Ø)</span>
+              <span class="ora-3d-title">${esc(modelId)} 3D 모델 &amp; 실측 치수 보기</span>
+            </div>
+            <div class="ora-3d-actions">
+              <button type="button" class="ora-3d-btn" aria-expanded="true" aria-controls="${esc(bodyId)}" onclick="window.toggleOraPcw3DViewer && window.toggleOraPcw3DViewer(this, '${esc(bodyId)}')">3D 뷰어 닫기</button>
+              <a class="ora-3d-link" href="${esc(viewerUrl)}" target="_blank" rel="noopener noreferrer">전체화면 ↗</a>
+              <a class="ora-3d-link" href="${esc(previewUrl)}" target="_blank" rel="noopener noreferrer">PCW 6종 비교 ↗</a>
+            </div>
+          </div>
+          <div id="${esc(bodyId)}" class="ora-3d-body">
+            <iframe class="ora-3d-frame" data-ora-3d-viewer="true" src="${esc(embedUrl)}" loading="lazy" style="width:100%;height:460px;border:0;border-radius:12px;touch-action:none !important;display:block;" title="${esc(modelId)} 3D 모델 및 실측 치수 뷰어"></iframe>
+          </div>
+          <div class="ora-3d-note">
+            <span>드래그로 360° 회전 · 휠/핀치로 확대·축소 · 치수선/카메라 프리셋 지원</span>
+            <span>문의: 오라테크 1600-5157 (견인 전용 · 수직 인양 불가)</span>
+          </div>
+        </section>`;
+  }
+
   function resolveProductDetailMode(it) {
     const cfg = window.__ORA_DETAIL_PAGE_CONFIG || {};
     const pModes = (cfg.productModes && typeof cfg.productModes === 'object') ? cfg.productModes : {};
@@ -2983,6 +3083,8 @@
             </div>
           </div>
         </div>
+
+        ${buildPcw3DSectionHtml(it)}
 
         ${(() => {
           // 2026-12-20: 22개 모델 전용 로컬 상세페이지(ora_detail_pages) 이관·매니페스트 등록 완료로 차단 해제

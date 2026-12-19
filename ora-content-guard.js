@@ -7,7 +7,8 @@
   style.textContent = [
     'html, body { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; -webkit-touch-callout: none; }',
     'input, textarea, select, [contenteditable="true"] { -webkit-user-select: text !important; -moz-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }',
-    'img { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; }'
+    'img { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; }',
+    'canvas[data-ora-3d-canvas="true"], .ora-3d-viewport canvas { touch-action: none !important; -webkit-user-drag: none; }'
   ].join('\n');
   (document.head || document.documentElement).appendChild(style);
 
@@ -18,16 +19,30 @@
     return Boolean(el.isContentEditable);
   }
 
+  function isInteractive3DCanvas(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if ((el.tagName || '').toUpperCase() === 'CANVAS' && (
+      el.getAttribute('data-ora-3d-canvas') === 'true' ||
+      (el.closest && el.closest('[data-ora-3d-viewer], .ora-3d-viewport'))
+    )) return true;
+    return Boolean(el.closest && el.closest('canvas[data-ora-3d-canvas="true"]'));
+  }
+
   document.addEventListener('contextmenu', function (e) {
+    if (isInteractive3DCanvas(e.target)) {
+      e.preventDefault();
+      return;
+    }
     if (!isEditable(e.target)) e.preventDefault();
   }, { capture: true });
 
   document.addEventListener('dragstart', function (e) {
+    if (isInteractive3DCanvas(e.target)) return;
     e.preventDefault();
   }, { capture: true });
 
   document.addEventListener('selectstart', function (e) {
-    if (!isEditable(e.target)) e.preventDefault();
+    if (!isEditable(e.target) && !isInteractive3DCanvas(e.target)) e.preventDefault();
   }, { capture: true });
 
   ['copy', 'cut'].forEach(function (evName) {

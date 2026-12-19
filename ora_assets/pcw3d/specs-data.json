@@ -1,0 +1,407 @@
+{
+  "schemaVersion": "1.0.0",
+  "units": "mm",
+  "coordinateSystem": {
+    "description": "오른손 좌표계 (1 unit = 1 mm)",
+    "origin": "본체 바닥 중앙 (Y=0 바닥면)",
+    "+X": "전면 로프 진입부 (부하/피견인 방향)",
+    "-X": "후면 앵커 후크부 (고정점/나무·차량 방향)",
+    "+Y": "상단 (운반 핸들/연료탱크 방향)",
+    "+Z": "우측 (앵커 후면 -X에서 전면 +X를 바라볼 때 우측 — 전 모델 캡스턴 드럼 돌출 측)",
+    "-Z": "좌측 (엔진 또는 배터리 하우징 측)"
+  },
+  "updatedAt": "2026-12-20T01:36:00+09:00",
+  "models": [
+    {
+      "id": "PCW-3000",
+      "aliases": ["PCW3000", "PCW-3000"],
+      "name": "포터블 혼다 엔진 캡스턴 윈치 (PCW-3000)",
+      "subtitle": "9.5 kg 초경량 배낭 휴대형 · 혼다 GX-35 360° 엔진",
+      "powerType": "honda-gx35",
+      "dims": { "L": 350, "W": 289, "H": 261 },
+      "weightKg": 9.5,
+      "pullSingleKg": 700,
+      "pullDoubleKg": 1400,
+      "speedText": "10 m/min (33 ft/min)",
+      "gearRatio": "200:1 (직결 구동)",
+      "ropeSpec": "Ø10~13 mm 저신율 이중편조 폴리에스터 (제원서 기준, 최소 파단강도 30 kN 이상 확인)",
+      "clutchBrake": "직결 구동 (클러치·브레이크 없음 · 견인 전용)",
+      "drum": {
+        "defaultDiaMm": 76,
+        "optionDiaMm": null,
+        "widthMm": 68,
+        "side": "right",
+        "centerOffset": [20, 108, 128]
+      },
+      "visual": {
+        "bodyMain": "#C5C9CE",
+        "gearbox": "#C5C9CE",
+        "engineCover": "#B91C28",
+        "accent": "#9E2235",
+        "frame": "#1D2024",
+        "handle": "#1E2024",
+        "anchorHook": "#D62828",
+        "drumMetal": "#DFE3E8",
+        "fuelTank": "#EDEBE4",
+        "ropeEntryType": "hook",
+        "hasPCS": false,
+        "hasBattery": false,
+        "engineOrientation": "좌측(-Z) 수직/360° 전방위 혼다 GX-35 (적색 슈라우드 + 검정 에어필터 + 하단 반투명 백색 연료탱크)",
+        "fuelTankPos": "엔진 하단 좌측(-Z, -X~+X)",
+        "mufflerPos": "엔진 후면 상부 검정 가드",
+        "recoilPos": "엔진 후면 좌측(-X, -Z)",
+        "handleStyle": "curved-tube-top",
+        "anchorHooksCount": 2,
+        "notes": "실물 사진(eng_pcw3000.jpg) 기준: 둥근 삼각형 알루미늄 다이캐스팅 기어박스, 스테인리스 U자 바닥 스키드, 상단 L자 및 하단 굴곡형 스틸 와이어 로프 가이드, 기어박스 측면 녹색/노란색 안전 스티커."
+      },
+      "callouts": [
+        { "id": "engine", "label": "혼다 GX-35 엔진", "desc": "4행정 35.8 cc (1.0 kW) 360° 전방위 경사 운전 지원", "pos": [-20, 155, -110] },
+        { "id": "fuel_tank", "label": "하단 연료탱크", "desc": "반투명 백색 하부 배치 탱크 (잔량 육안 확인)", "pos": [15, 55, -108] },
+        { "id": "drum", "label": "Ø76 mm 캡스턴 드럼", "desc": "연마 알루미늄 드럼 · 직결 구동으로 로프 길이 제한 없음", "pos": [20, 108, 132] },
+        { "id": "gearbox", "label": "200:1 기어박스", "desc": "알루미늄 합금 다이캐스팅 하우징 (무클러치 직결)", "pos": [-10, 120, 62] },
+        { "id": "anchor", "label": "후면 앵커 후크", "desc": "슬링 체결용 적색 안전래치 앵커 후크", "pos": [-160, 82, 48] },
+        { "id": "handle", "label": "곡선형 운반 핸들", "desc": "상단 검정 파이프형 1인 휴대 핸들", "pos": [-15, 245, -10] },
+        { "id": "rope_guide", "label": "로프 진입 와이어 가이드", "desc": "상·하단 스틸 와이어 가이드 (풀리 롤러 미적용)", "pos": [110, 125, 95] }
+      ],
+      "sources": {
+        "catalogId": "ORA-053",
+        "detailHtml": "ora_detail_pages/PCW-3000/index.html",
+        "images": [
+          "ora_assets/official/eng_pcw3000.jpg",
+          "ora_assets/PCW3000-Collection.jpg",
+          "ora_assets/spec_table_pcw3000.jpg"
+        ],
+        "pdfs": [
+          "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/Spec_sheets_EN_PCW3000.pdf?v=1674833168",
+          "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/44-0270-R02-WEB.pdf?v=1651861719"
+        ]
+      }
+    },
+    {
+      "id": "PCW-3000LI",
+      "aliases": ["PCW3000LI", "PCW3000-LI", "PCW3000-Li", "PCW-3000LI"],
+      "name": "포터블 80/82V 무선 배터리 캡스턴 윈치 (PCW-3000LI)",
+      "subtitle": "9.5 kg 무매연 · 1.0 kW 브러시리스 전기모터 · 3단 속도 제어",
+      "powerType": "bldc-82v",
+      "dims": { "L": 308, "W": 316, "H": 309 },
+      "weightKg": 9.5,
+      "pullSingleKg": 1000,
+      "pullDoubleKg": 2000,
+      "speedText": "1단 8.1 · 2단 10.0 · 3단 11.6 m/min",
+      "gearRatio": "200:1 (보호등급 IPX3)",
+      "ropeSpec": "Ø10~13 mm 저신율 이중편조 폴리에스터 (권장 Ø10 mm)",
+      "clutchBrake": "브러시리스 직결 구동 (클러치 없음 · 3단 전자 속도 제어 · 견인 전용)",
+      "drum": {
+        "defaultDiaMm": 76,
+        "optionDiaMm": null,
+        "widthMm": 68,
+        "side": "right",
+        "centerOffset": [22, 110, 128]
+      },
+      "visual": {
+        "bodyMain": "#C4C8CC",
+        "gearbox": "#C4C8CC",
+        "engineCover": "#262A2F",
+        "accent": "#7CB342",
+        "frame": "#4B5057",
+        "handle": "#1F2327",
+        "anchorHook": "#D62828",
+        "drumMetal": "#E1E5EA",
+        "batteryCover": "#E8EEF2",
+        "ropeEntryType": "hook",
+        "hasPCS": false,
+        "hasBattery": true,
+        "engineOrientation": "좌측(-Z) 검정·차콜 성형 플라스틱 모터/배터리 하우징 (내연기관 없음)",
+        "fuelTankPos": "해당 없음 (후측면 투명 폴리카보네이트 배터리 커버 내부 80/82V 리튬이온 팩 장착)",
+        "mufflerPos": "해당 없음 (무매연 전동 구동)",
+        "recoilPos": "해당 없음 (전자 스위치 구동)",
+        "handleStyle": "integrated-arch",
+        "anchorHooksCount": 2,
+        "notes": "실물 사진(eng_pcw3000li.jpg) 기준: 투명 반투명 경첩식 배터리 보호 커버(연두색 래치), 일체형 아치 블랙 상단 핸들, 80/82 VOLTS 데칼, 좌측 듀얼 적색 앵커 후크, 우측 원형 D루프 와이어 가이드."
+      },
+      "callouts": [
+        { "id": "battery_bay", "label": "80/82V 배터리 함", "desc": "투명 보호 커버·연두색 잠금 래치 (2–6 Ah 리튬이온 호환)", "pos": [-65, 195, -108] },
+        { "id": "bldc_motor", "label": "1.0 kW BLDC 모터", "desc": "무매연·저소음 브러시리스 전기모터 (IPX3 · 영하 14°C)", "pos": [5, 130, -90] },
+        { "id": "drum", "label": "Ø76 mm 캡스턴 드럼", "desc": "단선 최대 1,000 kg / 복선 2,000 kg 견인", "pos": [22, 110, 132] },
+        { "id": "gearbox", "label": "200:1 기어박스", "desc": "알루미늄 합금 하우징 · 상단 로프 키퍼 브라켓", "pos": [10, 145, 70] },
+        { "id": "anchor", "label": "듀얼 앵커 후크", "desc": "안전래치 내장 적색 후크 2개 (슬링 고정용)", "pos": [-138, 86, 62] },
+        { "id": "handle", "label": "일체형 아치 핸들", "desc": "모터 하우징 상부 통합형 운반 손잡이", "pos": [-10, 290, -45] },
+        { "id": "rope_guide", "label": "와이어 로프 가이드", "desc": "상단 L자 및 전면 원형 루프 스틸 가이드", "pos": [122, 95, 92] }
+      ],
+      "sources": {
+        "catalogId": "ORA-054",
+        "detailHtml": "product/PCW-3000LI/index.html",
+        "images": [
+          "ora_assets/official/eng_pcw3000li.jpg",
+          "ora_assets/PCW3000Li-Collection.jpg",
+          "ora_assets/feature_pcw3000li_bat.jpg"
+        ],
+        "pdfs": [
+          "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/Spec_sheets_EN_PCW3000-Li.pdf?v=1674833168",
+          "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/PCW3000-Li_Compatible_Batteries_and_chargers.pdf?v=1628538753"
+        ]
+      }
+    },
+    {
+      "id": "PCW-4000",
+      "aliases": ["PCW4000", "PCW-4000"],
+      "name": "포터블 자동브레이크 엔진 윈치 (PCW-4000)",
+      "subtitle": "혼다 GX-50 360° · 원심클러치 + PCS 자동 로프그립 브레이크",
+      "powerType": "honda-gx50",
+      "dims": { "L": 420, "W": 300, "H": 285 },
+      "weightKg": 12.0,
+      "pullSingleKg": 1000,
+      "pullDoubleKg": 2000,
+      "speedText": "13.4 m/min (44 ft/min)",
+      "gearRatio": "200:1 알루미늄 합금 기어박스",
+      "ropeSpec": "Ø10~13 mm 저신율 이중편조 폴리에스터 (제원서 기준)",
+      "clutchBrake": "원심클러치 + PCS (Progressive Capture System / 자동 로프그립 역주행 방지)",
+      "drum": {
+        "defaultDiaMm": 76,
+        "optionDiaMm": null,
+        "widthMm": 70,
+        "side": "right",
+        "centerOffset": [20, 112, 130]
+      },
+      "visual": {
+        "bodyMain": "#C5C9CE",
+        "gearbox": "#C5C9CE",
+        "engineCover": "#B81D2B",
+        "accent": "#C62828",
+        "frame": "#1F2226",
+        "handle": "#1C1F22",
+        "anchorHook": "#D62828",
+        "drumMetal": "#DFE3E8",
+        "fuelTank": "#ECEAE3",
+        "ropeEntryType": "pulley",
+        "hasPCS": true,
+        "hasBattery": false,
+        "engineOrientation": "좌측(-Z) 수직/360° 전방위 혼다 GX-50 (47.9 cc, 적색 슈라우드 + 검정 에어필터)",
+        "fuelTankPos": "엔진 하단 좌측(-Z)",
+        "mufflerPos": "엔진 측면 후방 검정 가드",
+        "recoilPos": "엔진 후면 좌측(-X, -Z, GX 50 원형 커버)",
+        "handleStyle": "curved-tube-top",
+        "anchorHooksCount": 2,
+        "notes": "실물 사진(eng_pcw4000.jpg, pcw4000_angle2.jpg) 및 설명 이미지(feature_pcw4000_brake.jpg) 기준: 상부 전방 스테인리스 PCS 자동 로프그립(듀얼 널링 롤러 + 상부 가이드 풀리)과 엔진 스로틀 연동 케이블 탑재. Ø76 mm 드럼, 앵커 후크 2개, U자형 스텐 바닥 받침대."
+      },
+      "callouts": [
+        { "id": "pcs_brake", "label": "PCS 자동 로프그립", "desc": "진행 포착 시스템 · 장력 해제 시 드럼 정지 및 하중 고정", "pos": [-45, 225, 118] },
+        { "id": "engine", "label": "혼다 GX-50 엔진", "desc": "4행정 47.9 cc (1.47 kW) 360° 전방위 경사 엔진", "pos": [-25, 170, -118] },
+        { "id": "drum", "label": "Ø76 mm 캡스턴 드럼", "desc": "원심클러치 연동 · 무부하 시 드럼 정지", "pos": [20, 112, 134] },
+        { "id": "throttle_cable", "label": "PCS 스로틀 연동 케이블", "desc": "로프그립 동작을 GX-50 카뷰레터로 직접 전달", "pos": [15, 200, 15] },
+        { "id": "gearbox", "label": "200:1 기어박스", "desc": "고토크 알루미늄 합금 하우징 + 금속 명판", "pos": [0, 130, 62] },
+        { "id": "fuel_tank", "label": "하단 연료탱크", "desc": "무연 휘발유(옥탄가 86+) 반투명 하부 탱크", "pos": [25, 58, -110] },
+        { "id": "anchor", "label": "듀얼 앵커 후크", "desc": "안전래치 적색 후크 2개 (경사지 벌목 고정용)", "pos": [-178, 86, 56] },
+        { "id": "handle", "label": "곡선형 운반 핸들", "desc": "기어박스·엔진 상단 중앙 검정 튜브형 손잡이", "pos": [-10, 268, -12] }
+      ],
+      "sources": {
+        "catalogId": "ORA-055",
+        "detailHtml": null,
+        "images": [
+          "ora_assets/official/eng_pcw4000.jpg",
+          "ora_assets/pcw4000_angle2.jpg",
+          "ora_assets/feature_pcw4000_brake.jpg",
+          "ora_assets/PCW4000-Collection.jpg"
+        ],
+        "pdfs": [
+          "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/Spec_sheets_EN_PCW4000.pdf?v=1674833167",
+          "https://cdn.shopify.com/s/files/1/0518/0869/8558/files/44-0270-R02-WEB.pdf?v=1651861719",
+          "https://cdn.shopify.com/s/files/1/0478/1267/3695/files/GX50_MAN_EN_FR_ES.pdf?v=1606339101"
+        ]
+      }
+    },
+    {
+      "id": "PCW-4500",
+      "aliases": ["PCW4500", "PCW-4500"],
+      "name": "포터블 고출력 엔진 캡스턴 윈치 (PCW-4500)",
+      "subtitle": "마루야마 2행정 50 cc (1.72 kW) · 단선 최대 1,200 kgf",
+      "powerType": "maruyama-cer500w",
+      "dims": { "L": 430, "W": 330, "H": 290 },
+      "weightKg": 13.0,
+      "pullSingleKg": 1200,
+      "pullDoubleKg": 2400,
+      "speedText": "최대 12.2 m/min",
+      "gearRatio": "저장소 미기재 (실물/제원서 확인 필요)",
+      "ropeSpec": "Ø10~12 mm 더블브레이드 폴리에스터 로프",
+      "clutchBrake": "원심클러치 + 자동 로프그립(역주행 방지 브레이크) · 2행정 혼합유 50:1",
+      "drum": {
+        "defaultDiaMm": 76,
+        "optionDiaMm": null,
+        "widthMm": 72,
+        "side": "right",
+        "centerOffset": [22, 114, 134]
+      },
+      "visual": {
+        "bodyMain": "#C2C6CA",
+        "gearbox": "#C2C6CA",
+        "engineCover": "#D11A2A",
+        "accent": "#8F9398",
+        "frame": "#1A1D21",
+        "handle": "#1A1D21",
+        "anchorHook": "#D3212D",
+        "drumMetal": "#E0E4E8",
+        "fuelTank": "#EAE8DF",
+        "ropeEntryType": "pulley",
+        "hasPCS": true,
+        "hasBattery": false,
+        "engineOrientation": "좌측(-Z) 적색 슬롯형 격자 슈라우드 마루야마 2행정 50 cc 엔진",
+        "fuelTankPos": "엔진 하단 좌측(-Z)",
+        "mufflerPos": "엔진 내부 격자 커버 안쪽",
+        "recoilPos": "엔진 후면 좌측(-X, -Z)",
+        "handleStyle": "curved-tube-top",
+        "anchorHooksCount": 2,
+        "notes": "실물 사진(eng_pcw4500.jpg) 기준: 적색 격자형 방열 슬롯 엔진 커버, 대형 듀얼 적색 앵커 후크, 기어박스 상단 전방(드럼 직상부) 브러시드 스테인리스 캠/롤러 로프그립 브레이크 유닛 장착. ※ 참고: 드럼 직경은 저장소 텍스트 누락이나 실물 외형·비율 및 PCW4000 동급 규격 기준 76 mm로 모델링."
+      },
+      "callouts": [
+        { "id": "engine", "label": "마루야마 2행정 50 cc", "desc": "CER500W(PDF 표기 CER5000W) 1.72 kW · 50:1 혼합유", "pos": [-30, 165, -125] },
+        { "id": "pcs_brake", "label": "스테인리스 로프그립", "desc": "드럼 상부 전방 장착 캠·롤러형 역주행 방지 브레이크", "pos": [55, 225, 118] },
+        { "id": "drum", "label": "캡스턴 드럼 (약 Ø76 mm)", "desc": "PCW 시리즈 최고 단선 출력 1,200 kgf", "pos": [22, 114, 138] },
+        { "id": "gearbox", "label": "알루미늄 기어박스", "desc": "단풍잎 양각 로고 및 측면 안전 경고 데칼", "pos": [-15, 130, 68] },
+        { "id": "anchor", "label": "대형 듀얼 앵커 후크", "desc": "강화 안전래치 적색 후크 2개", "pos": [-185, 86, 62] },
+        { "id": "fuel_tank", "label": "하단 혼합유 탱크", "desc": "2행정 혼합연료(50:1) 반투명 하부 탱크", "pos": [-10, 58, -112] },
+        { "id": "handle", "label": "곡선형 운반 핸들", "desc": "중앙 상부 검정 강관 아치 핸들", "pos": [-5, 272, -10] }
+      ],
+      "sources": {
+        "catalogId": "ORA-056",
+        "detailHtml": null,
+        "images": [
+          "ora_assets/official/eng_pcw4500.jpg",
+          "ora_assets/PCW4500-Collection.jpg"
+        ],
+        "pdfs": [
+          "https://cdn.shopify.com/s/files/1/0613/7351/3967/files/Spec_sheets_PCW4500-EN.pdf?v=1718050093",
+          "https://cdn.shopify.com/s/files/1/0613/7351/3967/files/PCW4500-DE-EN-FR-11-07-2024_WEB.pdf?v=1720700668",
+          "https://cdn.shopify.com/s/files/1/0613/7351/3967/files/CER5000W_EU__User_Guide_DE_EN_FR.pdf?v=1716814217"
+        ]
+      }
+    },
+    {
+      "id": "PCW-5000",
+      "aliases": ["PCW5000", "PCW-5000"],
+      "name": "포터블 표준 엔진 캡스턴 윈치 (PCW-5000)",
+      "subtitle": "혼다 GXH50 4행정 · 기본 Ø57 mm 드럼 · 단선 최대 1,000 kg",
+      "powerType": "honda-gxh50",
+      "dims": { "L": 371, "W": 366, "H": 366 },
+      "weightKg": 16.0,
+      "pullSingleKg": 1000,
+      "pullDoubleKg": 2000,
+      "speedText": "기본 Ø57 mm: 12 m/min · 옵션 Ø85 mm: 18 m/min",
+      "gearRatio": "110:1",
+      "ropeSpec": "Ø10~13 mm 저신율 이중편조 폴리에스터 (권장 Ø12 mm)",
+      "clutchBrake": "직결 구동 (클러치·브레이크 없음 · 견인 전용)",
+      "drum": {
+        "defaultDiaMm": 57,
+        "optionDiaMm": 85,
+        "widthMm": 64,
+        "side": "right",
+        "centerOffset": [28, 120, 148]
+      },
+      "visual": {
+        "bodyMain": "#C7CBD0",
+        "gearbox": "#C7CBD0",
+        "engineCover": "#C41625",
+        "accent": "#D3202E",
+        "frame": "#1E2124",
+        "handle": "#1C1F22",
+        "anchorHook": "#D62129",
+        "drumMetal": "#E2E6EB",
+        "fuelTank": "#1E2124",
+        "ropeGuidePulley": "#C8B08A",
+        "ropeEntryType": "pulley",
+        "hasPCS": false,
+        "hasBattery": false,
+        "engineOrientation": "좌측(-Z) 혼다 GXH50 4행정 (적색 팬/리코일 슈라우드 + 상단 대형 검정 연료탱크)",
+        "fuelTankPos": "엔진 최상단 좌측(-Z, +Y)",
+        "mufflerPos": "엔진 전면 좌측(-Z, +X) 검정 세로 리브 가드",
+        "recoilPos": "엔진 후면 좌측(-Z, -X, HONDA GXH 각인)",
+        "handleStyle": "straight-bar-apex",
+        "anchorHooksCount": 2,
+        "notes": "실물 사진(eng_pcw5000.jpg, pcw5000_all_angles.jpg) 기준: 삼각형 기어박스 꼭대기 직선 검정 고무그립 핸들, 최상단 대형 검정 연료탱크, 전면(+X) 황동/브론즈 가이드 풀리 롤러 + 스테인리스 와이어 후크, 후면(-X) 듀얼 적색 앵커 후크, 기어박스 상단 적색 원형 ON/OFF 스위치."
+      },
+      "callouts": [
+        { "id": "fuel_tank", "label": "상단 대형 연료탱크", "desc": "검정 성형 연료탱크 (엔진 최상부 장착)", "pos": [-15, 325, -108] },
+        { "id": "engine", "label": "혼다 GXH50 엔진", "desc": "4행정 1.6 kW · 후면 리코일 스타터 및 측면 머플러", "pos": [-45, 165, -125] },
+        { "id": "drum", "label": "Ø57 mm 표준 드럼", "desc": "단선 1,000 kg / 복선 2,000 kg · 12 m/min (Ø85 mm 옵션)", "pos": [28, 120, 154] },
+        { "id": "guide_pulley", "label": "전면 가이드 풀리", "desc": "황동/브론즈 롤러 + 외곽 스틸 와이어 가이드", "pos": [148, 118, 118] },
+        { "id": "kill_switch", "label": "적색 ON/OFF 스위치", "desc": "기어박스·엔진 접합부 상단 로터리 정지 스위치", "pos": [-15, 250, 10] },
+        { "id": "handle", "label": "직선형 운반 핸들", "desc": "기어박스 정점 돌출 검정 고무 그립 핸들", "pos": [0, 302, 115] },
+        { "id": "anchor", "label": "듀얼 앵커 후크", "desc": "후면 캐스팅 바 장착 적색 안전래치 후크 2개", "pos": [-160, 92, 65] }
+      ],
+      "sources": {
+        "catalogId": "ORA-057",
+        "detailHtml": "product/PCW-5000/index.html",
+        "images": [
+          "ora_assets/official/eng_pcw5000.jpg",
+          "ora_assets/pcw5000_all_angles.jpg",
+          "ora_assets/PCW5000-Collection.jpg"
+        ],
+        "pdfs": [
+          "https://portablewinchindustrial.ca/cdn/shop/files/PCW5000_SPEC-EN-MET.pdf?v=4458389396023186913"
+        ]
+      }
+    },
+    {
+      "id": "PCW-5000HS",
+      "aliases": ["PCW5000HS", "PCW5000-HS", "PCW-5000HS"],
+      "name": "포터블 고속형 엔진 캡스턴 윈치 (PCW-5000HS)",
+      "subtitle": "혼다 GXH50 4행정 · 기본 Ø85 mm 드럼 · 53:1 고속형 (36 m/min)",
+      "powerType": "honda-gxh50",
+      "dims": { "L": 371, "W": 366, "H": 366 },
+      "weightKg": 16.0,
+      "pullSingleKg": 350,
+      "pullDoubleKg": 700,
+      "speedText": "기본 Ø85 mm: 36 m/min · 옵션 Ø57 mm: 24 m/min",
+      "gearRatio": "53:1 (고속형)",
+      "ropeSpec": "Ø10~13 mm 저신율 이중편조 폴리에스터 (권장 Ø12 mm)",
+      "clutchBrake": "직결 구동 (클러치·브레이크 없음 · 견인 전용)",
+      "drum": {
+        "defaultDiaMm": 85,
+        "optionDiaMm": 57,
+        "widthMm": 64,
+        "side": "right",
+        "centerOffset": [28, 120, 148]
+      },
+      "visual": {
+        "bodyMain": "#C7CBD0",
+        "gearbox": "#C7CBD0",
+        "engineCover": "#C41625",
+        "accent": "#E65100",
+        "frame": "#1E2124",
+        "handle": "#1C1F22",
+        "anchorHook": "#D62129",
+        "drumMetal": "#E2E6EB",
+        "fuelTank": "#1E2124",
+        "ropeGuidePulley": "#C8B08A",
+        "ropeEntryType": "pulley",
+        "hasPCS": false,
+        "hasBattery": false,
+        "engineOrientation": "좌측(-Z) 혼다 GXH50 4행정 (PCW-5000과 동일 섀시, 드럼·감속비 상이)",
+        "fuelTankPos": "엔진 최상단 좌측(-Z, +Y)",
+        "mufflerPos": "엔진 전면 좌측(-Z, +X) 검정 세로 리브 가드",
+        "recoilPos": "엔진 후면 좌측(-Z, -X, HONDA GXH 각인)",
+        "handleStyle": "straight-bar-apex",
+        "anchorHooksCount": 2,
+        "notes": "저장소 내 PCW-5000HS 전용 고해상도 실물 사진 없음 (ora_assets/PCW-5000HS.jpg는 610x60 배너). 외형 섀시·엔진·핸들·후크·가이드 풀리는 PCW-5000 실물 기준 동일하며, 기본 드럼을 Ø85 mm 대구경 고속 드럼으로 차별화."
+      },
+      "callouts": [
+        { "id": "drum", "label": "Ø85 mm 고속 드럼", "desc": "단선 350 kg / 복선 700 kg · 36 m/min (Ø57 mm 옵션 24 m/min)", "pos": [28, 120, 158] },
+        { "id": "gearbox", "label": "53:1 고속 기어박스", "desc": "표준형(110:1) 대비 고속 견인 특화 기어비", "pos": [-10, 125, 68] },
+        { "id": "engine", "label": "혼다 GXH50 엔진", "desc": "4행정 1.6 kW (PCW-5000 동일 파워유닛)", "pos": [-45, 165, -125] },
+        { "id": "fuel_tank", "label": "상단 대형 연료탱크", "desc": "검정 성형 연료탱크 (엔진 최상부 장착)", "pos": [-15, 325, -108] },
+        { "id": "guide_pulley", "label": "전면 가이드 풀리", "desc": "황동/브론즈 롤러 + 외곽 스틸 와이어 가이드", "pos": [148, 118, 118] },
+        { "id": "handle", "label": "직선형 운반 핸들", "desc": "기어박스 정점 돌출 검정 고무 그립 핸들", "pos": [0, 302, 115] },
+        { "id": "anchor", "label": "듀얼 앵커 후크", "desc": "후면 캐스팅 바 장착 적색 안전래치 후크 2개", "pos": [-160, 92, 65] }
+      ],
+      "sources": {
+        "catalogId": null,
+        "detailHtml": "product/PCW-5000HS/index.html",
+        "images": [
+          "ora_assets/PCW-5000HS.jpg (610x60 배너만 존재, 섀시 참조: eng_pcw5000.jpg)"
+        ],
+        "pdfs": [
+          "https://portablewinchindustrial.ca/cdn/shop/files/PCW5000-HS_SPEC-EN-MET.pdf?v=16293205290856208366"
+        ]
+      }
+    }
+  ]
+}
