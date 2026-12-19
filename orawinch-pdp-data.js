@@ -2985,14 +2985,8 @@
         </div>
 
         ${(() => {
-          const CRITICAL_MISLINKED_PDP_CODES = new Set([
-            'PU-250B', 'PU-300B', 'PU-500B', 'PU-3003B', 'PU-5003B',
-            'KT-500', 'KT-500T', 'KT-500M', 'KT-1000', 'KT-1000T',
-            'CP-500T', 'CP-900T',
-            'TIL-S30',
-            'GXR-202', 'GXR-252', 'GXR-300', 'GXR-301',
-            'CWG-30565', 'CWG-30750', 'CWG-31500', 'CWG-34000', 'CWG-5000'
-          ]);
+          // 2026-12-20: 22개 모델 전용 로컬 상세페이지(ora_detail_pages) 이관·매니페스트 등록 완료로 차단 해제
+          const CRITICAL_MISLINKED_PDP_CODES = new Set([]);
           const normPdpCode = String(it.code || '').trim().toUpperCase();
           if (useRichDetailHtml && CRITICAL_MISLINKED_PDP_CODES.has(normPdpCode)) {
             return `
