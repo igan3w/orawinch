@@ -2978,13 +2978,27 @@
             </div>
 
             <div style="display:grid;gap:9px;">
-              <a href="tel:1600-5157" class="pdp-tel-btn" onclick="if(window.innerWidth>=1121){event.preventDefault();return false;} window.fireNaverConversion && window.fireNaverConversion('custom001', 1);" style="width:100%;min-height:48px;height:auto;padding:10px 14px;border-radius:5px;background:#0E448A;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 6px;font-size:clamp(14.5px,3.8vw,16.5px);font-weight:800;line-height:1.35;text-align:center;letter-spacing:-0.02em;box-sizing:border-box;"><span>전화상담 · 단가·재고 문의</span><span style="white-space:nowrap;">1600-5157</span></a>
+              <a href="tel:1600-5157" class="pdp-tel-btn" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1);" style="width:100%;min-height:48px;height:auto;padding:10px 14px;border-radius:5px;background:#0E448A;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 6px;font-size:clamp(14.5px,3.8vw,16.5px);font-weight:800;line-height:1.35;text-align:center;letter-spacing:-0.02em;box-sizing:border-box;"><span>전화상담 · 단가·재고 문의</span><span style="white-space:nowrap;">1600-5157</span></a>
               <button type="button" onclick="requestConsultFromPdp(window.__SELECTED_PDP_SUBMODEL || '${esc(it.code)}')" style="width:100%;height:46px;border-radius:5px;background:#093268;color:#fff;border:none;font-size:16.5px;font-weight:800;cursor:pointer;">온라인 견적·사양 상담</button>
             </div>
           </div>
         </div>
 
-        ${useRichDetailHtml ? (() => {
+        ${(() => {
+          // 2026-12-20: 22개 모델 전용 로컬 상세페이지(ora_detail_pages) 이관·매니페스트 등록 완료로 차단 해제
+          const CRITICAL_MISLINKED_PDP_CODES = new Set([]);
+          const normPdpCode = String(it.code || '').trim().toUpperCase();
+          if (useRichDetailHtml && CRITICAL_MISLINKED_PDP_CODES.has(normPdpCode)) {
+            return `
+          <div class="pdp-rich-section" style="padding:28px 22px;border:1px solid #F59E0B;border-radius:10px;background:#FFFBEB;text-align:center;">
+            <div style="display:inline-block;padding:4px 10px;border-radius:999px;background:#FEF3C7;border:1px solid #F59E0B;color:#92400E;font-size:13.5px;font-weight:800;margin-bottom:10px;">전용 도면·제원 검수 중</div>
+            <div style="font-size:17px;font-weight:800;color:#1E293B;margin-bottom:8px;">${esc(it.code)} 전용 상세 자료를 준비·검수하고 있습니다.</div>
+            <div style="font-size:14.5px;color:#475569;line-height:1.65;max-width:560px;margin:0 auto 16px;">다른 모델 자료와의 혼선·오발주를 방지하기 위해 타 모델 상세 문서 연결을 제한했습니다. 상단 기본 제원을 참고하시거나 정확한 도면·사양서를 요청해 주세요.</div>
+            <button type="button" onclick="requestConsultFromPdp('${esc(it.code)}')" style="height:44px;padding:0 22px;border-radius:6px;background:#093268;color:#fff;border:none;font-size:15px;font-weight:800;cursor:pointer;">${esc(it.code)} 도면·제원·견적 요청</button>
+          </div>`;
+          }
+          if (!useRichDetailHtml) return null;
+          return (() => {
           const STAGING_ORIGIN = 'https://oratech-readonly-staging-26.levelheron8.chatgpt.site';
           const PROXY_BASE = 'https://oratech-manager.onrender.com/api/public/staging-proxy';
           let frameUrl = richDetailUrl;
@@ -3004,7 +3018,8 @@
             <iframe id="pdpRichDetailFrame" class="pdp-rich-iframe-local" src="${esc(frameUrl)}" title="${esc(it.code)} 상세페이지" scrolling="no" onload="window.attachOraRichDetailFrameResize && window.attachOraRichDetailFrameResize(this); setTimeout(function(f){ if(f && f.isConnected && f.dataset.heightSynced!=='1'){ try{ var d=f.contentDocument; if(d&&d.body&&d.body.scrollHeight>120) return; }catch(_){} f.setAttribute('scrolling','auto'); f.style.overflow='auto'; f.style.height='80dvh'; } }, 5000, this);"></iframe>
           </div>
         `;
-        })() : `
+        })();
+        })() ?? `
         <!-- SECTION 01-B: 핵심 특징 & 현장 설치·안전 참고 -->
         <div class="pdp-rich-section">
           <div class="pdp-sec-head">

@@ -1092,8 +1092,7 @@
     }
     @media (min-width: 1121px) {
       a[href^="tel:"], .pdp-tel-btn, .hdr-hotline, .ora-float-btn.tel {
-        pointer-events: none !important;
-        cursor: default !important;
+        cursor: pointer;
       }
     }
     .modal-hdr .title { font-family: var(--mono); font-size: 16.5px; font-weight: 700; letter-spacing: 0.01em; color: #FFFFFF; }
@@ -1566,8 +1565,7 @@
     }
     @media (min-width: 1121px) {
       .pdp-tel-btn {
-        pointer-events: none !important;
-        cursor: default !important;
+        cursor: pointer;
       }
     }
     .modal-hdr .title { font-family: var(--mono); font-size: 16.5px; font-weight: 700; letter-spacing: 0.01em; color: #FFFFFF; }
@@ -3133,6 +3131,7 @@
       }
     }
 </style>
+  <script src="./ora-content-guard.js" defer></script>
 </head>
 <body>
   <div id="oraSiteNoticeBar"></div>
@@ -3672,9 +3671,9 @@
                 <div class="f-lbl"><span>3. 목표 작업 하중 (안전율 고려)</span></div>
                 <select id="finderCapSel" class="f-select" onchange="updateFinderPreviewCount()">
                   <option value="ALL">전체 정격 하중 (80kg ~ 10Ton)</option>
-                  <option value="LIGHT">경량 양중 (~ 250kg 이하)</option>
-                  <option value="MID">중형 현장 (300kg ~ 500kg)</option>
-                  <option value="HEAVY1">고하중 주력 (700kg ~ 1.5Ton)</option>
+                  <option value="LIGHT">경량 양중 (~ 250kg)</option>
+                  <option value="MID">중형 현장 (251kg ~ 500kg)</option>
+                  <option value="HEAVY1">고하중 주력 (501kg ~ 1.9Ton)</option>
                   <option value="HEAVY2">대형 플랜트 (2Ton ~ 10Ton+)</option>
                 </select>
               </div>
@@ -3684,6 +3683,9 @@
               <button type="button" class="lab-submit-btn" id="finderCatalogMatchBtn" onclick="executeQuickFinder()" disabled>
                 <span id="finderCatalogMatchLabel">카탈로그 제품 보기</span>
                 <span class="tag" id="finderMatchCountBadge" aria-live="polite">조회 대기</span>
+              </button>
+              <button type="button" id="finderConsultFallbackBtn" onclick="consultFromQuickFinder()" style="display:none;width:100%;margin-top:8px;min-height:44px;padding:10px 14px;border-radius:6px;border:1px solid var(--cobalt);background:#EFF6FF;color:var(--cobalt);font-size:14.5px;font-weight:800;cursor:pointer;">
+                이 조건으로 전문가 추천·견적 요청 →
               </button>
             </div>
           </div>
@@ -4056,7 +4058,7 @@
             </div>
             <div>
               <label class="hq-field-lbl" for="hqInqTel">회신 연락처 *</label>
-              <input type="text" id="hqInqTel" class="hq-input" placeholder="예: 010-0000-0000" />
+              <input type="tel" inputmode="tel" id="hqInqTel" class="hq-input" placeholder="예: 010-0000-0000" />
             </div>
           </div>
 
@@ -5008,7 +5010,9 @@
       'JH-2500': false,
       'SHOCK-STAR': false,
       'DU-500K': false,
-      'DU-250': false
+      'DU-250': false,
+      'R_HC-R4': false,
+      'R_HC-RHR': false
     };
 
     // 공개 표시용 문구만 보정합니다. 원본 모델 레코드와 제원 값은 변경하지 않습니다.
@@ -5298,8 +5302,8 @@
     const CAPACITY_CHIPS = [
       { id: 'ALL', label: '전체 하중' },
       { id: 'LIGHT', label: '~ 250kg' },
-      { id: 'MID', label: '300 ~ 500kg' },
-      { id: 'HEAVY1', label: '700kg ~ 1.5Ton' },
+      { id: 'MID', label: '251 ~ 500kg' },
+      { id: 'HEAVY1', label: '501kg ~ 1.9Ton' },
       { id: 'HEAVY2', label: '2Ton ~ 10Ton+' }
     ];
 
@@ -5383,9 +5387,14 @@
       const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
       window.scrollTo({ top, behavior: 'smooth' });
     }
+    function clearHqInquiryFeedback() {
+      const fb = document.getElementById('hqInquiryFeedback');
+      if (fb) { fb.style.display = 'none'; fb.textContent = ''; }
+    }
     function prefillDivisionInquiry(subjectText) {
       const el = document.getElementById('hqInqModel');
       if (el) el.value = subjectText;
+      clearHqInquiryFeedback();
       scrollToSec('hqInquiryCard');
       setTimeout(() => {
         try { document.getElementById('hqInqClient')?.focus({ preventScroll: true }); } catch (_) {}
@@ -5600,13 +5609,35 @@
       if (lm) return Math.round(parseFloat(lm[1]) * 0.4536);
       return 0;
     }
+    function parseKgRange(capStr) {
+      const s = String(capStr || '').replace(/,/g, '');
+      const rm = s.match(/(\d+(?:\.\d+)?)\s*(?:톤|ton|t\b|kg)?\s*[~\-–]\s*(\d+(?:\.\d+)?)\s*(톤|ton|t\b|kg)/i);
+      if (rm) {
+        const unit = rm[3].toLowerCase();
+        const mult = (unit === 'kg') ? 1 : 1000;
+        const a = parseFloat(rm[1]) * mult;
+        const b = parseFloat(rm[2]) * mult;
+        if (a > 0 && b >= a) return [a, b];
+      }
+      const single = parseKg(capStr);
+      return single > 0 ? [single, single] : null;
+    }
     function matchCapKg(kg, capId) {
       if (capId === 'ALL') return true;
       if (kg <= 0) return false;
-      if (capId === 'LIGHT') return kg <= 260;
-      if (capId === 'MID') return kg > 260 && kg <= 600;
-      if (capId === 'HEAVY1') return kg > 600 && kg <= 1600;
-      if (capId === 'HEAVY2') return kg > 1600;
+      if (capId === 'LIGHT') return kg <= 250;
+      if (capId === 'MID') return kg > 250 && kg <= 500;
+      if (capId === 'HEAVY1') return kg > 500 && kg < 2000;
+      if (capId === 'HEAVY2') return kg >= 2000;
+      return true;
+    }
+    function matchCapRange(minKg, maxKg, capId) {
+      if (capId === 'ALL') return true;
+      if (maxKg <= 0) return false;
+      if (capId === 'LIGHT') return minKg <= 250;
+      if (capId === 'MID') return maxKg > 250 && minKg <= 500;
+      if (capId === 'HEAVY1') return maxKg > 500 && minKg < 2000;
+      if (capId === 'HEAVY2') return maxKg >= 2000;
       return true;
     }
     function matchCap(item, capId) {
@@ -5615,6 +5646,8 @@
       if (isDsTrolley(item) && Array.isArray(item.oraSubModels) && item.oraSubModels.length) {
         return item.oraSubModels.some(m => matchCapKg(parseKg(m.cap || m.spec), capId));
       }
+      const rg = parseKgRange(item.cap);
+      if (rg) return matchCapRange(rg[0], rg[1], capId);
       return matchCapKg(parseKg(item.cap), capId);
     }
     function matchScopedCatalogCap(item) {
@@ -5671,7 +5704,17 @@
       const label = document.getElementById('finderCatalogMatchLabel');
       if (label) label.textContent = scope === 'browse' ? '카탈로그 제품 보기' : '검증된 단선 견인 제원 기준';
       document.getElementById('finderMatchCountBadge').textContent = unavailable || `${count.toLocaleString('ko-KR')}종${count ? ' 보기 →' : ''}`;
+      const consultBtn = document.getElementById('finderConsultFallbackBtn');
+      if (consultBtn) consultBtn.style.display = (!count && unavailable) ? 'block' : 'none';
       return { route, cap, scope, count };
+    }
+    function consultFromQuickFinder() {
+      const catSel = document.getElementById('finderCatSel');
+      const capSel = document.getElementById('finderCapSel');
+      const catLabel = catSel?.options?.[catSel.selectedIndex]?.text || '전체 장비';
+      const capLabel = capSel?.options?.[capSel.selectedIndex]?.text || '전체 하중';
+      const dirLabel = FINDER_DIRECTION === 'LIFT' ? '수직 인양' : '견인·인양 전체';
+      prefillDivisionInquiry(`[조건 상담] ${catLabel} / ${capLabel} / ${dirLabel}`);
     }
     function executeQuickFinder() {
       const result = updateFinderPreviewCount();
@@ -5699,6 +5742,7 @@
     };
     window.submitCatalogSearch = function(e) {
       if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      if (typeof window.dismissOraKeywordLandingBanner === 'function') window.dismissOraKeywordLandingBanner();
       const inp = document.getElementById('catalogSearchInput');
       document.querySelectorAll('.ora-ac-list').forEach(el => { el.style.display = 'none'; });
       if (typeof STATE !== 'undefined') {
@@ -5729,8 +5773,20 @@
       };
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindGuard);
       else bindGuard();
+      const bindFeedbackReset = () => {
+        ['hqInqModel', 'hqInqMemo'].forEach(id => {
+          const inp = document.getElementById(id);
+          if (inp && !inp.dataset.fbResetBound) {
+            inp.dataset.fbResetBound = '1';
+            inp.addEventListener('input', () => { if (typeof clearHqInquiryFeedback === 'function') clearHqInquiryFeedback(); });
+          }
+        });
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindFeedbackReset);
+      else bindFeedbackReset();
     })();
     function runHeroQuickSearch() {
+      if (typeof window.dismissOraKeywordLandingBanner === 'function') window.dismissOraKeywordLandingBanner();
       const heroInp = document.getElementById('heroQuickSearchInput');
       const catInp = document.getElementById('catalogSearchInput');
       const q = (heroInp ? heroInp.value : '').trim();
@@ -5756,6 +5812,7 @@
       b.textContent = open ? '상세필터 ▴' : '상세필터 ▾';
     }
     function resetCatalogSearchAndFilters() {
+      if (typeof window.dismissOraKeywordLandingBanner === 'function') window.dismissOraKeywordLandingBanner();
       STATE.cap = 'ALL';
       STATE.direction = 'ALL';
       STATE.minReqKg = 0; STATE.finderScope = '';
@@ -6281,6 +6338,8 @@
         list.forEach(it => { (groups[it.series] = groups[it.series] || []).push(it); });
         box.innerHTML = minBanner + Object.keys(groups).map(sName => {
           const rows = groups[sName];
+          const capLabels = Array.from(new Set(rows.map(r => displayOraCapacityLabel(r))));
+          const capHeader = capLabels.length === 1 ? capLabels[0] : '견인력 / 용량 표기';
           return `<div class="series-block">
             <div class="series-hdr">
               <div><span class="mono" style="background:rgba(255,255,255,0.16);padding:3px 9px;border-radius:4px;font-size:14px;margin-right:8px;">${escapeHtmlOra(rows[0].cat)}</span><b>${escapeHtmlOra(sName)}</b></div>
@@ -6288,7 +6347,7 @@
             </div>
             <div style="overflow-x:auto;">
               <table class="eng-table">
-                <thead><tr><th style="width:145px;">모델코드</th><th style="width:155px;">${rows[0].hand ? escapeHtmlOra(rows[0].hand.label) : '정격하중'}</th><th style="width:170px;">와이어 / 로프</th><th>상세 기술 사양</th><th style="width:230px;text-align:center;">액션</th></tr></thead>
+                <thead><tr><th style="width:145px;">모델코드</th><th style="width:155px;">${escapeHtmlOra(capHeader)}</th><th style="width:170px;">와이어 / 로프</th><th>상세 기술 사양</th><th style="width:230px;text-align:center;">액션</th></tr></thead>
                 <tbody>
                   ${rows.map(r => {
                     const inCmp = STATE.compare.includes(r.code);
@@ -6449,11 +6508,13 @@
         box.innerHTML = '';
         return;
       }
-      const handQuery = /(?:^|[^a-z0-9])(?:dlb|bhw|hw)(?![a-z])/i.test(term);
-      const matches = handQuery ? window.oraSmartSearch(CATALOG_ITEMS, term).slice(0, 8) : (CATALOG_ITEMS || []).filter(it => {
-        const hay = `${it.code} ${it.name || ''} ${it.series || ''} ${it.cat || ''} ${it.cap || ''}`.toLowerCase();
-        return hay.includes(term);
-      }).slice(0, 8);
+      const matches = (typeof window.oraSmartSearch === 'function'
+        ? window.oraSmartSearch(CATALOG_ITEMS, term)
+        : (CATALOG_ITEMS || []).filter(it => {
+            const hay = `${it.code} ${it.name || ''} ${it.series || ''} ${it.cat || ''} ${it.cap || ''}`.toLowerCase();
+            return hay.includes(term);
+          })
+      ).slice(0, 8);
       if (!matches.length) {
         box.style.display = 'block';
         box.innerHTML = '<div style="padding:10px 12px;font-size:15px;color:var(--ink-muted);">일치하는 모델이 없습니다. (예: PCW-5000, DU-300, VC1.0)</div>';
@@ -6606,7 +6667,7 @@
               <div><b>핵심 제원:</b> ${escapeHtmlOra(it.spec)}</div>
               <div><b>공급가 안내:</b> 전화·상담 별도 문의 (1600-5157)</div>
             </div>
-            <a href="tel:1600-5157" class="btn-primary-corp pdp-tel-btn" onclick="if(window.innerWidth>=1121){event.preventDefault();return false;}" style="width:100%;height:46px;justify-content:center;text-decoration:none;font-size:16.5px;">📞 전화상담 1600-5157</a>
+            <a href="tel:1600-5157" class="btn-primary-corp pdp-tel-btn" style="width:100%;height:46px;justify-content:center;text-decoration:none;font-size:16.5px;">📞 전화상담 1600-5157</a>
           </div>
         </div>`;
       document.getElementById('pdpModal').dataset.productCode = it.code;
@@ -6621,7 +6682,7 @@
       STATE.cart.forEach(c => {
         const it = CATALOG_ITEMS.find(x => x.code === c.code) || {};
         const qty = Math.max(1, Number(c.qty || 1));
-        lines.push({ code: c.code, title: it.series || c.code, detail: it.cap ? `${it.hand ? it.hand.label : '정격하중'}: ${it.cap} / 로프·체인: ${it.rope || '-'}` : '표준 규격', qty, unitPrice: 0 });
+        lines.push({ code: c.code, title: it.series || c.code, detail: it.cap ? `${displayOraCapacityLabel(it)}: ${it.cap} / 로프·체인: ${it.rope || '-'}` : '표준 규격', qty, unitPrice: 0 });
         (c.options || []).forEach(o => lines.push({ code: o.code || 'OPT', title: `[추가옵션 · ${c.code}] ${o.name}`, detail: '정품 부자재', qty, unitPrice: 0 }));
       });
       return lines;
@@ -6786,6 +6847,9 @@
       const sendEmailCopy = document.getElementById('hqInqSendCopy')?.checked === true;
       const model = document.getElementById('hqInqModel').value.trim() || '기술/견적 상담', memo = document.getElementById('hqInqMemo').value.trim();
       if (!client || !tel) { showOraToast('업체명(담당자)과 회신 연락처를 입력해 주세요.', 'warn'); return; }
+      const telDigits = tel.replace(/\D/g, '');
+      const telAllowed = /^[0-9+\-()\s#*/.]+(?:\s*(?:내선|ext\.?|x)\s*[0-9]+)?$/i.test(tel);
+      if (!telAllowed || telDigits.length < 8) { showOraToast('회신 가능한 전화번호를 정확히 입력해 주세요. (예: 010-0000-0000, 02-123-4567)', 'warn'); document.getElementById('hqInqTel')?.focus(); return; }
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showOraToast('이메일 형식을 정확히 입력해 주세요.', 'warn'); return; }
       if (!document.getElementById('hqPrivacyAgree')?.checked) { showOraToast('개인정보 수집·이용에 동의해 주세요.', 'warn'); return; }
       if (sendEmailCopy && !email) { showOraToast('사본을 받으려면 회신 이메일을 입력해 주세요.', 'warn'); return; }
@@ -6861,6 +6925,28 @@
       if (telLink) {
         ev.preventDefault();
         ev.stopPropagation();
+        const phone = '1600-5157';
+        const done = () => {
+          if (typeof showOraToast === 'function') showOraToast('대표번호 ' + phone + '이 복사되었습니다. (전화 연결은 모바일 권장)', 'ok');
+        };
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(phone).then(done).catch(() => {
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = phone; ta.style.position = 'fixed'; ta.style.opacity = '0';
+              document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+            } catch (_) {}
+            done();
+          });
+        } else {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = phone; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+          } catch (_) {}
+          done();
+        }
+        try { if (typeof window.fireNaverConversion === 'function') window.fireNaverConversion('custom001', 1); } catch (_) {}
       }
     }, true);
 
@@ -7429,6 +7515,17 @@
   <script>(function(){var s=document.createElement('script');var r=(location.protocol==='file:')?'.':(/github\.io$/i.test(location.hostname||'')?'/orawinch':'');s.src=r+'/orawinch-pdp-data.js?v=20261218-mobile3';s.onerror=function(){window.__oraCatalogRouteSettled=true;window.__oraOpenProductFromUrl();};document.body.appendChild(s);})();</script>
 
   <script>
+    window.dismissOraKeywordLandingBanner = function () {
+      const bar = document.getElementById('oraKeywordLandingBar');
+      if (bar && bar.style.display !== 'none') bar.style.display = 'none';
+      document.body.classList.remove('ora-kw-landing-active');
+      try {
+        const u = new URL(window.location.href);
+        let changed = false;
+        ['cat', 'q', 'n_keyword', 'utm_term'].forEach(k => { if (u.searchParams.has(k)) { u.searchParams.delete(k); changed = true; } });
+        if (changed) history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || ''));
+      } catch (_) {}
+    };
     window.clearOraKeywordLanding = function () {
       const bar = document.getElementById('oraKeywordLandingBar');
       if (bar) bar.style.display = 'none';

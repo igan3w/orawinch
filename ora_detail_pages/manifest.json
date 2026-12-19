@@ -1,6 +1,6 @@
 {
-  "count": 649,
-  "version": "20261218-detailmode4",
+  "count": 671,
+  "version": "20261220-local22",
   "source": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site",
   "items": {
     "PCW5000": {
@@ -3849,6 +3849,134 @@
       "path": "custom/Y2-SERIES.html",
       "kind": "custom_guide",
       "updatedAt": "2026-12-18T11:36:29+09:00"
+    },
+    "PU-300B": {
+      "kind": "custom_html",
+      "path": "custom/PU-300B.html",
+      "updatedAt": "20261220-local22"
+    },
+    "PU-500B": {
+      "kind": "custom_html",
+      "path": "custom/PU-500B.html",
+      "updatedAt": "20261220-local22"
+    },
+    "PU-3003B": {
+      "kind": "custom_html",
+      "path": "custom/PU-3003B.html",
+      "updatedAt": "20261220-local22"
+    },
+    "PU-5003B": {
+      "kind": "custom_html",
+      "path": "custom/PU-5003B.html",
+      "updatedAt": "20261220-local22"
+    },
+    "KT-500": {
+      "kind": "custom_html",
+      "path": "custom/KT-500.html",
+      "updatedAt": "20261220-local22"
+    },
+    "KT-500T": {
+      "kind": "custom_html",
+      "path": "custom/KT-500T.html",
+      "updatedAt": "20261220-local22"
+    },
+    "KT-500M": {
+      "kind": "custom_html",
+      "path": "custom/KT-500M.html",
+      "updatedAt": "20261220-local22"
+    },
+    "KT-1000": {
+      "kind": "custom_html",
+      "path": "custom/KT-1000.html",
+      "updatedAt": "20261220-local22"
+    },
+    "KT-1000T": {
+      "kind": "custom_html",
+      "path": "custom/KT-1000T.html",
+      "updatedAt": "20261220-local22"
+    },
+    "CP-500T": {
+      "kind": "custom_html",
+      "path": "custom/CP-500T.html",
+      "updatedAt": "20261220-local22"
+    },
+    "CP-900T": {
+      "kind": "custom_html",
+      "path": "custom/CP-900T.html",
+      "updatedAt": "20261220-local22"
+    },
+    "GXR-202": {
+      "kind": "custom_html",
+      "path": "custom/GXR-202.html",
+      "updatedAt": "20261220-local22"
+    },
+    "GXR-252": {
+      "kind": "custom_html",
+      "path": "custom/GXR-252.html",
+      "updatedAt": "20261220-local22"
+    },
+    "GXR-300": {
+      "kind": "custom_html",
+      "path": "custom/GXR-300.html",
+      "updatedAt": "20261220-local22"
+    },
+    "GXR-301": {
+      "kind": "custom_html",
+      "path": "custom/GXR-301.html",
+      "updatedAt": "20261220-local22"
+    },
+    "CWG-30565": {
+      "kind": "custom_html",
+      "path": "custom/CWG-30565.html",
+      "updatedAt": "20261220-local22"
+    },
+    "CWG-30750": {
+      "kind": "custom_html",
+      "path": "custom/CWG-30750.html",
+      "updatedAt": "20261220-local22"
+    },
+    "CWG-31500": {
+      "kind": "custom_html",
+      "path": "custom/CWG-31500.html",
+      "updatedAt": "20261220-local22"
+    },
+    "CWG-34000": {
+      "kind": "custom_html",
+      "path": "custom/CWG-34000.html",
+      "updatedAt": "20261220-local22"
+    },
+    "CWG-5000": {
+      "kind": "custom_html",
+      "path": "custom/CWG-5000.html",
+      "updatedAt": "20261220-local22"
+    },
+    "PU-250B": {
+      "path": "PU-250B/index.html",
+      "assets": [
+        "_shared_assets/21db983e68df20812790d9cb.webp",
+        "_shared_assets/3e1b32d7992d5ce75ebd5990.webp",
+        "_shared_assets/6c34c1ac02fed1d5b354e928.webp",
+        "_shared_assets/9a44424bfcc5abc5276123de.webp",
+        "_shared_assets/434b26b1c0398786ac088fe3.webp",
+        "_shared_assets/b1c1ba333444c03c65f43e8c.webp",
+        "_shared_assets/a351e16b0d37d24b9df8c87a.webp",
+        "_shared_assets/c4415597dbc860f880979769.webp"
+      ],
+      "updatedAt": "20261220-local22"
+    },
+    "TIL-S30": {
+      "path": "TIL-S30/index.html",
+      "assets": [
+        "_shared_assets/d3204d91cfdfd2a9d85323ea.webp",
+        "_shared_assets/a5f63da8f9b362806706c2f2.webp",
+        "_shared_assets/90af602cc097a8df752a8461.webp",
+        "_shared_assets/8c47b7b34468718ef6605b3f.webp",
+        "_shared_assets/64e1553eca160e0b0031c186.webp",
+        "_shared_assets/261a0a49d979ee9e2e67256f.webp",
+        "_shared_assets/025c7ba975905ff0a20ff413.webp",
+        "_shared_assets/8230fe424b21713392a7da7e.webp"
+      ],
+      "updatedAt": "20261220-local22"
     }
   }
 }
