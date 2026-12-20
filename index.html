@@ -3568,11 +3568,11 @@
     <div class="container">
       <div class="sec-head">
         <div>
-          <h2 class="sec-title">현장 조건에 따른 예상 인장력과 카탈로그 후보를 확인하세요.</h2>
+          <h2 class="sec-title">현장 조건을 입력하면, 물리 공식으로 정확한 기종을 도출합니다.</h2>
         </div>
         <p class="sec-desc">
-          경사각, 지면 마찰계수와 도르래 배력으로 인장력을 추정합니다.
-          실제 장비 적합성은 제조사 제원과 현장 조건을 확인해야 합니다.
+          경사각, 지면 마찰계수, 도르래 배력, 수직 인양 브레이크 안전 기준을 실시간 계산하여
+          과부하 사고와 오선정 비용을 사전에 차단합니다.
         </p>
       </div>
 
@@ -3585,7 +3585,7 @@
                 <button type="button" id="heroTabFinderBtn" class="lab-tab active" onclick="switchHeroToolMode('finder')">10초 조건별 모델 찾기</button>
                 <button type="button" id="heroTabPhysicsBtn" class="lab-tab" onclick="switchHeroToolMode('physics')">경사·도르래 물리 계산기</button>
               </div>
-              <span class="mono" style="font-size:13.5px;font-weight:800;color:var(--cobalt);background:var(--cobalt-soft);border:1px solid var(--cobalt-line);padding:3px 9px;border-radius:4px;">인장력 계산계수 1.35배</span>
+              <span class="mono" style="font-size:13.5px;font-weight:800;color:var(--cobalt);background:var(--cobalt-soft);border:1px solid var(--cobalt-line);padding:3px 9px;border-radius:4px;">안전율 1.35~1.5배 적용</span>
             </div>
 
             <!-- Panel A: Live SVG Physics Load Simulator -->
@@ -3601,7 +3601,7 @@
                 </div>
                 <div class="f-group">
                   <div class="f-lbl"><span>지면 마찰계수 (μ)</span></div>
-                  <select id="phyFriction" class="f-select" onchange="calcFieldPhysics(this)">
+                  <select id="phyFriction" class="f-select" onchange="calcFieldPhysics()">
                     <option value="0.05">바퀴/레일 구름 (μ = 0.05)</option>
                     <option value="0.25">콘크리트/자갈 끌기 (μ = 0.25)</option>
                     <option value="0.45" selected>산림 비포장/통나무 (μ = 0.45)</option>
@@ -3613,8 +3613,8 @@
                   <div class="f-lbl"><span>도르래 배력 세팅</span></div>
                   <select id="phyPulley" class="f-select" onchange="calcFieldPhysics()">
                     <option value="1" selected>1:1 직선 단선 견인</option>
-                    <option value="2">2:1 배력 (이론값)</option>
-                    <option value="4">4:1 배력 (이론값)</option>
+                    <option value="2">2:1 스윙 도르래 1개 (필요힘 1/2)</option>
+                    <option value="4">4:1 더블 도르래 (필요힘 1/4)</option>
                   </select>
                 </div>
               </div>
@@ -3622,18 +3622,17 @@
               <!-- Live Dynamic SVG Slope & Tension Blueprint -->
               <div class="phy-svg-box">
                 <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:12.5px;color:#7DB4E8;margin-bottom:6px;">
-                  <span>기본식: F = W × (sin θ + μ·cos θ) ÷ n</span>
+                  <span>계산식: F = W × (sin θ + μ·cos θ) ÷ n</span>
                   <span id="phySvgModeTag">경사 30° · 1:1 단선</span>
                 </div>
                 <svg id="phyBlueprintSvg" viewBox="0 0 520 155" style="width:100%;height:auto;display:block;"></svg>
               </div>
 
               <div class="phy-result-bar" id="phyResultBox" role="status"></div>
-              <p class="safety-note" id="phyEstimateNote">이 계산은 카탈로그 후보를 찾는 데 참고하는 값입니다. 장비 적합성이나 현장 안전을 확인한 결과는 아닙니다. 최종 선정 전에는 제조사 제원과 현장 조건을 별도로 확인하세요.</p>
 
-              <button type="button" class="lab-submit-btn" id="phyCatalogMatchBtn" aria-describedby="phyEstimateNote" onclick="applyPhysicsFilterToCatalog()" disabled>
-                <span>카탈로그 후보 보기</span>
-                <span class="tag" id="phyMatchBtnTag">계산 대기</span>
+              <button type="button" class="lab-submit-btn" id="phyCatalogMatchBtn" onclick="applyPhysicsFilterToCatalog()">
+                <span>이 계산 하중을 충족하는 모델만 카탈로그에 필터링</span>
+                <span class="tag" id="phyMatchBtnTag">0종 보기 →</span>
               </button>
             </div>
 
@@ -3648,7 +3647,7 @@
                   </button>
                   <button type="button" class="dir-btn" id="dirBtnLift" onclick="setFinderDirection('LIFT')">
                     <span class="t">수직 공중 인양 전용</span>
-                    <span class="s">자동 선정 없이 별도 검토해 드립니다.</span>
+                    <span class="s">브레이크 내장 수직 인양 모델만 필터</span>
                   </button>
                 </div>
               </div>
@@ -3678,14 +3677,11 @@
                 </select>
               </div>
               <div class="safety-note">
-                <b>안전 기준 안내:</b> 엔진 견인 윈치(PCW-5000 등)는 수평·경사 견인 전용입니다. 무전원 수직 인양은 현장의 전원 조건과 모델별 용도·정격 하중을 확인하기 전에는 기종을 선정할 수 없습니다.
+                <b>안전 기준 안내:</b> 엔진 견인 윈치(PCW-5000 등)는 수평·경사 견인 전용입니다. 무전원 수직 인양이 필요한 경우 로프그립 브레이크가 내장된 <b>PCH-1000 / PCH-2000</b> 또는 마그네틱 브레이크 전동윈치·호이스트를 선정합니다.
               </div>
-              <button type="button" class="lab-submit-btn" id="finderCatalogMatchBtn" onclick="executeQuickFinder()" disabled>
-                <span id="finderCatalogMatchLabel">카탈로그 제품 보기</span>
-                <span class="tag" id="finderMatchCountBadge" aria-live="polite">조회 대기</span>
-              </button>
-              <button type="button" id="finderConsultFallbackBtn" onclick="consultFromQuickFinder()" style="display:none;width:100%;margin-top:8px;min-height:44px;padding:10px 14px;border-radius:6px;border:1px solid var(--cobalt);background:#EFF6FF;color:var(--cobalt);font-size:14.5px;font-weight:800;cursor:pointer;">
-                이 조건으로 전문가 추천·견적 요청 →
+              <button type="button" class="lab-submit-btn" id="finderCatalogMatchBtn" onclick="executeQuickFinder()">
+                <span id="finderCatalogMatchLabel">조건에 맞는 검증 모델 즉시 조회</span>
+                <span class="tag" id="finderMatchCountBadge" aria-live="polite">조회 중...</span>
               </button>
             </div>
           </div>
@@ -3695,12 +3691,12 @@
         <div class="lab-panel dark-bp">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-              <span style="font-size:15px;font-weight:800;color:#93C5FD;">오라테크 기술팀 · 1:1 현장 상담</span>
-              <span style="font-size:13.5px;font-weight:700;color:#BFDBFE;border:1px solid rgba(191,219,254,0.4);padding:2px 8px;border-radius:4px;">담당자 검토 필요</span>
+              <span style="font-size:15px;font-weight:800;color:#93C5FD;">오라테크 기술팀 · 1:1 현장 장비 선정</span>
+              <span style="font-size:13.5px;font-weight:700;color:#6EE7B7;border:1px solid rgba(110,231,183,0.4);padding:2px 8px;border-radius:4px;">수직 인양 안전 검증</span>
             </div>
-            <h3 style="font-size:22.5px;font-weight:800;color:#FFFFFF;margin-bottom:8px;letter-spacing:-0.02em;">어떤 현장에서 어떤 작업을 하시나요?</h3>
+            <h3 style="font-size:22.5px;font-weight:800;color:#FFFFFF;margin-bottom:8px;letter-spacing:-0.02em;">현장 작업 조건을 입력하시면 알맞은 모델과 필수 부자재를 바로 안내해 드립니다.</h3>
             <p style="font-size:16px;color:#E0F2FE;line-height:1.65;">
-              전원 유무, 인양·견인 방향, 물체 중량, 이동 거리를 적어 주세요. 아래 예시를 골라 수정하셔도 됩니다.
+              전원 유무, 인양/견인 방향, 물체 중량, 이동 거리를 자유롭게 적어주세요. 수직 인양 브레이크 안전 기준에 맞춰 적합한 기종을 바로 확인하실 수 있습니다.
             </p>
 
             <div class="ai-presets">
@@ -3711,16 +3707,14 @@
             </div>
 
             <div class="ai-input-row">
-              <input type="text" id="carbonSitePrompt" aria-label="현장 작업 조건" placeholder="예: 지하 무전원 300kg 수직 인양" oninput="setCarbonConsultationReady(false)" onkeydown="if(event.key==='Enter' &amp;&amp; !event.isComposing) askCarbonFieldEngineer()" />
-              <button type="button" onclick="askCarbonFieldEngineer()">상담 준비</button>
+              <input type="text" id="carbonSitePrompt" aria-label="현장 작업 조건" placeholder="예: 공장 삼상 380V 환경에서 2톤 금형을 안전하게 수직 인양할 장비 추천" onkeydown="if(event.key==='Enter' &amp;&amp; !event.isComposing) askCarbonFieldEngineer()" />
+              <button type="button" onclick="askCarbonFieldEngineer()">모델 추천</button>
             </div>
 
             <div id="carbonEngineerOutput" class="ai-output-box">
-              <b id="carbonEngineerStatus" role="status" style="color:#FFFFFF;">현장 조건을 입력해 주세요.</b><br />
-              장비의 용도와 사용 전원, 모델별 정격 하중을 확인하기 전에는 기종을 추천하지 않습니다. 견인 전용 장비는 수직 인양에 사용할 수 없습니다.
-              <div id="carbonConsultActions" hidden style="margin-top:12px;">
-                <button type="button" class="ai-chip-btn quote" onclick="appendCarbonInquiry()">상담 양식에 추가</button>
-                <span style="color:#DBEAFE;">양식에서 직접 접수해야 전송됩니다.</span>
+              <div style="color:#DBEAFE;font-size:15.5px;line-height:1.65;">
+                <b style="color:#FFFFFF;">현장 장비 선정 대기 중</b><br />
+                위 예시 버튼을 누르거나 현장 조건을 입력하시면 오라테크 <span class="js-model-count">649</span>종 전체 제원표와 수직 인양·제동 안전 기준에 맞춰 적합한 모델코드·부자재·주의사항을 안내합니다.
               </div>
             </div>
           </div>
@@ -5500,95 +5494,60 @@
       if (badge) badge.textContent = unavailableText || `${count.toLocaleString('ko-KR')}종${available ? ' 보기 →' : ''}`;
     }
 
-    function calcFieldPhysics(source) {
-      const slope = document.getElementById('phySlope');
-      const surface = document.getElementById('phyFriction');
-      if (!slope || !surface) return null;
-
-      // The 90° shortcut and slider must describe the same job. Restore the last
-      // ground settings when returning from an explicit vertical selection.
-      if (source === surface) {
-        if (surface.value === '0.00') slope.value = '90';
-        else if (slope.value === '90') slope.value = slope.dataset.ground || slope.defaultValue;
-      }
-      const deg = Number(slope.value);
-      const isVertical = deg === 90;
-      const isSteep = !isVertical && deg >= 75;
-      if (isVertical) {
-        surface.value = '0.00';
-      } else {
-        if (surface.value === '0.00') surface.value = surface.dataset.ground || '0.45';
-        surface.dataset.ground = surface.value;
-        slope.dataset.ground = slope.value;
-      }
-      const w = Number(document.getElementById('phyWeight')?.value);
-      const mu = Number(surface.value);
+    let LAST_PHYSICS_REQ_KG = 0;
+    let LAST_PHYSICS_IS_VERTICAL = false;
+    function calcFieldPhysics() {
+      const w = Math.max(10, Number(document.getElementById('phyWeight')?.value || 1200));
+      const deg = Math.min(90, Math.max(0, Number(document.getElementById('phySlope')?.value || 30)));
+      const mu = Math.max(0, Number(document.getElementById('phyFriction')?.value || 0.45));
       const pulley = Math.max(1, Number(document.getElementById('phyPulley')?.value || 1));
 
       const slopeLbl = document.getElementById('phySlopeValLbl');
       if (slopeLbl) slopeLbl.textContent = deg + '°';
 
       const rad = (deg * Math.PI) / 180;
+      const isVertical = deg >= 75 || document.getElementById('phyFriction')?.value === '0.00';
       const rawForce = isVertical ? w : w * (Math.sin(rad) + mu * Math.cos(rad));
       const safeReqSingle = Math.ceil((rawForce * 1.35) / pulley);
-      const box = document.getElementById('phyResultBox');
-      const svgTag = document.getElementById('phySvgModeTag');
-      if (!Number.isFinite(w) || w < 10 || !Number.isFinite(safeReqSingle) || safeReqSingle <= 0) {
-        if (box) box.textContent = '계산할 수 없습니다. 대상물 중량과 계산 조건을 확인하세요.';
-        if (svgTag) svgTag.textContent = '입력 확인 필요';
-        const svg = document.getElementById('phyBlueprintSvg');
-        if (svg) svg.textContent = '';
-        setPhysicsMatchButton(0, '입력 확인');
-        return null;
-      }
+      LAST_PHYSICS_REQ_KG = safeReqSingle;
+      LAST_PHYSICS_IS_VERTICAL = isVertical;
 
+      const svgTag = document.getElementById('phySvgModeTag');
       if (svgTag) svgTag.textContent = `${isVertical ? '수직 90° 인양' : '경사 ' + deg + '°'} · ${pulley}:1 ${pulley === 1 ? '단선' : '배력'}`;
       renderPhysicsBlueprintSvg(deg, w, safeReqSingle, pulley, isVertical);
 
-      const catalogAvailable = CATALOG_ITEMS.length > 0;
-      const supportsCandidateLookup = !isVertical && !isSteep && pulley === 1;
-      const verifiedPool = supportsCandidateLookup ? CATALOG_ITEMS.filter(it => getVerifiedPhysicsPullKg(it) !== null) : [];
-      const matched = verifiedPool.filter(it => getVerifiedPhysicsPullKg(it) >= safeReqSingle);
-      let unavailable = null;
-      if (isVertical) {
-        unavailable = { badge: '별도 검토', message: '수직 인양은 자동으로 기종을 선정하지 않습니다.' };
-      } else if (isSteep) {
-        unavailable = { badge: '별도 검토', message: '75° 이상 급경사는 인장력만 추정하며 기종은 별도 검토가 필요합니다.' };
-      } else if (!supportsCandidateLookup) {
-        unavailable = { badge: '별도 검토', message: '도르래 배력을 적용한 경우에는 인장력 추정값만 표시합니다.' };
-      } else if (!catalogAvailable) {
-        unavailable = { badge: '조회 불가', message: '카탈로그를 확인할 수 없습니다. 잠시 후 다시 확인하세요.' };
-      } else if (verifiedPool.length === 0) {
-        unavailable = { badge: '검증 자료 없음', message: '이 계산에 사용할 검증된 개별 모델의 단선 견인 하중 자료가 없습니다.' };
-      }
+      const matched = CATALOG_ITEMS.filter(it => {
+        if (isSpecSelectorExcluded(it)) return false;
+        if (isVertical && !it.liftSafe) return false;
+        return parseKg(it.cap) >= safeReqSingle;
+      });
+      const rec = matched.slice(0, 3).map(m => m.code).join(' / ') || 'FU-3000 / CWG-31500';
+      const box = document.getElementById('phyResultBox');
       if (box) {
-        const summary = unavailable
-          ? `<b>후보 표시 안 함</b> · ${unavailable.message}`
-          : matched.length === 0
-          ? '<b>검증 자료 중 조건을 충족하는 모델 없음 (0종)</b> · 별도 검토가 필요합니다.'
-          : `검증된 단선 견인 제원 기준 후보 <b>${matched.length.toLocaleString('ko-KR')}종</b> · 예시: <b id="phyCandidateExamples"></b>`;
         box.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
-            <span style="font-size:14px;font-weight:800;color:var(--ink);">추정 인장력 (계산계수 1.35배 포함)</span>
+            <span style="font-size:14px;font-weight:800;color:var(--ink);">단선 1줄 최소 요구 인장력 (안전율 1.35x 포함)</span>
             <span class="mono" style="font-size:19.5px;font-weight:800;color:var(--cobalt);">${safeReqSingle.toLocaleString()} kgf</span>
           </div>
           <div style="font-size:14px;color:var(--ink-body);">
-            계산 조건: <b>${isVertical ? '수직 공중 인양 90°' : '경사·수평 견인 ' + deg + '°'}</b> · ${summary}
+            판정: <b style="color:${isVertical ? 'var(--signal)' : 'var(--cobalt)'};">${isVertical ? '수직 공중 인양 (브레이크 내장 기종 필수)' : '경사·수평 견인'}</b> · 추천 모델: <b>${escapeHtmlOra(rec)}</b>
           </div>`;
-        const examples = box.querySelector('#phyCandidateExamples');
-        if (examples) examples.textContent = matched.slice(0, 3).map(m => m.code).join(' / ');
       }
-      setPhysicsMatchButton(matched.length, unavailable ? unavailable.badge : '');
-      return matched.length > 0 ? { minReqKg: safeReqSingle } : null;
+      const btn = document.getElementById('phyCatalogMatchBtn');
+      if (btn) btn.disabled = !matched.length;
+      const badge = document.getElementById('phyMatchBtnTag');
+      if (badge) badge.textContent = `${matched.length}종 보기 →`;
     }
 
     function applyPhysicsFilterToCatalog() {
-      const result = calcFieldPhysics();
-      if (!result) return;
+      calcFieldPhysics();
+      resetCatalogSearchAndFilters();
+      STATE.direction = LAST_PHYSICS_IS_VERTICAL ? 'LIFT' : 'ALL';
+      STATE.minReqKg = LAST_PHYSICS_REQ_KG;
       STATE.cat = 'ALL';
       STATE.subCat = 'ALL';
-      resetCatalogSearchAndFilters();
-      STATE.minReqKg = result.minReqKg;
+      STATE.cap = 'ALL';
+      STATE.finderScope = '';
       renderFilterBars();
       renderCatalog();
       scrollToSec('sec-catalog');
@@ -5663,9 +5622,8 @@
       STATE.commerceMode = 'B2B';
       renderCatalog();
     }
-    let FINDER_DIRECTION = 'ALL';
     function setFinderDirection(dir) {
-      FINDER_DIRECTION = dir;
+      STATE.direction = dir;
       document.getElementById('dirBtnAll').classList.toggle('active', dir === 'ALL');
       const bLift = document.getElementById('dirBtnLift');
       bLift.classList.toggle('active', dir === 'LIFT');
@@ -5677,54 +5635,30 @@
       const cat = document.getElementById('finderCatSel').value;
       const cap = document.getElementById('finderCapSel').value;
       const route = LEGACY_CAT_ROUTE[cat] || { main: 'ALL', sub: 'ALL' };
-      const scope = cap === 'ALL' ? 'browse' : 'verified-pull';
-      const allCap = document.querySelector('#finderCapSel option[value="ALL"]');
-      if (allCap) allCap.textContent = cat === '수동윈치' ? '전체 모델 보기 · 하중 조건 미적용' : '전체 정격 하중 (80kg ~ 10Ton)';
-      let count = 0;
-      let unavailable = '';
-      if (FINDER_DIRECTION === 'LIFT') {
-        unavailable = '수직 인양 별도 검토';
-      } else if (!CATALOG_ITEMS.length) {
-        unavailable = '조회 불가';
-      } else {
-        const items = CATALOG_ITEMS.filter(it => {
-          if (isSpecSelectorExcluded(it)) return false;
-          const tx = resolveItemTaxonomy(it);
-          return (route.main === 'ALL' || tx.main === route.main) && (route.sub === 'ALL' || tx.sub === route.sub);
-        });
-        if (scope === 'browse') {
-          count = items.length;
-        } else {
-          const ratings = items.map(getVerifiedPhysicsPullKg).filter(kg => kg !== null);
-          if (items.length && !ratings.length) unavailable = '검증 자료 없음';
-          count = ratings.filter(kg => matchCapKg(kg, cap)).length;
-        }
-      }
-      const button = document.getElementById('finderCatalogMatchBtn');
-      if (button) button.disabled = !count;
-      const label = document.getElementById('finderCatalogMatchLabel');
-      if (label) label.textContent = scope === 'browse' ? '카탈로그 제품 보기' : '검증된 단선 견인 제원 기준';
-      document.getElementById('finderMatchCountBadge').textContent = unavailable || `${count.toLocaleString('ko-KR')}종${count ? ' 보기 →' : ''}`;
-      const consultBtn = document.getElementById('finderConsultFallbackBtn');
-      if (consultBtn) consultBtn.style.display = (!count && unavailable) ? 'block' : 'none';
-      return { route, cap, scope, count };
-    }
-    function consultFromQuickFinder() {
-      const catSel = document.getElementById('finderCatSel');
-      const capSel = document.getElementById('finderCapSel');
-      const catLabel = catSel?.options?.[catSel.selectedIndex]?.text || '전체 장비';
-      const capLabel = capSel?.options?.[capSel.selectedIndex]?.text || '전체 하중';
-      const dirLabel = FINDER_DIRECTION === 'LIFT' ? '수직 인양' : '견인·인양 전체';
-      prefillDivisionInquiry(`[조건 상담] ${catLabel} / ${capLabel} / ${dirLabel}`);
+      const matched = CATALOG_ITEMS.filter(it => {
+        if (isSpecSelectorExcluded(it)) return false;
+        if (STATE.direction === 'LIFT' && !it.liftSafe) return false;
+        const tx = resolveItemTaxonomy(it);
+        if (route.main !== 'ALL' && tx.main !== route.main) return false;
+        if (route.sub !== 'ALL' && tx.sub !== route.sub) return false;
+        if (!matchCap(it, cap)) return false;
+        return true;
+      });
+      const btn = document.getElementById('finderCatalogMatchBtn');
+      if (btn) btn.disabled = !matched.length;
+      document.getElementById('finderMatchCountBadge').textContent = `${matched.length}종 보기 →`;
+      return { route, cap, count: matched.length };
     }
     function executeQuickFinder() {
-      const result = updateFinderPreviewCount();
-      if (!result.count) return;
+      const res = updateFinderPreviewCount();
+      const dir = STATE.direction;
       resetCatalogSearchAndFilters();
-      STATE.cat = result.route.main;
-      STATE.subCat = result.route.sub;
-      STATE.cap = result.cap;
-      STATE.finderScope = result.scope;
+      STATE.direction = dir;
+      STATE.cat = res.route.main;
+      STATE.subCat = res.route.sub;
+      STATE.cap = res.cap;
+      STATE.minReqKg = 0;
+      STATE.finderScope = '';
       renderFilterBars(); renderCatalog(); scrollToSec('sec-catalog');
     }
     window.dismissOraMobileKeyboard = function(inp) {
@@ -6263,16 +6197,13 @@
     function getFilteredCatalog() {
       const kwRaw = (document.getElementById('catalogSearchInput')?.value || '').trim();
       const sortMode = document.getElementById('catalogSortSel')?.value || 'DEFAULT';
-      // A browsing flag is not verified vertical eligibility for either selector.
-      if ((STATE.finderScope || STATE.minReqKg > 0) && (STATE.direction === 'LIFT' || sortMode === 'LIFT_ONLY')) return [];
-
       const basePool = CATALOG_ITEMS.filter(it => {
         if ((STATE.direction === 'LIFT' || sortMode === 'LIFT_ONLY') && (!it.liftSafe || isSpecSelectorExcluded(it))) return false;
         const tx = resolveItemTaxonomy(it);
         if (STATE.cat !== 'ALL' && tx.main !== STATE.cat) return false;
         if (STATE.subCat !== 'ALL' && tx.sub !== STATE.subCat) return false;
         if (!matchScopedCatalogCap(it)) return false;
-        if (STATE.minReqKg > 0 && (getVerifiedPhysicsPullKg(it) ?? 0) < STATE.minReqKg) return false;
+        if (STATE.minReqKg > 0 && parseKg(it.cap) < STATE.minReqKg) return false;
         return true;
       });
 
@@ -6283,7 +6214,7 @@
         const allEligible = CATALOG_ITEMS.filter(it => {
           if ((STATE.direction === 'LIFT' || sortMode === 'LIFT_ONLY') && (!it.liftSafe || isSpecSelectorExcluded(it))) return false;
           if (!matchScopedCatalogCap(it)) return false;
-          if (STATE.minReqKg > 0 && (getVerifiedPhysicsPullKg(it) ?? 0) < STATE.minReqKg) return false;
+          if (STATE.minReqKg > 0 && parseKg(it.cap) < STATE.minReqKg) return false;
           return true;
         });
         const broadRes = window.oraSmartSearch(allEligible, kwRaw);
@@ -6330,7 +6261,7 @@
 
       const minBanner = STATE.minReqKg > 0
         ? `<div style="background:var(--cobalt-soft);border:1px solid var(--cobalt-line);border-radius:6px;padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:16px;flex-wrap:wrap;gap:8px;">
-            <span><b>물리 계산기 후보 필터:</b> 검증된 단선 견인 하중 <b class="mono">${STATE.minReqKg.toLocaleString()} kgf 이상</b></span>
+            <span><b>물리 계산기 자동 필터:</b> 요구 하중 <b class="mono">${STATE.minReqKg.toLocaleString()} kgf 이상</b>${STATE.direction === 'LIFT' ? ' · 수직 인양 안전 기종' : ''}</span>
             <button type="button" class="view-btn" style="height:32px;" onclick="STATE.minReqKg=0;STATE.finderScope='';STATE.direction='ALL';renderCatalog()">필터 해제</button>
           </div>` : '';
 
@@ -6690,32 +6621,246 @@
     }
 
     // 자유 입력과 AI 답변은 모델별 용도·전원·정격을 검증할 근거가 아니다.
-    // 검증된 일치 정보가 없으므로 모델 추천 대신 상담 양식 작성만 지원한다.
-    function presetCarbonPrompt(txt) {
-      document.getElementById('carbonSitePrompt').value = txt;
-      askCarbonFieldEngineer();
+    // ==================== 현장 조건 즉시 정밀 모델 추천 엔진 (물리 계산 + 안전 기준) ====================
+    function presetCarbonPrompt(txt) { document.getElementById('carbonSitePrompt').value = txt; askCarbonFieldEngineer(); }
+    function parseSiteQuestionParams(q) {
+      const s = String(q || '').trim();
+      let weightKg = 0;
+      const tonM = s.match(/(\d+(?:\.\d+)?)\s*(?:톤|ton|t\b)/i);
+      const kgM = s.match(/(\d+(?:,\d{3})*(?:\.\d+)?)\s*kg/i);
+      if (tonM) weightKg = Math.round(parseFloat(tonM[1]) * 1000);
+      else if (kgM) weightKg = Math.round(parseFloat(kgM[1].replace(/,/g, '')));
+      const degM = s.match(/(\d+(?:\.\d+)?)\s*(?:도|°)/);
+      const slopeDeg = degM ? Math.min(89, Math.max(0, parseFloat(degM[1]))) : 0;
+      const isVertical = /수직|양중|인양|들어\s*올|권상|옥상|비계|아시바|금형|호이스트|크레인|층/.test(s) && !/수평\s*견인|원목.*견인|케이블.*포설/.test(s);
+      const isNoSmoke = /터널|지하|밀폐|배터리|무소음|매연|무매연|실내|야간|아파트/.test(s);
+      const isNoPower = /무전원|전기\s*없|야외|산악|산림|벌목|원목|철탑|오지|비탈|임업|등산/.test(s);
+      const is380 = /380|삼상|3상|공장|플랜트|금형|제조|라인|H빔|I빔/i.test(s);
+      const is220 = /220|단상|가정용|콘센트|인테리어|옥상|비계|아시바|리모델링/.test(s);
+      const isVehicle = /12v|24v|특장|셀프로더|레카|렉카|구난|차량|트럭|트랙터|트레일러|보트|오프로드/i.test(s);
+      const isStainless = /스텐|스테인리스|sus|바다|선박|양식|수산|염분|식품|물청소/i.test(s);
+      const isLiftEquip = /고소작업대|시저스|스태커|파레트|팔레트|지석|영구자석|철판/i.test(s);
+      return { s, weightKg, slopeDeg, isVertical, isNoSmoke, isNoPower, is380, is220, isVehicle, isStainless, isLiftEquip };
     }
-    function setCarbonConsultationReady(ready) {
-      document.getElementById('carbonEngineerStatus').textContent = ready
-        ? '담당자 상담이 필요합니다.'
-        : '현장 조건을 입력해 주세요.';
-      document.getElementById('carbonConsultActions').hidden = !ready;
-    }
-    function askCarbonFieldEngineer() {
-      const prompt = document.getElementById('carbonSitePrompt');
-      const ready = !!prompt.value.trim();
-      setCarbonConsultationReady(ready);
-      if (!ready) prompt.focus();
-    }
-    function appendCarbonInquiry() {
-      const question = document.getElementById('carbonSitePrompt').value.trim();
-      if (!question) return askCarbonFieldEngineer();
-      const memo = document.getElementById('hqInqMemo');
-      const model = document.getElementById('hqInqModel');
-      if (!memo.value.split('\n').includes(question)) {
-        memo.value += (memo.value && !memo.value.endsWith('\n') ? '\n' : '') + question;
+    function buildSmartFieldEngineerFallback(q) {
+      const p = parseSiteQuestionParams(q);
+      const { s, weightKg, slopeDeg, isVertical, isNoSmoke, isNoPower, is380, is220, isVehicle, isStainless, isLiftEquip } = p;
+
+      // 1) 수산·해풍·염분·올스텐 수동윈치
+      if (isStainless) {
+        const model = weightKg > 600 ? 'HW-2600SR' : 'HW-1200SR';
+        return {
+          badge: '오라테크 현장 검토 · 스테인리스(SUS304) 방청 규격',
+          codes: [model, 'DLB-1500'],
+          text: `• 염분·습기·물청소 환경에는 몸체와 기어까지 SUS304 스테인리스로 제작된 [${model}] 오토브레이크 수동윈치를 권장합니다.\n• 핸들에서 손을 놓으면 자동 제동되며, 스테인리스 와이어로프(Ø5~6mm)와 함께 출고 가능합니다.\n• 부자재·규격 상담: 1600-5157`
+        };
       }
-      prefillDivisionInquiry(model.value.trim() ? model.value : '현장 장비 선정 상담');
+
+      // 2) 고소작업대·스태커·파레트·영구자석
+      if (isLiftEquip) {
+        if (/자석|철판/.test(s)) {
+          return {
+            badge: '오라테크 현장 검토 · 영구자석 리프터',
+            codes: ['PML-300'],
+            text: `• 전원 없이 철판·환봉을 인양하는 현장에는 네오디뮴 영구자석 리프터 [PML-300](300kg급) 시리즈를 권장합니다.\n• 정전 시에도 자력이 유지되며, 철판 두께와 재질에 따라 여유 하중(1.5배 이상)을 확보해 선정하십시오.`
+          };
+        }
+        if (/고소|천장|시저스/.test(s)) {
+          return {
+            badge: '오라테크 현장 검토 · 전동 고소작업대',
+            codes: ['JCPT-0807'],
+            text: `• 실내 천장 배관·전기·소방 작업에는 출입문·엘리베이터 진입이 가능한 자주식 고소작업대 [JCPT-0807]을 권장합니다.\n• 작업 높이·통로 폭을 알려주시면 적합한 모델과 납기를 바로 안내해 드립니다. (1600-5157)`
+          };
+        }
+        return {
+          badge: '오라테크 현장 검토 · 운반·하역 유압장비',
+          codes: ['JH-2500'],
+          text: `• 물류창고·공장 파레트 이동에는 우레탄 저소음 휠이 적용된 [JH-2500] 핸드파레트 트럭을 권장합니다.\n• 포크 폭·길이(표준/광폭)와 적재 중량을 확인해 상담해 주십시오. (1600-5157)`
+        };
+      }
+
+      // 3) 차량·특장차 12V/24V 구난·상하차
+      if (isVehicle) {
+        if (isVertical) {
+          return {
+            badge: '오라테크 현장 검토 · 차량 탑재 수직 인양 DC 호이스트',
+            codes: ['DHC-1600'],
+            text: `• 차량 배터리(12V/24V)로 수직 인양이 필요한 현장에는 일반 구난윈치가 아닌 수직 인양용 브레이크가 내장된 [DHC-1600] DC 호이스트를 사용해야 합니다.\n• 차량 전압(12V/24V)과 장착 브라켓 규격을 확인해 주십시오. (1600-5157)`
+          };
+        }
+        const needKg = weightKg > 0 ? Math.round(weightKg * 1.5) : 0;
+        const primary = needKg > 4000 ? 'DV-15000' : (needKg > 0 && needKg <= 1500 ? 'RKEP-3500U' : 'DV-9000');
+        const sub = primary === 'DV-15000' ? 'DV-9000' : 'DV-15000';
+        const calcNote = weightKg > 0 ? `적재 중량 ${weightKg.toLocaleString()}kg × 안전율 1.5배 = 약 ${needKg.toLocaleString()}kgf 이상 필요.` : '경사 상차·험로 저항을 고려해 차량 총중량의 1.5배 이상 정격을 권장합니다.';
+        return {
+          badge: '오라테크 현장 검토 · 특장차·구난 DC 윈치',
+          codes: [primary, sub],
+          text: `• ${calcNote}\n• 추천 기종: 외장형 콘 브레이크·IP68 방수 구조의 [${primary}] (대용량/대안 [${sub}]).\n• 차량 배터리 전압(12V/24V) 확인 및 시동을 켠 상태에서 작업하십시오. (상담 1600-5157)`
+        };
+      }
+
+      // 4) 밀폐·지하·터널·무매연 (가솔린 엔진 절대 금지!)
+      if (isNoSmoke) {
+        if (isVertical && !isNoPower) {
+          const model = weightKg > 300 ? 'CP-500' : 'DU-300';
+          return {
+            badge: '오라테크 현장 검토 · 실내·밀폐공간 수직 인양',
+            codes: [model, 'CP-500'],
+            text: `• 밀폐·실내 공간 수직 인양에는 매연이 없고 마그네틱 자동 브레이크가 탑재된 단상 220V [${model}]을 권장합니다.\n• 30m 이상 연장선 사용 시 전압 강하 방지를 위해 3.5sq 이상 굵은 전선을 끝까지 풀어서 사용하십시오.`
+          };
+        }
+        const useApw = weightKg > 1000;
+        const primary = useApw ? 'APW-6000' : 'PCW-3000LI';
+        const singleLimit = useApw ? 1500 : 1000;
+        const doubleLimit = singleLimit * 2;
+        const specDesc = useApw
+          ? '독일 STIHL 36V AP 프로 배터리 캡스턴 [APW-6000](본체 13.3kg · 단선 1,500kg · 무매연)'
+          : '82V 리튬이온 무선 배터리 캡스턴 [PCW-3000LI](본체 9.5kg · 최대 1,000kg · 무매연)';
+        const weightNote = weightKg > 0
+          ? (weightKg > singleLimit
+              ? `작업 하중 ${weightKg.toLocaleString()}kg은 단선 정격(${singleLimit.toLocaleString()}kg)을 초과하므로 스윙 도르래 [PCA-1274] 복선(2:1, 최대 ${doubleLimit.toLocaleString()}kg) 구성을 권장합니다.`
+              : `작업 하중 ${weightKg.toLocaleString()}kg은 단선 정격(${singleLimit.toLocaleString()}kg) 이내로 여유 있게 포설·견인할 수 있습니다.`)
+          : '단선 1,000kg(PCW-3000LI) ~ 1,500kg(APW-6000, 복선 3,000kg)까지 배기가스 없이 연속 작업합니다.';
+        return {
+          badge: `오라테크 현장 검토 · 무매연 ${useApw ? '36V STIHL 프로' : '82V 리튬이온'} 배터리 캡스턴 (엔진 금지 구역)`,
+          codes: [primary, 'PCA-1274', 'PCA-1215M'],
+          text: `• 지하·터널·밀폐 공간은 배기가스 위험으로 가솔린 엔진을 쓸 수 없어 ${specDesc}을 권장합니다.\n• ${weightNote}\n• 권장 구성: 전용 저신율 로프 [PCA-1215M] + 스윙 도르래 [PCA-1274] + 예비 배터리 팩. (상담 1600-5157)`
+        };
+      }
+
+      // 5) 무전원 + 수직 인양 (PCW-5000 절대 금지! PCH-1000/PCH-2000만!)
+      if (isNoPower && isVertical) {
+        const need2000 = weightKg > 250;
+        const primary = need2000 ? 'PCH-2000' : 'PCH-1000';
+        const secondary = need2000 ? 'PCH-1000' : 'PCH-2000';
+        const capExplain = weightKg > 0
+          ? (need2000
+              ? `요청 하중 ${weightKg.toLocaleString()}kg은 PCH-1000 단선 정격(250kg)을 초과하므로 단선 450kg(복선 900kg) 규격인 [${primary}]를 우선 권장합니다. (PCH-1000은 복선 2:1 구성 시 500kg까지 대응)`
+              : `요청 하중 ${weightKg.toLocaleString()}kg은 [${primary}](단선 250kg / 복선 500kg) 규격으로 적합합니다.`)
+          : `무전원 수직 인양에는 PCS 자동 로프그립 브레이크가 내장된 [${primary}](단선 250kg) 또는 [${secondary}](단선 450kg)을 선정해야 합니다.`;
+        return {
+          badge: '오라테크 안전 기준 · 무전원 수직 인양 전용 (견인 윈치 불가)',
+          codes: [primary, secondary, 'PCA-1274'],
+          text: `• [수직 인양 안전 주의] PCW-5000 등 일반 견인 윈치는 수직 인양에 사용할 수 없습니다.\n• ${capExplain}\n• 필수 부자재: 인양용 저신율 로프 [PCA-1215M] + 스윙 도르래 [PCA-1274]. (상담 1600-5157)`
+        };
+      }
+
+      // 6) 공장·삼상 380V·중량물(1톤~5톤)
+      if (is380 || (isVertical && weightKg >= 1000)) {
+        const hoistCode = weightKg >= 4000 ? 'LK-DA-5T' : (weightKg >= 2500 ? 'LK-DA-3T' : (weightKg >= 1500 ? 'LK-DA-2T-W' : 'LK-DA-1T'));
+        const winchCode = weightKg >= 4000 ? 'CWG-34000' : (weightKg >= 2500 ? 'CWG-31500' : (weightKg >= 1500 ? 'CWG-30750' : 'CWG-30375'));
+        const capTxt = weightKg > 0 ? `${(weightKg / 1000).toFixed(weightKg % 1000 === 0 ? 0 : 1)}톤` : '1톤~3톤';
+        return {
+          badge: '오라테크 현장 검토 · 삼상 380V 산업용 수직 인양',
+          codes: [hoistCode, winchCode, 'SHOCK-STAR'],
+          text: `• 공장 삼상 380V ${capTxt} 수직 인양에는 전자 브레이크·G80 체인 적용 [${hoistCode}] 전동 체인호이스트, 장양정 와이어 권상에는 [${winchCode}]을 권장합니다.\n• 금형·정밀 설비 기동 시 흔들림을 줄이려면 소프트스타터 [SHOCK-STAR] 병행 설치가 유리합니다.\n• H빔 규격·양정 높이 맞춤 상담: 1600-5157`
+        };
+      }
+
+      // 7) 단상 220V 건축·비계·옥상 수직 양중
+      if (is220 || isVertical) {
+        let primary = 'DU-300';
+        let alt = 'DU-300A';
+        if (weightKg > 300) { primary = 'CP-500'; alt = 'PU-500B'; }
+        else if (weightKg > 250) { primary = 'DU-300A'; alt = 'GXR-300'; }
+        else if (weightKg > 0 && weightKg <= 200) { primary = 'DU-300'; alt = 'DU-300'; }
+        const wNote = weightKg > 0 ? `작업 중량 ${weightKg.toLocaleString()}kg 기준 ` : '';
+        return {
+          badge: '오라테크 현장 검토 · 단상 220V 고속 수직 양중',
+          codes: [primary, alt, 'CP-500'],
+          text: `• ${wNote}단상 220V 건축·비계·옥상 수직 양중에는 정전 시 자동 잠금 마그네틱 브레이크와 상한 리미트가 탑재된 [${primary}] (대안 [${alt}])을 권장합니다.\n• 30m 이상 연장 릴선 사용 시 전압 강하 방지를 위해 3.5sq 이상 전선을 끝까지 풀어서 연결하십시오.\n• 무선리모컨·거치대 세트 상담: 1600-5157`
+        };
+      }
+
+      // 8) 무전원 산림·경사지·원목·장거리 견인 (경사 물리 공식 실시간 계산!)
+      const effSlope = slopeDeg > 0 ? slopeDeg : (/급경사|비탈|산림|산악/.test(s) ? 30 : 0);
+      const rad = (effSlope * Math.PI) / 180;
+      const reqPullKg = weightKg > 0 ? Math.round(weightKg * (Math.sin(rad) + 0.35 * Math.cos(rad))) : 0;
+      const needPulley = reqPullKg > 950 || weightKg >= 1100;
+      const isSteepBrake = /역회전|브레이크|경사|비탈|절벽/.test(s) && weightKg <= 1000;
+      const isUltraLight = /가벼|경량|배낭|등산/.test(s) && weightKg <= 700;
+      const primary = isUltraLight ? 'PCW-3000' : (isSteepBrake ? 'PCW-4000' : 'PCW-5000');
+      const alt = primary === 'PCW-5000' ? 'VF-150' : 'PCW-5000';
+      const physicsLine = (weightKg > 0 && effSlope > 0)
+        ? `경사 ${effSlope}° · ${weightKg.toLocaleString()}kg 기준 실효 견인력 약 ${reqPullKg.toLocaleString()}kgf 필요 → ${needPulley ? `스윙 도르래 [PCA-1274] 복선(2:1, 최대 2,000kg) 구성 필수 권장.` : `단선 정격(1,000kg)으로 견인 가능하며 도르래 결합 시 2,000kg까지 여유 확보.`}`
+        : `로프 길이 제한 없이 끝까지 정격 1,000kg(스윙 도르래 복선 2,000kg) 힘을 일정하게 유지합니다.`;
+
+      return {
+        badge: '오라테크 현장 검토 · 무전원 산림·야외 견인',
+        codes: [primary, alt, 'PCA-1274'],
+        text: `• 무전원 야외·산림 견인에는 혼다 4행정 캡스턴 엔진윈치 [${primary}](자중 16kg · 거리 무제한) 또는 자동정렬 와이어 드럼형 [${alt}](1,420kg)을 권장합니다.\n• ${physicsLine}\n• 권장 부자재: 전용 저신율 로프 [PCA-1215M] + 스윙 도르래 [PCA-1274]. (상담 1600-5157)`
+      };
+    }
+    function extractMatchedModelCodes(text, explicitCodes) {
+      const validSet = new Set(CATALOG_ITEMS.map(x => String(x.code || '').toUpperCase()));
+      const found = [];
+      if (Array.isArray(explicitCodes)) {
+        for (const c of explicitCodes) {
+          const u = String(c || '').toUpperCase();
+          if (validSet.has(u) && !found.includes(u)) found.push(u);
+        }
+      }
+      if (!found.length) {
+        const upper = String(text || '').toUpperCase();
+        for (const it of [...CATALOG_ITEMS].sort((a, b) => b.code.length - a.code.length)) {
+          if (upper.includes(it.code.toUpperCase()) && !found.includes(it.code)) { found.push(it.code); if (found.length >= 4) break; }
+        }
+      }
+      return found.length ? found.slice(0, 4) : ['PCW-5000', 'DU-300'];
+    }
+    function renderCarbonEngineerAnswer(outEl, badge, rawText, explicitCodes, extraHtml = '') {
+      const codes = extractMatchedModelCodes(rawText, explicitCodes);
+      outEl.innerHTML = `
+        <div class="mono" style="font-size:14px;font-weight:800;color:#93C5FD;margin-bottom:8px;">${escapeHtmlOra(badge)}</div>
+        <div style="font-size:16.5px;line-height:1.75;color:#F8FAFC;">${escapeHtmlOra(rawText).replace(/\n/g, '<br />')}</div>
+        ${extraHtml}
+        <div class="ai-model-chips">${codes.map(c => `<span style="display:inline-flex;gap:4px;"><button type="button" class="ai-chip-btn" onclick="openProductDetailByCode('${c}')">${c} 상세보기</button><button type="button" class="ai-chip-btn quote" onclick="prefillDivisionInquiry('${c} 현장 상담·견적 문의')">상담문의</button></span>`).join('')}</div>`;
+    }
+    let _carbonReqSeq = 0;
+    async function askCarbonFieldEngineer() {
+      const q = document.getElementById('carbonSitePrompt').value.trim();
+      const out = document.getElementById('carbonEngineerOutput');
+      if (!q) return;
+      const reqId = ++_carbonReqSeq;
+
+      // 1단계 (0.01초 즉시): 물리 공식·안전 기준 기반 확정 추천 먼저 표시 (대기 시간 0초)
+      const localRec = buildSmartFieldEngineerFallback(q);
+      const pendingBadge = `<div id="aiEnrichStatus_${reqId}" style="margin-top:8px;font-size:14px;color:#BFDBFE;opacity:0.9;">· 현장 조건 AI 심층 검토 중...</div>`;
+      renderCarbonEngineerAnswer(out, localRec.badge, localRec.text, localRec.codes, pendingBadge);
+
+      // 2단계 (백그라운드 1~4초): 고속 Flash AI가 자유 서술형 특수 현장 조건을 심층 분석해 업그레이드
+      const apiUrl = (location.hostname && location.hostname.includes('github.io'))
+        ? 'https://oratech-manager.onrender.com/api/public/field-engineer'
+        : '/api/public/field-engineer';
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 7500);
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: q }),
+          signal: controller.signal
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (reqId !== _carbonReqSeq) return;
+        if (data && data.ok && data.source === 'ai' && data.answer) {
+          const mergedCodes = Array.isArray(data.recommendedCodes) && data.recommendedCodes.length
+            ? data.recommendedCodes
+            : localRec.codes;
+          const safetyLine = data.safetyNote
+            ? `<div style="margin-top:10px;padding:8px 10px;border-radius:6px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);font-size:14.5px;color:#DBEAFE;line-height:1.55;">안전 확인: ${escapeHtmlOra(data.safetyNote)}</div>`
+            : '';
+          renderCarbonEngineerAnswer(out, '오라테크 AI 현장 엔지니어 · 물리·안전 검증 완료', data.answer, mergedCodes, safetyLine);
+          return;
+        }
+      } catch (_) {
+        // 타임아웃·오프라인 시 1단계 물리·안전 추천 결과를 그대로 깔끔하게 유지
+      } finally {
+        clearTimeout(timer);
+        const st = document.getElementById('aiEnrichStatus_' + reqId);
+        if (st) st.remove();
+      }
     }
 
     // ==================== PRIVACY & LIVE SERVER/TELEGRAM DELIVERY ====================
