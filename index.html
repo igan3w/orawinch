@@ -4900,6 +4900,7 @@
         img: ASSET_BASE + 'DU-250.jpg',
         cadImg: ASSET_BASE + 'DU_dim.jpg',
         models: [
+          ['DU-250', '250Kg', 'Ø5mm × 30m', 'DUKE 전동 와이어 미니윈치 / 단상 220V (세부 양정·외형 명판 확인)', ASSET_BASE + 'DU-250.jpg'],
           ['DU-300', '300Kg', 'Ø6mm × 30m', 'DUKE 정품 전동 미니윈치 / 단상 220V / 자중 22Kg', ASSET_BASE + 'DU-250.jpg'],
           ['DU-300A', '300Kg', 'Ø5mm × 60m', 'DUKE 고층 60m 장거리 윈치 / 단상 220V / 1.3kW', ASSET_BASE + 'official/mini_duke_du300a.jpg'],
           ['DU-500', '500Kg', 'Ø7mm × 30m', 'DUKE 중량형 윈치 / 단상 220V / 자중 38Kg', ASSET_BASE + 'DU-250.jpg'],
@@ -5006,7 +5007,7 @@
       'PCH-1000': true,
       'PCH-2000': true,
       'DHC-1600': true,
-      'CWG-5000': true,
+      'CWG-5000': false,
       'JH-2500': false,
       'SHOCK-STAR': false,
       'DU-500K': false,
@@ -6438,7 +6439,7 @@
               ${it.hand && it.hand.crop ? handWinchPhoto(it, 144) : `<img src="${escapeHtmlOra(it.img)}" alt="${safeCode}" loading="lazy" decoding="async" ${/jhlift\.or\.kr/i.test(String(it.img||'')) ? 'crossorigin="anonymous" onload="window.cleanJhLogoOnImg(this)"' : ''} onerror="window.handleOraImgError(this)" />`}
             </div>
             <div class="prod-body" onclick="openProductDetailByCode('${safeCode}')">
-              ${(tx.sub === '호이스트부품' && /^(GG-200AC|GG-600AC|PARTS0[1-6])$/i.test(String(it.code || '').trim())) && cleanSeries
+              ${(tx.sub === '호이스트부품' && /^(GG-200AC(?:-W)?|GG-600AC|PARTS0[1-6])$/i.test(String(it.code || '').trim())) && cleanSeries
                 ? `<div class="prod-code" style="font-size:17px;line-height:1.32;letter-spacing:-0.02em;" title="${escapeHtmlOra(cleanSeries)}">${escapeHtmlOra(cleanSeries)}</div>`
                 : (tx.main === '제작윈치' || tx.main === '주문제작' || tx.main === '무대설치용장비') && cleanSeries
                   ? `<div class="prod-code" style="font-size:15.5px;line-height:1.32;letter-spacing:-0.02em;" title="${escapeHtmlOra(cleanSeries)}">${escapeHtmlOra(cleanSeries)}</div>
@@ -6453,7 +6454,7 @@
           </div>
           <div class="prod-foot">
             <button type="button" class="pf-btn" onclick="openProductDetailByCode('${safeCode}')">${it.oraPdpReview?.photoOnly ? '상세 보기' : '상세·도면 보기'}</button>
-            <button type="button" class="pf-btn quote" onclick="prefillDivisionInquiry('${(tx.sub === '호이스트부품' && /^(GG-200AC|GG-600AC|PARTS0[1-6])$/i.test(String(it.code || '').trim())) && cleanSeries ? escapeHtmlOra(cleanSeries) : safeCode} 단가·재고·납기 상담 문의')">견적 문의</button>
+            <button type="button" class="pf-btn quote" onclick="prefillDivisionInquiry('${(tx.sub === '호이스트부품' && /^(GG-200AC(?:-W)?|GG-600AC|PARTS0[1-6])$/i.test(String(it.code || '').trim())) && cleanSeries ? escapeHtmlOra(cleanSeries) : safeCode} 단가·재고·납기 상담 문의')">견적 문의</button>
           </div>
         </div>`;
       }).join('')}</div>`;

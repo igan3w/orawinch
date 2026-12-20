@@ -1,6 +1,6 @@
 {
   "count": 671,
-  "version": "20261220-local22",
+  "version": "20261220-local25",
   "source": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site",
   "items": {
     "PCW5000": {
@@ -2813,10 +2813,9 @@
       "updatedAt": "2026-12-18T11:18:09+09:00"
     },
     "HLC-SIDE": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hlc1he-12whe",
-      "kind": "guide",
-      "stagingId": "HLC1HE-12WHE",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "kind": "custom_html",
+      "path": "custom/HLC-SIDE.html",
+      "updatedAt": "20261220-local25"
     },
     "HKC": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hkc",
@@ -2837,10 +2836,9 @@
       "updatedAt": "2026-12-18T11:18:09+09:00"
     },
     "TRIPOD": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-vg-1",
-      "kind": "guide",
-      "stagingId": "VG-1",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "kind": "custom_html",
+      "path": "custom/TRIPOD.html",
+      "updatedAt": "20261220-local25"
     },
     "CT": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ct",
@@ -3551,10 +3549,9 @@
       "updatedAt": "2026-12-18T11:18:09+09:00"
     },
     "SB-W-SERIES": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sb-manual",
-      "kind": "guide",
-      "stagingId": "SB-MANUAL",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "kind": "custom_html",
+      "path": "custom/SB-W-SERIES.html",
+      "updatedAt": "20261220-local25"
     },
     "SR-SERIES": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sr-series",

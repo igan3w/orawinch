@@ -1,9 +1,18 @@
-/* 오라테크 공개 상품 주소: 새 창, 새로고침, 뒤로 가기의 동일 모델 보장 */
+/* 오라테크 공개 상품 주소: 새 창, 새로고침, 뒤로 가기의 동일 모델 보장 (P2 canonical · 네이버/카카오 광고 파라미터 보존) */
 (function (root, make) {
   const api = make();
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (!root) return;
   root.OraProductRouting = api;
+  function syncCanonical() {
+    if (!/^\/(?:orawinch\/)?(?:index\.html)?$/.test(root.location.pathname)) return;
+    const code = api.productKey(root.location.href);
+    const canonical = (code && api.canonicalForCode(code, 'https://www.orawinch.co.kr/')) || 'https://www.orawinch.co.kr/';
+    const canonicalEl = root.document.querySelector('link[rel="canonical"]');
+    const ogUrl = root.document.querySelector('meta[property="og:url"]');
+    if (canonicalEl && canonicalEl.href !== canonical) canonicalEl.href = canonical;
+    if (ogUrl && ogUrl.content !== canonical) ogUrl.content = canonical;
+  }
   root.document.addEventListener('DOMContentLoaded', function () {
     root.document.querySelectorAll('[data-ora-catalog-landing]').forEach(function (link) {
       const base = new URL(link.href);
@@ -13,17 +22,10 @@
       });
       link.href = base.toString();
     });
-    const path = api.productKey(root.location.href);
-    if (path && /^\/(?:orawinch\/)?(?:index\.html)?$/.test(root.location.pathname)) {
-      const canonical = api.canonicalForCode(path, 'https://www.orawinch.co.kr/');
-      if (canonical) {
-        const canonicalEl = root.document.querySelector('link[rel="canonical"]');
-        const ogUrl = root.document.querySelector('meta[property="og:url"]');
-        if (canonicalEl) canonicalEl.href = canonical;
-        if (ogUrl) ogUrl.content = canonical;
-      }
-    }
+    syncCanonical();
   });
+  root.addEventListener('hashchange', syncCanonical);
+  root.addEventListener('popstate', syncCanonical);
 })(typeof window === 'undefined' ? null : window, function () {
   'use strict';
   // Synced by tools/build-public-landings.py from public-landings.json.
