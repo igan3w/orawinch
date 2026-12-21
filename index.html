@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=ora2" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=ora2" />
   <!-- ORA_PWA_META_END -->
-  <meta name="description" content="운반하역기계 제작·공급 전문기업 오라테크(ORATECH). 포터블 엔진·36V/82V 무선 배터리 윈치, 220V/380V 전동윈치, 호이스트, 크레인, 유압·무대설비 전 모델 734종 정밀 제원 및 자체 A/S." />
+  <meta name="description" content="운반하역기계 제작·공급 전문기업 오라테크(ORATECH). 포터블 엔진·36V/82V 무선 배터리 윈치, 220V/380V 전동윈치, 호이스트, 크레인, 유압·무대설비 전 모델 718종 정밀 제원 및 자체 A/S." />
   <meta name="naver-site-verification" content="9b7aa981070ea9034dcc9b8efaabb30ed424356f" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.orawinch.co.kr/" />
@@ -24,7 +24,7 @@
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="오라테크 (ORATECH)" />
   <meta property="og:title" content="오라테크 — 윈치·호이스트·크레인 수입·공급·정비 전문기업" />
-  <meta property="og:description" content="포터블 엔진·36V/82V 무선 배터리 윈치, 220V/380V 전동윈치, 호이스트, 체인블럭, 유압하역기 734종 정밀 제원 및 자체 A/S · 상담 1600-5157" />
+  <meta property="og:description" content="포터블 엔진·36V/82V 무선 배터리 윈치, 220V/380V 전동윈치, 호이스트, 체인블럭, 유압하역기 718종 정밀 제원 및 자체 A/S · 상담 1600-5157" />
   <meta property="og:url" content="https://www.orawinch.co.kr/" />
   <meta property="og:image" content="https://www.orawinch.co.kr/ora_assets/clean_kit_pcw5000.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -51,7 +51,7 @@
       "addressCountry": "KR"
     },
     "openingHours": "Mo-Fr 08:30-18:00",
-    "description": "운반하역기계 제작·공급 전문기업 오라테크. 포터블 엔진·무선 배터리 윈치, 전동윈치, 호이스트, 체인블럭, 유압하역기, 크레인 734종 정밀 제원 및 자체 A/S."
+    "description": "운반하역기계 제작·공급 전문기업 오라테크. 포터블 엔진·무선 배터리 윈치, 전동윈치, 호이스트, 체인블럭, 유압하역기, 크레인 718종 정밀 제원 및 자체 A/S."
   }
   </script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -1224,15 +1224,14 @@
     .pdp-mobile-cta-bar {
       display: none; position: sticky; bottom: 0; left: 0; right: 0; z-index: 30;
       background: rgba(255,255,255,0.97); border-top: 1.5px solid #CBD5E1;
-      padding: 10px 8px; gap: 6px; box-shadow: 0 -6px 20px rgba(15,23,42,0.12);
+      padding: 10px 12px; gap: 8px; box-shadow: 0 -6px 20px rgba(15,23,42,0.12);
     }
     .pdp-mobile-cta-bar a, .pdp-mobile-cta-bar button {
-      flex: 1; min-width: 0; height: 46px; padding: 0 6px; border-radius: 8px; font-size: clamp(13px, 3.5vw, 14.5px); font-weight: 800;
-      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-      text-decoration: none; cursor: pointer; border: none; white-space: nowrap; letter-spacing: -0.02em;
+      flex: 1; height: 46px; border-radius: 8px; font-size: 15px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none; cursor: pointer; border: none;
     }
     .pdp-mobile-cta-call { background: #0B2A55; color: #FFFFFF; }
-    .pdp-mobile-cta-kakao { background: #FEE500; color: #191919; border: 1px solid #E5CE00 !important; }
     .pdp-mobile-cta-quote { background: #1155B0; color: #FFFFFF; }
     @media (max-width: 820px) {
       .pdp-ed-wrap { padding: 18px 14px 28px !important; }
@@ -1818,8 +1817,10 @@
     .recent-float-chip:hover { background: var(--cobalt); border-color: #93C5FD; }
     @media (max-width: 720px) {
       body { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
-      .ora-float-actions { display: none; }
-      .compare-dock { bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important; }
+      .ora-float-actions { right: 10px; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+      .ora-float-btn { height: 36px; padding: 0 12px; font-size: 13.5px; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22); }
+      .ora-float-btn.tel { display: none; }
+      .compare-dock { bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important; }
     }
 
     /* ==================== PDP 모달·표 모바일/PC 가독성 및 여백 정밀 보정 (2026-12-11) ==================== */
@@ -2412,38 +2413,28 @@
       .ora-ac-item--compact .ora-ac-meta { display: none; }
     }
   
-    /* #4 모바일 하단 고정 원터치 상담 바 (구형 .mobile-sticky-bar 통합 대체) */
-    .mobile-sticky-bar { display: none !important; }
+    /* #4 모바일 하단 고정 원터치 상담 바 */
     #oraMobileDock {
       display: none;
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 255;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 95;
       background: rgba(11,42,91,0.97); backdrop-filter: blur(8px);
       border-top: 1px solid rgba(255,255,255,0.16);
-      padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
       box-shadow: 0 -4px 18px rgba(0,0,0,0.22);
-      gap: 6px;
+      gap: 8px;
     }
     #oraMobileDock a, #oraMobileDock button {
-      flex: 1; min-width: 0; height: 44px; padding: 0 4px; border-radius: 9px; border: none;
-      font-size: 12.5px; font-weight: 800; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
-      text-decoration: none; white-space: nowrap; letter-spacing: -0.02em;
+      flex: 1; height: 44px; border-radius: 9px; border: none;
+      font-size: 13.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      text-decoration: none;
     }
     #oraMobileDock .md-call { background: #16A34A; color: #fff; }
-    #oraMobileDock .md-call .md-num { display: none; }
-    #oraMobileDock .md-kakao { background: #FEE500; color: #191919; }
     #oraMobileDock .md-quote { background: #F59E0B; color: #0F172A; }
     #oraMobileDock .md-cat { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
-    body.modal-open #oraMobileDock, body.ora-modal-open #oraMobileDock { display: none !important; }
-    @media (min-width: 420px) {
-      #oraMobileDock .md-call { flex: 1.3; }
-      #oraMobileDock .md-call .md-num { display: inline; }
-      #oraMobileDock .md-call .md-short { display: none; }
-      #oraMobileDock a, #oraMobileDock button { font-size: 13px; }
-    }
+    body.modal-open #oraMobileDock { display: none !important; }
     @media (max-width: 768px) {
       #oraMobileDock { display: flex; }
-      .ora-float-actions { display: none; }
       body { padding-bottom: 68px; }
     }
 
@@ -3189,7 +3180,7 @@
 
     <div id="mobileDrawer" class="mobile-drawer">
       <button type="button" onclick="closeMobileNav();scrollToSec('sec-about')">회사소개</button>
-      <button type="button" onclick="closeMobileNav();scrollToSec('sec-catalog')">제품소개 (<span class="js-model-count">734</span>종)</button>
+      <button type="button" onclick="closeMobileNav();scrollToSec('sec-catalog')">제품소개 (<span class="js-model-count">718</span>종)</button>
       <button type="button" onclick="closeMobileNav();scrollToSec('sec-lab')">사양·하중 계산</button>
       <button type="button" onclick="closeMobileNav();scrollToSec('sec-cases')">현장별 추천구성</button>
       <button type="button" onclick="closeMobileNav();scrollToSec('sec-install-gallery')">시공실적</button>
@@ -3238,7 +3229,7 @@
           </p>
           <div class="hero-cta-row">
             <button type="button" class="btn-primary-corp" onclick="scrollToSec('sec-catalog')">
-              <span>전 모델 <span class="js-model-count">734</span>종 제품소개</span>
+              <span>전 모델 <span class="js-model-count">718</span>종 제품소개</span>
               <svg class="svg-ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
             <button type="button" class="btn-outline-light" onclick="scrollToSec('sec-lab')">
@@ -3320,7 +3311,7 @@
       <!-- Bottom Precision Metric Rail -->
       <div class="hero-kpi-rail">
         <div class="kpi-cell">
-          <div class="kpi-num"><span class="js-model-count" style="font-size:inherit;color:inherit;margin:0;">734</span><span>종</span></div>
+          <div class="kpi-num"><span class="js-model-count" style="font-size:inherit;color:inherit;margin:0;">718</span><span>종</span></div>
           <div class="kpi-txt">전압·하중별 실측 제원표 및 외형 치수 도면 공개</div>
         </div>
         <div class="kpi-cell">
@@ -3723,7 +3714,7 @@
             <div id="carbonEngineerOutput" class="ai-output-box">
               <div style="color:#DBEAFE;font-size:15.5px;line-height:1.65;">
                 <b style="color:#FFFFFF;">현장 장비 선정 대기 중</b><br />
-                위 예시 버튼을 누르거나 현장 조건을 입력하시면 오라테크 <span class="js-model-count">649</span>종 전체 제원표와 수직 인양·제동 안전 기준에 맞춰 적합한 모델코드·부자재·주의사항을 안내합니다.
+                위 예시 버튼을 누르거나 현장 조건을 입력하시면 오라테크 <span class="js-model-count">718</span>종 전체 제원표와 수직 인양·제동 안전 기준에 맞춰 적합한 모델코드·부자재·주의사항을 안내합니다.
               </div>
             </div>
           </div>
@@ -3751,10 +3742,10 @@
       </div>
       <div class="sec-head">
         <div>
-          <h2 class="sec-title">전 모델 제품소개 (<span class="js-model-count">734</span>종)</h2>
+          <h2 class="sec-title">전 모델 제품소개 (<span class="js-model-count">718</span>종)</h2>
         </div>
         <p class="sec-desc">
-          현재 조건 일치 <b class="mono" style="color:var(--cobalt);font-size:19.5px;" id="catalogResultCount">734</b>개 모델.
+          현재 조건 일치 <b class="mono" style="color:var(--cobalt);font-size:19.5px;" id="catalogResultCount">718</b>개 모델.
           카드를 클릭하면 상세 제원표, 외형 치수(mm) 도면 원본 확대, 실사용 영상까지 바로 확인하실 수 있습니다.
         </p>
       </div>
@@ -6963,7 +6954,6 @@
         adKeyword: ORA_AD_ATTR.adKeyword || '',
         utmSource: ORA_AD_ATTR.utmSource || '',
         utmCampaign: ORA_AD_ATTR.utmCampaign || '',
-        sessionId: (function () { try { return sessionStorage.getItem('ora_visitor_sid_v1') || ''; } catch (_) { return ''; } })(),
         device: window.innerWidth < 768 ? 'mobile' : 'pc',
         journey,
         landingUrl: ORA_AD_ATTR.landingUrl || window.location.href
@@ -7668,7 +7658,7 @@
     renderCompareDock();
     renderInstallGallery();
   </script>
-  <script>(function(){var s=document.createElement('script');var r=(location.protocol==='file:')?'.':(/github\.io$/i.test(location.hostname||'')?'/orawinch':'');s.src=r+'/orawinch-pdp-data.js?v=20261221-cta-pdf';s.onerror=function(){window.__oraCatalogRouteSettled=true;window.__oraOpenProductFromUrl();};document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');var r=(location.protocol==='file:')?'.':(/github\.io$/i.test(location.hostname||'')?'/orawinch':'');s.src=r+'/orawinch-pdp-data.js?v=20261218-mobile3';s.onerror=function(){window.__oraCatalogRouteSettled=true;window.__oraOpenProductFromUrl();};document.body.appendChild(s);})();</script>
 
   <script>
     window.dismissOraKeywordLandingBanner = function () {
@@ -7933,10 +7923,9 @@
 
   <!-- #4 모바일 하단 고정 원터치 상담 바 -->
   <nav id="oraMobileDock" aria-label="모바일 빠른 상담 바">
-    <a href="tel:1600-5157" class="md-call" aria-label="1600-5157 전화상담" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)">📞 <span class="md-num">1600-5157</span><span class="md-short">전화</span></a>
-    <button type="button" class="md-kakao" data-ora-kakao-cta="mobile_dock" aria-label="카카오톡 1:1 사진상담" onclick="openKakaoConsultAction()">💬 카톡</button>
-    <button type="button" class="md-quote" onclick="scrollToSec('sec-hq')">📝 견적</button>
-    <button type="button" class="md-cat" onclick="scrollToSec('sec-catalog');setTimeout(()=>document.getElementById('catalogSearchInput')?.focus(),400)">📦 검색</button>
+    <a href="tel:1600-5157" class="md-call" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1)">📞 1600-5157</a>
+    <button type="button" class="md-quote" onclick="scrollToSec('sec-hq')">📝 간편 견적</button>
+    <button type="button" class="md-cat" onclick="scrollToSec('sec-catalog');setTimeout(()=>document.getElementById('catalogSearchInput')?.focus(),400)">📦 제품 검색</button>
   </nav>
 
   <script>
@@ -8047,8 +8036,14 @@
         }
       } catch (_) {}
 
-      // 제원서 PDF 저장 계측은 비동기 로드되는 orawinch-pdp-data.js 내 printProductSpecSheet에서 직접 수행
-      // 비교표 A4 PDF 저장 훅
+      // 제원서/비교표 PDF 저장 훅
+      const origPdf = window.printProductSpecSheet;
+      if (typeof origPdf === 'function') {
+        window.printProductSpecSheet = function (code) {
+          window.trackOraEvent('pdf', code || 'spec');
+          return origPdf.apply(this, arguments);
+        };
+      }
       const origComparePdf = window.printCompareSheet;
       if (typeof origComparePdf === 'function') {
         window.printCompareSheet = function () {
@@ -8060,7 +8055,7 @@
         };
       }
 
-      // 전화/카톡/제조사 PDF 클릭 및 사양계산기 훅
+      // 전화/카톡 클릭 및 사양계산기 훅
       document.addEventListener('click', (e) => {
         const a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
         if (a) {
@@ -8069,18 +8064,10 @@
           if (window.fireAllAdConversions) window.fireAllAdConversions('call', 1);
           return;
         }
-        const ka = e.target && e.target.closest ? e.target.closest('a[href*="pf.kakao.com"], .ora-float-btn.kakao, [data-ora-kakao-cta]') : null;
+        const ka = e.target && e.target.closest ? e.target.closest('a[href*="pf.kakao.com"], .ora-float-btn.kakao') : null;
         if (ka) {
-          const pdpCode = (window.CURRENT_PDP_ITEM && window.CURRENT_PDP_ITEM.code) || 'kakao_chat';
-          window.trackOraEvent('kakao', pdpCode);
+          window.trackOraEvent('kakao', 'kakao_chat');
           if (window.fireAllAdConversions) window.fireAllAdConversions('kakao', 1);
-          return;
-        }
-        const pdfLink = e.target && e.target.closest ? e.target.closest('.pdp-ref-pill--pdf') : null;
-        if (pdfLink) {
-          const pdpCode = (window.CURRENT_PDP_ITEM && window.CURRENT_PDP_ITEM.code) || 'spec_pdf';
-          const lbl = String(pdfLink.textContent || '').replace(/[📄↗]/g, '').trim().slice(0, 60) || '제조사 PDF';
-          window.trackOraEvent('pdf', pdpCode, lbl);
           return;
         }
         const calcBtn = e.target && e.target.closest ? e.target.closest('#sec-lab button') : null;

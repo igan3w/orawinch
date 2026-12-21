@@ -30,7 +30,7 @@
   'use strict';
   // Synced by tools/build-public-landings.py from public-landings.json.
   const publishedCodes = new Set([
-    /* PUBLISHED_CODES_BEGIN */ "CP-500", "DU-250", "DU-300A", "DU-500K", "DU-시리즈", "DV-15000", "DV-9000", "GG-200AC", "GG-200AC-W", "PCW-3000LI", "PCW-5000", "PCW-5000HS", "PU-200B", "Y2-SERIES" /* PUBLISHED_CODES_END */
+    /* PUBLISHED_CODES_BEGIN */ "CP-500", "DU-300A", "DU-500K", "DU-시리즈", "DV-15000", "DV-9000", "GG-200AC", "PCW-3000LI", "PCW-5000", "PCW-5000HS", "PU-200B", "Y2-SERIES" /* PUBLISHED_CODES_END */
   ]);
   const isRoutingKey = key => /^(?:product|model)$/i.test(key);
   const clean = value => {
