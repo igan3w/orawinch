@@ -2637,6 +2637,7 @@
   function buildPcw3DSectionHtml(item) {
     const modelId = resolvePcw3DModelId(item);
     if (!modelId) return '';
+    const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     ensurePcw3DStyles();
     const base = `${getStaticRoot()}/ora_assets/pcw3d`;
     const encId = encodeURIComponent(modelId);
@@ -3079,6 +3080,7 @@
 
             <div style="display:grid;gap:9px;">
               <a href="tel:1600-5157" class="pdp-tel-btn" onclick="window.fireNaverConversion && window.fireNaverConversion('custom001', 1);" style="width:100%;min-height:48px;height:auto;padding:10px 14px;border-radius:5px;background:#0E448A;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 6px;font-size:clamp(14.5px,3.8vw,16.5px);font-weight:800;line-height:1.35;text-align:center;letter-spacing:-0.02em;box-sizing:border-box;"><span>전화상담 · 단가·재고 문의</span><span style="white-space:nowrap;">1600-5157</span></a>
+              <button type="button" data-ora-kakao-cta="pdp_hero" onclick="openKakaoConsultAction()" style="width:100%;height:46px;border-radius:5px;background:#FEE500;color:#191919;border:1px solid #E5CE00;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">💬 카카오톡 사진·재고 상담</button>
               <button type="button" onclick="requestConsultFromPdp(window.__SELECTED_PDP_SUBMODEL || '${esc(it.code)}')" style="width:100%;height:46px;border-radius:5px;background:#093268;color:#fff;border:none;font-size:16.5px;font-weight:800;cursor:pointer;">온라인 견적·사양 상담</button>
             </div>
           </div>
@@ -3268,8 +3270,9 @@
         </div>
       </div>
       <div class="pdp-mobile-cta-bar">
-        <a class="pdp-mobile-cta-call" href="tel:1600-5157">📞 1600-5157 전화</a>
-        <button type="button" class="pdp-mobile-cta-quote" onclick="requestConsultFromPdp(window.__SELECTED_PDP_SUBMODEL || '${esc(it.code)}')">📋 이 모델 견적 문의</button>
+        <a class="pdp-mobile-cta-call" href="tel:1600-5157">📞 전화상담</a>
+        <button type="button" class="pdp-mobile-cta-kakao" data-ora-kakao-cta="pdp_mobile_bar" onclick="openKakaoConsultAction()">💬 카톡상담</button>
+        <button type="button" class="pdp-mobile-cta-quote" onclick="requestConsultFromPdp(window.__SELECTED_PDP_SUBMODEL || '${esc(it.code)}')">📋 견적문의</button>
       </div>
     `;
 
@@ -3306,6 +3309,9 @@
       const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
       const it = (typeof CATALOG_ITEMS !== 'undefined' ? CATALOG_ITEMS : []).find(x => String(x.code || '').toUpperCase() === String(code || '').toUpperCase());
       if (!it) { alert('제품 정보를 찾을 수 없습니다.'); return; }
+      if (typeof window.trackOraEvent === 'function') {
+        window.trackOraEvent('pdf', it.code || code || 'spec', '제품 제원서 PDF');
+      }
       const hand = it.hand;
       const profile = reviewedPdpProfile(it);
       const variant = currentPdpVariant(it);
