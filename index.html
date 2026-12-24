@@ -19,6 +19,17 @@
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.orawinch.co.kr/" />
   <script src="./ora-product-routing.js?v=20261217-route2"></script>
+  <script>
+    // 모바일 광고 유입(?cat, ?q)은 소개 구간 없이 제품부터 보여준다. 첫 화면을 그리기 전에 정한다.
+    (function () {
+      try {
+        var sp = new URLSearchParams(location.search);
+        var kw = ['cat', 'q', 'n_keyword', 'utm_term'].some(function (k) { return (sp.get(k) || '').trim(); });
+        var pdp = sp.get('model') || sp.get('product') || /^#(product|model)=/i.test(location.hash);
+        if (kw && !pdp && matchMedia('(max-width: 768px)').matches) document.documentElement.classList.add('ora-ad-land');
+      } catch (_) {}
+    })();
+  </script>
   <meta name="keywords" content="오라테크, 전동윈치, 호이스트, LK호이스트, 대산이노텍, 쌍용리프트, 종혁산업, 런바윈치, 컴업윈치, 체인블럭, 레바블럭, 포크리프트, 테이블리프트, 핸드파레트, DC윈치, 유압윈치, 크레인" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ko_KR" />
@@ -3010,6 +3021,42 @@
       body.ora-kw-landing-active #sec-catalog .sec-head { margin-bottom: 10px; }
       body.ora-kw-landing-active #sec-catalog .sec-desc { display: none; }
     }
+    /* ==================== 모바일 광고 랜딩: 첫 화면에 제품 4개 + 견적 버튼 ==================== */
+    @media (max-width: 768px) {
+      html.ora-ad-land #heroShowcaseSection,
+      html.ora-ad-land #heroClassicSection,
+      html.ora-ad-land #sec-about,
+      html.ora-ad-land #sec-divisions,
+      html.ora-ad-land #sec-lab,
+      html.ora-ad-land #sec-catalog .sec-head,
+      html.ora-ad-land #sec-catalog .cat-tabs,
+      html.ora-ad-land #sec-catalog .btn-cmp-mini { display: none !important; }
+      html.ora-ad-land #sec-catalog { padding-top: 10px; }
+      html.ora-ad-land .ora-kw-landing-bar { display: flex; min-height: 46px; box-sizing: border-box; }
+      html.ora-ad-land .ora-kw-bar-title { font-size: 15.5px; }
+      html.ora-ad-land .ora-kw-btn-close { height: 34px; padding: 0 10px; font-size: 13px; }
+      html.ora-ad-land .ora-kw-btn-quote { height: 34px; padding: 0 12px; font-size: 14px; }
+      html.ora-ad-land #sec-catalog .catalog-toolbar { padding: 8px; margin-bottom: 10px; }
+      html.ora-ad-land #sec-catalog .subcat-tabs.show {
+        display: flex !important; flex-wrap: nowrap !important; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; padding-bottom: 8px; margin-bottom: 8px;
+      }
+      html.ora-ad-land #sec-catalog .subcat-tabs.show::-webkit-scrollbar { display: none; }
+      html.ora-ad-land #sec-catalog .sc-tab { flex: 0 0 auto; width: auto !important; min-height: 38px; padding: 0 12px !important; white-space: nowrap; }
+      html.ora-ad-land #sec-catalog .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      html.ora-ad-land .prod-top { padding: 5px 10px; min-height: 0; }
+      html.ora-ad-land .prod-cat { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      html.ora-ad-land .prod-img-wrap { height: 104px; min-height: 0; padding: 4px; }
+      html.ora-ad-land .prod-img-wrap img { max-height: 96px; }
+      html.ora-ad-land .prod-body { padding: 8px 10px; gap: 4px; }
+      html.ora-ad-land .prod-code { font-size: 17px !important; }
+      html.ora-ad-land .prod-series { font-size: 13.5px !important; }
+      html.ora-ad-land .prod-cap-clean { padding: 5px 8px; }
+      html.ora-ad-land .prod-cap-clean .k { display: none; }
+      html.ora-ad-land .prod-cap-clean .v { font-size: 15px !important; text-align: left; }
+      html.ora-ad-land .pf-btn { height: 44px; padding: 0 4px; font-size: 14.5px; white-space: nowrap; }
+      html.ora-ad-land .pf-btn .pf-long { display: none; }
+    }
     /* ==================== PC 분류 필터 가독성·크기 대폭 개선 (769px 이상) ==================== */
     @media (min-width: 769px) {
       #sec-catalog .catalog-toolbar {
@@ -5373,14 +5420,20 @@
       const hdr = document.querySelector('.site-header');
       if (hdr && !hdr.contains(ev.target)) closeMobileNav();
     });
+    // 광고 랜딩에서 숨긴 소개 구간을 되돌린다 (메뉴·로고·전체 보기)
+    function exitOraAdLanding() {
+      document.documentElement.classList.remove('ora-ad-land');
+    }
     function scrollToSec(id) {
       closeMobileNav();
+      if (['sec-about', 'sec-divisions', 'sec-lab'].includes(id)) exitOraAdLanding();
       const target = document.getElementById(id);
       if (!target) return;
       const hdr = document.querySelector('.site-header');
       const offset = (hdr ? hdr.getBoundingClientRect().height : 72);
       const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
-      window.scrollTo({ top, behavior: 'smooth' });
+      // 광고 랜딩은 목록이 길어 부드러운 스크롤이 견적 양식까지 닿지 못한다. 바로 이동한다.
+      window.scrollTo({ top, behavior: document.documentElement.classList.contains('ora-ad-land') ? 'instant' : 'smooth' });
     }
     function clearHqInquiryFeedback() {
       const fb = document.getElementById('hqInquiryFeedback');
@@ -6384,7 +6437,7 @@
             </div>
           </div>
           <div class="prod-foot">
-            <button type="button" class="pf-btn" onclick="openProductDetailByCode('${safeCode}')">${it.oraPdpReview?.photoOnly ? '상세 보기' : '상세·도면 보기'}</button>
+            <button type="button" class="pf-btn" onclick="openProductDetailByCode('${safeCode}')">${it.oraPdpReview?.photoOnly ? '상세<span class="pf-long"> 보기</span>' : '상세·도면<span class="pf-long"> 보기</span>'}</button>
             <button type="button" class="pf-btn quote" onclick="prefillDivisionInquiry('${(tx.sub === '호이스트부품' && /^(GG-200AC(?:-W)?|GG-600AC|PARTS0[1-6])$/i.test(String(it.code || '').trim())) && cleanSeries ? escapeHtmlOra(cleanSeries) : safeCode} 단가·재고·납기 상담 문의')">견적 문의</button>
           </div>
         </div>`;
@@ -7062,6 +7115,7 @@
         if (el && __isOraModalVisible(el) && typeof closeModalById === 'function') closeModalById(id);
       });
       document.getElementById('mobileDrawer')?.classList.remove('open');
+      exitOraAdLanding();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -7682,6 +7736,12 @@
         try { filterByCategory('전체', { noScroll: true }); } catch (_) {}
       }
       if (typeof renderCatalog === 'function') renderCatalog();
+      if (document.documentElement.classList.contains('ora-ad-land')) {
+        // 위쪽 구간이 다시 나타나도 보던 제품 목록 위치를 유지한다
+        exitOraAdLanding();
+        const hdr = document.querySelector('.site-header');
+        window.scrollTo({ top: document.getElementById('sec-catalog').getBoundingClientRect().top + window.scrollY - (hdr ? hdr.offsetHeight : 0), behavior: 'instant' });
+      }
       try {
         const u = new URL(window.location.href);
         ['cat', 'q', 'n_keyword', 'utm_term'].forEach(k => u.searchParams.delete(k));
@@ -7739,7 +7799,25 @@
           }
         };
 
-        if (cat || q) {
+        if (document.documentElement.classList.contains('ora-ad-land')) {
+          const land = () => {
+            applyUrlLandingFilter(false);
+            const tab = document.querySelector('#catalogSubTabs .sc-tab.active');
+            if (tab) tab.parentElement.scrollLeft = tab.offsetLeft - tab.parentElement.offsetLeft - 8;
+          };
+          land();
+          if (!window.__oraCatalogRouteSettled) {
+            // 전체 목록을 받기 전에는 일부 개수나 '모델이 없습니다'를 보여주지 않는다
+            document.getElementById('oraKwBarTitle').textContent = `🔎 '${cat || q}' 제품`;
+            if (!getFilteredCatalog().length) document.getElementById('catalogContainer').innerHTML = '<div style="padding:40px 12px;text-align:center;font-size:16px;color:#475569;">제품 목록을 불러오는 중입니다.</div>';
+            setTimeout(() => { if (!window.__oraCatalogRouteSettled) land(); }, 6000);
+          }
+          // 카탈로그를 다 받으면 개수를 맞춘다. 그새 '전체 보기'나 다른 분류를 눌렀으면 건드리지 않는다.
+          const chosen = STATE.cat + '|' + STATE.subCat;
+          window.addEventListener('oraCatalogReady', () => {
+            if (document.documentElement.classList.contains('ora-ad-land') && chosen === STATE.cat + '|' + STATE.subCat) land();
+          }, { once: true });
+        } else if (cat || q) {
           setTimeout(() => applyUrlLandingFilter(true), 220);
           window.addEventListener('oraCatalogReady', () => {
             applyUrlLandingFilter(!didScrollToCatalog);
