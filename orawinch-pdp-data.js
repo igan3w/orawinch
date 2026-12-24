@@ -1815,6 +1815,36 @@
     return fetch(url);
   }
 
+  // 관리자 페이지에서 직접 고친 값(rec.adminEdited)은 여기 미리 정해 둔 값보다 우선한다.
+  // 시리즈 하나가 여러 모델로 나뉘어 있으면 어느 모델 값인지 알 수 없으므로 하중·사진은 1:1일 때만 바꾼다.
+  function applyAdminEdits(items, records) {
+    const edited = new Map(records.filter(r => Array.isArray(r.adminEdited) && r.adminEdited.length).map(r => [r.id, r]));
+    if (!edited.size) return;
+    const shared = {};
+    for (const it of items) if (edited.has(it.oraId)) shared[it.oraId] = (shared[it.oraId] || 0) + 1;
+    const compact = s => String(s || '').toUpperCase().replace(/[^0-9A-Z가-힣]/g, '');
+    for (const it of items) {
+      const rec = edited.get(it.oraId);
+      if (!rec || (shared[rec.id] > 1 && compact(rec.code) !== compact(it.code))) continue;
+      const has = k => rec.adminEdited.includes(k) && String(rec[k] || '').trim();
+      if (has('name')) { it.oraName = rec.name; it.series = `[${rec.subCat || rec.cat}] ${rec.name}`; }
+      if (has('cap')) {
+        const review = it.oraPdpReview;
+        if (review && Array.isArray(review.specs)) {
+          // 상세 제원에 옛 하중이 남아 서로 다른 값이 보이지 않게 한다
+          let at = review.specs.findIndex(r => r[1] === it.cap);
+          if (at < 0) at = review.specs.findIndex(r => /하중|용량|견인|적재|능력/.test(r[0]) && /\d\s*(kg|톤|ton|t|lb)/i.test(r[1]));
+          if (at >= 0 && review.specs[at][1] !== rec.cap) it.oraPdpReview = { ...review, specs: review.specs.map((r, n) => (n === at ? [r[0], rec.cap, ...r.slice(2)] : r)) };
+        }
+        it.cap = extractCapAndRopeFromOra(rec).cap;
+      }
+      if (has('specSummary')) it.spec = rec.specSummary;
+      if (has('thumbLocal')) it.img = window.proxyOraImg(rec.thumbLocal);
+      delete it._cachedHay;
+      delete it._cachedHayAlias;
+    }
+  }
+
   async function bootstrapFullOraCatalog() {
     if (typeof CATALOG_ITEMS === 'undefined' || !Array.isArray(CATALOG_ITEMS)) return;
     try {
@@ -1986,6 +2016,7 @@
       }
 
       CATALOG_ITEMS.forEach(applyVerifiedPdpItem);
+      applyAdminEdits(CATALOG_ITEMS, fullList);
 
       // 총 모델 수 및 탭/카탈로그/모델찾기 UI 즉시 갱신
       document.querySelectorAll('.js-model-count').forEach(el => {

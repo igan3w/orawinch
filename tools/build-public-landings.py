@@ -17,6 +17,8 @@ MANIFEST = ROOT / 'tools/public-landings.json'
 CATALOG = ROOT / 'tools/catalog-landings.json'
 # Reachable by direct URL but deliberately kept out of the sitemap and share links.
 UNLISTED = {'DU-250', 'GG-200AC-W'}
+# Older pages kept on purpose although the products are hidden.
+KEEP = {'FJ-CB-05T', 'FJ-CB-10T', 'VM050'}
 esc = lambda string: html.escape(string, quote=True)
 
 CSS = """
@@ -202,6 +204,16 @@ def main():
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding='utf-8', newline='\n')
+    # Pages of products that were hidden, deleted or lost their specs.
+    for path in (ROOT / 'product').glob('*/index.html'):
+        if path in outputs or path.parent.name in KEEP or 'data-ora-catalog-landing' not in path.read_text(encoding='utf-8'):
+            continue
+        if args.check:
+            stale.append(f'{path.relative_to(ROOT)} (no longer listed)')
+        else:
+            path.unlink()
+            path.parent.rmdir()
+            print('Removed', path.parent.name)
     if stale:
         raise SystemExit('Out of date: ' + ', '.join(stale))
     print(f'Checked {len(codes)} listed model landings and {len(all_keys)} category landings.')

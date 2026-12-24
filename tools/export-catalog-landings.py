@@ -4,13 +4,16 @@
 Reads the rendered catalog (read-only) and writes tools/catalog-landings.json.
 Skipped on purpose: products pending verification, products without an own photo,
 "see drawing / ask us" specs, and spec tables that belong to another model.
-Usage: python tools/export-catalog-landings.py [site url]   (needs playwright + a Chromium/Edge path in ORA_TEST_CHROMIUM)
+Usage: python tools/export-catalog-landings.py [--local]   (needs playwright; ORA_TEST_CHROMIUM = Chromium/Edge path)
+--local reads this checkout instead of the live site, so pages can be built in the same change as the catalog.
 """
 import json
+import mimetypes
 import os
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'tools/catalog-landings.json'
@@ -86,14 +89,29 @@ def record(item):
             'tips': [clean(t) for t in item['tips'][:2]]}
 
 
+def serve_checkout(route):
+    path = unquote(urlsplit(route.request.url).path).lstrip('/')
+    file = (ROOT / path).resolve()
+    if file.is_dir():
+        file /= 'index.html'
+    if not file.is_relative_to(ROOT) or not file.is_file():
+        return route.fulfill(status=404, body='')
+    kind = mimetypes.guess_type(file.name)[0] or 'application/octet-stream'
+    route.fulfill(status=200, content_type=kind + ('; charset=utf-8' if file.suffix in ('.html', '.js', '.json') else ''), body=file.read_bytes())
+
+
 def main():
     from playwright.sync_api import sync_playwright
-    url = sys.argv[1] if len(sys.argv) > 1 else 'https://www.orawinch.co.kr/'
+    url = 'https://www.orawinch.co.kr/'
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get('ORA_TEST_CHROMIUM') or None)
         ctx = browser.new_context(service_workers='block')
         ctx.route('**/api/public/analytics/**', lambda r: r.abort())
         ctx.route('**/wcs.naver.*/**', lambda r: r.abort())
+        if '--local' in sys.argv:
+            ctx.route(re.compile(r'^https://www\.orawinch\.co\.kr/'), serve_checkout)
+            # Hidden products are marked in the catalog itself, so the admin server is not needed.
+            ctx.route('**/api/public/homepage-config*', lambda r: r.fulfill(status=200, headers={'Access-Control-Allow-Origin': '*'}, json={'ok': True}))
         page = ctx.new_page()
         page.goto(url, wait_until='domcontentloaded')
         page.wait_for_function('window.__oraCatalogRouteSettled===true', timeout=45000)
@@ -109,6 +127,9 @@ def main():
         bodies |= {body, json.dumps(r['specs'])}
         kept[r['code']] = r
     ordered = [kept[i['code']] for i in items if i['code'] in kept]
+    before = len(json.loads(OUT.read_text(encoding='utf-8'))) if OUT.exists() else 0
+    if len(ordered) < before * 0.8:
+        raise SystemExit(f'Only {len(ordered)} products qualify (was {before}). Nothing written.')
     OUT.write_text('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in ordered) + '\n]\n', encoding='utf-8', newline='\n')
     print(f'{len(items)} products read, {len(ordered)} have enough own specs.')
 
