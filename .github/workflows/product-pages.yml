@@ -1,0 +1,37 @@
+# 관리자 페이지에서 제품을 고치면 검색용 제품 페이지와 사이트맵도 다시 만든다
+name: product pages
+on:
+  push:
+    branches: [main]
+    paths: [ora_catalog_full.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: product-pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.49.1 && playwright install --with-deps chromium
+      - run: python tools/export-catalog-landings.py --local
+      - run: python tools/build-public-landings.py
+      - name: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add product category sitemap.xml ora-product-routing.js tools/catalog-landings.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(seo): 제품 페이지 갱신"
+          git pull --rebase origin main
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
