@@ -1479,6 +1479,30 @@
     return '실물 상세 사진';
   }
 
+  // 제원표 셀 → 그 셀이 처음 나오는 레코드. 모델마다 전체 표를 다시 훑지 않도록 목록당 한 번만 만든다.
+  const specCellIndexCache = new WeakMap();
+  function getSpecCellIndex(fullList) {
+    let idx = specCellIndexCache.get(fullList);
+    if (idx) return idx;
+    idx = { exact: new Map(), compact: new Map() };
+    fullList.forEach((rec, n) => {
+      if (String(rec.code || '').toUpperCase() === 'HANDCAR' || String(rec.slug || '').toLowerCase().includes('special/handcar')) return;
+      if (!Array.isArray(rec.specTables)) return;
+      for (const tbl of rec.specTables) {
+        for (const row of tbl) {
+          for (const cell of row) {
+            const c = String(cell || '').toUpperCase().replace(/\s+/g, '');
+            if (!idx.exact.has(c)) idx.exact.set(c, n);
+            const compact = c.replace(/[^A-Z0-9]/g, '');
+            if (!idx.compact.has(compact)) idx.compact.set(compact, n);
+          }
+        }
+      }
+    });
+    specCellIndexCache.set(fullList, idx);
+    return idx;
+  }
+
   function findMatchingOraRecordForCurated(item, fullList) {
     if (item.hand) return fullList.find(r => r.id === item.hand.id) || null;
     const code = String(item.code || '').toUpperCase();
@@ -1492,21 +1516,9 @@
 
     // 1) 스펙 테이블 셀 안에 정확히 모델코드가 있는 경우 최우선 매칭 (예: PU-200B -> winch/electric/PU)
     // 단, 특수장비(HANDCAR 등)가 다른 기본 윈치(PU-200B 등)의 제원을 인용한 경우는 제외
-    for (const rec of fullList) {
-      if (String(rec.code || '').toUpperCase() === 'HANDCAR' || String(rec.slug || '').toLowerCase().includes('special/handcar')) continue;
-      if (Array.isArray(rec.specTables)) {
-        for (const tbl of rec.specTables) {
-          for (const row of tbl) {
-            for (const cell of row) {
-              const c = String(cell || '').toUpperCase().replace(/\s+/g, '');
-              if (c === code || c.replace(/[^A-Z0-9]/g, '') === codeCompact) {
-                return rec;
-              }
-            }
-          }
-        }
-      }
-    }
+    const cellIdx = getSpecCellIndex(fullList);
+    const hitNo = Math.min(cellIdx.exact.get(code) ?? Infinity, cellIdx.compact.get(codeCompact) ?? Infinity);
+    if (hitNo !== Infinity) return fullList[hitNo];
 
     // 2) 코드 직접 매칭 (하이픈 무시)
     for (const rec of fullList) {
@@ -1793,7 +1805,14 @@
     const loc = typeof location === 'undefined' ? null : location;
     const localOrMirror = loc && (loc.protocol === 'file:' || /(^|\.)onrender\.com$/i.test(loc.hostname || ''));
     const catalogRoot = localOrMirror ? 'https://www.orawinch.co.kr' : getStaticRoot();
-    return fetch(`${catalogRoot}/ora_catalog_full.json?v=${ver}`);
+    const url = `${catalogRoot}/ora_catalog_full.json?v=${ver}`;
+    const early = typeof window !== 'undefined' && window.__oraCatalogEarly;
+    if (early && url.endsWith(early.url)) {
+      window.__oraCatalogEarly = null;
+      const res = await early.res;
+      if (res && res.ok && !res.bodyUsed) return res;
+    }
+    return fetch(url);
   }
 
   async function bootstrapFullOraCatalog() {

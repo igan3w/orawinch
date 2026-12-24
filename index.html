@@ -20,11 +20,18 @@
   <link rel="canonical" href="https://www.orawinch.co.kr/" />
   <script src="./ora-product-routing.js?v=20261217-route2"></script>
   <script>
+    // 전체 카탈로그를 화면 그리기와 동시에 받는다 (orawinch-pdp-data.js 의 fetchOraCatalogJson 이 이어받음)
+    if (/(^|\.)orawinch\.co\.kr$/i.test(location.hostname)) {
+      window.__oraCatalogEarly = { url: '/ora_catalog_full.json?v=20261218-specfix1' };
+      window.__oraCatalogEarly.res = fetch(window.__oraCatalogEarly.url).catch(function () { return null; });
+    }
+  </script>
+  <script>
     // 모바일 광고 유입(?cat, ?q)은 소개 구간 없이 제품부터 보여준다. 첫 화면을 그리기 전에 정한다.
     (function () {
       try {
         var sp = new URLSearchParams(location.search);
-        var kw = ['cat', 'q', 'n_keyword', 'utm_term'].some(function (k) { return (sp.get(k) || '').trim(); });
+        var kw = ['cat', 'q', 'utm_term'].some(function (k) { return (sp.get(k) || '').trim(); });
         var pdp = sp.get('model') || sp.get('product') || /^#(product|model)=/i.test(location.hash);
         if (kw && !pdp && matchMedia('(max-width: 768px)').matches) document.documentElement.classList.add('ora-ad-land');
       } catch (_) {}
@@ -65,7 +72,7 @@
     "description": "운반하역기계 제작·공급 전문기업 오라테크. 포터블 엔진·무선 배터리 윈치, 전동윈치, 호이스트, 체인블럭, 유압하역기, 크레인 718종 정밀 제원 및 자체 A/S."
   }
   </script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -7708,11 +7715,12 @@
     calcFieldPhysics();
     updateFinderPreviewCount();
     renderFilterBars();
-    renderCatalog();
+    // 광고 유입은 곧바로 분류를 적용해 다시 그리므로 전체 목록을 먼저 그리지 않는다
+    if (!document.documentElement.classList.contains('ora-ad-land')) renderCatalog();
     renderCompareDock();
     renderInstallGallery();
   </script>
-  <script>(function(){var s=document.createElement('script');var r=(location.protocol==='file:')?'.':(/github\.io$/i.test(location.hostname||'')?'/orawinch':'');s.src=r+'/orawinch-pdp-data.js?v=20261218-mobile3';s.onerror=function(){window.__oraCatalogRouteSettled=true;window.__oraOpenProductFromUrl();};document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');var r=(location.protocol==='file:')?'.':(/github\.io$/i.test(location.hostname||'')?'/orawinch':'');s.src=r+'/orawinch-pdp-data.js?v=20261224-fast1';s.onerror=function(){window.__oraCatalogRouteSettled=true;window.__oraOpenProductFromUrl();};document.body.appendChild(s);})();</script>
 
   <script>
     window.dismissOraKeywordLandingBanner = function () {
@@ -7752,7 +7760,8 @@
       try {
         const sp = new URLSearchParams(window.location.search || '');
         const cat = (sp.get('cat') || '').trim();
-        const q = (sp.get('q') || sp.get('n_keyword') || sp.get('utm_term') || '').trim();
+        // n_keyword(네이버 자동추적)는 유입 집계에만 쓴다. 검색어로 쓰면 모델 직링크·브랜드 광고가 엉뚱한 목록으로 바뀐다.
+        const q = (sp.get('q') || sp.get('utm_term') || '').trim();
         let didScrollToCatalog = false;
 
         const showLandingBar = (labelText, matchedCount) => {
@@ -8111,6 +8120,19 @@
         if (!sessionStorage.getItem('ora_visit_logged')) {
           sessionStorage.setItem('ora_visit_logged', '1');
           window.trackOraEvent('visit', 'landing');
+        }
+      } catch (_) {}
+
+      // 화면을 보고 있던 시간이 10초를 넘으면 1회 기록 (제품을 누르지 않은 방문과 바로 나간 방문을 구분)
+      try {
+        if (!sessionStorage.getItem('ora_engage_logged')) {
+          let seen = 0;
+          const iv = setInterval(() => {
+            if (document.visibilityState !== 'visible' || ++seen < 10) return;
+            clearInterval(iv);
+            sessionStorage.setItem('ora_engage_logged', '1');
+            window.trackOraEvent('engage', '10s');
+          }, 1000);
         }
       } catch (_) {}
 
