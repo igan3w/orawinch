@@ -1,6 +1,6 @@
 {
-  "count": 671,
-  "version": "20261220-local25",
+  "count": 674,
+  "version": "20261228-cp-std-fix",
   "source": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site",
   "items": {
     "PCW5000": {
@@ -3891,6 +3891,21 @@
       "kind": "custom_html",
       "path": "custom/KT-1000T.html",
       "updatedAt": "20261220-local22"
+    },
+    "CP-200": {
+      "kind": "custom_html",
+      "path": "custom/CP-200.html",
+      "updatedAt": "20261228-cp-std-fix"
+    },
+    "CP-250": {
+      "kind": "custom_html",
+      "path": "custom/CP-250.html",
+      "updatedAt": "20261228-cp-std-fix"
+    },
+    "CP-300": {
+      "kind": "custom_html",
+      "path": "custom/CP-300.html",
+      "updatedAt": "20261228-cp-std-fix"
     },
     "CP-500T": {
       "kind": "custom_html",
