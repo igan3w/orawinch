@@ -2200,6 +2200,21 @@
     if (!modal || !it || modal.dataset.productCode !== it.code) return;
     const variant = resolvePdpSubModel(it, code);
     const cleanCode = variant?.code || '';
+    // CWG keeps the shared series controls. Only swap the embedded detail sheet.
+    const detailCode = cleanCode || it.code;
+    const frame = modal.querySelector('#pdpRichDetailFrame');
+    const isCwg151 = key => key === 'CWG-10151' || key === 'CWG-30151';
+    if (frame && (isCwg151(detailCode) || isCwg151(it.code) || isCwg151(window.__SELECTED_PDP_SUBMODEL))) {
+      const mf = window.__ORA_DETAIL_PAGE_MANIFEST;
+      const src = resolveManifestEntryUrl(mf?.items?.[detailCode], mf?.version);
+      if (src && src !== frame.getAttribute('src')) {
+        // A fresh frame avoids adding iframe history entries to the modal's back stack.
+        const sheet = frame.cloneNode(false);
+        sheet.src = src;
+        sheet.title = detailCode + ' 상세페이지';
+        frame.replaceWith(sheet);
+      }
+    }
     window.__SELECTED_PDP_SUBMODEL = cleanCode;
 
     modal.querySelectorAll('#pdpSubModelPills .pdp-submodel-pill').forEach(btn => {
