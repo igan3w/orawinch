@@ -2200,11 +2200,22 @@
     if (!modal || !it || modal.dataset.productCode !== it.code) return;
     const variant = resolvePdpSubModel(it, code);
     const cleanCode = variant?.code || '';
-    // CWG keeps the shared series controls. Only swap the embedded detail sheet.
+    // Keep the CWG series controls and sync the selected photo with the detail sheet.
     const detailCode = cleanCode || it.code;
     const frame = modal.querySelector('#pdpRichDetailFrame');
     const isCwg151 = key => key === 'CWG-10151' || key === 'CWG-30151';
-    if (frame && (isCwg151(detailCode) || isCwg151(it.code) || isCwg151(window.__SELECTED_PDP_SUBMODEL))) {
+    const cwgSwitch = isCwg151(detailCode) || isCwg151(it.code) || isCwg151(window.__SELECTED_PDP_SUBMODEL);
+    if (cwgSwitch) {
+      const photo = window.findOraCatalogItemByCode(detailCode)?.img;
+      const main = modal.querySelector('#pdpHeroMainImg');
+      if (photo && main) {
+        window.switchPdpMainImg(photo, null, 0);
+        main.alt = detailCode;
+        const gallery = window.__CURRENT_PDP_ZOOM_GALLERY;
+        if (gallery?.length) gallery[0] = { src: photo, caption: detailCode + ' 대표 사진 #1' };
+      }
+    }
+    if (frame && cwgSwitch) {
       const mf = window.__ORA_DETAIL_PAGE_MANIFEST;
       const src = resolveManifestEntryUrl(mf?.items?.[detailCode], mf?.version);
       if (src && src !== frame.getAttribute('src')) {
