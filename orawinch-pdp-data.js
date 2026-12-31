@@ -314,6 +314,7 @@
       ['공표 속도', '기본 Ø57 mm 12 m/min · 옵션 Ø85 mm 18 m/min'],
       ['구동 엔진 / 감속비', 'Honda GXH50 4행정 · 1.6 kW / 110:1'],
       ['적용 로프', PCW_ROPE + ' (권장 Ø12 mm)'],
+      ['엔진 작동 기울기', '±20° (작업 경사와 별도)'],
       ['자중 / 외형 치수', '16 kg / 371 × 366 × 366 mm']
     ], ['official/eng_pcw5000.jpg', 'PCW5000-Collection.jpg', 'pcw5000_all_angles.jpg']),
     'PCW-5000HS': verifiedPcwProfile('PCW5000 표준형과 드럼·감속비가 다른 고속형 캡스턴 견인윈치', [
@@ -322,6 +323,7 @@
       ['공표 속도', '기본 Ø85 mm 36 m/min · 옵션 Ø57 mm 24 m/min'],
       ['구동 엔진 / 감속비', 'Honda GXH50 4행정 · 1.6 kW / 53:1'],
       ['적용 로프', PCW_ROPE + ' (권장 Ø12 mm)'],
+      ['엔진 작동 기울기', '±20° (작업 경사와 별도)'],
       ['자중 / 외형 치수', '16 kg / 371 × 366 × 366 mm']
     ], [], [{ id: 'p4TPboSMhUg', title: 'Portable Winch PCW5000-HS / PCH1000 고객 산업 현장 사례' }]),
     'PCW-4000': {
@@ -348,7 +350,7 @@
         '자동 로프그립 해제 시 장력이 걸린 로프 반동에 주의하며 천천히 제어 해제하세요.',
         '로프 직경 및 최소 파단강도는 출고형 설명서를 함께 확인하세요.'
       ],
-      accessories: ['PCA-1205M (Ø10mm×50m 로프)', 'PCA-1274 (스윙도르래)', 'PCA-1290 (스키딩 콘)', 'PCA-0104 (등짐 운반 프레임)'],
+      accessories: ['설명서의 직경과 최소 파단강도를 충족하는 저신율 로프', 'PCA-1274 (스윙도르래)', 'PCA-1290 (스키딩 콘)', 'PCA-0104 (등짐 운반 프레임)'],
       youtube: [
         { id: 'Ga3i_zCDUcs', title: 'PCW-4000 소개 및 로프그립 시연' },
         { id: '12hSnHHZwBE', title: 'PCW-4000 산림 벌목 현장 테스트' },
@@ -378,7 +380,7 @@
       ],
       applications: ['차량 진입 불가 산악 작업', 'ATV·보트·소형 장비 견인', '경량 벌목·조경 작업', '산악 구조대 백팩 장비'],
       safetyTips: ['직결 구동 방식으로 공회전 중에도 드럼이 회전합니다. 견인 전용이며 인양용으로 사용하지 마세요.'],
-      accessories: ['PCA-1205M (Ø10mm×50m 로프)', 'PCA-1274 (스윙도르래)', 'PCA-0104 (등짐 운반 프레임)'],
+      accessories: ['설명서의 직경과 최소 파단강도를 충족하는 저신율 로프', 'PCA-1274 (스윙도르래)', 'PCA-0104 (등짐 운반 프레임)'],
       youtube: [
         { id: 'xdWxAJzQAzk', title: 'PCW-3000 현장 시연' },
         { id: 'WWln_Z0RFj4', title: 'PCW-3000 9.5kg 배낭 휴대 및 작업' }
@@ -396,7 +398,7 @@
       ['공표 속도', '1단 8.1 m/min · 2단 10.0 m/min · 3단 11.6 m/min'],
       ['감속비 / 보호등급', '200:1 / IPX3'],
       ['적용 로프', PCW_ROPE + ' (권장 Ø10 mm)'],
-      ['자중 / 외형 치수', '9.5 kg / 308 × 316 × 309 mm (제조사 자료 표기 순서)']
+      ['자중 / 외형 치수', '배터리 제외 9.4 kg / 302 × 318 × 310 mm']
     ], ['official/eng_pcw3000li.jpg', 'PCW3000Li-Collection.jpg'], [
       { id: 'kZb9gdurwpA', title: 'PCW3000-Li 배터리 무선 윈치 현장 시연' },
       { id: 'tQOPYnXXaBA', title: 'PCW3000-Li 3단 속도 및 현장 활용' }
@@ -436,15 +438,15 @@
       origin: '캐나다 (엔진: 일본 Maruyama)',
       tagline: '2행정 MARUYAMA 50cc 고출력 · 직선 1,200kg 산림 견인 윈치',
       specs: [
-        ['구동 엔진', 'Maruyama CER500W 2행정 고출력 엔진 (50cc)'],
+        ['구동 엔진', 'Maruyama CER500W 2행정 50 cc · 1.76 kW'],
         ['최대 직선 견인력', '1,200 kgf (PCW 시리즈 중 최고 단선 출력)'],
         ['견인 속도', '최대 12.2 m/min'],
-        ['적용 로프 규격', 'Ø10~12mm 더블브레이드 폴리에스터 로프'],
-        ['핵심 특장점', '2행정 특유의 강한 순간 토크 · 경사지 오일 제한 없음']
+        ['적용 로프 규격', 'Ø10~13 mm 저신율 이중편조 폴리에스터 · 최소 파단강도 25 kN'],
+        ['핵심 특장점', '2행정 엔진 · 운전 조건은 엔진 설명서 참조']
       ],
       highlights: [
         '단선 1,200kg의 높은 견인력과 2행정 엔진의 강한 순간 토크로 대형 원목 집재 및 급경사 벌목 현장에 알맞습니다.',
-        '오일팬이 없는 2행정 혼합유 방식이라 어떤 각도로 기울여도 윤활 문제가 발생하지 않습니다.'
+        '작업 전 엔진 설명서의 연료 혼합비와 설치 조건을 확인하세요.'
       ],
       applications: ['대경목 산림 벌목', '급경사 임업 집재', '고하중 오프로드 견인'],
       safetyTips: ['2행정 전용 오일과 휘발유를 권장 비율(50:1)로 정확히 혼합해 사용하세요.'],
@@ -1679,6 +1681,7 @@
   function applyCatalogPdpReview(it, rec, newCatalogItem = false) {
     const sameModel = rec && (newCatalogItem || String(rec.code || '').toUpperCase() === String(it.code || '').toUpperCase());
     if (sameModel) {
+      if (rec.summaryDimension) it.rope = rec.summaryDimension;
       if (!it.oraPdpReview && rec.pdpReview && typeof rec.pdpReview === 'object' && !Array.isArray(rec.pdpReview)) {
         it.oraPdpReview = rec.pdpReview;
       }
@@ -1723,6 +1726,16 @@
       }
     }
     applyCatalogPdpReview(it, null);
+    if (it.oraOwnDetail) {
+      // Do not inherit artwork or documentation from a different series variant.
+      it.oraName = it.oraPdpReview.tagline;
+      it.series = it.oraName;
+      it.oraMakerUrl = ''; it.oraPdfs = []; it.oraFeatures = [];
+      it.oraTextHints = []; it.oraYoutubeIds = []; it.cadImg = '';
+      it.oraCode = it.code;
+      it.searchAlias = [it.code,it.series,it.oraName,it.oraMaker].join(' ');
+      if (it.code === 'JCPT-1008HD') it.oraDetailImgs = [{url: 'details_hq/dt_897e1ea4861e.jpg',kind: 'detail'}];
+    }
     if (typeof handWinchItem === 'function') {
       const reviewed = handWinchItem(it.code);
       if (reviewed) {
@@ -1748,9 +1761,9 @@
       const li = code === 'PCW-3000LI';
       Object.assign(it, raw, {
         cap: hs ? '단선 최대 350 kg (기본 Ø85mm 드럼)' : '단선 최대 1,000 kg (기본 드럼)',
-        rope: PCW_ROPE, spec: hs ? '기본 Ø85 mm · 공표 속도 36 m/min · 견인 전용'
+        rope: PCW_ROPE, spec: hs ? '기본 Ø85 mm · 공표 속도 36 m/min · 엔진 작동각 ±20° · 견인 전용'
           : li ? '80/82V 배터리 · 기본 Ø76 mm · 3단 속도 · 견인 전용'
-            : '기본 Ø57 mm · 공표 속도 12 m/min · 견인 전용',
+            : '기본 Ø57 mm · 공표 속도 12 m/min · 엔진 작동각 ±20° · 견인 전용',
         oraSubCat: li ? '배터리윈치' : '엔진윈치',
         oraName: li ? '80/82V 무선 배터리 캡스턴 윈치' : hs ? '고속형 엔진 캡스턴 윈치' : '표준형 엔진 캡스턴 윈치',
         series: li ? 'Portable Winch 배터리 캡스턴 윈치' : 'Portable Winch 엔진 캡스턴 윈치',
@@ -1800,7 +1813,7 @@
   }
 
   async function fetchOraCatalogJson() {
-    const ver = '20261218-specfix1';
+    const ver = '20261231-review1';
     // Only the verified static export belongs in the public browser, including mirrors.
     const loc = typeof location === 'undefined' ? null : location;
     const localOrMirror = loc && (loc.protocol === 'file:' || /(^|\.)onrender\.com$/i.test(loc.hostname || ''));
@@ -1848,7 +1861,7 @@
   async function bootstrapFullOraCatalog() {
     if (typeof CATALOG_ITEMS === 'undefined' || !Array.isArray(CATALOG_ITEMS)) return;
     try {
-      const detailManifestUrl = `${getStaticRoot()}/ora_detail_pages/manifest.json?v=20261218-detailmode4`;
+      const detailManifestUrl = `${getStaticRoot()}/ora_detail_pages/manifest.json?v=20261231-review1`;
       const [res, cfgRes, mfRes] = await Promise.all([
         fetchOraCatalogJson(),
         fetch(`${getApiBase()}/api/public/homepage-config?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
@@ -2177,7 +2190,12 @@
       ? (cap.size === 1 ? [...cap][0] : cap.size === 0 ? fromHints(true) : '') : '');
     const ropeVal = explicitRope || (!it.oraPendingVerification
       ? (rope.size === 1 ? [...rope][0] : rope.size === 0 ? fromHints(false) : '') : '');
-    return { code: String(model.code).trim(), spec: String(model.spec || ''), capVal, ropeVal };
+    const own = String(it.code).trim().toUpperCase() === String(model.code).trim().toUpperCase();
+    return {
+      code: String(model.code).trim(), spec: String(model.spec || ''),
+      capVal: own ? explicitCap || structured(it.cap) : capVal,
+      ropeVal: own ? explicitRope || structured(it.rope) : ropeVal
+    };
   }
 
   function currentPdpVariant(it) {
@@ -2200,31 +2218,40 @@
     if (!modal || !it || modal.dataset.productCode !== it.code) return;
     const variant = resolvePdpSubModel(it, code);
     const cleanCode = variant?.code || '';
-    // Keep the CWG series controls and sync the selected photo with the detail sheet.
-    const detailCode = cleanCode || it.code;
-    const frame = modal.querySelector('#pdpRichDetailFrame');
-    const isCwg151 = key => key === 'CWG-10151' || key === 'CWG-30151';
-    const cwgSwitch = isCwg151(detailCode) || isCwg151(it.code) || isCwg151(window.__SELECTED_PDP_SUBMODEL);
-    if (cwgSwitch) {
-      const photo = window.findOraCatalogItemByCode(detailCode)?.img;
-      const main = modal.querySelector('#pdpHeroMainImg');
-      if (photo && main) {
-        window.switchPdpMainImg(photo, null, 0);
-        main.alt = detailCode;
-        const gallery = window.__CURRENT_PDP_ZOOM_GALLERY;
-        if (gallery?.length) gallery[0] = { src: photo, caption: detailCode + ' 대표 사진 #1' };
+    // Independent SKUs must use the same product renderer as a direct visit.
+    // A family alias, partial code, or catalog record ID is not a product match.
+    const target = cleanCode && window.findOraCatalogItemByCode(cleanCode);
+    if (target && target.code !== it.code && !target.hidden &&
+        String(target.code).toUpperCase() === cleanCode.toUpperCase()) {
+      const sourceCode = modal.querySelector('#pdpReturnToSeries')?.dataset.sourceCode || it.code;
+      const active = document.activeElement;
+      const fromSelect = active?.id === 'pdpSubModelSelect';
+      const fromPill = active?.classList.contains('pdp-submodel-pill');
+      // Rebuild the whole modal, including the photo gallery, share/print/quote
+      // actions and route. An item with no dedicated sheet uses its own basic PDP.
+      window.renderEnhancedProductDetailModal(target.code);
+      if (modal.dataset.productCode !== target.code) return;
+      const choices = pdpSubModels(target);
+      if (choices.some(m => String(m.code).trim() === target.code)) {
+        window.selectPdpSubModel(target.code);
       }
-    }
-    if (frame && cwgSwitch) {
-      const mf = window.__ORA_DETAIL_PAGE_MANIFEST;
-      const src = resolveManifestEntryUrl(mf?.items?.[detailCode], mf?.version);
-      if (src && src !== frame.getAttribute('src')) {
-        // A fresh frame avoids adding iframe history entries to the modal's back stack.
-        const sheet = frame.cloneNode(false);
-        sheet.src = src;
-        sheet.title = detailCode + ' 상세페이지';
-        frame.replaceWith(sheet);
+      // Some series lead to a product with a smaller selector or none at all.
+      if (sourceCode !== target.code && (choices.length < 2 ||
+          !choices.some(m => String(m.code).trim() === sourceCode))) {
+        const back = document.createElement('button');
+        back.id = 'pdpReturnToSeries';
+        back.type = 'button';
+        back.className = 'pdp-hero-trust-btn';
+        back.dataset.sourceCode = sourceCode;
+        back.textContent = '← ' + sourceCode + ' 모델 목록';
+        back.addEventListener('click', () => window.renderEnhancedProductDetailModal(sourceCode));
+        modal.querySelector('.pdp-ed-kpi-strip')?.before(back);
       }
+      if (fromSelect || fromPill) {
+        const focus = modal.querySelector(fromPill ? '.pdp-submodel-pill.active' : '#pdpSubModelSelect');
+        (focus || modal.querySelector('#pdpReturnToSeries'))?.focus({ preventScroll: true });
+      }
+      return;
     }
     window.__SELECTED_PDP_SUBMODEL = cleanCode;
 
@@ -2853,7 +2880,25 @@
     const baseAsset = getAssetBase();
     const profile = buildRichProfileForItem(it);
     const isDsTr = typeof isDsTrolley === 'function' && isDsTrolley(it);
+    // A category alone cannot establish a truck class, brake type or permitted operation.
+    if (!hand && !isDsTr && !it.oraPdpReview && !it.oraPcaRope && !it.oraAccessory &&
+        ['운반하역유압', '운반·유압·리프트', '수동하역제품', '수동하역·도르래'].includes(it.cat)) {
+      profile.tagline = it.oraName || it.oraSubCat || it.series;
+      profile.applications = [];
+      profile.specs = (profile.specs || []).filter(row => !/^구동 . 안전 장치/.test(row[0]));
+      profile.highlights = [it.spec, '허용하중과 사용 조건은 해당 형식의 명판과 제원표에서 확인하세요.'].filter(Boolean);
+      profile.safetyTips = ['실제 사용 조건이 제조사 설명서와 맞는지 확인하세요.'];
+      profile.eyebrow = it.oraSubCat || '형식별 사용 조건 확인';
+    }
+    if (!it.liftSafe && Array.isArray(profile.applications)) {
+      profile.applications = profile.applications.filter(a => a !== '무전원 현장 중량물 인양·고박');
+    }
     const _verifiedOraMaker = String(it.oraMaker || '').trim();
+    if (_verifiedOraMaker === '오라테크 공식공급' && !hand && !isDsTr) {
+      profile.makerLabel = '공급사';
+      profile.maker = '오라테크';
+      profile.specs = (profile.specs || []).map(row => /^제조사/.test(row[0]) ? ['공급사', '오라테크'] : row);
+    }
     if (!hand && !isDsTr && _verifiedOraMaker && _verifiedOraMaker !== '오라테크 공식공급') {
       profile.maker = _verifiedOraMaker;
       // 스펙표 내 제조사/브랜드 행 및 확정 원산지 화이트리스트 동기화 (대외무역법 준수: 검증된 정품 제조사만 단일 국가 표기)
@@ -2936,7 +2981,7 @@
     }));
     window.__CURRENT_PDP_ZOOM_GALLERY = allZoomGallery;
     const isVerifiedPCW = Boolean(VERIFIED_PCW_DOCS[it.code]);
-    const isBatteryPCW = it.code === 'PCW-3000LI';
+    const isBatteryPCW = ['PCW-3000LI','APW-6000'].includes(it.code);
     const puDrawing = it.code === 'PU-200B' ? detailZoomItems.find(d => /\/dt_5a9a90b07e2e\.jpg(?:\?|$)/.test(d.src)) : null;
     const makerLink = it.oraPcaRope
       ? 'https://www.portablewinch.ca/products/double-braided-polyester-ropes-o-12-mm'
@@ -3024,7 +3069,7 @@
 
     const bodyEl = document.getElementById('pdpModalBody');
     if (!bodyEl) return;
-    const richDetailUrl = findDetailPageHtmlUrl(it);
+    const richDetailUrl = it.oraOwnDetail ? '' : findDetailPageHtmlUrl(it);
     const useRichDetailHtml = Boolean(richDetailUrl && resolveProductDetailMode(it) === 'detail_html');
 
     bodyEl.innerHTML = `
@@ -3081,13 +3126,13 @@
                   if (/도비|롤러|타이다운|바이스/.test(sub)) return '중량물 운반·결속 공구';
                   return '수동 하역·인양 장비';
                 }
-                return it.liftSafe ? '수직 인양 가능 (브레이크 내장)' : '수평·경사 견인 전용';
+                return it.liftSafe ? '인양 용도 및 한도는 형식별 정격 확인' : '수평·경사 견인 전용';
               })()}</div>
               ${(it.cat === '제작윈치' || ['주문형','기본형','전동케이블포설','엔진케이블포설'].includes(String(it.oraSubCat || '')) || String(it.oraSubCat || '').startsWith('주문제작') || it.cat === '무대설치용장비') && (it.oraName || it.series)
                 ? `<h2 style="font-size:27px;font-weight:900;color:#093268;margin:0 0 8px 0;letter-spacing:-0.03em;line-height:1.28;">${esc(String(it.oraName || it.series).replace(/^\[[^\]]+\]\s*/, ''))}</h2>`
                 : `<h2 id="pdpHeroTitle" data-default="${esc(it.code)}" class="mono" style="font-size:36px;font-weight:900;color:#093268;margin:0 0 8px 0;letter-spacing:-0.03em;">${esc(it.code)}</h2>`}
               <div style="font-size:18.5px;font-weight:700;color:#0E448A;line-height:1.58;margin-bottom:6px;">${esc(profile.tagline)}</div>
-              <div style="font-size:16.5px;color:#5B6B82;">${esc(it.series)}</div>
+              <div style="font-size:16.5px;color:#5B6B82;">${it.series === profile.tagline ? "" : esc(it.series)}</div>
               ${(() => {
                 window.__SELECTED_PDP_SUBMODEL = '';
                 const sms = pdpSubModels(it);
@@ -3112,13 +3157,14 @@
 
               <div class="pdp-ed-kpi-strip">
                 <div class="pdp-ed-kpi-cell">
-                  <div class="pdp-ed-kpi-lbl">${hand ? esc(hand.label) : profile.capLabel ? esc(profile.capLabel) : isVerifiedPCW ? '최대 견인력' : '정격 하중'}</div>
+                  <div class="pdp-ed-kpi-lbl">${hand ? esc(hand.label) : profile.capLabel ? esc(profile.capLabel) : /^PCW-/.test(it.code) ? '최대 견인력' : it.oraPendingVerification ? '제원 확인' : it.cap === '규격별 맞춤 견적' ? '용량 안내' : '표기 용량'}</div>
                   <div id="pdpKpiCap" data-default="${esc(it.cap)}" class="pdp-ed-kpi-val mono" style="color:#0E448A;transition:background .25s;">${esc(it.cap)}</div>
                 </div>
                 <div class="pdp-ed-kpi-cell">
                   <div class="pdp-ed-kpi-lbl">${(() => {
                     if (hand) return handRopeLabel(it);
                     if (profile.ropeLabel) return esc(profile.ropeLabel);
+                    if (it.rope === '상세 도면·제원 참조') return '세부 규격';
                     const c = (it.oraSubCat || it.cat || '') + ' ' + (it.series || '');
                     if (/핸드파레트|파레트|파렛트|스태커|포크리프트/.test(c)) return '포크 · 양정';
                     if (/테이블|리프트|고소작업|대차|드럼/.test(c)) return '규격 · 상승높이';
@@ -3162,6 +3208,7 @@
           </div>
         </div>
 
+        ${ /^(PCW-5000|PCW-5000HS)$/.test(it.code) ? '<p class="pdp-rich-section">엔진 작동 기울기는 ±20°입니다. 작업 현장의 경사각과 구분해 주세요.</p>' : ''}
         ${buildPcw3DSectionHtml(it)}
 
         ${(() => {
@@ -3397,7 +3444,7 @@
       const capLabel = hand ? hand.label : (typeof displayOraCapacityLabel === 'function' ? displayOraCapacityLabel(it) : '용량 표기');
       const heroEl = document.getElementById('pdpHeroMainImg');
       const current = document.getElementById('pdpModal')?.dataset.productCode === it.code;
-      let imgSrc = profile?.photoOnly ? normImgUrl(it.img) : ((!hand && heroEl && heroEl.src) ? heroEl.src : (it.img || ''));
+      let imgSrc = profile?.photoOnly ? normImgUrl(it.img) : ((!hand && current && heroEl && heroEl.src) ? heroEl.src : (it.img || ''));
       // Reuse the loaded, same-model photo in the isolated print document.
       if (profile?.photoOnly && current && heroEl?.complete && heroEl.naturalWidth
           && normImgUrl(heroEl.currentSrc || heroEl.src) === imgSrc) {
@@ -3411,7 +3458,7 @@
       }
       const cleanName = String(it.oraName || it.series || it.code).replace(/^\[[^\]]+\]\s*/, '');
       const makerEl = document.querySelector('.pdp-ed-kpi-strip .pdp-ed-kpi-cell:nth-child(3) .pdp-ed-kpi-val');
-      const makerTxt = hand ? hand.maker : (profile?.photoOnly ? profile.maker : (makerEl ? makerEl.textContent.trim() : (it.maker || '오라테크 취급 정품')));
+      const makerTxt = hand ? hand.maker : (profile?.photoOnly ? profile.maker : (makerEl && current ? makerEl.textContent.trim() : (it.maker || '오라테크 취급 정품')));
       const feats = !hand && !variant
         ? (it.oraPdpReview ? (it.oraPdpReview.highlights || []) : (Array.isArray(it.oraTextHints) ? it.oraTextHints : [])).slice(0, 8)
         : [];

@@ -127,6 +127,15 @@ def lead_for(record, category):
     intro = record['tagline'] or f'{head}{category} 제품입니다'
     return f"{intro.rstrip('.')}. {' · '.join(facts)}".strip()
 
+def source_link(record):
+    url = record.get('source')
+    if not url:
+        return ''
+    if urlsplit(url).scheme != 'https':
+        raise ValueError('expected HTTPS manufacturer reference')
+    return f'<p><a href="{esc(url)}" target="_blank" rel="noopener noreferrer">제조사 자료 보기 ↗</a></p>\n'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='require committed output to match recipes')
@@ -141,6 +150,10 @@ def main():
         raise ValueError('unsafe or duplicate category key')
     product_names = {row[0]: row[1] for row in products}
     records = json.loads(CATALOG.read_text(encoding='utf-8'))
+    # Use the same reviewed data for the page, related titles, categories and JSON-LD.
+    reviews = manifest.get('verifiedSpecs', {})
+    for record in records:
+        record.update(reviews.get(record['code'], {}))
     groups = manifest['catalogCategories']  # key, menu name, heading, lead, note, catalog groups
     group_of = {sub: row for row in groups for sub in row[5]}
     by_code = {r['code']: r for r in records}
@@ -153,11 +166,11 @@ def main():
     members = {row[0]: [r for r in records if r['sub'] in row[5]] for row in groups}
     outputs = {}
     for code, title, tag, lead, note, category, *detail_label in products:
-        links = [(rel_page('category', category), cat_keys[category])] if category else []
-        r = by_code.get(code, {})
+        links = [(rel_page('category', category), group_of[cat_keys[category]][1] if cat_keys[category] in group_of else cat_keys[category])] if category else []
+        r = by_code.get(code) or reviews.get(code, {})
         outputs[ROOT / 'product' / code / 'index.html'] = markup(
             'product', code, title, tag, lead, note, {'product': code}, links, *(detail_label or [None]),
-            image=r.get('image', ''), specs=r.get('specs', ()), maker=r.get('maker', ''))
+            image=r.get('image', ''), specs=r.get('specs', ()), maker=r.get('maker', ''), body=source_link(r))
     for r in records:
         if r['code'] in codes:
             continue
@@ -169,7 +182,7 @@ def main():
         note = ' '.join(r['tips']) or (group[4] if group else manifest['defaultNote'])
         outputs[ROOT / 'product' / r['code'] / 'index.html'] = markup(
             'product', r['code'], r['title'], group[1] if group else r['sub'], lead_for(r, group[1] if group else r['sub']), note,
-            {'product': r['code']}, links, image=r['image'], specs=r['specs'], maker=r['maker'], related=related)
+            {'product': r['code']}, links, image=r['image'], specs=r['specs'], maker=r['maker'], body=source_link(r), related=related)
     for key, filter_name, title, lead, note, picks in categories:
         links = [(rel_page('product', code), product_names[code]) for code in picks]
         outputs[ROOT / 'category' / key / 'index.html'] = markup('category', key, title, filter_name, lead, note, {'cat': filter_name}, links,

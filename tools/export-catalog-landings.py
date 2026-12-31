@@ -12,11 +12,14 @@ import mimetypes
 import os
 import re
 import sys
+import subprocess
+from functools import cache
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'tools/catalog-landings.json'
+REVIEWS = json.loads((ROOT / 'tools/public-landings.json').read_text(encoding='utf-8')).get('verifiedSpecs', {})
 VAGUE = re.compile(r'참조|문의|확인 ?필요|사양 확인|맞춤 ?견적|원자료|사양별 확인|주문제작 사양|제조사 자료|자료 확인|하단|별도 확인|명판|(?:용량|구성별|모델별) 확인')
 BOILERPLATE = re.compile(r'출고 전 검수')
 SKIP_LABELS = {'모델 코드', '제품명', '시리즈 / 품명', '모델명', '모델', '사례 코드', '공개 자료', '설계 확인'}
@@ -56,15 +59,35 @@ def own_table_rows(code, tables):
     return out
 
 
+@cache
+def sparse_assets():
+    """Return tracked, unmaterialized images from a sparse checkout, never ordinary missing files."""
+    try:
+        saved = subprocess.run(
+            ['git', '-C', str(ROOT), 'ls-files', '-t', '-z', '--', 'ora_assets/'],
+            check=True, capture_output=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return set()
+    return {'/' + os.fsdecode(entry[2:]) for entry in saved.stdout.split(b'\0') if entry.startswith(b'S ')}
+
+
 def record(item):
     code, img = item['code'], item['img']
-    if item['pending'] or not img.startswith('/ora_assets/') or not (ROOT / img.lstrip('/')).is_file():
-        return None
     if not re.fullmatch(r'[A-Z0-9가-힣][A-Z0-9가-힣_.~-]{0,70}', code):
+        return None
+    # A few existing URLs need an explicit nameplate-check page instead of another model's data.
+    reviewed = REVIEWS.get(code, {})
+    if reviewed.get('nameplateOnly'):
+        return {'code': code, 'sub': item['sub'], 'maker': clean(item['maker']),
+                'image': '', 'cap': '', 'tips': [], **reviewed}
+    if item['pending'] or not img.startswith('/ora_assets/'):
+        return None
+    if not (ROOT / img.lstrip('/')).is_file() and img not in sparse_assets():
         return None
     rows = [(clean(a), clean(b)) for a, b in (r[:2] for r in item['specs'] if len(r) > 1)]
     if not rows:
-        rows = [(item['capLabel'].replace('용량 표기', '용량'), clean(item['cap'])), ('로프·규격', clean(item['rope']).replace('제조사 제원서 ', ''))]
+        rows = [(item['capLabel'].replace('용량 표기', '용량'), clean(item['cap'])), ('세부 규격' if re.search('포크|상판|테이블|하중 중심|높이|양정|거리|상승', str(item['rope'])) else '로프·규격', clean(item['rope']).replace('제조사 제원서 ', ''))]
         if not BOILERPLATE.search(item['spec']):
             pairs = [p.split(' : ', 1) for p in clean(item['spec']).split(' / ')]
             rows += pairs if all(len(p) == 2 for p in pairs) else [('주요 사양', clean(item['spec']))]
@@ -77,7 +100,7 @@ def record(item):
             continue
         seen.add(key)
         specs.append([label, value])
-    if sum(bool(re.search(r'\d', v)) for k, v in specs if k != '제조사') < 2:
+    if not reviewed.get('specs') and sum(bool(re.search(r'\d', v)) for k, v in specs if k != '제조사') < 2:
         return None
     name = clean(item['name'] or re.sub(r'^\[[^\]]+\]\s*', '', item['series']))
     if '·' in name and len(name) > 34:  # a brand-family heading, not a product name
@@ -86,7 +109,7 @@ def record(item):
     cap = clean(item['cap'])
     return {'code': code, 'name': name, 'sub': item['sub'], 'maker': clean(item['maker']).replace(' 공식공급', ''), 'image': img,
             'cap': '' if VAGUE.search(cap) else cap, 'tagline': clean(item['tagline']), 'specs': specs[:16],
-            'tips': [clean(t) for t in item['tips'][:2]]}
+            'tips': [clean(t) for t in item['tips'][:2]], **reviewed}
 
 
 def serve_checkout(route):
@@ -122,7 +145,7 @@ def main():
     for r in sorted(records, key=lambda r: -len(r['specs'])):
         body = json.dumps([r['name'], r['specs']], ensure_ascii=False)
         twin = r['code'][:-7] if r['code'].endswith('-SERIES') else r['code'] + '-SERIES'
-        if not r['name'] or body in bodies or twin in kept or json.dumps(r['specs']) in bodies:
+        if not r['name'] or body in bodies or (twin in kept and kept[twin].get('sub') == r.get('sub')) or json.dumps(r['specs']) in bodies:
             continue
         bodies |= {body, json.dumps(r['specs'])}
         kept[r['code']] = r

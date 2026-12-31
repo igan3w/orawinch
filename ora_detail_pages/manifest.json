@@ -1,6 +1,6 @@
 {
   "count": 698,
-  "version": "20261228-allfix1",
+  "version": "20261231-reviewed",
   "source": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site",
   "items": {
     "PCW5000": {
@@ -156,7 +156,7 @@
     "DU_SERIES": {
       "path": "custom/DU_SERIES.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T12:30:35+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "JHP-350D": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jhp-350d",
@@ -711,10 +711,10 @@
       "updatedAt": "2026-12-18T11:18:09+09:00"
     },
     "EPT-15Q": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ept-15q",
-      "kind": "guide",
+      "path": "verified/EPT-15Q.html",
+      "kind": "custom_html",
       "stagingId": "EPT-15Q",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "EPT-20Q": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ept-20q",
@@ -795,22 +795,22 @@
       "updatedAt": "2026-12-18T11:18:09+09:00"
     },
     "PT-20H": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pt-20h",
-      "kind": "guide",
+      "path": "verified/PT-20H.html",
+      "kind": "custom_html",
       "stagingId": "PT-20H",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "JH-PT-20H": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-pt-20h",
-      "kind": "guide",
+      "path": "verified/JH-PT-20H.html",
+      "kind": "custom_html",
       "stagingId": "JH-PT-20H",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "JH-PT-20H-1390": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-jh-pt-20h-1390",
-      "kind": "guide",
+      "path": "verified/JH-PT-20H-1390.html",
+      "kind": "custom_html",
       "stagingId": "JH-PT-20H-1390",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "PT-27R": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pt-27r",
@@ -825,10 +825,10 @@
       "updatedAt": "2026-12-18T11:18:09+09:00"
     },
     "T-60N": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-t-60n",
-      "kind": "guide",
+      "path": "verified/T-60N.html",
+      "kind": "custom_html",
       "stagingId": "T-60N",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "T-30Q-60Q": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-t-30q-60q",
@@ -843,16 +843,16 @@
       "updatedAt": "2026-12-18T11:18:09+09:00"
     },
     "PRS-200": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-prs-200",
-      "kind": "guide",
+      "path": "verified/PRS-200.html",
+      "kind": "custom_html",
       "stagingId": "PRS-200",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "PPE-200": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ppe-200",
-      "kind": "guide",
+      "path": "verified/PPE-200.html",
+      "kind": "custom_html",
       "stagingId": "PPE-200",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "PPK-200": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ppk-200",
@@ -1335,10 +1335,10 @@
       "updatedAt": "2026-12-18T11:18:09+09:00"
     },
     "HD-80A": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hd-80a",
-      "kind": "guide",
+      "path": "verified/HD-80A.html",
+      "kind": "custom_html",
       "stagingId": "HD-80A",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "PDJ-10": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-pdj-10",
@@ -1379,7 +1379,7 @@
     "CB-SERIES": {
       "path": "custom/CB-SERIES.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T12:30:35+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "VG-1": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-vg-1",
@@ -1510,7 +1510,7 @@
     "DL-SERIES": {
       "path": "custom/DL-SERIES.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T12:30:35+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "MT-1": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-mt-1",
@@ -1815,7 +1815,7 @@
     "RKEX-6000U-H": {
       "path": "custom/RKEX-6000U-H.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T12:30:35+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "CWG-3P": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-cwg-30375",
@@ -1994,7 +1994,7 @@
     "KIO": {
       "path": "custom/KIO.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T12:30:35+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "RYOUTA": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ryouta",
@@ -2167,7 +2167,7 @@
     "BHW": {
       "path": "custom/BHW.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T12:30:35+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "DV-6000S": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-dv-6000s",
@@ -2250,17 +2250,17 @@
     "RKEP-3500U-H": {
       "path": "custom/RKEP-3500U-H.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T12:30:35+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "RKEX-5000U-H": {
       "path": "custom/RKEX-5000U-H.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T12:30:35+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "RKEX-10000SG-H": {
       "path": "custom/RKEX-10000SG-H.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T12:30:35+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "HV-8-10": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hv-8-10",
@@ -2619,12 +2619,12 @@
     "ELEPHANT-H": {
       "path": "custom/ELEPHANT-H.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T12:30:35+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "DL": {
       "path": "custom/DL.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T12:30:35+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "S_SERIES": {
       "path": "parts_view.html?id=TIL-S15",
@@ -2815,7 +2815,7 @@
     "HLC-SIDE": {
       "kind": "custom_html",
       "path": "custom/HLC-SIDE.html",
-      "updatedAt": "20261220-local25"
+      "updatedAt": "20261231-reviewed"
     },
     "HKC": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-hkc",
@@ -2838,7 +2838,7 @@
     "TRIPOD": {
       "kind": "custom_html",
       "path": "custom/TRIPOD.html",
-      "updatedAt": "20261220-local25"
+      "updatedAt": "20261231-reviewed"
     },
     "CT": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-ct",
@@ -2955,16 +2955,16 @@
       "updatedAt": "2026-12-18T11:18:09+09:00"
     },
     "SY-SERIES": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sy-series",
-      "kind": "guide",
+      "path": "verified/SY-SERIES.html",
+      "kind": "custom_html",
       "stagingId": "SY-SERIES",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "DF-SERIES-SY": {
-      "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-df-series-sy",
-      "kind": "guide",
+      "path": "verified/DF-SERIES-SY.html",
+      "kind": "custom_html",
       "stagingId": "DF-SERIES-SY",
-      "updatedAt": "2026-12-18T11:18:09+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "SK-SERIES": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sk-series",
@@ -3551,7 +3551,7 @@
     "SB-W-SERIES": {
       "kind": "custom_html",
       "path": "custom/SB-W-SERIES.html",
-      "updatedAt": "20261220-local25"
+      "updatedAt": "20261231-reviewed"
     },
     "SR-SERIES": {
       "url": "https://oratech-readonly-staging-26.levelheron8.chatgpt.site/guide-sr-series",
@@ -3670,321 +3670,417 @@
     "BX-SERIES": {
       "path": "custom/BX-SERIES.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "BX": {
       "path": "custom/BX.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "C-21": {
       "path": "custom/C-21.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "DR": {
       "path": "custom/DR.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "DRH": {
       "path": "custom/DRH.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "DS-D1": {
       "path": "custom/DS-D1.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "DS-DSN": {
       "path": "custom/DS-DSN.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "DS-EXDSN": {
       "path": "custom/DS-EXDSN.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "DS-NDF": {
       "path": "custom/DS-NDF.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "DS-NDM": {
       "path": "custom/DS-NDM.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "DV-12": {
       "path": "custom/DV-12.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "DX15": {
       "path": "custom/DX15.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "DZ-025-05": {
       "path": "custom/DZ-025-05.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "DZ": {
       "path": "custom/DZ.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "ELEPHANT-M3": {
       "path": "custom/ELEPHANT-M3.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "EWH-100U": {
       "path": "custom/EWH-100U.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "GTD": {
       "path": "custom/GTD.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "KITO-LB": {
       "path": "custom/KITO-LB.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "KITO-M3": {
       "path": "custom/KITO-M3.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "LX-SERIES": {
       "path": "custom/LX-SERIES.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "MAX-CB": {
       "path": "custom/MAX-CB.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "MAX-LB": {
       "path": "custom/MAX-LB.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "SHB": {
       "path": "custom/SHB.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "SHK": {
       "path": "custom/SHK.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "STAGE-MOTOR": {
       "path": "custom/STAGE-MOTOR.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "SY-AC-C": {
       "path": "custom/SY-AC-C.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "SY-AC-L": {
       "path": "custom/SY-AC-L.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "SY-EX-C": {
       "path": "custom/SY-EX-C.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "SY-EX-L": {
       "path": "custom/SY-EX-L.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "SY-SHB": {
       "path": "custom/SY-SHB.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "SY-SHK": {
       "path": "custom/SY-SHK.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "SY-ST-C": {
       "path": "custom/SY-ST-C.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "SY-YA": {
       "path": "custom/SY-YA.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "V-TAL-CB": {
       "path": "custom/V-TAL-CB.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "V-TAL-LB": {
       "path": "custom/V-TAL-LB.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "Y2-SERIES": {
       "path": "custom/Y2-SERIES.html",
       "kind": "custom_guide",
-      "updatedAt": "2026-12-18T11:36:29+09:00"
+      "updatedAt": "20261231-reviewed"
     },
     "PU-300B": {
       "kind": "custom_html",
       "path": "custom/PU-300B.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "PU-500B": {
       "kind": "custom_html",
       "path": "custom/PU-500B.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "PU-3003B": {
       "kind": "custom_html",
       "path": "custom/PU-3003B.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "PU-5003B": {
       "kind": "custom_html",
       "path": "custom/PU-5003B.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "KT-500": {
       "kind": "custom_html",
       "path": "custom/KT-500.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "KT-500T": {
       "kind": "custom_html",
       "path": "custom/KT-500T.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "KT-500M": {
       "kind": "custom_html",
       "path": "custom/KT-500M.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "KT-1000": {
       "kind": "custom_html",
       "path": "custom/KT-1000.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "KT-1000T": {
       "kind": "custom_html",
       "path": "custom/KT-1000T.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "CP-200": {
       "kind": "custom_html",
       "path": "custom/CP-200.html",
-      "updatedAt": "20261228-cp-std-fix"
+      "updatedAt": "20261231-reviewed"
     },
     "CP-250": {
       "kind": "custom_html",
       "path": "custom/CP-250.html",
-      "updatedAt": "20261228-cp-std-fix"
+      "updatedAt": "20261231-reviewed"
     },
     "CP-300": {
       "kind": "custom_html",
       "path": "custom/CP-300.html",
-      "updatedAt": "20261228-cp-std-fix"
+      "updatedAt": "20261231-reviewed"
     },
-    "CP-500": { "kind": "custom_html", "path": "custom/model_detail.html?code=CP-500", "updatedAt": "20261228-allfix1" },
-    "CWG-30375": { "kind": "custom_html", "path": "custom/model_detail.html?code=CWG-30375", "updatedAt": "20261228-allfix1" },
-    "CWG-10077": { "kind": "custom_html", "path": "custom/model_detail.html?code=CWG-10077", "updatedAt": "20261228-allfix1" },
-    "CWG-10151": { "kind": "custom_html", "path": "custom/model_detail.html?code=CWG-10151", "updatedAt": "20261229-cwg1" },
-    "CWG-30075": { "kind": "custom_html", "path": "custom/model_detail.html?code=CWG-30075", "updatedAt": "20261228-allfix1" },
-    "CWG-30151": { "kind": "custom_html", "path": "custom/model_detail.html?code=CWG-30151", "updatedAt": "20261229-cwg1" },
-    "GX-200": { "kind": "custom_html", "path": "custom/model_detail.html?code=GX-200", "updatedAt": "20261228-allfix1" },
-    "GX-201": { "kind": "custom_html", "path": "custom/model_detail.html?code=GX-201", "updatedAt": "20261228-allfix1" },
-    "GX-202": { "kind": "custom_html", "path": "custom/model_detail.html?code=GX-202", "updatedAt": "20261228-allfix1" },
-    "GX-252": { "kind": "custom_html", "path": "custom/model_detail.html?code=GX-252", "updatedAt": "20261228-allfix1" },
-    "GX-300": { "kind": "custom_html", "path": "custom/model_detail.html?code=GX-300", "updatedAt": "20261228-allfix1" },
-    "GX-301": { "kind": "custom_html", "path": "custom/model_detail.html?code=GX-301", "updatedAt": "20261228-allfix1" },
-    "YT-250": { "kind": "custom_html", "path": "custom/model_detail.html?code=YT-250", "updatedAt": "20261228-allfix1" },
-    "YT-300": { "kind": "custom_html", "path": "custom/model_detail.html?code=YT-300", "updatedAt": "20261228-allfix1" },
-    "YT-360": { "kind": "custom_html", "path": "custom/model_detail.html?code=YT-360", "updatedAt": "20261228-allfix1" },
-    "YT-500": { "kind": "custom_html", "path": "custom/model_detail.html?code=YT-500", "updatedAt": "20261228-allfix1" },
-    "AT-200": { "kind": "custom_html", "path": "custom/model_detail.html?code=AT-200", "updatedAt": "20261228-allfix1" },
-    "AT-280": { "kind": "custom_html", "path": "custom/model_detail.html?code=AT-280", "updatedAt": "20261228-allfix1" },
-    "KT-300": { "kind": "custom_html", "path": "custom/model_detail.html?code=KT-300", "updatedAt": "20261228-allfix1" },
-    "KT-450M": { "kind": "custom_html", "path": "custom/model_detail.html?code=KT-450M", "updatedAt": "20261228-allfix1" },
-    "DU-300": { "kind": "custom_html", "path": "custom/model_detail.html?code=DU-300", "updatedAt": "20261228-allfix1" },
-    "DU-500": { "kind": "custom_html", "path": "custom/model_detail.html?code=DU-500", "updatedAt": "20261228-allfix1" },
-    "FY-250": { "kind": "custom_html", "path": "custom/model_detail.html?code=FY-250", "updatedAt": "20261228-allfix1" },
-    "KW-250-2": { "kind": "custom_html", "path": "custom/model_detail.html?code=KW-250-2", "updatedAt": "20261228-allfix1" },
+    "CP-500": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=CP-500",
+      "updatedAt": "20261231-reviewed"
+    },
+    "CWG-30375": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=CWG-30375",
+      "updatedAt": "20261231-reviewed"
+    },
+    "CWG-10077": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=CWG-10077",
+      "updatedAt": "20261231-reviewed"
+    },
+    "CWG-10151": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=CWG-10151",
+      "updatedAt": "20261231-reviewed"
+    },
+    "CWG-30075": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=CWG-30075",
+      "updatedAt": "20261231-reviewed"
+    },
+    "CWG-30151": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=CWG-30151",
+      "updatedAt": "20261231-reviewed"
+    },
+    "GX-200": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=GX-200",
+      "updatedAt": "20261231-reviewed"
+    },
+    "GX-201": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=GX-201",
+      "updatedAt": "20261231-reviewed"
+    },
+    "GX-202": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=GX-202",
+      "updatedAt": "20261231-reviewed"
+    },
+    "GX-252": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=GX-252",
+      "updatedAt": "20261231-reviewed"
+    },
+    "GX-300": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=GX-300",
+      "updatedAt": "20261231-reviewed"
+    },
+    "GX-301": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=GX-301",
+      "updatedAt": "20261231-reviewed"
+    },
+    "YT-250": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=YT-250",
+      "updatedAt": "20261231-reviewed"
+    },
+    "YT-300": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=YT-300",
+      "updatedAt": "20261231-reviewed"
+    },
+    "YT-360": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=YT-360",
+      "updatedAt": "20261231-reviewed"
+    },
+    "YT-500": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=YT-500",
+      "updatedAt": "20261231-reviewed"
+    },
+    "AT-200": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=AT-200",
+      "updatedAt": "20261231-reviewed"
+    },
+    "AT-280": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=AT-280",
+      "updatedAt": "20261231-reviewed"
+    },
+    "KT-300": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=KT-300",
+      "updatedAt": "20261231-reviewed"
+    },
+    "KT-450M": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=KT-450M",
+      "updatedAt": "20261231-reviewed"
+    },
+    "DU-300": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=DU-300",
+      "updatedAt": "20261231-reviewed"
+    },
+    "DU-500": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=DU-500",
+      "updatedAt": "20261231-reviewed"
+    },
+    "FY-250": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=FY-250",
+      "updatedAt": "20261231-reviewed"
+    },
+    "KW-250-2": {
+      "kind": "custom_html",
+      "path": "custom/model_detail.html?code=KW-250-2",
+      "updatedAt": "20261231-reviewed"
+    },
     "CP-500T": {
       "kind": "custom_html",
       "path": "custom/CP-500T.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "CP-900T": {
       "kind": "custom_html",
       "path": "custom/CP-900T.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "GXR-202": {
       "kind": "custom_html",
       "path": "custom/GXR-202.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "GXR-252": {
       "kind": "custom_html",
       "path": "custom/GXR-252.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "GXR-300": {
       "kind": "custom_html",
       "path": "custom/GXR-300.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "GXR-301": {
       "kind": "custom_html",
       "path": "custom/GXR-301.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "CWG-30565": {
       "kind": "custom_html",
       "path": "custom/CWG-30565.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "CWG-30750": {
       "kind": "custom_html",
       "path": "custom/CWG-30750.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "CWG-31500": {
       "kind": "custom_html",
       "path": "custom/CWG-31500.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "CWG-34000": {
       "kind": "custom_html",
       "path": "custom/CWG-34000.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "CWG-5000": {
       "kind": "custom_html",
       "path": "custom/CWG-5000.html",
-      "updatedAt": "20261220-local22"
+      "updatedAt": "20261231-reviewed"
     },
     "PU-250B": {
       "path": "PU-250B/index.html",

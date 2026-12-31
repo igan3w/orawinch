@@ -203,3 +203,27 @@ body{margin:0;background:#eef1f2;font:1rem/1.55 OraLK,'Apple SD Gothic Neo','Mal
 .journal #product .variant-bar.long-series select{display:block;font:inherit;font-weight:750;background:#fff;color:#11262e;border:1px solid #93a9a8;border-radius:.3em;min-height:46px;width:100%;min-width:0;max-width:100%;padding:.65em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(1rem,4.6cqw,1.42rem)}
 .journal #product .variant-bar.long-series select:focus-visible{outline:3px solid #956d00;outline-offset:3px}
 @media print{.journal #product .variant-bar.long-series{display:none!important}}
+
+/* Keep long model names, ranges and their qualifiers in the two highlight cells. */
+@media screen {
+  .journal #product:where(
+    [data-model="SHB"], [data-model="SHK"], [data-model="MAX-LB"],
+    [data-model="KITO-M3"], [data-model="KITO-LB"], [data-model="ELEPHANT-M3"],
+    [data-model="V-TAL-CB"], [data-model="V-TAL-LB"], [data-model="TRIPOD"],
+    [data-model="HLC-SIDE"], [data-model="DZ"], [data-model="SB-W-SERIES"]
+  ) .highlights dd.numeric {
+    font-size: min(6.6cqw, 2.75rem);
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-height: 1.22;
+  }
+  .journal #product:where(
+    [data-model="SHB"], [data-model="SHK"], [data-model="MAX-LB"],
+    [data-model="KITO-M3"], [data-model="KITO-LB"], [data-model="ELEPHANT-M3"],
+    [data-model="V-TAL-CB"], [data-model="V-TAL-LB"], [data-model="TRIPOD"],
+    [data-model="HLC-SIDE"], [data-model="DZ"], [data-model="SB-W-SERIES"]
+  ) .highlights dd.numeric small {
+    display: block;
+  }
+}
