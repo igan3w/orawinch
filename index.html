@@ -6150,6 +6150,17 @@
     window.oraSmartSearch = function (items, rawQuery) {
       items = items.filter(it => !it.hidden && !it.deleted);
       const queryKey = String(rawQuery || '').normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+      // 카탈로그에 해당 용량이 명시된 품목만 제안한다. 필터로 제외된 제품은 복원하지 않는다.
+      const eligible = it => !it.oraPendingVerification;
+      if (/^(?:체인블[럭록](?:0\.5(?:톤|t)|500kg)|(?:0\.5(?:톤|t)|500kg)체인블[럭록])$/.test(queryKey)) {
+        return items.filter(it => eligible(it) && ['DS-DSN', 'V-TAL-CB', 'DZ-025-05'].includes(it.code));
+      }
+      if (/^(?:공장용)?(?:체인호이스트5(?:톤|t)|5(?:톤|t)체인호이스트)$/.test(queryKey)) {
+        return items.filter(it => eligible(it) && ['LK-DA-5T', 'LK-DB-5T'].includes(it.code));
+      }
+      if (queryKey === '수동지게차') {
+        return items.filter(it => eligible(it) && /수동/.test(it.oraName || it.name) && /포크리프트/.test(it.oraName || it.name));
+      }
       const model = CATALOG_MODEL_QUERIES.get(queryKey);
       if (model) return items.filter(it => it.code === model && !it.oraPendingVerification);
 
@@ -6360,15 +6371,30 @@
       bar.outerHTML = catalogMoreBar();
     }
 
+    function consultCatalogSearch() {
+      const query = document.getElementById('catalogSearchInput').value.trim();
+      const field = document.getElementById('hqInqModel');
+      const current = field.value.trim();
+      const pending = current && current !== field.dataset.fromSearch;
+      if (query && pending && current !== query && !confirm('작성 중인 문의 품목을 이번 검색어로 바꿀까요?')) return;
+      window.__oraSearchBlurGuardUntil = 0;
+      if (query) field.dataset.fromSearch = query;
+      prefillDivisionInquiry(query || current);
+    }
+
     function renderCatalog() {
       const list = getFilteredCatalog();
       document.getElementById('catalogResultCount').textContent = list.length;
       const box = document.getElementById('catalogContainer');
 
       if (!list.length) {
-        box.innerHTML = `<div style="background:#fff;border:1px solid var(--line);border-radius:8px;padding:48px;text-align:center;">
-          <h3 style="font-size:19.5px;margin-bottom:12px;">선택하신 조건에 일치하는 세부 모델이 없습니다.</h3>
-          <button type="button" class="view-btn active" onclick="STATE.cat='ALL';STATE.subCat='ALL';STATE.cap='ALL';STATE.direction='ALL';STATE.minReqKg=0;STATE.finderScope='';document.getElementById('catalogSearchInput').value='';document.getElementById('catalogSortSel').value='DEFAULT';renderFilterBars();renderCatalog();">전체 ${CATALOG_ITEMS.length}종 초기화</button>
+        box.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:8px;padding:32px 16px;text-align:center;">
+          <h3 style="font-size:19.5px;margin-bottom:10px;">조건에 맞는 제품을 찾지 못했습니다.</h3>
+          <p style="margin:0 0 18px;line-height:1.6;color:var(--ink-body);word-break:keep-all;">모델명을 몰라도 제품 선택이나 수리를 문의하실 수 있습니다.</p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+          <button type="button" id="catalogConsultBtn" class="view-btn active" style="height:44px;" onclick="consultCatalogSearch()">제품·수리 상담 문의</button>
+          <button type="button" class="view-btn" style="height:44px;" onclick="STATE.cat='ALL';STATE.subCat='ALL';STATE.cap='ALL';STATE.direction='ALL';STATE.minReqKg=0;STATE.finderScope='';document.getElementById('catalogSearchInput').value='';document.getElementById('catalogSortSel').value='DEFAULT';renderFilterBars();renderCatalog();">전체 제품 보기</button>
+          </div>
         </div>`;
         return;
       }

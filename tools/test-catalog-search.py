@@ -60,6 +60,21 @@ with sync_playwright() as pw:
         check(!search('수동윈치1톤', CATALOG_ITEMS.filter(it => it.liftSafe)).length, 'lift filter');
         const assigned = {code: 'custom', searchAlias: '윈찌'};
         check(search('윈찌', [...CATALOG_ITEMS, assigned])[0] === assigned, 'admin alias');
+        for (const [q, allowed] of [
+            ['체인블럭 0.5톤', ['DS-DSN','V-TAL-CB','DZ-025-05']],
+            ['공장용 체인 호이스트 5톤', ['LK-DA-5T','LK-DB-5T']]
+        ]) {
+            const list = search(q);
+            check(list.length && list.every(it => allowed.includes(it.code)), q);
+            check(!search(q, list.map(it => ({...it, oraPendingVerification:true}))).length, q + ' pending');
+        }
+        const forks = search('수동지게차');
+        check(forks.length && forks.every(it => /수동/.test(it.oraName || it.name) && /포크리프트/.test(it.oraName || it.name)), 'manual only');
+        const q = '사진으로 견적 문의';
+        document.getElementById('catalogSearchInput').value = q;
+        window.submitCatalogSearch();
+        document.getElementById('catalogConsultBtn').click();
+        check(document.getElementById('hqInqModel').value === q, 'consultation handoff');
         return CATALOG_ITEMS.length;
     }""")
     assert not errors, errors
