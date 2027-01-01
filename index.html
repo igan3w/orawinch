@@ -6135,8 +6135,24 @@
       return it._cachedHay;
     }
 
+    // 전체 검색어가 일치할 때만 적용한다. 용량을 지정한 검색은 다른 용량으로 대체하지 않는다.
+    const CATALOG_MODEL_QUERIES = new Map([
+      ['lk호이스트1톤', 'LK-DA-1T'],
+      ['수동윈치1톤', 'SY_SF'],
+      ['1톤수동윈치가격', 'SY_SF']
+    ]);
+    const CATALOG_QUERY_FALLBACKS = new Map([
+      ['lkhoist', 'lk호이스트'], ['윈찌', '윈치'], ['체인블록', '체인블럭'],
+      ['호이스트가격', '호이스트'], ['전선포설장비', '전선풀링기']
+    ]);
+
     // 통합 고도화 검색 엔진 (제품소개 + 상단 자동완성 공용)
     window.oraSmartSearch = function (items, rawQuery) {
+      items = items.filter(it => !it.hidden && !it.deleted);
+      const queryKey = String(rawQuery || '').normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+      const model = CATALOG_MODEL_QUERIES.get(queryKey);
+      if (model) return items.filter(it => it.code === model && !it.oraPendingVerification);
+
       // A and AG describe different hardware. Match an explicit nameplate
       // suffix as a complete token, also when a brand or other words accompany it.
       // HW-1200 appears as a ratchet-family example, not as the automatic SR.
@@ -6148,7 +6164,7 @@
           dlbForms.push(token);
           return before + ' ' + token + ' ';
         }).trim();
-      if (!kwRaw) return items.slice();
+      if (!kwRaw) return items;
       const exactDsTrolley = items.filter(it => Boolean(dsVariant(it, kwRaw)));
       if (exactDsTrolley.length === 1) return exactDsTrolley;
       const kwCompact = kwRaw.replace(/[\s\-_]/g, '');
@@ -6243,7 +6259,16 @@
         ? matched.filter(x => x.cTier >= 1)
         : matched;
 
+      // 기존 검색과 관리자 별칭으로 찾지 못했을 때만 동의어로 재검색한다.
+      const fallback = CATALOG_QUERY_FALLBACKS.get(queryKey);
+      if (!finalPool.length && fallback) {
+        return window.oraSmartSearch(items, fallback).filter(it => !it.oraPendingVerification);
+      }
       finalPool.sort((a, b) => {
+        // SY-SERIES와 SY_SERIES처럼 구분 기호만 다른 모델은 원문 코드가 우선이다.
+        const exactA = String(a.it.code || '').toLowerCase() === kwRaw;
+        const exactB = String(b.it.code || '').toLowerCase() === kwRaw;
+        if (exactA !== exactB) return exactA ? -1 : 1;
         if (b.sc !== a.sc) return b.sc - a.sc;
         const pgA = Number(a.it.priorityGroup || (a.it.featured ? 1 : 4));
         const pgB = Number(b.it.priorityGroup || (b.it.featured ? 1 : 4));
