@@ -26,6 +26,7 @@ SKIP_LABELS = {'모델 코드', '제품명', '시리즈 / 품명', '모델명', 
 JS = """()=>CATALOG_ITEMS.map(it=>{const tx=resolveItemTaxonomy(it),r=it.oraPdpReview||{};return {
  code:it.code,name:it.oraName||'',series:it.series||'',sub:tx.sub||'',maker:it.oraMaker||'',capLabel:displayOraCapacityLabel(it),
  cap:it.cap||'',rope:it.rope||'',spec:it.spec||'',img:it.img||'',pending:!!it.oraPendingVerification,tables:it.oraSpecTables||[],
+ imageNotice:window.oraSharedPhotoNotice?.(it)||'',
  specs:r.specs||[],tips:r.safetyTips||[],tagline:r.tagline||''}})"""
 
 # Names whose shared series heading does not fit this exact model.
@@ -108,6 +109,7 @@ def record(item):
     name = NAMES.get(code, name)
     cap = clean(item['cap'])
     return {'code': code, 'name': name, 'sub': item['sub'], 'maker': clean(item['maker']).replace(' 공식공급', ''), 'image': img,
+            **({'imageNotice': item['imageNotice']} if item.get('imageNotice') else {}),
             'cap': '' if VAGUE.search(cap) else cap, 'tagline': clean(item['tagline']), 'specs': specs[:16],
             'tips': [clean(t) for t in item['tips'][:2]], **reviewed}
 

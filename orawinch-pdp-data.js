@@ -796,7 +796,7 @@
             '하단 [공식 제원표 & 외형 치수(mm)] 및 [원본 치수 도면]에서 베이스 볼트 간격, 드럼 폭, 전체 길이·높이를 바로 확인하실 수 있습니다.',
             '오라테크 A/S 센터에서 모터·브레이크 라이닝·마그네트 스위치·와이어 교체를 신속하게 지원합니다.'
           ],
-          applications: ['건축·인테리어 자재 양중', '공장·플랜트 화물 승강', '리프트·덤웨이터 구동부', '농수산·토목 현장 권상'],
+          applications: ['건축·인테리어 자재 양중', '공장·플랜트 화물 승강', '농수산·토목 현장 권상'],
           safetyTips: [
             '수직 인양 시 와이어로프는 드럼에 최소 3~5바퀴 이상 항상 남아있어야 합니다.',
             '삼상 모델은 결선 시 상회전 방향(상승/하강)을 무부하 상태에서 반드시 사전 점검하세요.'
@@ -849,7 +849,7 @@
           ? ['셀프로더·구난차·레카 특장차', '오프로드·산악 4×4 구조', '중장비 트레일러 상하차']
           : isCwg
             ? ['대형 플랜트·중공업 권상', '교량·터널 토목 공사', '선박·항만 화물 인양']
-            : ['고층 건축 자재 양중', '공장 설비·크레인 장착', '상업용 화물 리프트'],
+            : ['고층 건축 자재 양중', '공장 설비·크레인 장착'],
         safetyTips: [
           isDv ? '전압, 정격 견인력과 작동 조건은 해당 모델의 제조사 사용설명서를 기준으로 확인해 주세요.'
                : '정격 하중은 최상층(또는 1단) 기준이며, 전선 연장 시 전압강하 방지를 위해 굵은 규격(2.5~4SQ 이상) 케이블을 사용하세요.'
@@ -1389,7 +1389,7 @@
         ],
         accessories: isCablePuller
           ? ['스내치 활차 (배력 도르래)', '케이블 그립·스위벨', '연장 와이어로프', '무선 리모컨']
-          : ['무선 리모컨 세트', '2배 배력 스내치활차', '연장 와이어로프', '전용 거치 브라켓'],
+          : ['무선 리모컨 세트', '연장 와이어로프', '전용 거치 브라켓'],
         youtube: [],
         youtubeSearchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(item.series + ' ' + code)}`,
         gallery: [item.img],
@@ -1861,7 +1861,7 @@
   async function bootstrapFullOraCatalog() {
     if (typeof CATALOG_ITEMS === 'undefined' || !Array.isArray(CATALOG_ITEMS)) return;
     try {
-      const detailManifestUrl = `${getStaticRoot()}/ora_detail_pages/manifest.json?v=20261231-review1`;
+      const detailManifestUrl = `${getStaticRoot()}/ora_detail_pages/manifest.json?v=20270102-review2`;
       const [res, cfgRes, mfRes] = await Promise.all([
         fetchOraCatalogJson(),
         fetch(`${getApiBase()}/api/public/homepage-config?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
@@ -1926,7 +1926,9 @@
 
       // 1단계: 기존 132종 상세 모델에 orawinch.co.kr 원본 HTML 제원표/치수표 + 원본 도면 이미지 연결
       for (const it of CATALOG_ITEMS) {
-        const rec = findMatchingOraRecordForCurated(it, fullList);
+        let rec = findMatchingOraRecordForCurated(it, fullList);
+        // DU-300·DU-500: 분류·제조사·정렬만 쓰고 DU-300A의 이름·제원표·사진·주소는 쓰지 않음
+        if (rec && ['DU-300', 'DU-500'].includes(it.code)) rec = { ...rec, code: '', slug: '', name: 'DUKE(듀크) 미니윈치', detailUrl: '', specTables: [], detailImgs: [], textHints: [] };
         if (rec) {
           it.oraId = rec.id;
           it.oraCode = rec.code || '';
@@ -2324,7 +2326,7 @@
         { id: 'opt_parts', name: '예비 부품·수리 상담' }
       ];
     }
-    return (typeof PDP_ADDON_CATALOG !== 'undefined' ? PDP_ADDON_CATALOG : []);
+    return (typeof PDP_ADDON_CATALOG !== 'undefined' ? PDP_ADDON_CATALOG : []).filter(o => !(it && it.liftSafe && o.code === 'OPT-PULLEY'));
   }
 
   function renderMakerOfficialTabsHtml(it, esc) {
@@ -2959,6 +2961,7 @@
 
     const heroCandidates = [it.img, ...(profile.gallery || []), ...(it.oraW1Audit?.heroExtra || []).map(path => baseAsset + path)].filter(u => u && !/^data:image\/svg\+xml/i.test(u));
     const uniqHero = [...new Set(heroCandidates)];
+    const photoNotice = window.oraSharedPhotoNotice?.(it);
     const allZoomGallery = [];
     const seenZoomNorm = new Map();
     function pushZoomItem(src, caption) {
@@ -2973,7 +2976,8 @@
     const heroZoomItems = uniqHero.map((u, i) => {
       const detail = zoomByDisplay.get(normImgUrl(u));
       const zoomSrc = detail?.zoomSrc || u;
-      return { src: u, zoomIdx: pushZoomItem(zoomSrc, detail?.caption || (hand ? hand.caption : `${it.code} 대표 사진 #${i + 1}`)) };
+      const caption = photoNotice && u === it.img ? `${it.code} · ${photoNotice}` : detail?.caption || (hand ? hand.caption : `${it.code} 대표 사진 #${i + 1}`);
+      return { src: u, zoomIdx: pushZoomItem(zoomSrc, caption) };
     });
     const detailZoomItems = proxiedDetailImgs.map((d) => ({
       ...d,
@@ -3083,7 +3087,7 @@
               <span class="pdp-zoom-pill" style="bottom:10px;right:10px;">클릭 확대</span>
             </div>
             ` : `<div class="pdp-hero-stage"><img src="${esc(window.ORA_NO_IMG_SVG)}" alt="${esc(it.code)} 확인된 제품 사진 준비 중" /></div>`}
-            ${heroZoomItems.length > 1 ? `
+            ${photoNotice ? `<small class="ora-photo-note">${esc(photoNotice)}</small>` : ''}${heroZoomItems.length > 1 ? `
               <div class="pdp-thumb-strip">
                 ${heroZoomItems.slice(0, 6).map((g, idx) => `
                   <button type="button" class="pdp-thumb-btn ${idx === 0 ? 'active' : ''}" onclick="switchPdpMainImg('${esc(g.src)}', this, ${g.zoomIdx})">
@@ -3437,6 +3441,7 @@
       }
       const hand = it.hand;
       const profile = reviewedPdpProfile(it);
+      const photoNotice = window.oraSharedPhotoNotice?.(it) || profile?.mediaNotice;
       const variant = currentPdpVariant(it);
       const displayCode = variant ? variant.code : it.code;
       const displayCap = variant ? (variant.capVal || unpublishedVariantCap) : (it.cap || '상세 제원표 참조');
@@ -3505,7 +3510,7 @@
           <div class="meta">발행일: ${dt}<br>직통상담: <b>1600-5157</b></div>
         </div>
         <div class="hero">
-          <div class="photo">${hand ? `<a href="${esc(normImgUrl(it.img))}" target="_blank" rel="noopener noreferrer" aria-label="원본 사진 확대">${hand.crop ? handWinchPhoto({ ...it, img: normImgUrl(it.img) }, 150) : `<img src="${esc(normImgUrl(it.img))}" alt="${esc(it.code)}" />`}</a><div class="sub">${esc(hand.caption)}</div>` : `<img src="${imgSrc}" alt="${esc(it.code)}" />${profile?.mediaNotice ? `<div class="sub">${esc(profile.mediaNotice)}</div>` : ''}`}</div>
+          <div class="photo">${hand ? `<a href="${esc(normImgUrl(it.img))}" target="_blank" rel="noopener noreferrer" aria-label="원본 사진 확대">${hand.crop ? handWinchPhoto({ ...it, img: normImgUrl(it.img) }, 150) : `<img src="${esc(normImgUrl(it.img))}" alt="${esc(it.code)}" />`}</a><div class="sub">${esc(hand.caption)}</div>` : `<img src="${imgSrc}" alt="${esc(it.code)}" />${photoNotice ? `<div class="sub">${esc(photoNotice)}</div>` : ''}`}</div>
           <div>
             <div class="code">${esc(displayCode)}</div>
             <div class="name">${esc(cleanName)}</div>

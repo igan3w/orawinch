@@ -46,7 +46,7 @@ def model_table(records):
     return ('<h2>모델별 비교</h2>\n<div class="scroll"><table><thead><tr><th>모델</th><th>용량·하중</th><th>제조사·공급</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>\n')
 
-def markup(kind, key, title, tag, lead, note, params, links, action_title=None, image='', specs=(), maker='', body='', related=()):
+def markup(kind, key, title, tag, lead, note, params, links, action_title=None, image='', specs=(), maker='', body='', related=(), image_notice=''):
     canonical = f'{ORIGIN}/{rel_page(kind, key)}'
     description = f'{title}. {lead}'
     schema = {'@context': 'https://schema.org', '@type': 'Product' if kind == 'product' else 'CollectionPage',
@@ -62,7 +62,13 @@ def markup(kind, key, title, tag, lead, note, params, links, action_title=None, 
     ld = json.dumps(schema, ensure_ascii=False).replace('<', r'\u003c')
     action = '../../?' + urlencode(params)
     og_image = f'<meta property="og:image" content="{esc(ORIGIN + quote(image))}">\n' if image else ''
-    figure = f'<figure><img src="../..{esc(quote(image))}" alt="{esc(title)}" decoding="async"></figure>\n' if image else ''
+    alt, caption, share_description = title, '', lead
+    if image and image_notice:
+        alt = f'{key} · {image_notice}'
+        caption = f'<figcaption>{esc(image_notice)}</figcaption>'
+        og_image += f'<meta property="og:image:alt" content="{esc(alt)}">\n'
+        share_description = f'{image_notice}. {lead}'
+    figure = f'<figure><img src="../..{esc(quote(image))}" alt="{esc(alt)}" decoding="async">{caption}</figure>\n' if image else ''
     table = spec_table(specs) if specs else ''
     others = ('<h2>같은 분류의 다른 제품</h2>\n<ul>' + ''.join(
         f'<li><a href="../../{esc(rel_page("product", r["code"]))}">{esc(r["title"])}</a></li>' for r in related) + '</ul>\n') if related else ''
@@ -78,7 +84,7 @@ def markup(kind, key, title, tag, lead, note, params, links, action_title=None, 
 <link rel="canonical" href="{esc(canonical)}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title)} | 오라테크">
-<meta property="og:description" content="{esc(lead)}">
+<meta property="og:description" content="{esc(share_description)}">
 <meta property="og:url" content="{esc(canonical)}">
 <meta property="og:locale" content="ko_KR">
 {og_image}<script type="application/ld+json">{ld}</script>
@@ -170,7 +176,8 @@ def main():
         r = by_code.get(code) or reviews.get(code, {})
         outputs[ROOT / 'product' / code / 'index.html'] = markup(
             'product', code, title, tag, lead, note, {'product': code}, links, *(detail_label or [None]),
-            image=r.get('image', ''), specs=r.get('specs', ()), maker=r.get('maker', ''), body=source_link(r))
+            image=r.get('image', ''), specs=r.get('specs', ()), maker=r.get('maker', ''), body=source_link(r),
+            image_notice=r.get('imageNotice', ''))
     for r in records:
         if r['code'] in codes:
             continue
@@ -182,7 +189,8 @@ def main():
         note = ' '.join(r['tips']) or (group[4] if group else manifest['defaultNote'])
         outputs[ROOT / 'product' / r['code'] / 'index.html'] = markup(
             'product', r['code'], r['title'], group[1] if group else r['sub'], lead_for(r, group[1] if group else r['sub']), note,
-            {'product': r['code']}, links, image=r['image'], specs=r['specs'], maker=r['maker'], body=source_link(r), related=related)
+            {'product': r['code']}, links, image=r['image'], specs=r['specs'], maker=r['maker'], body=source_link(r), related=related,
+            image_notice=r.get('imageNotice', ''))
     for key, filter_name, title, lead, note, picks in categories:
         links = [(rel_page('product', code), product_names[code]) for code in picks]
         outputs[ROOT / 'category' / key / 'index.html'] = markup('category', key, title, filter_name, lead, note, {'cat': filter_name}, links,

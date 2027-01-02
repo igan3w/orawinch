@@ -430,6 +430,14 @@
       transition: transform 0.35s var(--ease);
     }
     .stage-visual:hover img { transform: scale(1.04); }
+    .ora-photo-note {
+      display: block; text-align: center; padding: 5px 8px;
+      background: #f1f5f9; color: #334155; border-radius: 4px;
+      font-size: 13px; font-weight: 500; line-height: 1.45; word-break: keep-all;
+    }
+    .ora-photo-note:empty { display: none; }
+    .hsv2-card-img-box:has(.ora-photo-note) { padding-bottom: 56px; }
+    .hsv2-card-img-box .ora-photo-note { position: absolute; bottom: 0; left: 0; right: 0; }
     .stage-cap-tag {
       position: absolute; top: 14px; left: 14px;
       background: var(--obsidian); color: #fff;
@@ -3330,6 +3338,7 @@
               <span class="stage-safety-tag" id="stageSafetyTag"></span>
             </div>
             <img id="stageImg" src="" alt="오라테크 대표 장비" />
+            <small class="ora-photo-note" id="stagePhotoNotice"></small>
           </div>
           <div class="stage-meta">
             <div class="stage-title-row">
@@ -5155,6 +5164,16 @@
       "LK-DA-1T": {"oraPdpReview":{"rope":"로드체인 규격은 모델별 자료 확인","highlights":["기본 양정 4 m와 설계 자료의 50 m 조건은 별개입니다."],"noAddons":false},"rope":"로드체인 규격은 모델별 자료 확인"}
     });
 
+    // 모델별 실물 사진으로 교체하면 공용 사진 안내도 자동으로 빠진다.
+    function oraSharedPhotoNotice(it) {
+      return ['DU-250', 'DU-300', 'DU-500'].includes(it.code) && /(?:^|\/)DU-250\.jpg(?:[?#]|$)/i.test(it.img)
+        ? '대표 이미지 · 실제 외형은 모델별로 다를 수 있음' : '';
+    }
+    function oraPhotoCaption(it) {
+      const note = oraSharedPhotoNotice(it);
+      return note ? `<small class="ora-photo-note">${escapeHtmlOra(note)}</small>` : '';
+    }
+
     const CATALOG_ITEMS = [];
     SPLIT_SERIES_GROUPS.forEach(g => {
       g.models.forEach(m => {
@@ -5380,6 +5399,7 @@
       document.querySelectorAll('#stageSelectorTabs .stage-tab').forEach(t => t.classList.toggle('active', t.dataset.stageCode === it.code));
       const idxEl = document.getElementById('stageIndexTag'); if (idxEl) idxEl.textContent = `0${idx + 1} / 04`;
       const imgEl = document.getElementById('stageImg'); if (imgEl) { imgEl.src = it.img; imgEl.alt = it.code; }
+      document.getElementById('stagePhotoNotice').textContent = oraSharedPhotoNotice(it);
       const capEl = document.getElementById('stageCapTag'); if (capEl) capEl.textContent = it.cap;
       const safeEl = document.getElementById('stageSafetyTag');
       if (safeEl) {
@@ -6484,6 +6504,7 @@
               ${g.rep.hand && g.rep.hand.crop ? handWinchPhoto(g.rep, 118) : `<img src="${escapeHtmlOra(g.rep.img)}" alt="${escapeHtmlOra(g.title)}" loading="lazy" decoding="async" onerror="window.handleOraImgError(this)" />`}
               ${cntBadge}
             </div>
+            ${oraPhotoCaption(g.rep)}
             <div class="gal-info">
               <span class="gal-subcat">${escapeHtmlOra(g.subCat)}</span>
               <div class="gal-title">${escapeHtmlOra(g.title)}</div>
@@ -6510,6 +6531,7 @@
               ${it.hand && it.hand.crop ? handWinchPhoto(it, 144) : `<img src="${escapeHtmlOra(it.img)}" alt="${safeCode}" loading="lazy" decoding="async" ${/jhlift\.or\.kr/i.test(String(it.img||'')) ? 'crossorigin="anonymous" onload="window.cleanJhLogoOnImg(this)"' : ''} onerror="window.handleOraImgError(this)" />`}
             </div>
             <div class="prod-body" onclick="openProductDetailByCode('${safeCode}')">
+              ${oraPhotoCaption(it)}
               ${(tx.sub === '호이스트부품' && /^(GG-200AC(?:-W)?|GG-600AC|PARTS0[1-6])$/i.test(String(it.code || '').trim())) && cleanSeries
                 ? `<div class="prod-code" style="font-size:17px;line-height:1.32;letter-spacing:-0.02em;" title="${escapeHtmlOra(cleanSeries)}">${escapeHtmlOra(cleanSeries)}</div>`
                 : (tx.main === '제작윈치' || tx.main === '주문제작' || tx.main === '무대설치용장비') && cleanSeries
@@ -6676,7 +6698,7 @@
             ${emptySlots}
           </tr></thead>
           <tbody>
-            <tr><th>${items.some(it => it.hand) ? '대표 사진' : '실물 사진'}</th>${items.map(it => `<td style="text-align:center;">${it.hand ? handWinchPhoto(it, 96) : `<img src="${escapeHtmlOra(it.img)}" style="height:96px;object-fit:contain;" />`}</td>`).join('')}${emptyCells('')}</tr>
+            <tr><th>${items.some(it => it.hand || oraSharedPhotoNotice(it)) ? '대표 사진' : '실물 사진'}</th>${items.map(it => `<td style="text-align:center;">${it.hand ? handWinchPhoto(it, 96) : `<img src="${escapeHtmlOra(it.img)}" style="height:96px;object-fit:contain;" />`}${oraPhotoCaption(it)}</td>`).join('')}${emptyCells('')}</tr>
             <tr><th>용량과 표시 기준</th>${items.map(it => `<td class="mono" style="text-align:center;font-weight:900;font-size:16.5px;color:var(--cobalt);">${escapeHtmlOra(compareOraCapacity(it))}</td>`).join('')}${emptyCells('-')}</tr>
             <tr><th>작업하중 확인</th>${items.map(() => `<td style="text-align:center;">모델별 제조사 제원 확인</td>`).join('')}${emptyCells('-')}</tr>
             <tr><th>용도 · 작업 방향</th>${items.map(it => `<td style="text-align:center;font-weight:700;">${escapeHtmlOra(compareOraUse(it))}</td>`).join('')}${emptyCells('-')}</tr>
@@ -6729,6 +6751,7 @@
         <div class="pdp-main-grid">
           <div style="border:1px solid var(--line);border-radius:8px;padding:22px;text-align:center;background:#fff;">
             ${it.hand ? handWinchPhoto(it, 196) : `<img src="${escapeHtmlOra(it.img)}" alt="${escapeHtmlOra(it.code)}" style="max-width:100%;max-height:260px;object-fit:contain;" onerror="window.handleOraImgError(this)" />`}
+            ${oraPhotoCaption(it)}
           </div>
           <div style="border:1px solid var(--line-strong);border-radius:8px;padding:22px;background:#fff;">
             <h2 class="mono" style="font-size:30px;font-weight:800;color:var(--ink);">${escapeHtmlOra(it.code)}</h2>
@@ -7681,7 +7704,7 @@
     renderCompareDock();
     renderInstallGallery();
   </script>
-  <script>(function(){var s=document.createElement('script');var r=(location.protocol==='file:')?'.':(/github\.io$/i.test(location.hostname||'')?'/orawinch':'');s.src=r+'/orawinch-pdp-data.js?v=20261231-review1';s.onerror=function(){window.__oraCatalogRouteSettled=true;window.__oraOpenProductFromUrl();};document.body.appendChild(s);})();</script>
+  <script>(function(){var s=document.createElement('script');var r=(location.protocol==='file:')?'.':(/github\.io$/i.test(location.hostname||'')?'/orawinch':'');s.src=r+'/orawinch-pdp-data.js?v=20270102-review2';s.onerror=function(){window.__oraCatalogRouteSettled=true;window.__oraOpenProductFromUrl();};document.body.appendChild(s);})();</script>
 
   <script>
     window.dismissOraKeywordLandingBanner = function () {
@@ -7827,7 +7850,7 @@
         </div>
         <table>
           <tbody>
-            <tr><th>${items.some(it => it.hand) ? '모델 / 대표 사진' : '모델 / 사진'}</th>${items.map(it => `<td>${it.hand ? handWinchPhoto(it, 90) : `<img class="thumb" src="${esc(it.img)}" />`}<div class="code">${esc(it.code)}</div><div style="font-size:12.5px;color:#475569;margin-top:2px;">${esc(it.series)}</div></td>`).join('')}</tr>
+            <tr><th>${items.some(it => it.hand || oraSharedPhotoNotice(it)) ? '모델 / 대표 사진' : '모델 / 사진'}</th>${items.map(it => `<td>${it.hand ? handWinchPhoto(it, 90) : `<img class="thumb" src="${esc(it.img)}" />`}${oraPhotoCaption(it)}<div class="code">${esc(it.code)}</div><div style="font-size:12.5px;color:#475569;margin-top:2px;">${esc(it.series)}</div></td>`).join('')}</tr>
             <tr><th>품목 구분</th>${items.map(it => `<td>${esc(it.oraSubCat || it.cat)}</td>`).join('')}</tr>
             <tr><th>용량과 표시 기준</th>${items.map(it => `<td style="font-weight:800;color:#0E448A;">${esc(compareOraCapacity(it))}</td>`).join('')}</tr>
             <tr><th>용도 · 작업 방향</th>${items.map(it => `<td>${esc(compareOraUse(it))}</td>`).join('')}</tr>
@@ -7889,6 +7912,7 @@
               <div class="ora-ac-main">
                 <div class="ora-ac-code mono">${highlightText(it.code, kw)}</div>
                 <div class="ora-ac-name">${highlightText(it.series, kw)}</div>
+                ${oraPhotoCaption(it)}
               </div>
               <span class="ora-ac-meta">${esc(it.oraSubCat || it.cat)}</span>
             </button>
@@ -8338,6 +8362,7 @@
               <span class="hsv2-cat-chip">${escH(c.cat)}</span>
               <span class="hsv2-hover-pill">상세보기 ↗</span>
               <img src="${escH(c.img)}" alt="${escH(c.code)}" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${escH(fallbackUrl)}'" />
+              ${oraPhotoCaption(c)}
             </div>
             <div class="hsv2-card-cap">
               <div class="hsv2-card-code mono">${escH(c.code)}</div>

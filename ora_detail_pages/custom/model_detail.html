@@ -21,11 +21,13 @@ document.getElementById('mCat').textContent = d.cat;
 document.getElementById('mHeadline').innerHTML = d.headline;
 document.getElementById('mSub').textContent = d.subtitle;
 document.getElementById('mCode').textContent = code;
+var sharedPhoto = ['DU-300', 'DU-500'].includes(code) && d.img.endsWith('/DU-250.jpg');
+var photoNotice = sharedPhoto ? '대표 이미지 · 실제 외형은 모델별로 다를 수 있음' : '';
 var ph = document.getElementById('mPhoto');
-ph.src = d.img; ph.alt = code + ' 제품 사진';
+ph.src = d.img; ph.alt = code + ' ' + (photoNotice || '제품 사진');
 var pl = document.getElementById('mPhotoLink');
-pl.href = d.img; pl.setAttribute('aria-label', code + ' 제품 사진 크게 보기');
-document.getElementById('mCap').textContent = code + ' · ' + d.brand + ' 정품 ' + d.cat;
+pl.href = d.img; pl.setAttribute('aria-label', ph.alt + ' 크게 보기');
+document.getElementById('mCap').textContent = photoNotice || (code + ' · ' + d.brand + ' 정품 ' + d.cat);
 document.getElementById('mRibbons').innerHTML = d.ribbons.map(function(r){ return '<span>' + r + '</span>'; }).join('');
 document.getElementById('mBasis').textContent = code + ' · ' + (d.basis || d.cat);
 document.getElementById('mHighlights').innerHTML =
